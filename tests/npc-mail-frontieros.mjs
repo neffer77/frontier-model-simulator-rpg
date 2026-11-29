@@ -9,7 +9,7 @@ fs.rmSync(out,{recursive:true,force:true});
 fs.mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({headless:true});
 const pageErrors=[];
-const report={version:4,item:'P5.3.10',status:'pass',generatedAt:null,surfaces:{},pageErrors:0,evidence:[]};
+const report={version:5,item:'P5.3.11',status:'pass',generatedAt:null,surfaces:{},pageErrors:0,evidence:[]};
 
 const navigationState=page=>page.evaluate(()=>({cash:state.cash,run:state.activeRun,workstation:state.workstation,npc:state.npcEmployees,incidents:state.organization.incidents,gates:state.investmentCommittee?.gates,portfolio:state.portfolioStrategy,mail:frontierMailExport()}));
 async function reloadRunAndReturn(page,threadId,folder,surface){
@@ -253,5 +253,5 @@ await browser.close();
 assert.equal(pageErrors.length,0,`runtime page errors: ${pageErrors.join(' | ')}`);
 report.generatedAt=new Date().toISOString();report.pageErrors=pageErrors.length;
 fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');
-fs.writeFileSync(path.join(out,'REPORT.md'),`# P5.3.10 Mail search persistence\n\n- Status: **PASS**\n- Phone end-to-end journey: **PASS**\n- Desktop end-to-end journey: **PASS**\n- Landscape/tablet/wide layout checks: **PASS**\n- Canonical NPC mutation + incident history: **PASS**\n- Retry idempotency: **PASS**\n- Linked Run Monitor return path: **PASS**\n- Run Monitor tab → session detail → reload persistence: **PASS**\n- Mail search, filtered results, keyboard focus, direct/linked reload and clearing: **PASS**\n- Reload/session persistence: **PASS**\n- Stale-link guard: **PASS**\n- Debug/reproduction mailbox snapshots: **PASS**\n- Runtime page errors: **0**\n- Screenshots and traces: **captured**\n`);
-console.log('P5.3.10 Mail search persistence journey passed');
+fs.writeFileSync(path.join(out,'REPORT.md'),`# P5.3.11 Mail scroll persistence\n\n- Status: **PASS**\n- Phone end-to-end journey: **PASS**\n- Desktop end-to-end journey: **PASS**\n- Landscape/tablet/wide layout checks: **PASS**\n- Canonical NPC mutation + incident history: **PASS**\n- Retry idempotency: **PASS**\n- Linked Run Monitor return path: **PASS**\n- Run Monitor tab → session detail → reload persistence: **PASS**\n- Mail search, filtered results, keyboard focus, direct/linked reload and clearing: **PASS**\n- Nonzero scroll restoration, per-folder isolation, search reset and shortened lists: **PASS**\n- Reload/session persistence: **PASS**\n- Stale-link guard: **PASS**\n- Debug/reproduction mailbox snapshots: **PASS**\n- Runtime page errors: **0**\n- Screenshots and traces: **captured**\n`);
+console.log('P5.3.11 Mail scroll persistence journey passed');
