@@ -92,7 +92,10 @@ async function capture(page,viewport,id,label,stateClasses,extra={}){
   if(!expected){status='missing-baseline';recordProblem('missingBaseline',{key,actual:entry})}
   else if(!matchesExpected(expected,digest,dims)){status='mismatch';recordProblem('mismatches',{key,expected:{sha256:expected.sha256||null,sha256AnyOf:acceptedHashes(expected),width:expected.width,height:expected.height},actual:{sha256:digest,width:dims.width,height:dims.height,bytes:buffer.length}})}
   const row={key,viewport:viewport.id,id,label,status,...dims,bytes:buffer.length,sha256:digest,acceptedHashCount:acceptedHashes(expected).length,...extra};report.captures.push(row);
-  if(updateMode||status!=='match'){const dir=path.join(outRoot,status==='match'?'current':'changed',viewport.id);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,`${slug(id)}.png`),buffer)}
+  // Preserve both matching and mismatching samples for this recurring
+  // host-raster investigation. Comparison and failure status are unchanged.
+  const retainRasterEvidence=key==='phone-landscape/more-unlocked';
+  if(updateMode||status!=='match'||retainRasterEvidence){const dir=path.join(outRoot,status==='match'?'current':'changed',viewport.id);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,`${slug(id)}.png`),buffer)}
   return row;
 }
 

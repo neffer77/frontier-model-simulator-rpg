@@ -99,6 +99,10 @@ async function run(surface,full){
     const finance=await page.evaluate(()=>frontierFinanceSnapshot());
     assert.equal(finance.initiativeId,before.request.initiativeId);assert.equal(finance.returnThreadId,before.thread.id);
     await checkpoint(page,label+'-linked-finance');
+    // Event journals are scoped to the page runtime. Retain and verify the
+    // original request/delegation/link events before replacing that runtime.
+    const beforeReloadEvents=await page.evaluate(()=>frontierEventJournal({limit:600}));
+    for(const type of ['command.started','command.completed','finance.funding.requested','finance.funding.responded','mail.decision.link.opened'])assert(beforeReloadEvents.some(e=>e.type===type),label+': pre-reload telemetry missing '+type);
     await page.reload({waitUntil:'domcontentloaded'});
     await page.locator('[data-frontieros-native-app="finance"]').waitFor({state:'visible'});
     await page.getByRole('button',{name:'← Back to request',exact:true}).click();
@@ -123,9 +127,11 @@ async function run(surface,full){
     assert.equal(bundle.state.investmentCommittee.mailRequests.find(r=>r.id===before.request.id).audit.length,3);
     assert.equal(bundle.applicationState.mail.current.threads.find(t=>t.id===before.thread.id).decisionRequest.id,before.request.id);
     assert(bundle.reproduction.applicationState.mail.start,'Replay mailbox start snapshot missing');
-    const events=await page.evaluate(()=>frontierEventJournal({limit:600}));
+    const afterReloadEvents=await page.evaluate(()=>frontierEventJournal({limit:600}));
+    for(const type of ['command.started','command.completed','finance.funding.responded'])assert(afterReloadEvents.some(e=>e.type===type),label+': post-reload approval telemetry missing '+type);
+    const events=[...beforeReloadEvents,...afterReloadEvents];
     for(const type of ['command.started','command.completed','finance.funding.requested','finance.funding.responded','mail.decision.link.opened'])assert(events.some(e=>e.type===type),label+': telemetry missing '+type);
-    write(label+'-evidence.json',{events,bundle});report.evidence.push(label+'-evidence.json');
+    write(label+'-evidence.json',{events,beforeReloadEvents,afterReloadEvents,bundle});report.evidence.push(label+'-evidence.json');
 
     assert.equal((await page.evaluate(()=>frontierOsSessionSnapshot())).current?.detail,'thread/'+before.thread.id+'/from/inbox',label+': window interaction erased the persisted thread route');
     await page.reload({waitUntil:'domcontentloaded'});
