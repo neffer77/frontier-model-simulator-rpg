@@ -1,4 +1,5 @@
 import {chromium} from 'playwright';
+import {openScrolledThread,verifyScrolledReturn} from './mail-scroll-fixture.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -90,9 +91,7 @@ async function run(surface,full){
     assert.equal(retryDelegate.status,'reused');assert.deepEqual(await current(page),delegated);
     await checkpoint(page,label+'-delegated');
 
-    await page.locator('[data-fm-back]').click();
-    await page.getByLabel('Search mail',{exact:true}).fill('Investment Committee');
-    await page.locator('[data-fm-thread="'+before.thread.id+'"]').click();
+    const scrollOffset=await openScrolledThread(page,before.thread.id,'Investment Committee');
     assert.deepEqual(await current(page),delegated,'Search changed funding state');
     await page.getByRole('button',{name:'Open Finance',exact:true}).click();
     await page.locator('[data-frontieros-native-app="finance"]').waitFor({state:'visible'});
@@ -109,6 +108,8 @@ async function run(surface,full){
     await waitStatus(page,'delegated');assert.equal((await current(page)).thread.id,before.thread.id);
     assert.equal((await page.evaluate(()=>frontierMailSnapshot())).query,'Investment Committee','Finance reload lost Mail search');
     assert.deepEqual(await current(page),delegated,'Finance reload/return changed funding state');
+    await verifyScrolledReturn(page,before.thread.id,scrollOffset);
+    assert.deepEqual(await current(page),delegated,'Finance scroll restoration changed funding state');
 
     await page.getByRole('button',{name:'Approve $0.60M',exact:true}).click();
     await waitStatus(page,'approved');
@@ -158,7 +159,7 @@ async function run(surface,full){
     assert(await page.locator('[data-fm-open-linked]').isDisabled());
     for(const action of ['approve','reject','delegate','follow-up','attach-evidence'])assert(await page.locator('[data-fm-decision="'+action+'"]').isDisabled());
     await checkpoint(page,label+'-unavailable');
-    report.surfaces[label]={layout,threadId:before.thread.id,requestId:before.request.id,approve:true,reject:true,delegate:true,exactlyOnce:true,linkedReturn:true,reload:true,insufficientCash:true,missingEntity:true,telemetry:true,debugBundle:true};
+    report.surfaces[label]={layout,threadId:before.thread.id,requestId:before.request.id,approve:true,reject:true,delegate:true,exactlyOnce:true,linkedReturn:true,scrollRestored:true,reload:true,insufficientCash:true,missingEntity:true,telemetry:true,debugBundle:true};
   }catch(error){
     report.surfaces[label]={status:'fail',error:String(error.stack||error)};
     await checkpoint(page,label+'-failure').catch(()=>{});

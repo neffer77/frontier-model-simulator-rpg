@@ -83,7 +83,7 @@ async function scrollJourney(page,threadId,surface){
  return {inboxTop,starredTop:180,linkedReload:true,directReload:true,searchReset:true,shortenedList:true};
 }
 
-
+async function runJourney(surface,viewport,device={}){
   const context=await browser.newContext({viewport,...device});
   await context.tracing.start({screenshots:true,snapshots:true,sources:true});
   const page=await context.newPage();
