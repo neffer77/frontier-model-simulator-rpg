@@ -35,7 +35,48 @@
   function toolCard(key,label,desc){const c=wc(),w=work(),spec=c?.tools?.[key],done=w?.investigated?.includes(key);if(!spec)return'';const evidence=(w?.evidence||[]).filter(e=>e.tool===key);return `<article class="rm-tool ${done?'is-complete':''}"><header><div><span>${esc(label)}</span><strong>${esc(spec.title)}</strong></div><em>${done?'DONE':`${spec.minutes}m · ${spec.cost} H100h`}</em></header><p>${esc(desc)}</p>${done?`<ul>${evidence.map(e=>`<li class="${e.signal?'is-signal':''}">${esc(e.text)}</li>`).join('')}</ul>`:`<button type="button" data-rm-inspect="${key}">Run inspection</button>`}</article>`}
   function metrics(){return `<section class="rm-view"><div class="rm-section-head"><h2>Metrics</h2><p>Start with symptoms and time correlation before changing production state.</p></div>${toolCard('metrics','PRIMARY','Loss, utilization, latency, and benchmark signals.')}${toolCard('config','CONFIG','Verify schedules and configuration discontinuities.')}</section>`}
   function profiler(){return `<section class="rm-view"><div class="rm-section-head"><h2>Profiler</h2><p>Separate compute, distributed, and hardware bottlenecks.</p></div><div class="rm-tool-grid">${toolCard('profiler','TRACE','Kernel, queue, activation, and pipeline timing.')}${toolCard('gpu','FLEET','Worker health, clocks, utilization, and hardware signals.')}${toolCard('nccl','FABRIC','Collective and interconnect behavior.')}</div></section>`}
-  function data(){return `<section class="rm-view"><div class="rm-section-head"><h2>Data</h2><p>Inspect the input, provenance, traffic shape, or replay path that coincides with the event.</p></div>${toolCard('data','DATA PIPELINE','Shard, example, provenance, and replay evidence.')}</section>`}
+  // P5.4.1: route-scoped reference investigation, owned by the existing
+  // workstation. No second incident/evidence store or mutation on navigation.
+  const INVESTIGATION_VIEWS=['overview','provenance','mixture','dedup','tokenizer','experiments'];
+  const MAIL_FOLDERS=['inbox','needs-decision','unread','starred','archive'];
+  function investigationContext(){
+    const s=live(),run=s.activeRun,w=work();
+    if(currentId()!=='contam'||run?.incident!=='contam'||!w||w.resolved||!w.investigated?.includes('data')||!Number.isFinite(run.startedDay))return null;
+    const record=(s.organization?.incidents||[]).find(x=>x.incidentType==='contam'&&x.status==='open');
+    if(!record?.id||!run.name)return null;
+    return {v:1,incidentId:'contam',recordId:String(record.id),runName:String(run.name),startedDay:run.startedDay,returnThreadId:ui.returnThreadId||null,returnFolder:ui.returnFolder||null,dataSource:'code',dataView:'provenance'};
+  }
+  function investigationShape(c){
+    return !!(c&&c.v===1&&c.incidentId==='contam'&&typeof c.recordId==='string'&&c.recordId.length>0&&c.recordId.length<=256&&typeof c.runName==='string'&&c.runName.length>0&&c.runName.length<=256&&Number.isFinite(c.startedDay)&&(c.returnThreadId===null||(typeof c.returnThreadId==='string'&&c.returnThreadId.length>0&&c.returnThreadId.length<=256))&&(c.returnFolder===null||(c.returnThreadId&&MAIL_FOLDERS.includes(c.returnFolder)))&&['web','code','books','academic','multilingual','synthetic'].includes(c.dataSource)&&INVESTIGATION_VIEWS.includes(c.dataView));
+  }
+  function investigationStatus(c){
+    const s=live(),run=s.activeRun,w=s.workstation;
+    if(!investigationShape(c))return {available:false,reason:'invalid-context',evidence:[]};
+    if(!run||run.name!==c.runName||run.startedDay!==c.startedDay||run.incident!==c.incidentId)return {available:false,reason:'run-changed',evidence:[]};
+    const record=(s.organization?.incidents||[]).find(x=>String(x.id)===c.recordId&&x.incidentType===c.incidentId&&x.status==='open');
+    if(!record||s.selectedIncident!==c.incidentId||w?.incidentId!==c.incidentId||w.resolved||!w.investigated?.includes('data'))return {available:false,reason:'incident-unavailable',evidence:[]};
+    return {available:true,reason:null,evidence:(w.evidence||[]).filter(e=>['data','metrics'].includes(e.tool)).map(e=>({tool:e.tool,title:e.title,text:e.text}))};
+  }
+  function investigationSplit(detail){
+    const value=String(detail||''),mark='/investigation/',at=value.indexOf(mark);
+    if(at<0)return {base:value,context:null};
+    const raw=value.slice(at+mark.length);let context={invalid:true};
+    try{if(raw.length<=8192){const c=JSON.parse(decodeURIComponent(raw));if(investigationShape(c))context={v:1,incidentId:c.incidentId,recordId:c.recordId,runName:c.runName,startedDay:c.startedDay,returnThreadId:c.returnThreadId,returnFolder:c.returnFolder,dataSource:c.dataSource,dataView:c.dataView}}}catch{}
+    return {base:value.slice(0,at),context};
+  }
+  function investigationDetail(base,c){return base+'/investigation/'+encodeURIComponent(JSON.stringify(c))}
+  function dataDetail(c){return investigationDetail('source/'+c.dataSource+'/'+c.dataView,c)}
+  function runDetail(c){const bits=[c.incidentId,'data'];if(c.returnThreadId){bits.push('return',c.returnThreadId);if(c.returnFolder)bits.push('from',c.returnFolder)}return bits.map(encodeURIComponent).join('/')}
+  async function investigationNavigate(target,detail,c){
+    const status=investigationStatus(c);
+    if(!status.available){window.frontierEmitEvent?.('investigation.link.blocked',{target,reason:status.reason},{source:'run-monitor-frontieros',severity:'warn'});return {ok:false,status:'unavailable'}}
+    const result=await window.frontierOsNavigate?.(target,{detail,source:'incident-data-eval-investigation'});
+    window.frontierEmitEvent?.('investigation.link.opened',{target,incidentId:c.incidentId,recordId:c.recordId,ok:!!result?.ok},{source:'run-monitor-frontieros'});
+    return result;
+  }
+  window.frontierInvestigation=Object.freeze({split:investigationSplit,status:investigationStatus,detail:investigationDetail,dataDetail,runDetail,navigate:investigationNavigate});
+  function investigationLink(){const c=investigationContext();return c?'<div class="rm-callout"><b>Cross-check the evidence</b><p>Compare observed provenance findings with the Data Explorer reference catalog and EvalBench trust thresholds.</p><div class="rm-next"><button type="button" data-rm-open-data>Open Data Explorer</button></div></div>':''}
+  function data(){return `<section class="rm-view"><div class="rm-section-head"><h2>Data</h2><p>Inspect the input, provenance, traffic shape, or replay path that coincides with the event.</p></div>${toolCard('data','DATA PIPELINE','Shard, example, provenance, and replay evidence.')}${investigationLink()}</section>`}
   function checkpoints(){return `<section class="rm-view"><div class="rm-section-head"><h2>Checkpoints</h2><p>Verify recovery points and distinguish persistent model behavior from transient runtime failure.</p></div>${toolCard('checkpoint','RECOVERY','Checkpoint integrity, replay, and comparison.')}</section>`}
   function evidence(){const w=work();const rows=w?.evidence||[];return `<section class="rm-view"><div class="rm-section-head"><h2>Evidence</h2><p>Everything you have actually observed. Signals are highlighted; assumptions are not evidence.</p></div><div class="rm-evidence">${rows.length?rows.map((e,n)=>`<article class="${e.signal?'is-signal':''}"><span>#${n+1} · ${esc(e.title)}</span><p>${esc(e.text)}</p></article>`).join(''):'<div class="rm-empty"><strong>No evidence collected</strong><p>Run an inspection from Metrics, Profiler, Data, or Checkpoints.</p></div>'}</div></section>`}
   function decision(){const i=inc(),c=wc(),w=work();if(!i||!c||!w)return `<section class="rm-view"><div class="rm-empty"><strong>No active decision</strong><p>Open an incident from Pager.</p></div></section>`;return `<section class="rm-view"><div class="rm-section-head"><h2>Decision</h2><p>Commit a causal hypothesis, then choose the production action supported by your evidence.</p></div><div class="rm-decision-grid"><div><h3>1 · Hypothesis</h3>${c.hypotheses.map(h=>`<button class="rm-choice ${w.hypothesis===h[0]?'is-selected':''}" data-rm-hypothesis="${esc(h[0])}" ${w.resolved?'disabled':''}>${esc(h[1])}</button>`).join('')}</div><div><h3>2 · Production action</h3>${i.choices.map(ch=>`<button class="rm-choice" data-rm-action="${esc(ch[0])}" ${w.resolved?'disabled':''}><b>${esc(ch[1])}</b><small>${esc(ch[2])}</small></button>`).join('')}</div></div>${w.debrief?`<div class="rm-debrief"><strong>Diagnosis ${esc(w.debrief.grade)}</strong><p>${esc(w.debrief.why)}</p><button data-rm-close>Return to Run Monitor</button></div>`:''}</section>`}
@@ -57,6 +98,7 @@
     return didCommit;
   }
   async function onClick(event){
+    if(event.target.closest('[data-rm-open-data]')){const c=investigationContext();if(c)await investigationNavigate('data',dataDetail(c),c);else render();return}
     const returnMail=event.target.closest('[data-rm-return-mail]');if(returnMail){await window.frontierOsNavigate?.(`frontieros://mail/thread/${encodeURIComponent(returnMail.dataset.rmReturnMail)}${ui.returnFolder?'/from/'+encodeURIComponent(ui.returnFolder):''}`,{source:'run-monitor-return-to-advice'});return}
     const ask=event.target.closest('[data-rm-ask-npc]');if(ask){await askTeam(ask.dataset.rmAskNpc);return}
     const view=event.target.closest('[data-rm-view]');if(view){setView(view.dataset.rmView);return}

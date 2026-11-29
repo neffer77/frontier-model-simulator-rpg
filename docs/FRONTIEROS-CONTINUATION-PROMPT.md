@@ -1,4 +1,4 @@
-# FrontierOS continuation prompt — P5.3.11 Mail scroll persistence
+# FrontierOS continuation prompt — P5.4.1 Data and evaluation investigation
 
 Continue development of https://github.com/neffer77/frontier-model-simulator-rpg using the FrontierOS plan. Implement and validate one bounded vertical slice, preserving existing gameplay and saves. This is not `neffer77/l33t-interview-code` (Codeopolis).
 
@@ -49,7 +49,11 @@ PR #129 / P5.3.10 merged into main at `ae03cb2e97c7b06c798f824cb81464bff97711d9`
 
 P5.3.11 on `feature/frontieros-mail-scroll-persistence` stores a bounded per-folder, query-specific list scroll offset in tab-scoped sessionStorage. Mail saves the visible outgoing list before rerender, ignores hidden or pending lists, and restores after desktop rehosting or mobile list reveal. New queries reset the current folder's position; shortened lists clamp. No canonical state, deep-link syntax, release policy or baseline change. Cache v61. See `docs/P5.3.11-MAIL-SCROLL-PERSISTENCE.md` and verify actual current-head CI.
 
-Next: close out Mail/NPC requirements against the original manual, then prioritize the Run Monitor → Data Explorer → EvalBench gameplay investigation journey. Numbering of further integration slices is provisional until the gap audit.
+PR #130 / P5.3.11 merged at `46a3212263bfa9e70a0b928c298b84d41b12b1eb`; all 29 checks passed on `f3c7c3a92cb2cae1e1793d1ee8e8568e8465668c`. Post-merge QA/deployment must be checked separately. Mail continuity implementation covers persistent advice, finance decisions/follow-up/evidence, triage, folder, search and scroll. Original manual P5.3/J03 also requires no NPC body modal remains: native incident advice journey is tested; legacy fallback and broader NPC communications have not been fully audited or retired. Do not declare whole phase complete.
+
+P5.4.1 on `feature/frontieros-data-eval-investigation` implements the original manual's cross-app run → data → eval journey for the canonical contamination incident. After collecting the existing workstation data inspection, open Code provenance reference, compare public/private eval trust, return to the same investigation. The route carries the exact run name/start day, open incident record, Mail return context and Data view/source. Collected incident evidence is read from the workstation; reference catalog scores are not represented as incident measurements. Contextual review is read-only, stale links blocked, existing standalone mutations remain. Both phone and desktop extend the existing Run Monitor blocker. Cache v62; no baseline, policy or schema change. See `docs/P5.4.1-DATA-EVAL-INVESTIGATION.md`.
+
+Next bounded slice: deeper canonical provenance/holdout evidence and explicit comparisons/actions. Avoid inventing an incident-specific dataset or eval measurement from the static reference catalog.
 
 P5.3.5 already filters pending/delegated requests using canonical Finance availability, including archived actionable threads. P5.3.6 adds **Awaiting your decision**, **Delegated review**, current reviewer names and **Reviewer unavailable** in those rows. Preserve read purity, missing/stale/closed exclusions, current reviewer identity, existing IDs and conversation search. Do not add row-level approvals, a second ledger, notifications or a general workflow engine.
 
