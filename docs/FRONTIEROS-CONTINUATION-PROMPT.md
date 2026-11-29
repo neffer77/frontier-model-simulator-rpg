@@ -1,4 +1,4 @@
-# FrontierOS continuation prompt — P5.3.8 Run Monitor return folders
+# FrontierOS continuation prompt — P5.3.10 Mail search persistence
 
 Continue development of https://github.com/neffer77/frontier-model-simulator-rpg using the FrontierOS plan. Implement and validate one bounded vertical slice, preserving existing gameplay and saves. This is not `neffer77/l33t-interview-code` (Codeopolis).
 
@@ -33,7 +33,7 @@ The manual's phases cover telemetry, shells, Pager/Run Monitor, Mail/NPC communi
 
 Maintain a compact gap matrix: original requirement → implementation → test/evidence → remaining gap.
 
-## Next single slice after P5.3.8
+## Current continuity slice
 
 PR #125 / P5.3.7 merged September 12, 2026 at `e850c792199b2570a41a216214f9b0e5c5acc609`, with the same tree as tested head `b4f005cbd72570198c4a2c9f105a7dd35d53d84f`. All 19 PR checks passed, including 45 blockers, 190 routes and 255 screenshots. Verify post-merge QA and Pages independently.
 
@@ -41,7 +41,11 @@ PR #126 / P5.3.8 merged into `main` at `41ec30063ed8faed85d695774f0873fd86d3f4f8
 
 P5.3.9 on `feature/frontieros-run-monitor-view-persistence` preserves the selected Run Monitor view across a reload following an in-app tab change. `setView` serializes the current incident/view/return thread/folder and asks the existing session owner to replace the current detail in place, so it does not push a second history entry or create another navigation store. The regression clicks the real Metrics tab on phone and desktop, verifies the session detail changed, reloads into Metrics, then returns to the exact advice thread/folder with unchanged canonical state. Domain coverage retains all five folders, encoded thread IDs and old no-folder routes. Cache v59 refreshes the runtime. Verify actual current-head CI before merge.
 
-Next bounded gap after P5.3.9: preserve Mail search text across the linked-app round trip/reload. Scroll restoration remains separate.
+PR #127 / P5.3.9 merged. PR #128 / parallel release validation merged at main `defaa53e3e5ccf1d9709fe96f3ebf7278b393fdf`; Cross-device run 45900561791 passed. Eight browser shards execute the unchanged policy on the same production build, with mandatory aggregate sign-off. Verify current main's deployment separately.
+
+P5.3.10 on `feature/frontieros-mail-search-persistence` persists the current Mail query in a tab-scoped sessionStorage preference, separate from canonical mailbox/game data and navigation history. Filtering updates only conversation count/results, preserving the input and draft/detail DOM. Existing routes, all five folders, and linked returns retain their semantics. Test real typing, case preservation, direct and destination reload, filtered rows, clearing, special characters, and unchanged canonical state. Cache v60; no save schema, baseline, release-policy, or gate-count changes. See `docs/P5.3.10-MAIL-SEARCH-PERSISTENCE.md` and verify exact-head checks before merging.
+
+Next bounded gap after P5.3.10: Mail list scroll-position restoration across linked navigation and reload. Keep it independent of the search and canonical mailbox state.
 
 P5.3.5 already filters pending/delegated requests using canonical Finance availability, including archived actionable threads. P5.3.6 adds **Awaiting your decision**, **Delegated review**, current reviewer names and **Reviewer unavailable** in those rows. Preserve read purity, missing/stale/closed exclusions, current reviewer identity, existing IDs and conversation search. Do not add row-level approvals, a second ledger, notifications or a general workflow engine.
 

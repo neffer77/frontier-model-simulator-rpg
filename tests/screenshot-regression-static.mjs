@@ -28,6 +28,7 @@ assert((harness.match(/frontierCompanyDashboardSync/g)||[]).length>=3,'screensho
 assert(harness.includes('window.frontierCompanyDashboardSync?.();\n    window.frontierLockedStateSync?.();\n    window.frontierCompanyDashboardSync?.();\n    window.frontierLockedStateSync?.();'),'Company screenshot synchronization order must remain dashboard → locked → dashboard → locked');
 assert(harness.includes('acceptedHashes(expected)'),'screenshot harness must resolve finite reviewed exact-hash sets');
 assert(harness.includes('sha256AnyOf'),'screenshot harness must support explicitly reviewed host-raster variants without pixel tolerances');
+assert(harness.includes("const retainRasterEvidence=key==='phone-landscape/more-unlocked'")&&harness.includes("if(updateMode||status!=='match'||retainRasterEvidence)"),'Retain the recurring raster sample even when its exact hash matches');
 
 assert.equal(pkg.scripts['test:screenshots'],'node tests/screenshot-regression.mjs','test:screenshots script missing');
 assert.equal(pkg.scripts['visual:screenshot-baseline'],'node tests/screenshot-regression.mjs --update','baseline update script missing');
