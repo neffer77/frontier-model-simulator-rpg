@@ -90,13 +90,21 @@ async function run(surface,full){
     assert.equal(retryDelegate.status,'reused');assert.deepEqual(await current(page),delegated);
     await checkpoint(page,label+'-delegated');
 
+    await page.locator('[data-fm-back]').click();
+    await page.getByLabel('Search mail',{exact:true}).fill('Investment Committee');
+    await page.locator('[data-fm-thread="'+before.thread.id+'"]').click();
+    assert.deepEqual(await current(page),delegated,'Search changed funding state');
     await page.getByRole('button',{name:'Open Finance',exact:true}).click();
     await page.locator('[data-frontieros-native-app="finance"]').waitFor({state:'visible'});
     const finance=await page.evaluate(()=>frontierFinanceSnapshot());
     assert.equal(finance.initiativeId,before.request.initiativeId);assert.equal(finance.returnThreadId,before.thread.id);
     await checkpoint(page,label+'-linked-finance');
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.locator('[data-frontieros-native-app="finance"]').waitFor({state:'visible'});
     await page.getByRole('button',{name:'← Back to request',exact:true}).click();
     await waitStatus(page,'delegated');assert.equal((await current(page)).thread.id,before.thread.id);
+    assert.equal((await page.evaluate(()=>frontierMailSnapshot())).query,'Investment Committee','Finance reload lost Mail search');
+    assert.deepEqual(await current(page),delegated,'Finance reload/return changed funding state');
 
     await page.getByRole('button',{name:'Approve $0.60M',exact:true}).click();
     await waitStatus(page,'approved');
