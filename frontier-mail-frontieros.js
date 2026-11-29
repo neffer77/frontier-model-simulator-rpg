@@ -34,6 +34,13 @@
   }
   function clearScroll(){if(listScroll){listScroll.observer?.disconnect();listScroll.el.removeEventListener('scroll',listScroll.listener);listScroll=null}scrollPositions={};try{sessionStorage.removeItem(SCROLL_KEY)}catch{}}
   window.addEventListener?.('pagehide',rememberScroll);
+  window.addEventListener?.('frontier:app-before-rehost',event=>{
+    const c=listScroll;if(!c||!event.detail?.app?.contains(c.el))return;
+    rememberScroll();c.pending=true;
+  });
+  window.addEventListener?.('frontier:app-after-rehost',event=>{
+    const c=listScroll;if(c&&event.detail?.app?.contains(c.el))restoreScroll(c);
+  });
   let replayStart=null;
   const now=()=>Date.now();
   const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));

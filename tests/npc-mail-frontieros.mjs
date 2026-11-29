@@ -58,7 +58,7 @@ async function scrollJourney(page,threadId,surface){
  const rows=page.locator('.fm-rows'),search=page.getByLabel('Search mail',{exact:true}),row=page.locator(`[data-fm-thread="${threadId}"]`);
  const folder=async id=>{await page.locator(`[data-fm-folder="${id}"]`).click();await rows.waitFor({state:'visible'})};
  const top=()=>rows.evaluate(el=>el.scrollTop);
- const expectTop=async expected=>{await rows.waitFor({state:'visible'});await page.waitForFunction(n=>Math.abs(document.querySelector('.fm-rows')?.scrollTop-n)<=1,expected,{timeout:5000})};
+ const expectTop=async expected=>{await rows.waitFor({state:'visible'});try{await page.waitForFunction(n=>Math.abs(document.querySelector('.fm-rows')?.scrollTop-n)<=1,expected,{timeout:5000})}catch(error){const diagnostic=await page.evaluate(()=>{const el=document.querySelector('.fm-rows');return{actual:el?.scrollTop,max:el?el.scrollHeight-el.clientHeight:null,saved:sessionStorage.getItem('frontier.os.mail.scroll.v1'),folder:frontierMailSnapshot().folder,query:frontierMailSnapshot().query}});throw Error(surface+' expected scroll '+expected+'; '+JSON.stringify(diagnostic),{cause:error})}};
  await page.locator('[data-fm-back]').click();await folder('inbox');await search.fill('MaYa');
  const before=await navigationState(page);
  await row.scrollIntoViewIfNeeded();const inboxTop=await top();assert(inboxTop>100,`${surface}: fixture did not overflow inbox`);

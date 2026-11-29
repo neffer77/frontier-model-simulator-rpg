@@ -13,6 +13,14 @@
   function workspace(){return $('.frontieros-desktop-workspace')}
   function taskStrip(){return $('[data-os-task-strip]')}
   function liveApp(){return document.getElementById('app')}
+  // Moving a connected app through a hidden parking container can reset its
+  // native scroll offsets. Give presentation owners a synchronous lifecycle.
+  function rehostLiveApp(app,target,before=null){
+    if(!app||!target||(app.parentNode===target&&!before))return;
+    window.dispatchEvent(new CustomEvent('frontier:app-before-rehost',{detail:{app}}));
+    target.insertBefore(app,before);
+    window.dispatchEvent(new CustomEvent('frontier:app-after-rehost',{detail:{app}}));
+  }
   function now(){return new Intl.DateTimeFormat([], {hour:'numeric',minute:'2-digit'}).format(new Date())}
   function ensureParking(){
     if(runtime.parking?.isConnected)return runtime.parking;
@@ -51,7 +59,7 @@
     const rec={appId:app.id,el,minimized:false};runtime.windows.set(app.id,rec);renderTasks();return rec;
   }
   function suspendCurrent(){
-    if(!runtime.activeApp)return;const rec=windowRecord(runtime.activeApp);if(!rec)return;const body=$('.frontieros-window-body',rec.el);const app=liveApp();if(app&&body.contains(app)){ensureParking().appendChild(app);body.innerHTML=`<div class="frontieros-window-suspended"><strong>${esc(window.frontierApp?.(rec.appId)?.label||rec.appId)}</strong><span>Application suspended. Select this window to resume.</span></div>`}
+    if(!runtime.activeApp)return;const rec=windowRecord(runtime.activeApp);if(!rec)return;const body=$('.frontieros-window-body',rec.el);const app=liveApp();if(app&&body.contains(app)){rehostLiveApp(app,ensureParking());body.innerHTML=`<div class="frontieros-window-suspended"><strong>${esc(window.frontierApp?.(rec.appId)?.label||rec.appId)}</strong><span>Application suspended. Select this window to resume.</span></div>`}
   }
   async function focusWindow(id,relaunch=true,options={}){
     const rec=windowRecord(id);if(!rec)return false;if(rec.minimized){rec.minimized=false;rec.el.hidden=false}
@@ -64,7 +72,7 @@
     // Focusing an already-active window happens on pointerdown. Replacing/rehosting
     // the live app between pointerdown and click cancels control clicks in Chromium.
     // Only move #app when it is not already hosted by this window.
-    if(app){if(!body.contains(app)){body.innerHTML='';body.appendChild(app)}app.hidden=false}
+    if(app){if(!body.contains(app)){body.innerHTML='';rehostLiveApp(app,body)}app.hidden=false}
     $('[data-os-window-state]',rec.el).textContent='active';renderTasks();window.frontierEmitEvent?.('os.desktop.window.focused',{appId:id,detail:payload.detail??null,rehosted:!!app&&!body.contains(app)},{source:'desktop-frontieros'});return true;
   }
   async function openApp(id,options={}){
@@ -73,8 +81,8 @@
     closeStart();let rec=windowRecord(id);if(!rec)rec=makeWindow(app);
     const payload=options.payload||((options.detail!=null)?{detail:options.detail}:{});const result=await window.frontierLaunchApp?.(id,{surface:'desktop',source:options.source||'desktop-frontieros',payload,correlationId:options.correlationId});if(!result?.ok){showToast(`${app.label} could not be opened.`);return result}
     rec.payload={...payload};
-    suspendCurrent();runtime.activeApp=id;rec.minimized=false;rec.el.hidden=false;rec.el.style.zIndex=++runtime.z;$$('.frontieros-window',shell()).forEach(x=>x.classList.toggle('is-active',x===rec.el));
-    const body=$('.frontieros-window-body',rec.el);const live=liveApp();if(live){body.innerHTML='';body.appendChild(live);live.hidden=false}$('[data-os-window-state]',rec.el).textContent='active';renderTasks();window.frontierEmitEvent?.('os.desktop.app.opened',{appId:id,via:result.via,detail:payload.detail??null,windowCount:runtime.windows.size},{source:'desktop-frontieros'});return result;
+    if(runtime.activeApp!==id)suspendCurrent();runtime.activeApp=id;rec.minimized=false;rec.el.hidden=false;rec.el.style.zIndex=++runtime.z;$$('.frontieros-window',shell()).forEach(x=>x.classList.toggle('is-active',x===rec.el));
+    const body=$('.frontieros-window-body',rec.el);const live=liveApp();if(live){if(!body.contains(live)){body.innerHTML='';rehostLiveApp(live,body)}live.hidden=false}$('[data-os-window-state]',rec.el).textContent='active';renderTasks();window.frontierEmitEvent?.('os.desktop.app.opened',{appId:id,via:result.via,detail:payload.detail??null,windowCount:runtime.windows.size},{source:'desktop-frontieros'});return result;
   }
   function minimize(id){const rec=windowRecord(id);if(!rec)return false;if(runtime.activeApp===id){suspendCurrent();runtime.activeApp=null}rec.minimized=true;rec.el.hidden=true;renderTasks();window.frontierEmitEvent?.('os.desktop.window.minimized',{appId:id},{source:'desktop-frontieros'});return true}
   function closeWindow(id){const rec=windowRecord(id);if(!rec)return false;if(runtime.activeApp===id){suspendCurrent();runtime.activeApp=null}rec.el.remove();runtime.windows.delete(id);renderTasks();window.frontierEmitEvent?.('os.desktop.window.closed',{appId:id,windowCount:runtime.windows.size},{source:'desktop-frontieros'});return true}
@@ -96,10 +104,10 @@
     const up=e=>{document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);window.frontierEmitEvent?.('os.desktop.window.moved',{appId:win.dataset.appId,left:parseFloat(win.style.left),top:parseFloat(win.style.top)},{source:'desktop-frontieros'})};document.addEventListener('pointermove',move);document.addEventListener('pointerup',up,{once:true});event.preventDefault();
   }
   function activate(force=false){
-    if(runtime.active)return true;if(!force&&!(requested()&&eligible()))return false;buildShell();runtime.active=true;refreshShell();shell().hidden=false;document.documentElement.classList.add('frontieros-desktop-active');document.documentElement.dataset.frontierOsSurface='desktop';ensureParking().appendChild(liveApp());
+    if(runtime.active)return true;if(!force&&!(requested()&&eligible()))return false;buildShell();runtime.active=true;refreshShell();shell().hidden=false;document.documentElement.classList.add('frontieros-desktop-active');document.documentElement.dataset.frontierOsSurface='desktop';rehostLiveApp(liveApp(),ensureParking());
     runtime.clockTimer=setInterval(()=>{const c=$('[data-os-desktop-clock]',shell());if(c)c.textContent=now()},30000);window.frontierEmitEvent?.('os.desktop.shell.ready',{surface:'desktop',viewport:{width:innerWidth,height:innerHeight},apps:(window.frontierApps?.({surface:'desktop'})||[]).length},{source:'desktop-frontieros'});return true
   }
-  function deactivate(){if(!runtime.active)return true;suspendCurrent();runtime.active=false;clearInterval(runtime.clockTimer);runtime.windows.forEach(r=>r.el.remove());runtime.windows.clear();runtime.activeApp=null;shell().hidden=true;document.documentElement.classList.remove('frontieros-desktop-active');document.documentElement.removeAttribute('data-frontier-os-surface');const app=liveApp();if(app)document.body.insertBefore(app,shell());return true}
+  function deactivate(){if(!runtime.active)return true;suspendCurrent();runtime.active=false;clearInterval(runtime.clockTimer);runtime.windows.forEach(r=>r.el.remove());runtime.windows.clear();runtime.activeApp=null;shell().hidden=true;document.documentElement.classList.remove('frontieros-desktop-active');document.documentElement.removeAttribute('data-frontier-os-surface');const app=liveApp();if(app)rehostLiveApp(app,document.body,shell());return true}
   function snapshot(){return {schemaVersion:1,active:runtime.active,eligible:eligible(),requested:requested(),activeApp:runtime.activeApp,startOpen:runtime.startOpen,windows:[...runtime.windows.values()].map(r=>({appId:r.appId,minimized:r.minimized,zIndex:Number(r.el.style.zIndex),left:r.el.style.left,top:r.el.style.top,width:r.el.style.width,height:r.el.style.height})),apps:(window.frontierApps?.({surface:'desktop'})||[]).map(a=>({id:a.id,state:a.launchState,badge:a.badge}))}}
   window.frontierDesktopShellActivate=()=>activate(true);window.frontierDesktopShellDeactivate=deactivate;window.frontierDesktopAppOpen=openApp;window.frontierDesktopWindowFocus=id=>focusWindow(id,true);window.frontierDesktopWindowMinimize=minimize;window.frontierDesktopWindowClose=closeWindow;window.frontierDesktopShellSnapshot=snapshot;
   addEventListener('resize',()=>{if(runtime.active)refreshShell()});addEventListener('frontier:state-saved',()=>{if(runtime.active)refreshShell()});
