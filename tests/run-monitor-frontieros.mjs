@@ -6,6 +6,7 @@ const browser=await chromium.launch({headless:true});const errors=[];
 // P5.4.1: read actual incident evidence and cross-check the reference catalog
 // without recording new evidence, changing the run, or spending resources.
 async function investigationJourney(page,surface){
+ try{
  await page.evaluate(()=>{
    state.started=true;state.day=61;state.cash=30000000;state.compute=500;
    state.activeRun={name:'NOVA-OVERLAP-'+state.day,tier:'7b',progress:44,phase:'pretraining',physics:{steps:1000,batch:1048576,tokens:1048576000,flops:1.2e20,gpuHours:240},startedDay:61,loss:1.928,incident:'contam'};
@@ -13,7 +14,7 @@ async function investigationJourney(page,surface){
    ensureIncidentRecord('contam');ensureDataEvals();save();
  });
  const stateOf=()=>page.evaluate(()=>({day:state.day,cash:state.cash,compute:state.compute,run:state.activeRun,workstation:state.workstation,dataEvals:state.dataEvals,models:state.models,incidents:state.organization.incidents}));
- const visible=app=>page.locator('[data-frontieros-native-app="'+app+'"]').waitFor({state:'visible'});
+ const visible=async app=>{await page.locator('[data-frontieros-native-app="'+app+'"]').waitFor({state:'visible'});await page.waitForFunction(id=>window.frontierOsSessionSnapshot?.().current?.appId===id,app,{timeout:8000})};
  const launch=await page.evaluate(()=>frontierOsNavigate('training',{detail:'contam/metrics'}));assert(launch.ok);await visible('training');
  await page.locator('[data-rm-inspect="metrics"]').click();
  await page.getByRole('button',{name:'Data',exact:true}).click();
@@ -23,16 +24,26 @@ async function investigationJourney(page,surface){
  assert.equal((await page.evaluate(()=>frontierDataExplorerSnapshot())).selectedSource,'code');
  assert.equal((await page.evaluate(()=>frontierDataExplorerSnapshot())).view,'provenance');
  assert(await page.getByText(/312 prompts have/).isVisible(),'Collected incident data missing');
+ const initialLink=await page.evaluate(()=>frontierEventJournal({type:'investigation.*',limit:30}));assert(initialLink.some(e=>e.type==='investigation.link.opened'&&e.data.target==='data'&&e.data.ok));
+ await page.getByRole('button',{name:'Mixture',exact:true}).click();
+ assert(await page.locator('[data-dx-normalize]').isDisabled(),'Linked configuration changes must be disabled');
+ await page.getByRole('button',{name:'Provenance',exact:true}).click();
+ await page.locator('.dx-source-strip [data-dx-source="web"]').click();
+ assert.equal((await page.evaluate(()=>frontierDataExplorerSnapshot())).selectedSource,'web');
  await page.screenshot({path:path.join(out,surface+'-investigation-data.png'),fullPage:true});
  const dataDetail=await page.evaluate(()=>frontierOsSessionSnapshot().current.detail);
  await page.reload({waitUntil:'networkidle'});await visible('data');
  assert.equal(await page.evaluate(()=>frontierOsSessionSnapshot().current.detail),dataDetail);
  assert(await page.getByText(/312 prompts have/).isVisible());
+ assert.equal((await page.evaluate(()=>frontierDataExplorerSnapshot())).selectedSource,'web','Data source did not persist');
  await page.getByRole('button',{name:'Compare evaluation trust',exact:true}).click();await visible('evals');
  let evals=await page.evaluate(()=>frontierEvalBenchSnapshot());
  assert.equal(evals.selectedSlice,'public-code');assert.equal(evals.slices.find(x=>x.id==='public-code').status,'quarantine');
  assert(await page.getByText(/private holdout: 61/).isVisible(),'Collected incident metrics missing');
  await page.locator('[data-eb-slice="coding"]').click();
+ await page.getByRole('button',{name:'Scorecard',exact:true}).click();
+ assert(await page.getByRole('button',{name:'Run release gate',exact:true}).isDisabled(),'Linked release action must be disabled');
+ await page.getByRole('button',{name:'Slices',exact:true}).click();
  assert.equal((await page.evaluate(()=>frontierEvalBenchSnapshot())).selectedSlice,'coding');
  await page.reload({waitUntil:'networkidle'});await visible('evals');
  assert.equal((await page.evaluate(()=>frontierEvalBenchSnapshot())).selectedSlice,'coding');
@@ -52,7 +63,15 @@ async function investigationJourney(page,surface){
  assert(await page.getByRole('button',{name:'Back to Run Monitor',exact:true}).isDisabled());
  assert(await page.getByRole('button',{name:'Compare evaluation trust',exact:true}).isDisabled());
  assert.deepEqual(await stateOf(),changed,'Stale investigation altered the replacement run');
- return {phoneOrDesktop:surface,readOnly:true,source:'code',slice:'public-code',reload:true,staleGuard:true};
+ const malformed=await page.evaluate(()=>frontierInvestigation.status(frontierInvestigation.split('source/code/provenance/investigation/bad').context));assert.equal(malformed.available,false);
+ return {phoneOrDesktop:surface,readOnly:true,source:'code',restoredSource:'web',slice:'public-code',reload:true,staleGuard:true};
+ }catch(error){
+  await page.screenshot({path:path.join(out,surface+'-investigation-failure.png'),fullPage:true}).catch(()=>{});
+  const evidence=await page.evaluate(()=>({session:window.frontierOsSessionSnapshot?.(),run:window.frontierRunMonitorSnapshot?.(),data:window.frontierDataExplorerSnapshot?.(),evals:window.frontierEvalBenchSnapshot?.(),events:window.frontierEventJournal?.({limit:200})})).catch(()=>null);
+  fs.writeFileSync(path.join(out,surface+'-investigation-failure.json'),JSON.stringify({error:String(error.stack||error),evidence},null,2));
+  await page.context().tracing.stop({path:path.join(out,surface+'-investigation-failure-trace.zip')}).catch(()=>{});
+  throw error;
+ }
 }
 const phone=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});await phone.tracing.start({screenshots:true,snapshots:true,sources:true});const p=await phone.newPage();p.on('pageerror',e=>errors.push(String(e?.stack||e)));
 await p.goto(`${base}?frontieros=1`,{waitUntil:'networkidle'});await p.evaluate(()=>{localStorage.clear();sessionStorage.clear()});await p.reload({waitUntil:'networkidle'});
@@ -65,5 +84,5 @@ await p.evaluate(()=>frontierRunMonitorSetView('evidence'));assert(await p.locat
 const deep=await p.evaluate(()=>frontierOsNavigate('frontieros://training/nan/data'));assert.equal(deep.ok,true,`deep-link navigation failed: ${JSON.stringify(deep)}`);snap=await p.evaluate(()=>frontierRunMonitorSnapshot());assert.equal(snap.incidentId,'nan','deep link lost incident id');assert.equal(snap.view,'data','deep-link detail did not select data view');const session=await p.evaluate(()=>frontierOsSessionSnapshot());assert.equal(session.current.detail,'nan/data','session history lost Run Monitor detail');
 await p.evaluate(()=>frontierRunMonitorSetView('decision'));await p.locator('[data-rm-hypothesis="data_pathology"]').click();await p.locator('[data-rm-action="data"]').click();await p.locator('[data-frontieros-native-app="training"]').waitFor({timeout:3000});snap=await p.evaluate(()=>frontierRunMonitorSnapshot());assert.equal(snap.workstation.resolved,true,'correct production action did not resolve workstation');assert(await p.locator('.rm-debrief').isVisible(),'debrief missing after resolution');await p.screenshot({path:path.join(out,'phone-decision.png'),fullPage:true});
 const events=await p.evaluate(()=>frontierEventJournal({type:'run-monitor.*',limit:200}));assert(events.some(e=>e.type==='run-monitor.opened'));assert(events.some(e=>e.type==='run-monitor.view.changed'));assert(events.some(e=>e.type==='run-monitor.command.render-verified'&&e.data.visible===true),'native render verification event missing');const phoneInvestigation=await investigationJourney(p,'phone');await phone.tracing.stop({path:path.join(out,'phone-trace.zip')});await phone.close();
-const desktop=await browser.newContext({viewport:{width:1440,height:1000}});const d=await desktop.newPage();d.on('pageerror',e=>errors.push(String(e?.stack||e)));await d.goto(`${base}?frontieros=desktop`,{waitUntil:'networkidle'});await d.evaluate(()=>{localStorage.clear();sessionStorage.clear();localStorage.setItem('frontieros.desktop','1')});await d.reload({waitUntil:'networkidle'});await d.evaluate(()=>{state.started=true;state.activeRun={name:'NOVA-DESK',tier:'7b',progress:31,phase:'pretraining',physics:{},startedDay:4,loss:2.01,incident:'bubble'};state.selectedIncident='bubble';state.workstation=null;save();});const deskLaunch=await d.evaluate(()=>frontierOsNavigate('training'));assert.equal(deskLaunch.ok,true,`desktop Run Monitor launch failed: ${JSON.stringify(deskLaunch)}`);await d.locator('[data-frontieros-native-app="training"]').waitFor({timeout:8000});await d.screenshot({path:path.join(out,'desktop-overview.png'),fullPage:true});assert.equal((await d.evaluate(()=>frontierRunMonitorSnapshot())).incidentId,'bubble');const desktopInvestigation=await investigationJourney(d,'desktop');await desktop.close();await browser.close();
-assert.equal(errors.length,0,`runtime page errors: ${errors.join(' | ')}`);const report={version:2,item:'P5.2.2',investigation:{item:'P5.4.1',phone:phoneInvestigation,desktop:desktopInvestigation},status:'pass',generatedAt:new Date().toISOString(),views:7,phoneIncident:'nan',desktopIncident:'bubble',deepLink:'nan/data',pageErrors:errors.length,evidence:['phone-overview.png','phone-data.png','phone-decision.png','desktop-overview.png','phone-trace.zip','phone-investigation-data.png','phone-investigation-eval.png','desktop-investigation-data.png','desktop-investigation-eval.png']};fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');fs.writeFileSync(path.join(out,'REPORT.md'),'# P5.2.2 Native Run Monitor\n\n- Status: **PASS**\n- Native launch render verification: **PASS**\n- Seven focused views: **PASS**\n- Metrics/Data inspections: **PASS**\n- Evidence aggregation: **PASS**\n- OS deep-link `nan/data`: **PASS**\n- Session detail preservation: **PASS**\n- Decision + resolution: **PASS**\n- Desktop native app: **PASS**\n- P5.4.1 linked contamination investigation (phone + desktop): **PASS**\n- Runtime page errors: **0**\n- Playwright trace: **captured**\n');console.log('P5.2.2 native Run Monitor regression passed');
+const desktop=await browser.newContext({viewport:{width:1440,height:1000}});await desktop.tracing.start({screenshots:true,snapshots:true,sources:true});const d=await desktop.newPage();d.on('pageerror',e=>errors.push(String(e?.stack||e)));await d.goto(`${base}?frontieros=desktop`,{waitUntil:'networkidle'});await d.evaluate(()=>{localStorage.clear();sessionStorage.clear();localStorage.setItem('frontieros.desktop','1')});await d.reload({waitUntil:'networkidle'});await d.evaluate(()=>{state.started=true;state.activeRun={name:'NOVA-DESK',tier:'7b',progress:31,phase:'pretraining',physics:{},startedDay:4,loss:2.01,incident:'bubble'};state.selectedIncident='bubble';state.workstation=null;save();});const deskLaunch=await d.evaluate(()=>frontierOsNavigate('training'));assert.equal(deskLaunch.ok,true,`desktop Run Monitor launch failed: ${JSON.stringify(deskLaunch)}`);await d.locator('[data-frontieros-native-app="training"]').waitFor({timeout:8000});await d.screenshot({path:path.join(out,'desktop-overview.png'),fullPage:true});assert.equal((await d.evaluate(()=>frontierRunMonitorSnapshot())).incidentId,'bubble');const desktopInvestigation=await investigationJourney(d,'desktop');await desktop.tracing.stop({path:path.join(out,'desktop-investigation-trace.zip')});await desktop.close();await browser.close();
+assert.equal(errors.length,0,`runtime page errors: ${errors.join(' | ')}`);const report={version:2,item:'P5.2.2',investigation:{item:'P5.4.1',phone:phoneInvestigation,desktop:desktopInvestigation},status:'pass',generatedAt:new Date().toISOString(),views:7,phoneIncident:'nan',desktopIncident:'bubble',deepLink:'nan/data',pageErrors:errors.length,evidence:['phone-overview.png','phone-data.png','phone-decision.png','desktop-overview.png','phone-trace.zip','phone-investigation-data.png','phone-investigation-eval.png','desktop-investigation-data.png','desktop-investigation-eval.png','desktop-investigation-trace.zip']};fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');fs.writeFileSync(path.join(out,'REPORT.md'),'# P5.2.2 Native Run Monitor\n\n- Status: **PASS**\n- Native launch render verification: **PASS**\n- Seven focused views: **PASS**\n- Metrics/Data inspections: **PASS**\n- Evidence aggregation: **PASS**\n- OS deep-link `nan/data`: **PASS**\n- Session detail preservation: **PASS**\n- Decision + resolution: **PASS**\n- Desktop native app: **PASS**\n- P5.4.1 linked contamination investigation (phone + desktop): **PASS**\n- Runtime page errors: **0**\n- Playwright trace: **captured**\n');console.log('P5.2.2 native Run Monitor regression passed');
