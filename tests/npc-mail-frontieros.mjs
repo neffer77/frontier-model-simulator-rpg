@@ -14,6 +14,8 @@ const report={version:3,item:'P5.3.9',status:'pass',generatedAt:null,surfaces:{}
 const navigationState=page=>page.evaluate(()=>({cash:state.cash,run:state.activeRun,workstation:state.workstation,npc:state.npcEmployees,incidents:state.organization.incidents,gates:state.investmentCommittee?.gates,portfolio:state.portfolioStrategy,mail:frontierMailExport()}));
 async function reloadRunAndReturn(page,threadId,folder,surface){
  const before=await navigationState(page);
+ const searchBefore=await page.evaluate(()=>{const m=frontierMailSnapshot();return {query:m.query,visibleThreadIds:m.visibleThreadIds}});
+ assert.equal(searchBefore.query,'MaYa',`${surface}: search setup lost text`);
  await page.getByRole('button',{name:'Open Run'}).click();
  await page.locator('[data-frontieros-native-app="training"]').waitFor({state:'visible'});
  const beforeTab=await page.evaluate(()=>frontierOsSessionSnapshot());
@@ -32,9 +34,12 @@ async function reloadRunAndReturn(page,threadId,folder,surface){
  await back.click();await page.locator('[data-frontieros-native-app="mail"]').waitFor({state:'visible'});
  const mail=await page.evaluate(()=>frontierMailSnapshot());assert.equal(mail.threadId,threadId);assert.equal(mail.folder,folder);
  assert.equal((await page.evaluate(()=>frontierOsSessionSnapshot())).current.detail,`thread/${threadId}/from/${folder}`);
+ assert.equal(mail.query,searchBefore.query,`${surface}: Mail search lost across Run Monitor reload`);
+ assert.deepEqual(mail.visibleThreadIds,searchBefore.visibleThreadIds,`${surface}: filtered conversations changed across linked reload`);
  assert.deepEqual(await navigationState(page),before,'Run reload/return changed saved simulation or advice');
  await page.locator('[data-fm-back]').click();
  assert.equal((await page.evaluate(()=>frontierMailSnapshot())).folder,folder);
+ assert.equal(await page.getByLabel('Search mail',{exact:true}).inputValue(),searchBefore.query,`${surface}: restored search field differs`);
  await page.locator(`[data-fm-thread="${threadId}"]`).click();
 }
 
@@ -88,6 +93,12 @@ async function runJourney(surface,viewport,device={}){
   assert.equal(bundle.applicationState?.mail?.start?.threads?.length,before.mail.threads.length,`${surface}: debug bundle lost starting mailbox`);
   assert.equal(bundle.applicationState?.mail?.current?.threads?.length,before.mail.threads.length+1,`${surface}: debug bundle lost current mailbox`);
   assert.equal(bundle.reproduction?.applicationState?.mail?.start?.threads?.length,before.mail.threads.length,`${surface}: reproduction contract lacks mailbox start state`);
+  await page.locator('[data-fm-back]').click();
+  const search=page.getByLabel('Search mail',{exact:true});
+  await search.fill('MaYa');
+  const filtered=await page.evaluate(()=>frontierMailSnapshot());
+  assert.equal(filtered.query,'MaYa');assert(filtered.visibleThreadIds.includes(advice.id));assert(filtered.visibleThreadIds.length<filtered.counts.inbox);
+  await page.locator(`[data-fm-thread="${advice.id}"]`).click();
   await reloadRunAndReturn(page,advice.id,'inbox',surface);
   await page.getByRole('button',{name:'Open Run'}).click();
   await page.locator('[data-frontieros-native-app="training"]').waitFor({state:'visible'});
