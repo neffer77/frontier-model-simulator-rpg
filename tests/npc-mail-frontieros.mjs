@@ -9,7 +9,7 @@ fs.rmSync(out,{recursive:true,force:true});
 fs.mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({headless:true});
 const pageErrors=[];
-const report={version:4,item:'P5.3.10',status:'pass',generatedAt:null,surfaces:{},pageErrors:0,evidence:[]};
+const report={version:5,item:'P5.3.11',status:'pass',generatedAt:null,surfaces:{},pageErrors:0,evidence:[]};
 
 const navigationState=page=>page.evaluate(()=>({cash:state.cash,run:state.activeRun,workstation:state.workstation,npc:state.npcEmployees,incidents:state.organization.incidents,gates:state.investmentCommittee?.gates,portfolio:state.portfolioStrategy,mail:frontierMailExport()}));
 async function reloadRunAndReturn(page,threadId,folder,surface){
@@ -41,6 +41,46 @@ async function reloadRunAndReturn(page,threadId,folder,surface){
  assert.equal((await page.evaluate(()=>frontierMailSnapshot())).folder,folder);
  assert.equal(await page.getByLabel('Search mail',{exact:true}).inputValue(),searchBefore.query,`${surface}: restored search field differs`);
  await page.locator(`[data-fm-thread="${threadId}"]`).click();
+}
+
+// Exercise nonzero list offsets with real rows and clicks, not simulated snapshots.
+async function scrollJourney(page,threadId,surface){
+ const original=await page.evaluate(()=>frontierMailExport());
+ await page.evaluate(id=>{
+   const box=frontierMailExport(),target=box.threads.find(t=>t.id===id);
+   // Enough rows both before and after the linked advice to make it selectable mid-list.
+   for(const archived of [false,true])for(let i=0;i<24;i++){
+     const key='scroll-fixture-'+Number(archived)+'-'+i,stamp=target.updatedAt+(i-12)*1000+1;
+     box.threads.push({id:key,from:'Maya QA',subject:'Scroll fixture '+i,preview:'Conversation list fixture',role:'Engineer',starred:!archived,archived,unread:false,updatedAt:stamp,messages:[{id:key+'-message',from:'Maya QA',at:stamp,body:'Conversation list fixture'}]});
+   }
+   target.archived=false;target.starred=true;frontierMailImport(box);
+ },threadId);
+ const rows=page.locator('.fm-rows'),search=page.getByLabel('Search mail',{exact:true}),row=page.locator(`[data-fm-thread="${threadId}"]`);
+ const folder=async id=>{await page.locator(`[data-fm-folder="${id}"]`).click();await rows.waitFor({state:'visible'})};
+ const top=()=>rows.evaluate(el=>el.scrollTop);
+ const expectTop=async expected=>{await rows.waitFor({state:'visible'});try{await page.waitForFunction(n=>Math.abs(document.querySelector('.fm-rows')?.scrollTop-n)<=1,expected,{timeout:5000})}catch(error){const diagnostic=await page.evaluate(()=>{const el=document.querySelector('.fm-rows');return{actual:el?.scrollTop,max:el?el.scrollHeight-el.clientHeight:null,saved:sessionStorage.getItem('frontier.os.mail.scroll.v1'),folder:frontierMailSnapshot().folder,query:frontierMailSnapshot().query}});throw Error(surface+' expected scroll '+expected+'; '+JSON.stringify(diagnostic),{cause:error})}};
+ await page.locator('[data-fm-back]').click();await folder('inbox');await search.fill('MaYa');
+ const before=await navigationState(page);
+ await row.scrollIntoViewIfNeeded();const inboxTop=await top();assert(inboxTop>100,`${surface}: fixture did not overflow inbox`);
+ await row.click();await page.locator('[data-fm-back]').click();await expectTop(inboxTop);
+ await row.click();await page.getByRole('button',{name:'Open Run'}).click();
+ await page.locator('[data-frontieros-native-app="training"]').waitFor({state:'visible'});
+ await page.reload({waitUntil:'networkidle'});await page.locator('[data-frontieros-native-app="training"]').waitFor({state:'visible'});
+ await page.getByRole('button',{name:'← Back to advice'}).click();
+ await page.locator('[data-fm-back]').click();await expectTop(inboxTop);
+ assert.deepEqual(await navigationState(page),before,'Scroll and linked navigation changed saved state');
+ await folder('starred');
+ await rows.evaluate(el=>{el.scrollTop=180});await expectTop(180);
+ await folder('inbox');await expectTop(inboxTop);
+ await folder('starred');await expectTop(180);
+ await page.reload({waitUntil:'networkidle'});await expectTop(180);
+ await search.fill('no matching conversation');await expectTop(0);
+ await search.fill('MaYa');await expectTop(0);
+ await rows.evaluate(el=>{el.scrollTop=250});await expectTop(250);
+ await page.evaluate(box=>frontierMailImport(box),original);
+ await expectTop(0); // Original starred list fits in the viewport.
+ await folder('archive');await search.fill('');await row.click();
+ return {inboxTop,starredTop:180,linkedReload:true,directReload:true,searchReset:true,shortenedList:true};
 }
 
 async function runJourney(surface,viewport,device={}){
@@ -176,13 +216,14 @@ async function runJourney(surface,viewport,device={}){
   assert.equal(await archiveSearch.inputValue(),'');
   assert((await page.evaluate(()=>frontierMailSnapshot())).visibleThreadIds.includes(advice.id),'Clearing search must restore archived advice');
   await page.locator(`[data-fm-thread="${advice.id}"]`).click();
+  const scroll=await scrollJourney(page,advice.id,surface);
   await page.evaluate(()=>{state.activeRun.name='NOVA-OTHER';save();frontierMailOpenThread(frontierMailSnapshot().threadId)});
   assert.equal(await page.locator('[data-fm-linked-status="stale"]').count(),1,`${surface}: stale link warning missing`);
   assert.equal(await page.getByRole('button',{name:'Run unavailable'}).isDisabled(),true,`${surface}: stale link remained actionable`);
   const staleShot=`${surface}-stale-advice.png`;
   await page.screenshot({path:path.join(out,staleShot),fullPage:true});report.evidence.push(staleShot);
   const trace=`${surface}-trace.zip`;await context.tracing.stop({path:path.join(out,trace)});report.evidence.push(trace);
-  report.surfaces[surface]={threadId:advice.id,requestKey:advice.requestKey,incidentRecordId:advice.linkedEntity.incidentRecordId,view:advice.linkedEntity.view,reloadedView:'metrics',messageCount:retried.messageCount,reloadRestored:true,returnFolders:['inbox','starred','archive'],legacyLink:true,searchPersistence:true,searchClearing:true,unchangedNavigationState:true,staleGuard:true};
+  report.surfaces[surface]={threadId:advice.id,requestKey:advice.requestKey,incidentRecordId:advice.linkedEntity.incidentRecordId,view:advice.linkedEntity.view,reloadedView:'metrics',messageCount:retried.messageCount,reloadRestored:true,returnFolders:['inbox','starred','archive'],legacyLink:true,searchPersistence:true,searchClearing:true,scroll,unchangedNavigationState:true,staleGuard:true};
   }catch(error){
    report.status='fail';report.failure=String(error.stack||error);report.pageErrors=pageErrors.length;
    await page.screenshot({path:path.join(out,`${surface}-failure.png`),fullPage:true}).catch(()=>{});
@@ -212,5 +253,5 @@ await browser.close();
 assert.equal(pageErrors.length,0,`runtime page errors: ${pageErrors.join(' | ')}`);
 report.generatedAt=new Date().toISOString();report.pageErrors=pageErrors.length;
 fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');
-fs.writeFileSync(path.join(out,'REPORT.md'),`# P5.3.10 Mail search persistence\n\n- Status: **PASS**\n- Phone end-to-end journey: **PASS**\n- Desktop end-to-end journey: **PASS**\n- Landscape/tablet/wide layout checks: **PASS**\n- Canonical NPC mutation + incident history: **PASS**\n- Retry idempotency: **PASS**\n- Linked Run Monitor return path: **PASS**\n- Run Monitor tab → session detail → reload persistence: **PASS**\n- Mail search, filtered results, keyboard focus, direct/linked reload and clearing: **PASS**\n- Reload/session persistence: **PASS**\n- Stale-link guard: **PASS**\n- Debug/reproduction mailbox snapshots: **PASS**\n- Runtime page errors: **0**\n- Screenshots and traces: **captured**\n`);
-console.log('P5.3.10 Mail search persistence journey passed');
+fs.writeFileSync(path.join(out,'REPORT.md'),`# P5.3.11 Mail scroll persistence\n\n- Status: **PASS**\n- Phone end-to-end journey: **PASS**\n- Desktop end-to-end journey: **PASS**\n- Landscape/tablet/wide layout checks: **PASS**\n- Canonical NPC mutation + incident history: **PASS**\n- Retry idempotency: **PASS**\n- Linked Run Monitor return path: **PASS**\n- Run Monitor tab → session detail → reload persistence: **PASS**\n- Mail search, filtered results, keyboard focus, direct/linked reload and clearing: **PASS**\n- Nonzero scroll restoration, per-folder isolation, search reset and shortened lists: **PASS**\n- Reload/session persistence: **PASS**\n- Stale-link guard: **PASS**\n- Debug/reproduction mailbox snapshots: **PASS**\n- Runtime page errors: **0**\n- Screenshots and traces: **captured**\n`);
+console.log('P5.3.11 Mail scroll persistence journey passed');

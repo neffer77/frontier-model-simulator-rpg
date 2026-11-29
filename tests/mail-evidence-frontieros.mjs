@@ -1,4 +1,5 @@
 import {chromium} from 'playwright';
+import {openScrolledThread,verifyScrolledReturn} from './mail-scroll-fixture.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -46,7 +47,8 @@ async function run(v){
     assert(await page.locator('[data-fm-decision="attach-evidence"]').isDisabled());assert(!await page.locator('[data-fm-decision="approve"]').isDisabled());
     const retry={threadId:after.thread.id,action:'attach-evidence',expectedRevision:before.request.revision};
     assert.equal((await page.evaluate(p=>frontierDispatchCommand('mail.decision.respond',p),retry)).status,'reused');assert.deepEqual(await snapshot(page),after);
-    if(full){await page.locator('[data-fm-back]').click();await page.getByLabel('Search mail',{exact:true}).fill('Investment Committee');await page.locator('[data-fm-thread="'+after.thread.id+'"]').click();assert.deepEqual(await snapshot(page),after,'Search changed evidence owner state')}
+    let scrollOffset=null;
+    if(full){scrollOffset=await openScrolledThread(page,after.thread.id,'Investment Committee');assert.deepEqual(await snapshot(page),after,'Search changed evidence owner state')}
     const open=page.getByRole('button',{name:'Open snapshot',exact:true});await layout(page,open);await shot(page,name+'-attached');await open.click();
     await page.locator('[data-a-evidence-status="available"]').waitFor({state:'visible'});
     const viewer=await page.evaluate(()=>frontierArtifactsSnapshot());assert.deepEqual(viewer.evidence,record);assert.equal(viewer.returnThreadId,after.thread.id);
@@ -64,7 +66,7 @@ async function run(v){
     }
     await back.click();await page.getByRole('button',{name:'Open snapshot',exact:true}).waitFor({state:'visible'});
     assert.equal((await snapshot(page)).thread.id,after.thread.id);
-    if(full)assert.equal((await page.evaluate(()=>frontierMailSnapshot())).query,'Investment Committee','Artifacts reload lost Mail search');
+    if(full){assert.equal((await page.evaluate(()=>frontierMailSnapshot())).query,'Investment Committee','Artifacts reload lost Mail search');await verifyScrolledReturn(page,after.thread.id,scrollOffset);assert.deepEqual(await snapshot(page),after,'Artifacts scroll restoration changed evidence owner state')}
     assert.equal((await page.evaluate(()=>frontierOsSessionSnapshot())).current.detail,'thread/'+after.thread.id+'/from/inbox');
     await page.getByRole('button',{name:full?'Approve $0.60M':'Reject request',exact:true}).click();
     await page.locator('[data-fm-decision-status="'+(full?'approved':'rejected')+'"]').waitFor({state:'visible'});
@@ -89,7 +91,7 @@ async function run(v){
       assert.equal((await page.evaluate(()=>frontierArtifactsSnapshot())).evidence,null);await shot(page,name+'-missing-record');
       await back.click();assert(await page.locator('[data-fm-open-evidence]').isDisabled());assert.equal((await snapshot(page)).thread.id,after.thread.id);
     }
-    report.surfaces[name]={status:'pass',threadId:after.thread.id,evidenceId:record.id,sha256:createHash('sha256').update(JSON.stringify(record)).digest('hex'),unchangedMoneyAndStatus:true,originalRecordAfterDecision:true,retry:true,reloadAndDeletedEntity:full,missingRecord:full};
+    report.surfaces[name]={status:'pass',threadId:after.thread.id,evidenceId:record.id,sha256:createHash('sha256').update(JSON.stringify(record)).digest('hex'),unchangedMoneyAndStatus:true,originalRecordAfterDecision:true,retry:true,reloadAndDeletedEntity:full,scrollRestored:full,missingRecord:full};
   }catch(error){
     report.surfaces[name]={status:'fail',error:String(error.stack||error)};await shot(page,name+'-failure').catch(()=>{});
     fs.writeFileSync(path.join(out,name+'-failure.html'),await page.content().catch(()=>''));

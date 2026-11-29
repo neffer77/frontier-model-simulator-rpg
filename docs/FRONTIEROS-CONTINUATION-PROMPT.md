@@ -1,4 +1,4 @@
-# FrontierOS continuation prompt — P5.3.10 Mail search persistence
+# FrontierOS continuation prompt — P5.3.11 Mail scroll persistence
 
 Continue development of https://github.com/neffer77/frontier-model-simulator-rpg using the FrontierOS plan. Implement and validate one bounded vertical slice, preserving existing gameplay and saves. This is not `neffer77/l33t-interview-code` (Codeopolis).
 
@@ -45,7 +45,11 @@ PR #127 / P5.3.9 merged. PR #128 / parallel release validation merged at main `d
 
 P5.3.10 on `feature/frontieros-mail-search-persistence` persists the current Mail query in a tab-scoped sessionStorage preference, separate from canonical mailbox/game data and navigation history. Filtering updates only conversation count/results, preserving the input and draft/detail DOM. Existing routes, all five folders, and linked returns retain their semantics. Test real typing, case preservation, direct and destination reload, filtered rows, clearing, special characters, and unchanged canonical state. Cache v60; no save schema, baseline, release-policy, or gate-count changes. See `docs/P5.3.10-MAIL-SEARCH-PERSISTENCE.md` and verify exact-head checks before merging.
 
-Next bounded gap after P5.3.10: Mail list scroll-position restoration across linked navigation and reload. Keep it independent of the search and canonical mailbox state.
+PR #129 / P5.3.10 merged into main at `ae03cb2e97c7b06c798f824cb81464bff97711d9`. All 19 PR workflows passed on `173be1a270c11e34042131bc74cfa92625d275d4`. Post-merge Pages passed, but Cross-device run 46305891134 failed its screenshot shard; do not treat the intermittent visual check as fixed.
+
+P5.3.11 on `feature/frontieros-mail-scroll-persistence` stores a bounded per-folder, query-specific list scroll offset in tab-scoped sessionStorage. Mail saves the visible outgoing list before rerender, ignores hidden or pending lists, and restores after desktop rehosting or mobile list reveal. New queries reset the current folder's position; shortened lists clamp. No canonical state, deep-link syntax, release policy or baseline change. Cache v61. See `docs/P5.3.11-MAIL-SCROLL-PERSISTENCE.md` and verify actual current-head CI.
+
+Next: close out Mail/NPC requirements against the original manual, then prioritize the Run Monitor → Data Explorer → EvalBench gameplay investigation journey. Numbering of further integration slices is provisional until the gap audit.
 
 P5.3.5 already filters pending/delegated requests using canonical Finance availability, including archived actionable threads. P5.3.6 adds **Awaiting your decision**, **Delegated review**, current reviewer names and **Reviewer unavailable** in those rows. Preserve read purity, missing/stale/closed exclusions, current reviewer identity, existing IDs and conversation search. Do not add row-level approvals, a second ledger, notifications or a general workflow engine.
 
