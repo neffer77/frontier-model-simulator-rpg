@@ -43,7 +43,47 @@ async function reloadRunAndReturn(page,threadId,folder,surface){
  await page.locator(`[data-fm-thread="${threadId}"]`).click();
 }
 
-async function runJourney(surface,viewport,device={}){
+// Exercise nonzero list offsets with real rows and clicks, not simulated snapshots.
+async function scrollJourney(page,threadId,surface){
+ const original=await page.evaluate(()=>frontierMailExport());
+ await page.evaluate(id=>{
+   const box=frontierMailExport(),target=box.threads.find(t=>t.id===id);
+   // Enough rows both before and after the linked advice to make it selectable mid-list.
+   for(const archived of [false,true])for(let i=0;i<24;i++){
+     const key='scroll-fixture-'+Number(archived)+'-'+i,stamp=target.updatedAt+(i-12)*1000+1;
+     box.threads.push({id:key,from:'Maya QA',subject:'Scroll fixture '+i,preview:'Conversation list fixture',role:'Engineer',starred:!archived,archived,unread:false,updatedAt:stamp,messages:[{id:key+'-message',from:'Maya QA',at:stamp,body:'Conversation list fixture'}]});
+   }
+   target.archived=false;target.starred=true;frontierMailImport(box);
+ },threadId);
+ const rows=page.locator('.fm-rows'),search=page.getByLabel('Search mail',{exact:true}),row=page.locator(`[data-fm-thread="${threadId}"]`);
+ const folder=async id=>{await page.locator(`[data-fm-folder="${id}"]`).click();await rows.waitFor({state:'visible'})};
+ const top=()=>rows.evaluate(el=>el.scrollTop);
+ const expectTop=async expected=>{await rows.waitFor({state:'visible'});await page.waitForFunction(n=>Math.abs(document.querySelector('.fm-rows')?.scrollTop-n)<=1,expected,{timeout:5000})};
+ await page.locator('[data-fm-back]').click();await folder('inbox');await search.fill('MaYa');
+ const before=await navigationState(page);
+ await row.scrollIntoViewIfNeeded();const inboxTop=await top();assert(inboxTop>100,`${surface}: fixture did not overflow inbox`);
+ await row.click();await page.locator('[data-fm-back]').click();await expectTop(inboxTop);
+ await row.click();await page.getByRole('button',{name:'Open Run'}).click();
+ await page.locator('[data-frontieros-native-app="training"]').waitFor({state:'visible'});
+ await page.reload({waitUntil:'networkidle'});await page.locator('[data-frontieros-native-app="training"]').waitFor({state:'visible'});
+ await page.getByRole('button',{name:'← Back to advice'}).click();
+ await page.locator('[data-fm-back]').click();await expectTop(inboxTop);
+ assert.deepEqual(await navigationState(page),before,'Scroll and linked navigation changed saved state');
+ await folder('starred');
+ await rows.evaluate(el=>{el.scrollTop=180});await expectTop(180);
+ await folder('inbox');await expectTop(inboxTop);
+ await folder('starred');await expectTop(180);
+ await page.reload({waitUntil:'networkidle'});await expectTop(180);
+ await search.fill('no matching conversation');await expectTop(0);
+ await search.fill('MaYa');await expectTop(0);
+ await rows.evaluate(el=>{el.scrollTop=250});await expectTop(250);
+ await page.evaluate(box=>frontierMailImport(box),original);
+ await expectTop(0); // Original starred list fits in the viewport.
+ await folder('archive');await search.fill('');await row.click();
+ return {inboxTop,starredTop:180,linkedReload:true,directReload:true,searchReset:true,shortenedList:true};
+}
+
+
   const context=await browser.newContext({viewport,...device});
   await context.tracing.start({screenshots:true,snapshots:true,sources:true});
   const page=await context.newPage();
@@ -176,13 +216,14 @@ async function runJourney(surface,viewport,device={}){
   assert.equal(await archiveSearch.inputValue(),'');
   assert((await page.evaluate(()=>frontierMailSnapshot())).visibleThreadIds.includes(advice.id),'Clearing search must restore archived advice');
   await page.locator(`[data-fm-thread="${advice.id}"]`).click();
+  const scroll=await scrollJourney(page,advice.id,surface);
   await page.evaluate(()=>{state.activeRun.name='NOVA-OTHER';save();frontierMailOpenThread(frontierMailSnapshot().threadId)});
   assert.equal(await page.locator('[data-fm-linked-status="stale"]').count(),1,`${surface}: stale link warning missing`);
   assert.equal(await page.getByRole('button',{name:'Run unavailable'}).isDisabled(),true,`${surface}: stale link remained actionable`);
   const staleShot=`${surface}-stale-advice.png`;
   await page.screenshot({path:path.join(out,staleShot),fullPage:true});report.evidence.push(staleShot);
   const trace=`${surface}-trace.zip`;await context.tracing.stop({path:path.join(out,trace)});report.evidence.push(trace);
-  report.surfaces[surface]={threadId:advice.id,requestKey:advice.requestKey,incidentRecordId:advice.linkedEntity.incidentRecordId,view:advice.linkedEntity.view,reloadedView:'metrics',messageCount:retried.messageCount,reloadRestored:true,returnFolders:['inbox','starred','archive'],legacyLink:true,searchPersistence:true,searchClearing:true,unchangedNavigationState:true,staleGuard:true};
+  report.surfaces[surface]={threadId:advice.id,requestKey:advice.requestKey,incidentRecordId:advice.linkedEntity.incidentRecordId,view:advice.linkedEntity.view,reloadedView:'metrics',messageCount:retried.messageCount,reloadRestored:true,returnFolders:['inbox','starred','archive'],legacyLink:true,searchPersistence:true,searchClearing:true,scroll,unchangedNavigationState:true,staleGuard:true};
   }catch(error){
    report.status='fail';report.failure=String(error.stack||error);report.pageErrors=pageErrors.length;
    await page.screenshot({path:path.join(out,`${surface}-failure.png`),fullPage:true}).catch(()=>{});
