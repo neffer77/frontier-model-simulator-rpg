@@ -91,6 +91,25 @@ await p.goto(`${base}?frontieros=1`,{waitUntil:'networkidle'});await p.evaluate(
   const box=await small.boundingBox();assert(box&&box.height>=44,'tier buttons must be at least 44px tall');
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'run control must not overflow the phone width');
   assert(await p.evaluate(()=>{const b=[...document.querySelectorAll('.rm-nav button')];return b.length===7&&b.every(x=>x.scrollWidth<=x.clientWidth+1&&x.getBoundingClientRect().width>=44)}),'Run Monitor tabs must show their whole label on the phone, not shrink into each other');
+  // Run result: the last finished model is explained term by term, and each tier shows the index it would reach.
+  {
+    await p.evaluate(()=>{state.tech=['flash','fsdp'];state.models=[{name:'PREV-1',tier:'350M Dense',paramsB:.35,tokensB:7,day:3,score:45,incidents:0},{name:'ATLAS-2',tier:'350M Dense',paramsB:.35,tokensB:7,day:9,score:47,techCount:2,incidents:1,earned:{reputation:4,research:1,cashM:.2}}];save();frontierRunMonitorSetView('overview')});
+    const card=p.locator('[data-rm-result="ATLAS-2"]');await card.waitFor({state:'visible'});const txt=await card.textContent();
+    assert.match(txt,/ATLAS-2 finished at capability index 47/);assert.match(txt,/\+2 on PREV-1 \(45\)/);
+    assert.match(txt,/Base\s*42/);assert.match(txt,/Size, 350M\s*\+2\.3/);assert.match(txt,/Research, 2 upgrades\s*\+3/);
+    assert.match(txt,/each 10× in parameters adds about 18 points/);assert.match(txt,/about 20 per parameter/);assert.match(txt,/Earned 4 reputation, 1 research and \$200K back\. 1 incident/);
+    assert.match(txt,/not a benchmark/);
+    const rep=await p.evaluate(()=>({r:frontierRunReport(),big:frontierCapabilityParts(7,2)}));
+    assert.equal(rep.r.score,47);assert.equal(rep.r.delta,2);assert.equal(rep.r.parts.base,42);
+    const proj=await p.locator('[data-rm-launch="350m"] [data-rm-proj]').getAttribute('data-rm-proj');assert.equal(Number(proj),47,'the 350M projection uses the same formula as the finished run');
+    assert.equal(Number(await p.locator('[data-rm-launch="7b"] [data-rm-proj]').getAttribute('data-rm-proj')),rep.big.total,'each tier projects with the current research');
+    const tb=await p.locator('[data-rm-launch="350m"]').boundingBox();assert(tb&&tb.height>=44,'tier buttons stay at least 44px with the projection');
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'the run result must not overflow the phone width');
+    assert.equal(await p.evaluate(()=>{state.models[1].score=99;return frontierRunReport().parts}),null,'a score that the formula did not produce shows no breakdown');
+    await p.evaluate(()=>{state.models[1].score=47;frontierRunMonitorSetView('overview')});
+    await card.screenshot({path:path.join(out,'phone-run-result.png')});
+    await p.evaluate(()=>{state.tech=[];state.models=[];save();frontierRunMonitorSetView('overview')});await p.locator('[data-rm-result]').waitFor({state:'detached'});
+  }
   await p.screenshot({path:path.join(out,'phone-run-control-idle.png'),fullPage:true});
   const before=await p.evaluate(()=>({cash:state.cashM,compute:state.compute}));
   await small.click();
