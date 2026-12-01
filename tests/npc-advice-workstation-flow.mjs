@@ -53,10 +53,11 @@ for(const device of devices){
     assert.ok(rail.label>=12,`${device.name}: workstation tool labels are under 12px (${rail.label})`);
     assert.equal(rail.pageWide,false,`${device.name}: the workstation pushes the page sideways`);
     // The chosen tool's view gets real height on a phone: the workstation scrolls as one page and the tool row stays pinned.
-    const room=await page.evaluate(()=>{const ws=document.querySelector('.workstation'),m=document.querySelector('.ws-main'),t=document.querySelector('.ws-tools');ws.scrollTop=400;const pinned=Math.round(t.getBoundingClientRect().top-ws.getBoundingClientRect().top);ws.scrollTop=0;return {main:Math.round(m.getBoundingClientRect().height),pinned,clipped:m.scrollHeight>m.clientHeight+2}});
+    const room=await page.evaluate(()=>{const ws=document.querySelector('.workstation'),m=document.querySelector('.ws-main'),t=document.querySelector('.ws-tools');const start=t.getBoundingClientRect().top-ws.getBoundingClientRect().top;ws.scrollTop=400;const moved=ws.scrollTop,pinned=Math.round(t.getBoundingClientRect().top-ws.getBoundingClientRect().top);ws.scrollTop=0;return {main:Math.round(m.getBoundingClientRect().height),start:Math.round(start),moved,pinned,clipped:m.scrollHeight>m.clientHeight+2}});
     assert.ok(room.main>=innerHeightHalf(device),`${device.name}: the tool view is only ${room.main}px tall on a phone`);
     assert.equal(room.clipped,false,`${device.name}: the tool view is cut off inside its own scroll box`);
-    assert.equal(room.pinned,0,`${device.name}: the tool row does not stay at the top while scrolling`);
+    assert.ok(room.moved>room.start,`${device.name}: the workstation did not scroll past the tool row (${room.moved}px)`);
+    assert.ok(Math.abs(room.pinned)<=1,`${device.name}: the tool row does not stay at the top while scrolling (${room.pinned}px)`);
   }
 
   const maya=page.locator('.ask-team-panel button').filter({hasText:'Maya'}).first();
