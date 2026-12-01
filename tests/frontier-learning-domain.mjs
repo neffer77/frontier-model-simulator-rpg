@@ -388,3 +388,17 @@ console.log('career track ok');
   assert.match(sen.frontierTrackMomentHtml('model'),/You are now a Senior Engineer/);
 }
 console.log('track moment ok');
+
+// Next up names your title and what the next step needs, only when nothing urgent is on.
+{
+  const app=(concept,day)=>({concept,kind:'application',source:'incident',day,independent:true,correctHypothesis:true,hints:0,falseMoves:0});
+  const {context}=fixture({activeRun:{name:'NOVA-3',progress:30,phase:'pretraining',incident:null},selectedIncident:null,models:[],learningEvidence:[app('GRAD',2),app('TTFT',3),app('PP',4)]});
+  const line=context.frontierTrackLine();
+  assert.equal(line.text,'Next: Senior Engineer needs 1 more concept applied on your own and 1 more model shipped.');
+  assert.match(context.frontierNextUpHtml(),/data-fl-next-track="eng2"[^>]*><b>Engineer II<\/b> · Next: Senior Engineer needs 1 more concept applied on your own and 1 more model shipped\./);
+  const busy=fixture({learningEvidence:[app('GRAD',2)]}).context;
+  assert.doesNotMatch(busy.frontierNextUpHtml(),/data-fl-next-track/,'an incident in progress keeps Next up on the incident');
+  const fresh=fixture({activeRun:null,selectedIncident:null,models:[],learningEvidence:[]}).context.frontierTrackLine();
+  assert.equal(fresh.text,'Next: Engineer II needs 2 more concepts applied on your own.');
+}
+console.log('track line ok');

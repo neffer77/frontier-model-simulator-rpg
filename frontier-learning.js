@@ -317,6 +317,14 @@
     return {level:cur.id,title:cur.title,step:at,steps:TRACK.length,reachedDay:reached[at].day,real:cur.real,history:reached.map(r=>({id:r.id,day:r.day,title:TRACK.find(t=>t.id===r.id).title})),have:{...have},
       next:next?{level:next.id,title:next.title,real:next.real,needs:TRACK_NEEDS.filter(([k])=>next.need[k]).map(([k,label])=>({key:k,label,have:Math.min(have[k],next.need[k]),need:next.need[k],met:have[k]>=next.need[k]}))}:null};
   }
+  // One line for Next up: your title and what the next step still needs, in plain words.
+  const TRACK_LEFT=Object.freeze({onOwn:['concept applied on your own','concepts applied on your own'],domains:['more area among them','more areas among them'],solid:['concept applied on your own twice','concepts applied on your own twice'],models:['model shipped','models shipped'],recalls:['review answered right','reviews answered right']});
+  function trackLine(){
+    const t=careerTrack();if(!t.next)return null;
+    const left=t.next.needs.filter(n=>!n.met).map(n=>{const k=n.need-n.have,w=TRACK_LEFT[n.key][k===1?0:1];return n.key==='domains'?`${k} ${w}`:`${k} more ${w}`});
+    const list=left.length<2?left.join(''):`${left.slice(0,-1).join(', ')} and ${left.at(-1)}`;
+    return {level:t.level,title:t.title,next:t.next.title,left,text:`Next: ${t.next.title} needs ${list}.`};
+  }
   function careerTrackHtml(){
     const t=careerTrack(),pips=TRACK.map((x,i)=>`<i class="${i<=t.step?'on':''}"></i>`).join('');
     return `<section class="fl-track" data-fl-track data-fl-track-level="${esc(t.level)}" aria-label="Your engineering track"><span class="fl-evidence-kicker">YOUR TRACK · STEP ${t.step+1} OF ${t.steps}</span>`+
@@ -436,8 +444,8 @@
     return {kind:'experiment',tone:'active',kicker:'NEXT EXPERIMENT',title:'Start the next experiment',body:'No run is active. Pick a model tier you can afford and make the lab produce evidence.',why:null,cta:'Choose a training run',appId:'training',detail:null};
   }
   function nextUpHtml(){
-    const n=nextUp();if(!n)return '';
-    return `<section class="fl-next is-${esc(n.tone)}" data-fl-next="${esc(n.kind)}" aria-label="Next up"><span class="fl-next-kicker">NEXT UP · ${esc(n.kicker)}</span><strong>${esc(n.title)}</strong><p>${esc(n.body)}</p>${n.why?`<p class="fl-next-why"><b>Why now</b> ${esc(n.why)}</p>`:''}${n.conceptTitle?`<p class="fl-next-concept">Concept: ${esc(n.conceptTitle)}</p>`:''}${(n.kind==='run'||n.kind==='experiment')&&reviewQueue().length?`<p class="fl-next-review" data-fl-next-review>Optional: ${reviewQueue().length===1?'1 concept is':`${reviewQueue().length} concepts are`} ready for a quick review in Run Monitor.</p>`:''}<button type="button" class="fl-next-cta" data-fl-next-open>${esc(n.cta)} →</button></section>`;
+    const n=nextUp();if(!n)return '';let tl=null;
+    return `<section class="fl-next is-${esc(n.tone)}" data-fl-next="${esc(n.kind)}" aria-label="Next up"><span class="fl-next-kicker">NEXT UP · ${esc(n.kicker)}</span><strong>${esc(n.title)}</strong><p>${esc(n.body)}</p>${n.why?`<p class="fl-next-why"><b>Why now</b> ${esc(n.why)}</p>`:''}${n.conceptTitle?`<p class="fl-next-concept">Concept: ${esc(n.conceptTitle)}</p>`:''}${(n.kind==='run'||n.kind==='experiment')&&reviewQueue().length?`<p class="fl-next-review" data-fl-next-review>Optional: ${reviewQueue().length===1?'1 concept is':`${reviewQueue().length} concepts are`} ready for a quick review in Run Monitor.</p>`:''}${(n.kind==='run'||n.kind==='experiment')&&(tl=trackLine())?`<p class="fl-next-track" data-fl-next-track="${esc(tl.level)}"><b>${esc(tl.title)}</b> · ${esc(tl.text)}</p>`:''}<button type="button" class="fl-next-cta" data-fl-next-open>${esc(n.cta)} →</button></section>`;
   }
   async function openNextUp(source='next-up'){
     const n=nextUp();if(!n)return {ok:false,status:'none'};
@@ -471,6 +479,7 @@
   g.frontierCareerTrack=careerTrack;
   g.frontierCareerTrackHtml=careerTrackHtml;
   g.frontierTrackMomentHtml=trackMomentHtml;
+  g.frontierTrackLine=trackLine;
   g.frontierMasteryMap=masteryMap;
   g.frontierMasteryMapHtml=masteryMapHtml;
   g.frontierNextUp=nextUp;

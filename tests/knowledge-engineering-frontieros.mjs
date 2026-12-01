@@ -16,6 +16,7 @@ async function run(viewport,label){const phone=viewport.width<600,context=await 
   // Your track: one concept on your own is Engineer I, with what Engineer II still needs.
   const track=page.locator('[data-fl-track]');assert.equal(await track.getAttribute('data-fl-track-level'),'eng1');assert.equal(await track.locator('[data-fl-track-title]').innerText(),'Engineer I');
   assert.match(await track.locator('[data-fl-track-need="onOwn"]').innerText(),/Concepts applied on your own\s+1 of 2/);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${label}: the track must not overflow`);
+  const pipRows=await track.locator('.fl-track-ladder i').evaluateAll(els=>new Set(els.map(e=>Math.round(e.getBoundingClientRect().top))).size);assert.equal(pipRows,1,`${label}: all five track steps sit on one line`);assert.equal(await track.locator('.fl-track-ladder i').count(),5);
   // A Code Lab concept opens Code Lab on its own bug.
   await page.locator('[data-fl-map-practice="DDP"]').click();await page.locator('[data-frontieros-native-app="code-lab"] [data-c-bug="sync"]').waitFor({state:'visible'});
   assert.equal((await page.evaluate(()=>frontierCodeLabSnapshot())).scenarioId,'sync',`${label}: Open Code Lab picks the collectives bug`);
