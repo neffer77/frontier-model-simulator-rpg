@@ -7,6 +7,8 @@ const devices=[
   {name:'phone',viewport:{width:390,height:844},isMobile:true,hasTouch:true}
 ];
 
+function innerHeightHalf(device){return Math.round(device.viewport.height*0.4)}
+
 async function settle(page,ms=80){
   await page.waitForTimeout(ms);
   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
@@ -50,6 +52,11 @@ for(const device of devices){
     assert.deepEqual(rail.wrapped,[],`${device.name}: workstation tool names wrap onto more than one line`);
     assert.ok(rail.label>=12,`${device.name}: workstation tool labels are under 12px (${rail.label})`);
     assert.equal(rail.pageWide,false,`${device.name}: the workstation pushes the page sideways`);
+    // The chosen tool's view gets real height on a phone: the workstation scrolls as one page and the tool row stays pinned.
+    const room=await page.evaluate(()=>{const ws=document.querySelector('.workstation'),m=document.querySelector('.ws-main'),t=document.querySelector('.ws-tools');ws.scrollTop=400;const pinned=Math.round(t.getBoundingClientRect().top-ws.getBoundingClientRect().top);ws.scrollTop=0;return {main:Math.round(m.getBoundingClientRect().height),pinned,clipped:m.scrollHeight>m.clientHeight+2}});
+    assert.ok(room.main>=innerHeightHalf(device),`${device.name}: the tool view is only ${room.main}px tall on a phone`);
+    assert.equal(room.clipped,false,`${device.name}: the tool view is cut off inside its own scroll box`);
+    assert.equal(room.pinned,0,`${device.name}: the tool row does not stay at the top while scrolling`);
   }
 
   const maya=page.locator('.ask-team-panel button').filter({hasText:'Maya'}).first();
