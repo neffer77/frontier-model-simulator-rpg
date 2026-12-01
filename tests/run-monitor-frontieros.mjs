@@ -80,6 +80,30 @@ async function investigationJourney(page,surface){
 }
 const phone=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});await phone.tracing.start({screenshots:true,snapshots:true,sources:true});const p=await phone.newPage();p.on('pageerror',e=>errors.push(String(e?.stack||e)));
 await p.goto(`${base}?frontieros=1`,{waitUntil:'networkidle'});await p.evaluate(()=>{localStorage.clear();sessionStorage.clear()});await p.reload({waitUntil:'networkidle'});
+// P5 run control: a phone player can launch the next run and advance it from Run Monitor,
+// through the same owners as the classic screen, and the run waits once an incident pages.
+{
+  await p.evaluate(()=>{state.started=true;state.activeRun=null;state.selectedIncident=null;state.workstation=null;state.infra=1;state.cashM=2.4;state.compute=18000;save()});
+  const opened=await p.evaluate(()=>frontierOsNavigate('training'));assert.equal(opened.ok,true);await p.locator('[data-frontieros-native-app="training"]').waitFor({timeout:8000});
+  const idle=p.locator('[data-rm-runctl="idle"]');await idle.waitFor({state:'visible'});
+  const small=idle.locator('[data-rm-launch="350m"]');assert.equal(await small.isDisabled(),false,'the smallest run must be launchable on a fresh lab');
+  const big=idle.locator('[data-rm-launch="70b"]');assert(await big.isDisabled(),'a locked tier must not launch');assert.match(await big.textContent(),/Needs infrastructure/);
+  const box=await small.boundingBox();assert(box&&box.height>=44,'tier buttons must be at least 44px tall');
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'run control must not overflow the phone width');
+  await p.screenshot({path:path.join(out,'phone-run-control-idle.png'),fullPage:true});
+  const before=await p.evaluate(()=>({cash:state.cashM,compute:state.compute}));
+  await small.click();
+  const active=p.locator('[data-rm-runctl="active"]');await active.waitFor({state:'visible'});
+  const run=await p.evaluate(()=>({run:state.activeRun,cash:state.cashM,compute:state.compute}));
+  assert.equal(run.run?.tier,'350m','launch must start the chosen tier');assert(run.cash<before.cash,'launch must spend the launch budget');assert(run.compute<before.compute,'launch must spend compute');
+  let after=run.run;
+  for(let n=0;n<8&&after&&!after.incident&&after.progress===run.run.progress;n++){await p.locator('[data-rm-advance]').click();after=await p.evaluate(()=>state.activeRun)}
+  assert(!after||after.incident||after.progress>run.run.progress,'advance must move the run, page an incident, or finish it');
+  if(after?.incident){assert.equal(await p.locator('[data-rm-advance]').count(),0,'the run waits while an incident is open');assert(await p.locator('.rm-callout').isVisible(),'the paged incident must show')}
+  await p.screenshot({path:path.join(out,'phone-run-control-active.png'),fullPage:true});
+  const ev=await p.evaluate(()=>frontierEventJournal({type:'run-monitor.run.*',limit:20}));
+  assert(ev.some(e=>e.type==='run-monitor.run.launched'&&e.data.ok&&e.data.tier==='350m'));assert(ev.some(e=>e.type==='run-monitor.run.advanced'&&e.data.ok));
+}
 await p.evaluate(()=>{state.started=true;state.activeRun={name:'NOVA-TEST',tier:'7b',progress:44,phase:'pretraining',physics:{},startedDay:8,loss:1.928,incident:'nan'};state.selectedIncident='nan';state.workstation=null;save();});
 const launch=await p.evaluate(()=>frontierOsNavigate('training'));assert.equal(launch.ok,true,`Run Monitor launch failed: ${JSON.stringify(launch)}`);await p.locator('[data-frontieros-native-app="training"]').waitFor({timeout:8000});let snap=await p.evaluate(()=>frontierRunMonitorSnapshot());assert.equal(snap.incidentId,'nan');assert.equal(snap.view,'overview');assert.equal(snap.views.length,7);
 await p.screenshot({path:path.join(out,'phone-overview.png'),fullPage:true});
