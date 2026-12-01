@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 30 November 2026 | 2 | 3 | #131 live at `8be541e` (7:45 PM). Next-up slice (#132) in CI |
+| 30 November 2026 | 7 | 12 | #131 live at `8be541e` (7:45 PM), #132 live at `d035553` (7:59 PM) |
 
 ## 30 November 2026
 
@@ -23,9 +23,7 @@ PR #131, squash-merged as `8be541e`. Pages `build-info.json` showed `gitSha` 8be
    - Before: reloading the page could close a seed round and add 20,000 compute, skipping the difficulty rules.
    - After: rounds close only through play, so a reload is a pure read.
 
-### In review, not counted yet
-
-PR #132, the Next-up slice.
+PR #132, squash-merged as `d035553`. Pages `build-info.json` showed `gitSha` d035553 at 7:59 PM Pacific (03:59 UTC on 1 December). The Next up card was checked on the live phone home with `?frontieros=1`.
 
 3. **Next up on the phone home** · M · 2 · PR #132
    - Before: the phone home was a grid of 15 apps with nothing saying what to do next.
