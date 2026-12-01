@@ -13,6 +13,10 @@ async function run(viewport,label){const phone=viewport.width<600,context=await 
   knowledge=await page.evaluate(()=>frontierKnowledgeSnapshot());assert.equal(knowledge.view,'concepts',`${label}: concepts deep link failed`);assert.equal(knowledge.concepts.length,8,`${label}: five incident concepts and three Code Lab concepts`);
   assert.equal(knowledge.concepts.find(c=>c.term==='GRAD').level,'independent');assert.equal(knowledge.concepts.find(c=>c.term==='PP').level,'assisted');assert(knowledge.concepts.find(c=>c.term==='PP').reviewDue,`${label}: PP review should be ready`);
   assert.match(await page.locator('[data-fl-map-cal]').innerText(),/Certain\s+right 1 of 2/i);assert.equal(await page.locator('.kb-head .eyebrow').innerText(),'LEARN',`${label}: header must not show a build label`);
+  // A Code Lab concept opens Code Lab on its own bug.
+  await page.locator('[data-fl-map-practice="DDP"]').click();await page.locator('[data-frontieros-native-app="code-lab"] [data-c-bug="sync"]').waitFor({state:'visible'});
+  assert.equal((await page.evaluate(()=>frontierCodeLabSnapshot())).scenarioId,'sync',`${label}: Open Code Lab picks the collectives bug`);
+  await page.evaluate(()=>frontierCodeLabUiAction('scenario','amp'));result=await page.evaluate(()=>frontierOpenDeepLink('frontieros://knowledge/concepts',{source:'qa'}));assert.equal(result.ok,true);await page.locator('[data-frontieros-native-app="knowledge"] [data-fl-map]').waitFor({state:'visible'});
   await page.locator('[data-fl-map-focus="TTFT"]').click();await page.locator('[data-fl-map-focus="TTFT"][aria-pressed="true"]').waitFor({state:'visible'});
   assert.equal(await page.evaluate(()=>state.learningFocus?.term),'TTFT',`${label}: choosing TTFT must set the next incident`);assert.equal((await page.evaluate(()=>frontierKnowledgeSnapshot())).view,'concepts','choosing keeps you on Your concepts');
   await page.locator('[data-fl-map-study="GRAD"] > summary').click();await page.locator('[data-fl-map-study="GRAD"] [data-fl-depth="plain"]').waitFor({state:'visible'});
