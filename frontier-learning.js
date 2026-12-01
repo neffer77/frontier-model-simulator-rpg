@@ -237,6 +237,43 @@
     return `<section class="fl-focus" data-fl-focus="${esc(f?.term||'')}" data-fl-focus-recommended="${esc(top.term)}" aria-label="Next incident focus"><span class="fl-evidence-kicker">NEXT INCIDENT · YOUR CHOICE</span><strong>${head}</strong>${why?`<p class="fl-focus-why"><b>Why</b> ${esc(why)}</p>`:''}${shown.buildsOn.length?`<p class="fl-focus-builds">Builds on ${esc(shown.buildsOn.join(' and '))}.</p>`:''}<div class="fl-focus-options" role="group" aria-label="Choose what the next incident tests">${recs.map(opt).join('')}<button type="button" class="fl-focus-option${f?'':' is-picked'}" data-fl-focus-term="" aria-pressed="${f?'false':'true'}"><b>Surprise me</b><small>Any incident your role can get</small></button></div><p class="fl-focus-note">Incidents still arrive when they arrive. A focus only picks which one, and it clears after that incident.</p></section>`;
   }
 
+  // Your concepts: every concept on one page with what you have shown, when its
+  // review comes back, how sure you have been against how right, and a way to
+  // study it or make it the next incident. A pure read over the evidence ledger.
+  const LADDER=Object.freeze(['none','exposure','assisted','independent','solid']);
+  function masteryMap(){
+    const s=live(),recs=recommendations(),top=recs[0]?.term||null,f=focus(),sched=reviewSchedule(),cal=calibration();
+    const concepts=CONCEPTS.map(c=>{const ev=evidenceFor(c.term),r=sched.find(x=>x.term===c.term),rec=recs.find(x=>x.term===c.term);
+      return {conceptId:c.id,term:c.term,title:c.title,domain:c.domain,level:ev.level,levelLabel:ev.label,step:LADDER.indexOf(ev.level),independent:ev.independent,assisted:ev.assisted,next:ev.next,
+        review:r?{due:r.due,inDays:r.inDays,interval:r.interval,streak:r.streak}:null,recommended:c.term===top,focused:f?.term===c.term,focusable:!!rec,buildsOn:rec?.buildsOn||[]}});
+    return {day:Number(s.day)||1,total:concepts.length,onOwn:concepts.filter(c=>c.independent>0).length,solid:concepts.filter(c=>c.level==='solid').length,
+      reviewsDue:sched.filter(r=>r.due).length,focus:f?.term||null,recommended:top,calibration:cal,calibrationNote:calibrationNote(cal),concepts};
+  }
+  function mapReviewLine(c){
+    if(!c.review)return 'Joins your reviews once you apply it in an incident.';
+    if(c.review.due)return 'Review ready now in Run Monitor.';
+    return `Next review in ${c.review.inDays} day${c.review.inDays===1?'':'s'}${c.review.streak?`, after ${c.review.streak} right in a row`:''}.`;
+  }
+  function masteryMapHtml(){
+    const m=masteryMap(),said=m.calibration.filter(x=>x.said);
+    const pips=c=>LADDER.slice(1).map((l,i)=>`<i class="${c.step>i?'on':''}"></i>`).join('');
+    const card=c=>{const co=concept(c.term),counts=c.independent+c.assisted;
+      return `<li class="fl-map-card is-${esc(c.level)}" data-fl-map-concept="${esc(c.term)}" data-fl-level="${esc(c.level)}"><header><span>${esc(c.domain)}</span><strong>${esc(c.title)}</strong>${c.recommended?'<em>Recommended next</em>':''}</header>`+
+        `<div class="fl-ladder" role="img" aria-label="${esc(c.levelLabel)}: step ${c.step} of 4">${pips(c)}</div>`+
+        `<p class="fl-map-level"><b>${esc(c.levelLabel)}</b>${counts?` · ${c.independent} on your own, ${c.assisted} with help`:''}</p>`+
+        `<p class="fl-map-review" data-fl-map-due="${c.review?.due?'true':'false'}">${esc(mapReviewLine(c))}</p>`+
+        `<p class="fl-map-next"><b>Next</b> ${esc(c.next)}</p>`+
+        (c.buildsOn.length?`<p class="fl-map-builds">Builds on ${esc(c.buildsOn.join(' and '))}.</p>`:'')+
+        `<details class="fl-map-study" data-fl-map-study="${esc(c.term)}"><summary>Study it</summary>${conceptHtml(co,{open:true})}</details>`+
+        (c.focusable?`<button type="button" class="fl-map-focus" data-fl-map-focus="${esc(c.term)}" aria-pressed="${c.focused?'true':'false'}">${c.focused?'The next incident will test this':'Make it the next incident'}</button>`:'')+`</li>`};
+    return `<section class="fl-map" data-fl-map data-fl-map-focus-term="${esc(m.focus||'')}" aria-label="Your concepts">`+
+      `<div class="fl-map-summary"><div><b>${m.onOwn} of ${m.total}</b><span>applied on your own</span></div><div><b>${m.solid}</b><span>solid</span></div><div><b>${m.reviewsDue}</b><span>review${m.reviewsDue===1?'':'s'} ready</span></div></div>`+
+      (m.reviewsDue?`<div class="fl-map-due"><p>${m.reviewsDue===1?'One review is':`${m.reviewsDue} reviews are`} ready. No timer and no penalty for waiting.</p><button type="button" class="fl-map-review" data-fl-map-review>Open the review</button></div>`:'')+
+      (said.length?`<div class="fl-map-cal" data-fl-map-cal><span class="fl-evidence-kicker">HOW SURE AGAINST HOW RIGHT</span><ul>${said.map(x=>`<li><b>${esc(x.label)}</b> right ${x.right} of ${x.said}</li>`).join('')}</ul>${m.calibrationNote?`<p>${esc(m.calibrationNote)}</p>`:''}</div>`:'')+
+      `<ol class="fl-map-list">${m.concepts.map(card).join('')}</ol>`+
+      `<p class="fl-map-note">Levels come from incidents you resolve: right hypothesis, no hints and no rejected actions counts as on your own. Reviews never lower a level.</p></section>`;
+  }
+
   // Three depths, revealed on demand with native <details>. No canonical state.
   function conceptHtml(c,{open=false,context=''}={}){
     if(!c)return '';
@@ -330,6 +367,8 @@
   g.frontierRecommendations=recommendations;
   g.frontierLearningFocus=focus;
   g.frontierFocusHtml=focusHtml;
+  g.frontierMasteryMap=masteryMap;
+  g.frontierMasteryMapHtml=masteryMapHtml;
   g.frontierNextUp=nextUp;
   g.frontierNextUpHtml=nextUpHtml;
   g.frontierNextUpOpen=openNextUp;
