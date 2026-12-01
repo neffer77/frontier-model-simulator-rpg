@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 1 December 2026 | 1 | 2 | #146 live at `2bd20b4` (12:22 AM) |
+| 1 December 2026 | 3 | 6 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM) |
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 1 December 2026
@@ -20,6 +20,17 @@ PR #146, squash-merged as `2bd20b4`. Pages `build-info.json` showed `gitSha` 2bd
 1. **Scaling-law planner, predict first** · M · 2 · PR #146
    - Before: nothing in the game showed how a lab should spend more compute, so model size and data looked like separate dials.
    - After: the idle run control asks first how a 4× compute budget should be split (bigger model, more data, or both), says why after you answer, then opens a planner. For 1×, 4×, 16× and 64× of the smallest run's compute it shows the FLOPs, the compute-optimal size and tokens (about 20 tokens per parameter, Hoffmann et al. 2022), the index that size would reach and the closest run you can launch. It changes nothing in the lab, and a wrong guess costs nothing.
+
+PR #147, squash-merged as `d944f18`, and PR #148, squash-merged as `a69ee55`. The `d944f18` deploy stopped at the release screenshot gate (`company-early`, bands 21 and 22 only, a screen #147 does not touch), so #147 went live with #148. Pages `build-info.json` showed `gitSha` a69ee55 at 1:19 AM Pacific (09:19 UTC). Checked in CI on the phone only; not hand-played on the live site.
+
+2. **How the last run went** · M · 2 · PR #147
+   - Before: a finished run's card said only "1 incident along the way", with nothing about what happened or what the team thought.
+   - After: the Last run card tells each incident of that run in order (day, grade, tools checked, minutes, solved on your own or with help) with a line from the teammate who owns that area. The line follows what you did: a rejected fix cost a day and they say so; naming the cause first earns a nod.
+3. **Your models so far** · M · 2 · PR #148
+   - Before: the Last run card compared the new model only with the one before it.
+   - After: once you have two finished models, the card lists the last eight with tier, day and capability index as a bar, marks the best and names it.
+
+Upkeep: the story overlay no longer rebuilds itself on every render, so its Continue button stays attached while it is pressed (this had failed the legacy gameplay shard on #148). The screenshot gate now prints which elements sit in each band, and any running animation, when a capture mismatches. #148 needed a merge of main after #147 landed.
 
 ## 30 November 2026
 
