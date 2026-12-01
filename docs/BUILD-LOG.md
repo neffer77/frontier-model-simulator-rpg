@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 1 December 2026 | 9 | 16 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM), #150 and #151 at `39678cb` (2:14 AM), #152 at `f8c454c` (2:32 AM), #153 and #154 at `a5b7817` (3:09 AM), #155 at `ba36573` (3:25 AM) |
+| 1 December 2026 | 13 | 21 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM), #150 and #151 at `39678cb` (2:14 AM), #152 at `f8c454c` (2:32 AM), #153 and #154 at `a5b7817` (3:09 AM), #155 at `ba36573` (3:25 AM), #156 and #157 at `76a490a` (8:22 AM) |
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 1 December 2026
@@ -68,6 +68,26 @@ PR #155, squash-merged as `ba36573`. Pages `build-info.json` showed `gitSha` ba3
    - After: when Next up points at a run or an experiment, it adds one line with your title and what the next step still needs, for example "Next: Senior Engineer needs 1 more concept applied on your own and 1 more model shipped." The track's ladder shows all five steps on one line.
 
 Upkeep: after the #155 merge, the Cross-device QA run on `main` failed the release screenshot shard at `desktop/company-early`: same text and layout fingerprint as before, with only bands 22 and 23 different. Those bands hold the animated campus scene under the blurred ticker, which is where the earlier `wide/company-early` mismatches were too; #155 does not touch that screen. The deploy and its own gate passed. No hash was accepted.
+
+PR #156 (squash-merged as `6bbc1a0`) and PR #157 (squash-merged as `76a490a`) went live together: #156's own deploy stopped on the known `wide/company-early` capture. Pages `build-info.json` showed `gitSha` 76a490a (built 16:22 UTC, 8:22 AM Pacific). Hand-checked on the live phone: Code Lab opens on the four level cards with "1 of 4 fixed", and an answered find-the-line and pick-the-fix step shows no Unavailable now label. Connor reviewed and approved the docked menu bar and the reworked Code Lab screen before the merge.
+
+10. **Code Lab bug 4: the model reads ahead** · M · 2 · PR #156 · learning
+   - Before: Code Lab had three bugs, none about how a language model learns to predict the next token.
+   - After: a fourth bug where the attention mask is built but never applied, so training loss looks too good because each position can see the answer. Find the line, pick the fix (fill the masked scores with negative infinity before the softmax), and the new concept "Causal masking: no reading ahead" joins Your concepts and the review queue.
+
+11. **Code Lab bug picker as level cards** · S · 1 · PR #156
+   - Before: four scenario tabs with long titles made a cramped two-by-two grid on a phone. Connor turned that first version down.
+   - After: a row of four level cards with short names, a tick on each bug you have fixed and "1 of 4 fixed" above them; the phone app uses the same cards.
+
+12. **Phone menu bar docked to the bottom** · S · 1 · PR #156
+   - Before: the phone menu bar floated over the content with a gap below it, and screens ran under it. Connor: "The menu bar still seems like it's floating".
+   - After: a solid full-width bar docked to the bottom edge on phones, portrait and landscape, with the page padded so nothing sits under it.
+
+13. **Answered questions stop saying Unavailable now** · S · 1 · PR #157
+   - Before: after you answered a review check, a scaling prediction, a run decision or a Code Lab step, every option was labelled "Unavailable now", which read like a lock.
+   - After: answered options stay disabled to show your pick and the answer, with no lock label.
+
+Upkeep: the release gate now sets an exit code instead of calling `process.exit`, which had cut piped job logs at 64 KB and hidden the end of failing gates. The screenshot gate prints a hash line for every mismatch and can preview every capture. #156 changed 103 reference captures (all phone portrait and landscape captures, plus Code Lab on tablet, desktop and wide); each was reviewed before the new baseline was accepted. After the merge, the Cross-device QA run on `main` failed at `phone-landscape/more-unlocked` (same size, different pixels), which the same commit's deploy gate had passed; no hash was accepted.
 
 Upkeep: PR #153 (Your engineering track) merged as `9acf621`, but its deploy stopped at the release screenshot gate on `wide/company-early`: same size and same page text as the baseline, different pixels, on the company screen #153 does not touch. No alternate hash was accepted. #153 goes live with the next change and is counted then.
 
