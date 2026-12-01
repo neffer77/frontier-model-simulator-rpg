@@ -51,6 +51,8 @@ for(const file of cached){
   if(file!=='index.html')assert(runtimeSet.has(file),`service worker CORE has stale non-runtime asset: ${file}`);
 }
 assert(/const CACHE=['"]frontier-lab-v\d+['"]/.test(sw),'service worker cache must have an explicit version');
+assert(sw.includes("cache.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))"),'service worker install must bypass the HTTP cache so a release refetches every core file');
+const buildScript=read('scripts/build-site.mjs');assert(buildScript.includes('// release ${buildId}'),'the deployed sw.js must carry the build id so returning players install each release');
 assert(sw.includes('self.skipWaiting()'),'service worker should activate an installed release promptly');
 assert(sw.includes('self.clients.claim()'),'service worker should claim pages after activation');
 
