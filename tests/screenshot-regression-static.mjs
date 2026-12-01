@@ -78,8 +78,10 @@ assert.deepEqual(reviewedMultiHashKeys,[],'former raster variants were supersede
 assert.match(acceptedDeltas.rationale||'',/no pixel tolerance/i,'reviewed raster rationale must explicitly preserve zero-tolerance semantics');
 
 // The Company campus ticker sits over the animated campus. A backdrop blur there rendered differently between
-// runs (wide/company-early, bands 21 and 22), so the ticker uses a near-opaque background instead.
+// runs (wide/company-early, bands 21 and 22), so the ticker dropped the blur. A 94% background still let the
+// gpu-hall's blurred shadow show through and flip the same tiles, so the ticker is now fully opaque.
 const tickerRule=(fs.readFileSync('styles.css','utf8').match(/\.ticker\{[^}]*\}/)||[''])[0];
 assert(tickerRule&&!/backdrop-filter/.test(tickerRule),'the campus ticker must not use backdrop-filter, whose output over the animated campus varies between runs');
+assert(/background:#050a13[;}]/.test(tickerRule),'the campus ticker background must be fully opaque so the shadow behind it cannot change its pixels');
 
 console.log(`Screenshot regression static contract passed: ${inventory.screens.length} routes + ${autoSpecials.length} special captures × ${matrix.viewports.length} viewports = ${expected} screenshots; 45 obsolete overlay entries retired, 15 reviewed deltas remain`);
