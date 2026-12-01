@@ -151,10 +151,10 @@
       "screenId": "model-lab"
     },
     "phone-portrait/route-workstation": {
-      "sha256": "d5053f4f84fe11b262244a09f17dd7306524e252104d4a642fc2197743ed98a7",
+      "sha256": "2f59e861c05c7b26128417f7d4e0b86d172e84bbd3b7f88c4243b5a02c5df106",
       "width": 390,
       "height": 8096,
-      "bytes": 1045393,
+      "bytes": 1046754,
       "label": "Engineer Workstation",
       "stateClasses": [
         "unlocked",
@@ -593,10 +593,10 @@
       "screenId": "communications"
     },
     "phone-portrait/company-populated": {
-      "sha256": "7486b60fc802dc08c5fbcf404e2b89df5cc4ac5c24f2d07aeca20f5f32de461d",
+      "sha256": "414a4fb4f83735e36f4aee8056a2e94d8771bb077f42a6284f1917519013a990",
       "width": 390,
       "height": 8061,
-      "bytes": 1040149,
+      "bytes": 1041132,
       "label": "Company / Home — representative model/run data",
       "stateClasses": [
         "populated",
@@ -606,10 +606,10 @@
       "screenId": null
     },
     "phone-portrait/training-incident": {
-      "sha256": "38ca22380146a1f743432cbf4895f0fb1b77fe88410a87ff99cf6afd0b8603c4",
+      "sha256": "5340ae33ac4dc21eeaa9e095bff7dc057e2c42ca2b56b99513fb4bbde94fdc93",
       "width": 390,
       "height": 7668,
-      "bytes": 969269,
+      "bytes": 970700,
       "label": "Training incident investigation",
       "stateClasses": [
         "error",
@@ -2119,10 +2119,10 @@
       "screenId": "model-lab"
     },
     "desktop/route-workstation": {
-      "sha256": "48304a55371be97fbda33610e716e194df49978a8ae39865e2eb2456459ea7d2",
+      "sha256": "f5822c7f7fec8ee29438be2bd0f63153f05a2d0a97d4e3d7814dec71ce4cd719",
       "width": 1440,
       "height": 3578,
-      "bytes": 1762139,
+      "bytes": 1766320,
       "label": "Engineer Workstation",
       "stateClasses": [
         "unlocked",
@@ -2561,10 +2561,10 @@
       "screenId": "communications"
     },
     "desktop/company-populated": {
-      "sha256": "f31cad2f23a3ab77fdde6736a6fce1bf81724f7eba0cbd75bb171feb884c44ab",
+      "sha256": "b7fde65e17b18bcfc8dcc65194b543430f4c8fc5ba77d5b659d38ccfe26500dc",
       "width": 1440,
       "height": 3578,
-      "bytes": 1770567,
+      "bytes": 1774183,
       "label": "Company / Home — representative model/run data",
       "stateClasses": [
         "populated",
@@ -2574,10 +2574,10 @@
       "screenId": null
     },
     "desktop/training-incident": {
-      "sha256": "e45d6f15b48e6deb404a85d4f69cb8ccb1d3f52ed953341a19d02703bd69a3e8",
+      "sha256": "6c44c62f6523690e6c97d3408306d276514ebe24ed092722af1bd0e58c956779",
       "width": 1440,
       "height": 3452,
-      "bytes": 1689974,
+      "bytes": 1693881,
       "label": "Training incident investigation",
       "stateClasses": [
         "error",
@@ -2775,10 +2775,10 @@
       "screenId": "model-lab"
     },
     "wide/route-workstation": {
-      "sha256": "7c8b41b98ebb182a79d2ee6d260c65f627d668df9f6153793ebeb7759f3eefb9",
+      "sha256": "d0239a08a79885cf35f3032b21f01e5eeb9c291825bc21db0445a72abc920a2c",
       "width": 1920,
       "height": 3267,
-      "bytes": 1735324,
+      "bytes": 1739468,
       "label": "Engineer Workstation",
       "stateClasses": [
         "unlocked",
@@ -3217,10 +3217,10 @@
       "screenId": "communications"
     },
     "wide/company-populated": {
-      "sha256": "83801a99171bcf6b7ecd6ea1233994a6dbb2e2902ea00de3b3f931c4cfb1f742",
+      "sha256": "76254fdd8c5b84a8fdc5dec94396ca9905a226921093efc7bef7a3eed2579b03",
       "width": 1920,
       "height": 3267,
-      "bytes": 1741314,
+      "bytes": 1745946,
       "label": "Company / Home — representative model/run data",
       "stateClasses": [
         "populated",
@@ -3230,10 +3230,10 @@
       "screenId": null
     },
     "wide/training-incident": {
-      "sha256": "986faf5dbc1386eacbbfd2ab5bca5ac4474a7ca8af48f05e8603081335b5f15c",
+      "sha256": "67984dc4529dab069e7998647d73d17ee5051d670f2ae210d7ea17b22d72352a",
       "width": 1920,
       "height": 3164,
-      "bytes": 1657689,
+      "bytes": 1663084,
       "label": "Training incident investigation",
       "stateClasses": [
         "error",
