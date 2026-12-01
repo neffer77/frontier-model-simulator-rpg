@@ -80,6 +80,19 @@ async function seedIncident(page){await page.evaluate(()=>{const t=MODEL_TIERS.f
 async function clearIncident(page){await page.evaluate(()=>{state.activeRun=null;state.selectedIncident=null;save();render()});await settle(page,70);await clearTransientOverlays(page);await sync(page)}
 async function normalizeForCapture(page){await sync(page);await page.evaluate(()=>{window.scrollTo(0,0);const active=document.activeElement;if(active&&typeof active.blur==='function')active.blur()});await settle(page,40)}
 
+const mismatchThumbs=new Map();
+async function logCaptureEvidence(page,key,status,buffer){
+  try{
+    const fp=await page.evaluate(()=>{const els=[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0});
+      return {text:document.body.innerText,layout:els.map(e=>{const r=e.getBoundingClientRect();return `${e.tagName}${e.className&&typeof e.className==='string'?'.'+e.className.split(' ')[0]:''}@${Math.round(r.left*2)/2},${Math.round((r.top+scrollY)*2)/2},${Math.round(r.width*2)/2}x${Math.round(r.height*2)/2}`}).join('|'),nodes:els.length,focus:document.activeElement?.tagName||null,scrollY}});
+    console.error(`FINGERPRINT ${key} ${status} text=${sha256(fp.text).slice(0,12)} layout=${sha256(fp.layout).slice(0,12)} nodes=${fp.nodes} focus=${fp.focus} scrollY=${fp.scrollY}`);
+    if(status==='mismatch'&&mismatchThumbs.size<1){
+      const tp=await page.context().newPage();
+      const jpeg=await tp.evaluate(async b64=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();const w=360,h=Math.round(img.height*w/img.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);return c.toDataURL('image/jpeg',.55).split(',')[1]},buffer.toString('base64'));
+      await tp.close();mismatchThumbs.set(key,{jpeg,text:fp.text.replace(/\s+/g,' ').slice(0,1500)});
+    }
+  }catch(error){console.error(`FINGERPRINT ${key} failed: ${String(error?.message||error).slice(0,200)}`)}
+}
 function special(id){const item=autoSpecials.find(x=>x.id===id);if(!item)throw new Error(`Missing special capture definition: ${id}`);return item}
 function expectedKey(viewportId,captureId){return `${viewportId}/${captureId}`}
 function recordProblem(kind,row){report[kind].push(row)}
@@ -91,6 +104,9 @@ async function capture(page,viewport,id,label,stateClasses,extra={}){
   const expected=acceptedDeltas.captures?.[key]||baseline.captures?.[key]||null;let status='match';
   if(!expected){status='missing-baseline';recordProblem('missingBaseline',{key,actual:entry})}
   else if(!matchesExpected(expected,digest,dims)){status='mismatch';recordProblem('mismatches',{key,expected:{sha256:expected.sha256||null,sha256AnyOf:acceptedHashes(expected),width:expected.width,height:expected.height},actual:{sha256:digest,width:dims.width,height:dims.height,bytes:buffer.length}})}
+  // Recurring company-early flake: log a text and layout fingerprint for every capture of it, so matching and
+  // mismatching runs can be compared, and keep a small JPEG of any mismatch for a human look. Evidence only.
+  if(id==='company-early'||status==='mismatch')await logCaptureEvidence(page,key,status,buffer);
   const row={key,viewport:viewport.id,id,label,status,...dims,bytes:buffer.length,sha256:digest,acceptedHashCount:acceptedHashes(expected).length,...extra};report.captures.push(row);
   // Preserve both matching and mismatching samples for this recurring
   // host-raster investigation. Comparison and failure status are unchanged.
@@ -178,8 +194,8 @@ const baselineInactive=baseline.status!=='active'&&!updateMode;const regressions
 if(incomplete){console.error(`Screenshot capture incomplete: ${report.captures.length}/${expectedCaptureCount}; missing=${report.missingCaptures.length}; pageErrors=${report.pageErrors.length}`);process.exit(1)}
 if(baselineInactive){console.error(`Screenshot baseline is ${baseline.status||'missing'}. Review artifacts/screenshot-regression/current or changed, then run npm run visual:screenshot-baseline to activate it.`);process.exit(1)}
 if(regressions&&!updateMode){for(const m of report.mismatches)console.error('MISMATCH '+JSON.stringify(m).slice(0,600));
-  // CI artifacts are not always reachable for review, so print the first changed captures into the job log
-  // (base64 in numbered chunks). This is evidence for a human review only; it never accepts a hash.
-  for(const m of report.mismatches.slice(0,2)){const [vp,...rest]=String(m.key).split('/'),file=path.join(outRoot,'changed',vp,`${slug(rest.join('/'))}.png`);if(!fs.existsSync(file)||fs.statSync(file).size>4e6)continue;const b64=fs.readFileSync(file).toString('base64'),size=60000,n=Math.ceil(b64.length/size);for(let i=0;i<n;i++)console.error(`MISMATCH-PNG ${m.key} ${i+1}/${n} ${b64.slice(i*size,(i+1)*size)}`)}
+  // CI artifacts are not always reachable and the job log keeps only about 70 KB of this output, so print a
+  // 360px JPEG of the first changed capture and its page text. Evidence for a human review only; it never accepts a hash.
+  for(const [key,t] of mismatchThumbs){console.error(`MISMATCH-TEXT ${key} ${t.text}`);console.error(`MISMATCH-JPEG ${key} ${t.jpeg}`)}
   for(const m of report.missingBaseline)console.error('MISSING-BASELINE '+JSON.stringify(m).slice(0,300));console.error(`Screenshot regression failed: mismatches=${report.mismatches.length}, missingBaseline=${report.missingBaseline.length}, extraBaseline=${report.extraBaseline.length}`);process.exit(1)}
 console.log(`Screenshot regression passed for ${inventory.screens.length} routes + ${autoSpecials.length} automated special captures across ${matrix.viewports.length} canonical viewports (${expectedCaptureCount} screenshots)`);
