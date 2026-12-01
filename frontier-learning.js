@@ -261,7 +261,7 @@
       return `<li class="fl-map-card is-${esc(c.level)}" data-fl-map-concept="${esc(c.term)}" data-fl-level="${esc(c.level)}"><header><span>${esc(c.domain)}</span><strong>${esc(c.title)}</strong>${c.recommended?'<em>Recommended next</em>':''}</header>`+
         `<div class="fl-ladder" role="img" aria-label="${esc(c.levelLabel)}: step ${c.step} of 4">${pips(c)}</div>`+
         `<p class="fl-map-level"><b>${esc(c.levelLabel)}</b>${counts?` · ${c.independent} on your own, ${c.assisted} with help`:''}</p>`+
-        `<p class="fl-map-review" data-fl-map-due="${c.review?.due?'true':'false'}">${esc(mapReviewLine(c))}</p>`+
+        `<p class="fl-map-when" data-fl-map-due="${c.review?.due?'true':'false'}">${esc(mapReviewLine(c))}</p>`+
         `<p class="fl-map-next"><b>Next</b> ${esc(c.next)}</p>`+
         (c.buildsOn.length?`<p class="fl-map-builds">Builds on ${esc(c.buildsOn.join(' and '))}.</p>`:'')+
         `<details class="fl-map-study" data-fl-map-study="${esc(c.term)}"><summary>Study it</summary>${conceptHtml(co,{open:true})}</details>`+

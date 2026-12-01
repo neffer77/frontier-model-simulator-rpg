@@ -295,7 +295,7 @@ function fixture(overrides={}){
   assert.equal(m.onOwn,2);assert.equal(m.solid,1);assert.equal(m.reviewsDue,2);assert.equal(m.focus,'PP');
   html=context.frontierMasteryMapHtml();
   assert.match(html,/data-fl-map-focus="PP" aria-pressed="true">The next incident will test this/);
-  assert.match(html,/2 reviews are ready/);assert.match(html,/data-fl-map-review/);
+  assert.match(html,/2 reviews are ready/);assert.match(html,/data-fl-map-review/);assert.equal((html.match(/class="fl-map-review"/g)||[]).length,1,'only the review button carries the button class');assert.match(html,/<p class="fl-map-when" data-fl-map-due="true">Review ready now/);
   assert.match(html,/<b>Certain<\/b> right 2 of 3/);assert.match(html,/<b>Guessing<\/b> right 1 of 1/);assert.doesNotMatch(html,/<b>Fairly sure<\/b>/,'levels never said are left out');
   assert.match(html,/Next review in 1 day/);assert.match(html,/1 on your own, 0 with help/);assert.match(html,/data-fl-map-concept="GRAD" data-fl-level="solid"/);
   const before=snap();context.frontierMasteryMap();context.frontierMasteryMapHtml();

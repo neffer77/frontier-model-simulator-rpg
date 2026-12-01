@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "b76df2705f5ace177f9b36225f8913eddad23ff7",
-  "active_pr": 140,
+  "main_sha": "5e1f4aa9da2a158d64e7ebadf4cd4b6058b237d1",
+  "active_pr": 142,
   "active_pr_head": null,
-  "latest_deployed_sha": "b76df2705f5ace177f9b36225f8913eddad23ff7",
+  "latest_deployed_sha": "5e1f4aa9da2a158d64e7ebadf4cd4b6058b237d1",
   "items": [
     {
       "id": "P5.0",
@@ -49,7 +49,7 @@
       "id": "P5.3",
       "status": "partial",
       "evidence": [
-        "PR #118\u2013130 report Mail continuity; legacy fallback audit open"
+        "PR #118–130 report Mail continuity; legacy fallback audit open"
       ],
       "owner_paths": [],
       "acceptance_tests": [],
@@ -266,18 +266,21 @@
       "status": "partial",
       "evidence": [
         "PR #133: learning evidence recorded by the workstation on resolution; read-only mastery levels shown in Run Monitor overview and debrief; old XP counts as exposure only",
-        "PR #133 merged as 0b0fb2c and live on Pages 1 Dec 2026 04:21 UTC; transfer and recall evidence not recorded yet"
+        "PR #133 merged as 0b0fb2c and live on Pages 1 Dec 2026 04:21 UTC; transfer and recall evidence not recorded yet",
+        "PR #141: Learn app Your concepts view shows every concept with its evidence level, counts on your own and with help, review timing, calibration and a choose button; live on Pages at 5e1f4aa (1 Dec 2026 07:18 UTC), checked on the live phone"
       ],
       "owner_paths": [
-        "workstation.js",
+        "command-adapters.js",
         "frontier-learning.js",
-        "run-monitor-frontieros.js"
+        "run-monitor-frontieros.js",
+        "workstation.js"
       ],
       "acceptance_tests": [
         "tests/frontier-learning-domain.mjs",
+        "tests/knowledge-engineering-frontieros.mjs",
         "tests/run-monitor-frontieros.mjs"
       ],
-      "verified_sha": "0b0fb2c097c66d41f660fc97d2b69243c68e65d4",
+      "verified_sha": "5e1f4aa9da2a158d64e7ebadf4cd4b6058b237d1",
       "blockers": []
     },
     {
@@ -307,7 +310,8 @@
       "status": "partial",
       "evidence": [
         "PR #137: optional review queue over applied concepts, spaced 1/3/7/14 simulated days by right answers, a miss returns next day, no decay or penalty for waiting, two varied cases per concept plus the transfer check in rotation, interleaved by domain, recorded as kind recall that never changes mastery level",
-        "Live on Pages at e667668 (1 Dec 2026 06:08 UTC); journey verified in CI phone test, not hand-played on the live site"
+        "Live on Pages at e667668 (1 Dec 2026 06:08 UTC); journey verified in CI phone test, not hand-played on the live site",
+        "PR #141: each concept card in Learn says when its review comes back, and the view links ready reviews to Run Monitor"
       ],
       "owner_paths": [
         "frontier-learning.js",
