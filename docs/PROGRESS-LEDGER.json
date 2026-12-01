@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "5e1f4aa9da2a158d64e7ebadf4cd4b6058b237d1",
-  "active_pr": 142,
+  "main_sha": "790823cd325cc43e49183cb2421195b6e6fc7874",
+  "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "5e1f4aa9da2a158d64e7ebadf4cd4b6058b237d1",
+  "latest_deployed_sha": "790823cd325cc43e49183cb2421195b6e6fc7874",
   "items": [
     {
       "id": "P5.0",
@@ -246,7 +246,8 @@
       "status": "partial",
       "evidence": [
         "Five incident concepts with plain, technical and math depths, a common trap, a transfer check and dated primary sources; shown in the Run Monitor overview",
-        "PR #132 merged as d035553 and live on Pages 1 Dec 2026 03:59 UTC (all exact-head checks green on 9c30d96)"
+        "PR #132 merged as d035553 and live on Pages 1 Dec 2026 03:59 UTC (all exact-head checks green on 9c30d96)",
+        "PR #144 merged as 790823c and live on Pages 1 Dec 2026 07:56 UTC: the Run Monitor Last run card explains the capability index term by term (log scaling, tokens per parameter against the compute-optimal ~20) and projects each tier; tests/run-monitor-frontieros.mjs"
       ],
       "owner_paths": [
         "frontier-learning.js",

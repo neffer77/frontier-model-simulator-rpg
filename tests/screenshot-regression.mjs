@@ -86,6 +86,12 @@ async function logCaptureEvidence(page,key,status,buffer){
     const fp=await page.evaluate(()=>{const els=[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0});
       return {text:document.body.innerText,layout:els.map(e=>{const r=e.getBoundingClientRect();return `${e.tagName}${e.className&&typeof e.className==='string'?'.'+e.className.split(' ')[0]:''}@${Math.round(r.left*2)/2},${Math.round((r.top+scrollY)*2)/2},${Math.round(r.width*2)/2}x${Math.round(r.height*2)/2}`}).join('|'),nodes:els.length,focus:document.activeElement?.tagName||null,scrollY}});
     console.error(`FINGERPRINT ${key} ${status} text=${sha256(fp.text).slice(0,12)} layout=${sha256(fp.layout).slice(0,12)} nodes=${fp.nodes} focus=${fp.focus} scrollY=${fp.scrollY}`);
+    // Where the pixels differ: a hash per 32 horizontal bands of the exact capture, so a failing run and a
+    // matching run can be compared band by band. Text and layout already match on the flaky captures.
+    {const bp=await page.context().newPage();
+      const bands=await bp.evaluate(async b64=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);
+        const n=32,bh=Math.ceil(img.height/n),out=[];for(let b=0;b<n;b++){const y=b*bh,h=Math.min(bh,img.height-y);if(h<=0)break;const d=new Uint32Array(g.getImageData(0,y,img.width,h).data.buffer);let x=0x811c9dc5;for(let i=0;i<d.length;i++){x^=d[i];x=Math.imul(x,0x01000193)>>>0}out.push(x.toString(16).padStart(8,'0').slice(0,6))}return {bh,w:img.width,h:img.height,out}},buffer.toString('base64'));
+      await bp.close();console.error(`BANDS ${key} ${status} ${bands.w}x${bands.h} band=${bands.bh} ${bands.out.join(',')}`)}
     if(status==='mismatch'&&mismatchThumbs.size<1){
       const tp=await page.context().newPage();
       const jpeg=await tp.evaluate(async b64=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();const w=360,h=Math.round(img.height*w/img.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);return c.toDataURL('image/jpeg',.55).split(',')[1]},buffer.toString('base64'));
