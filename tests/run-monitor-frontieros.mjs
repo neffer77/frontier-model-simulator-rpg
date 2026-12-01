@@ -17,7 +17,8 @@ async function investigationJourney(page,surface){
  const visible=async app=>{await page.locator('[data-frontieros-native-app="'+app+'"]').waitFor({state:'visible'});await page.waitForFunction(id=>window.frontierOsSessionSnapshot?.().current?.appId===id,app,{timeout:8000})};
  const launch=await page.evaluate(()=>frontierOsNavigate('training',{detail:'contam/metrics'}));assert(launch.ok);await visible('training');
  await page.locator('[data-rm-inspect="metrics"]').click();
- await page.getByRole('button',{name:'Data',exact:true}).click();
+ // Desktop also shows a Data app icon, so use Run Monitor's own view tab.
+ await page.locator('[data-rm-view="data"]').click();
  await page.locator('[data-rm-inspect="data"]').click();await visible('training');
  const before=await stateOf();assert(before.workstation.investigated.includes('data'));assert(before.workstation.investigated.includes('metrics'));
  await page.getByRole('button',{name:'Open Data Explorer',exact:true}).click();await visible('data');
