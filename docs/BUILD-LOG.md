@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 1 December 2026 | 5 | 10 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM), #150 and #151 at `39678cb` (2:14 AM) |
+| 1 December 2026 | 6 | 11 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM), #150 and #151 at `39678cb` (2:14 AM), #152 at `f8c454c` (2:32 AM) |
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 1 December 2026
@@ -43,6 +43,12 @@ PR #151, squash-merged as `39678cb`, went live with the #150 service worker fix.
 5. **Code Lab fixes count toward three new concepts** · M · 2 · PR #151
    - Before: Code Lab's bugs taught mixed precision, memory and collectives, but fixing one counted for nothing, and Your concepts listed only the five incident concepts.
    - After: Your concepts adds mixed precision (FP16 tops out near 65,504; BF16 keeps FP32's range), where training memory goes (about 16 bytes per parameter with Adam; a KV cache training never reads) and collectives need every rank (ring all-reduce sends about 2(p−1)/p of the gradients per rank). Each has plain, technical and math depths, a misconception, a check, a review case and dated sources. The first correct fix of each bug records one piece of evidence, on your own or with help; a repeat says it is practice. Each of these concepts has an Open Code Lab button that opens its own bug.
+
+PR #152, squash-merged as `f8c454c`. Pages `build-info.json` showed `gitSha` f8c454c (built 10:24 UTC); checked at 2:32 AM Pacific. Hand-checked on the live phone: the first load after the deploy still ran the previous release and kept the old title; on the next load, Open Code Lab from Your concepts showed "Code Lab" in the app bar at the top of the page.
+
+6. **Phone app bar follows the app on screen** · S · 1 · PR #152
+   - Before: on the phone, opening Code Lab from Learn (or any app from inside another) kept the old app's title in the bar and the old scroll position.
+   - After: the bar names the app now on screen, and it opens at the top.
 
 Upkeep: the release screenshot gate failed once on #149 at `phone-landscape/more-unlocked` (same size, different pixels, a screen #149 does not touch); the next run passed. After the #149 deploy, the Cross-device QA run on `main` failed the desktop shell test with "Execution context was destroyed" on its first `frontierDesktopAppOpen` call, the same failure seen on `6ff38fe`; the deploy's own gate passed. Cause not found yet; the test is unchanged.
 

@@ -340,3 +340,33 @@ console.log('Frontier learning domain: concept coverage, Next-up priority, maste
   const m=context.frontierMasteryMap(),by=Object.fromEntries(m.concepts.map(c=>[c.term,c]));
   assert.equal(by.AMP.level,'independent');assert.equal(by.MEM.level,'assisted');assert.equal(by.DDP.level,'none');assert.equal(m.onOwn,1);
 }
+
+// L08 engineering track: replayed from evidence and models in day order; only shown work counts.
+{
+  const app=(concept,day,independent,source='incident')=>({concept,kind:'application',source,day,independent,correctHypothesis:independent,hints:independent?0:1,falseMoves:0});
+  const {context}=fixture({day:30,models:[{name:'NOVA-1',day:6},{name:'NOVA-2',day:14}],learningEvidence:[
+    app('GRAD',3,false),app('GRAD',4,true),app('TTFT',5,true),
+    {concept:'GRAD',kind:'recall',day:6,correct:true},{concept:'GRAD',kind:'recall',day:7,correct:false},
+    app('AMP',9,true,'code-lab'),app('DPO',12,true),app('GRAD',13,true)]});
+  const before=JSON.stringify(context.state);
+  const t=context.frontierCareerTrack();
+  assert.equal(JSON.stringify(context.state),before,'reading the track changes nothing');
+  assert.equal(t.level,'senior');assert.equal(t.title,'Senior Engineer');
+  assert.equal(t.reachedDay,12,'Senior needs four on your own across three areas and a model: met by DPO on day 12');
+  assert.deepEqual(JSON.parse(JSON.stringify(t.history.map(h=>[h.id,h.day]))),[['eng1',null],['eng2',5],['senior',12]]);
+  assert.deepEqual(JSON.parse(JSON.stringify(t.have)),{onOwn:4,domains:3,solid:1,models:2,recalls:1});
+  assert.equal(t.next.level,'staff');
+  assert.deepEqual(JSON.parse(JSON.stringify(t.next.needs.map(n=>[n.key,n.have,n.need,n.met]))),[['onOwn',4,6,false],['domains',3,4,false],['solid',1,2,false],['models',2,3,false],['recalls',1,3,false]]);
+  const html=context.frontierMasteryMapHtml();
+  assert.match(html,/data-fl-track-level="senior"/);assert.match(html,/Reached on day 12/);assert.match(html,/Next: Staff Engineer/);
+  assert.match(html,/data-fl-track-need="recalls"[^>]*><span>Reviews answered right<\/span><b>1 of 3<\/b>/);
+  assert.equal(context.frontierMasteryMap().track.level,'senior');
+  // Help never counts toward the track, and a fresh lab starts at Engineer I.
+  const helped=fixture({models:[],learningEvidence:[app('GRAD',2,false),app('TTFT',3,false),app('PP',4,false)]}).context.frontierCareerTrack();
+  assert.equal(helped.level,'eng1');assert.equal(helped.reachedDay,null);assert.equal(helped.next.needs[0].have,0);
+  // Every concept solid, plenty of models and reviews: the top of the track.
+  const all=['GRAD','PP','CONTAM','TTFT','DPO','AMP','MEM','DDP'],ev=[];all.forEach((c,i)=>{ev.push(app(c,i+1,true),app(c,i+20,true))});for(let i=0;i<8;i++)ev.push({concept:'GRAD',kind:'recall',day:40+i,correct:true});
+  const top=fixture({models:[1,2,3,4,5].map(d=>({day:d})),learningEvidence:ev}).context;
+  assert.equal(top.frontierCareerTrack().level,'principal');assert.equal(top.frontierCareerTrack().next,null);assert.match(top.frontierCareerTrackHtml(),/Top of the track/);
+}
+console.log('career track ok');

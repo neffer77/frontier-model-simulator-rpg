@@ -13,6 +13,9 @@ async function run(viewport,label){const phone=viewport.width<600,context=await 
   knowledge=await page.evaluate(()=>frontierKnowledgeSnapshot());assert.equal(knowledge.view,'concepts',`${label}: concepts deep link failed`);assert.equal(knowledge.concepts.length,8,`${label}: five incident concepts and three Code Lab concepts`);
   assert.equal(knowledge.concepts.find(c=>c.term==='GRAD').level,'independent');assert.equal(knowledge.concepts.find(c=>c.term==='PP').level,'assisted');assert(knowledge.concepts.find(c=>c.term==='PP').reviewDue,`${label}: PP review should be ready`);
   assert.match(await page.locator('[data-fl-map-cal]').innerText(),/Certain\s+right 1 of 2/i);assert.equal(await page.locator('.kb-head .eyebrow').innerText(),'LEARN',`${label}: header must not show a build label`);
+  // Your track: one concept on your own is Engineer I, with what Engineer II still needs.
+  const track=page.locator('[data-fl-track]');assert.equal(await track.getAttribute('data-fl-track-level'),'eng1');assert.equal(await track.locator('[data-fl-track-title]').innerText(),'Engineer I');
+  assert.match(await track.locator('[data-fl-track-need="onOwn"]').innerText(),/Concepts applied on your own\s+1 of 2/);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${label}: the track must not overflow`);
   // A Code Lab concept opens Code Lab on its own bug.
   await page.locator('[data-fl-map-practice="DDP"]').click();await page.locator('[data-frontieros-native-app="code-lab"] [data-c-bug="sync"]').waitFor({state:'visible'});
   assert.equal((await page.evaluate(()=>frontierCodeLabSnapshot())).scenarioId,'sync',`${label}: Open Code Lab picks the collectives bug`);
