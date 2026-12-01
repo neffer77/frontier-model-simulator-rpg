@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "d035553490683a9a2b98c1c51c5781d072f67c43",
-  "active_pr": 133,
+  "main_sha": "0b0fb2c097c66d41f660fc97d2b69243c68e65d4",
+  "active_pr": 134,
   "active_pr_head": null,
-  "latest_deployed_sha": "d035553490683a9a2b98c1c51c5781d072f67c43",
+  "latest_deployed_sha": "0b0fb2c097c66d41f660fc97d2b69243c68e65d4",
   "items": [
     {
       "id": "P5.0",
@@ -260,9 +260,10 @@
     },
     {
       "id": "L05",
-      "status": "in_progress",
+      "status": "partial",
       "evidence": [
-        "PR #133: learning evidence recorded by the workstation on resolution; read-only mastery levels shown in Run Monitor overview and debrief; old XP counts as exposure only"
+        "PR #133: learning evidence recorded by the workstation on resolution; read-only mastery levels shown in Run Monitor overview and debrief; old XP counts as exposure only",
+        "PR #133 merged as 0b0fb2c and live on Pages 1 Dec 2026 04:21 UTC; transfer and recall evidence not recorded yet"
       ],
       "owner_paths": [
         "workstation.js",
@@ -273,7 +274,7 @@
         "tests/frontier-learning-domain.mjs",
         "tests/run-monitor-frontieros.mjs"
       ],
-      "verified_sha": null,
+      "verified_sha": "0b0fb2c097c66d41f660fc97d2b69243c68e65d4",
       "blockers": []
     },
     {
@@ -386,9 +387,10 @@
     },
     {
       "id": "P5.GAP.run-control",
-      "status": "proposed",
+      "status": "in_progress",
       "evidence": [
-        "Live phone check 1 Dec 2026: the Next up card sends Chapter 1 players to Run Monitor, which shows No active run and offers no way to launch or advance a run; no native command launches a tier or advances a run"
+        "Live phone check 1 Dec 2026: the Next up card sends Chapter 1 players to Run Monitor, which shows No active run and offers no way to launch or advance a run; no native command launches a tier or advances a run",
+        "PR #134: Run Monitor overview launches tiers via launchTier and advances via advanceRun"
       ],
       "verified_sha": null,
       "blockers": []
