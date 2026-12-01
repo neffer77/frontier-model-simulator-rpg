@@ -50,6 +50,8 @@ PR #152, squash-merged as `f8c454c`. Pages `build-info.json` showed `gitSha` f8c
    - Before: on the phone, opening Code Lab from Learn (or any app from inside another) kept the old app's title in the bar and the old scroll position.
    - After: the bar names the app now on screen, and it opens at the top.
 
+Upkeep: PR #153 (Your engineering track) merged as `9acf621`, but its deploy stopped at the release screenshot gate on `wide/company-early`: same size and same page text as the baseline, different pixels, on the company screen #153 does not touch. No alternate hash was accepted. #153 goes live with the next change and is counted then.
+
 Upkeep: the release screenshot gate failed once on #149 at `phone-landscape/more-unlocked` (same size, different pixels, a screen #149 does not touch); the next run passed. After the #149 deploy, the Cross-device QA run on `main` failed the desktop shell test with "Execution context was destroyed" on its first `frontierDesktopAppOpen` call, the same failure seen on `6ff38fe`; the deploy's own gate passed. Cause not found yet; the test is unchanged.
 
 Upkeep (found on the live site): the service worker serves every script and stylesheet cache-first under a cache name that changes only when someone edits `sw.js`, and asset URLs carry no version. `sw.js` last changed in #132, so a browser that had loaded the game before then kept running #132's code, though Pages served the new files. The deployed `sw.js` now ends with the build id, so every release installs a new worker, and the install refetches each core file past the HTTP cache. A returning player gets the new release on the load after it installs. This went live with #151, and the live phone then ran the new code on its first load.
