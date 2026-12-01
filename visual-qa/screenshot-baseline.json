@@ -151,10 +151,10 @@
       "screenId": "model-lab"
     },
     "phone-portrait/route-workstation": {
-      "sha256": "5175b97f899a4b353ae853080e9404d0a6a7e68bdb37f758896c83d27d748a30",
+      "sha256": "d5053f4f84fe11b262244a09f17dd7306524e252104d4a642fc2197743ed98a7",
       "width": 390,
       "height": 8096,
-      "bytes": 1046879,
+      "bytes": 1045393,
       "label": "Engineer Workstation",
       "stateClasses": [
         "unlocked",
@@ -593,10 +593,10 @@
       "screenId": "communications"
     },
     "phone-portrait/company-populated": {
-      "sha256": "ddd436ccf2ad032f7613fa2b92e8a9e8c50c511a0baf4f67fc81a632e22fa267",
+      "sha256": "7486b60fc802dc08c5fbcf404e2b89df5cc4ac5c24f2d07aeca20f5f32de461d",
       "width": 390,
       "height": 8061,
-      "bytes": 1041594,
+      "bytes": 1040149,
       "label": "Company / Home — representative model/run data",
       "stateClasses": [
         "populated",
@@ -606,10 +606,10 @@
       "screenId": null
     },
     "phone-portrait/training-incident": {
-      "sha256": "2402f8e51d0418c5c9763069b05325e25d3865c555117dd7cbc84bd067369e0f",
+      "sha256": "38ca22380146a1f743432cbf4895f0fb1b77fe88410a87ff99cf6afd0b8603c4",
       "width": 390,
       "height": 7668,
-      "bytes": 970640,
+      "bytes": 969269,
       "label": "Training incident investigation",
       "stateClasses": [
         "error",

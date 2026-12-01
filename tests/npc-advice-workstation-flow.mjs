@@ -7,6 +7,8 @@ const devices=[
   {name:'phone',viewport:{width:390,height:844},isMobile:true,hasTouch:true}
 ];
 
+function innerHeightHalf(device){return Math.round(device.viewport.height*0.4)}
+
 async function settle(page,ms=80){
   await page.waitForTimeout(ms);
   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
@@ -42,6 +44,21 @@ for(const device of devices){
   assert.equal(await page.locator('.workstation:visible').count(),1,`${device.name}: workstation missing`);
   assert.equal(await page.locator('.ws-tools:visible').count(),1,`${device.name}: investigation tools missing before advice`);
   assert.equal(await page.locator('.ask-team-panel:visible').count(),1,`${device.name}: Ask Team panel missing`);
+  if(device.name==='phone'){
+    // Phone: tools sit in one swipeable row. Each name stays on one line at a readable size and is a full touch target.
+    const rail=await page.evaluate(()=>{const r=document.querySelector('.ws-tools'),bs=[...r.querySelectorAll(':scope > button')];return {rows:new Set(bs.map(b=>Math.round(b.getBoundingClientRect().top))).size,minH:Math.min(...bs.map(b=>b.getBoundingClientRect().height)),wrapped:bs.filter(b=>{const el=b.querySelector('span')||b,cs=getComputedStyle(el),lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.3,rg=document.createRange();rg.selectNodeContents(el);return rg.getBoundingClientRect().height>lh*1.6}).map(b=>b.textContent.trim()),label:parseFloat(getComputedStyle(r.querySelector('span')).fontSize),pageWide:document.documentElement.scrollWidth>innerWidth+1}});
+    assert.equal(rail.rows,1,`${device.name}: workstation tools should sit in one row on a phone`);
+    assert.ok(rail.minH>=44,`${device.name}: workstation tool buttons are under 44px tall (${rail.minH})`);
+    assert.deepEqual(rail.wrapped,[],`${device.name}: workstation tool names wrap onto more than one line`);
+    assert.ok(rail.label>=12,`${device.name}: workstation tool labels are under 12px (${rail.label})`);
+    assert.equal(rail.pageWide,false,`${device.name}: the workstation pushes the page sideways`);
+    // The chosen tool's view gets real height on a phone: the workstation scrolls as one page and the tool row stays pinned.
+    const room=await page.evaluate(()=>{const ws=document.querySelector('.workstation'),m=document.querySelector('.ws-main'),t=document.querySelector('.ws-tools');const start=t.getBoundingClientRect().top-ws.getBoundingClientRect().top;ws.scrollTop=400;const moved=ws.scrollTop,pinned=Math.round(t.getBoundingClientRect().top-ws.getBoundingClientRect().top);ws.scrollTop=0;return {main:Math.round(m.getBoundingClientRect().height),start:Math.round(start),moved,pinned,clipped:m.scrollHeight>m.clientHeight+2}});
+    assert.ok(room.main>=innerHeightHalf(device),`${device.name}: the tool view is only ${room.main}px tall on a phone`);
+    assert.equal(room.clipped,false,`${device.name}: the tool view is cut off inside its own scroll box`);
+    assert.ok(room.moved>room.start,`${device.name}: the workstation did not scroll past the tool row (${room.moved}px)`);
+    assert.ok(Math.abs(room.pinned)<=1,`${device.name}: the tool row does not stay at the top while scrolling (${room.pinned}px)`);
+  }
 
   const maya=page.locator('.ask-team-panel button').filter({hasText:'Maya'}).first();
   assert.equal(await maya.count(),1,`${device.name}: Maya advice button missing`);
