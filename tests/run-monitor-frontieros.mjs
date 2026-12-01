@@ -17,7 +17,8 @@ async function investigationJourney(page,surface){
  const visible=async app=>{await page.locator('[data-frontieros-native-app="'+app+'"]').waitFor({state:'visible'});await page.waitForFunction(id=>window.frontierOsSessionSnapshot?.().current?.appId===id,app,{timeout:8000})};
  const launch=await page.evaluate(()=>frontierOsNavigate('training',{detail:'contam/metrics'}));assert(launch.ok);await visible('training');
  await page.locator('[data-rm-inspect="metrics"]').click();
- await page.getByRole('button',{name:'Data',exact:true}).click();
+ // Desktop also shows a Data app icon, so use Run Monitor's own view tab.
+ await page.locator('[data-rm-view="data"]').click();
  await page.locator('[data-rm-inspect="data"]').click();await visible('training');
  const before=await stateOf();assert(before.workstation.investigated.includes('data'));assert(before.workstation.investigated.includes('metrics'));
  await page.getByRole('button',{name:'Open Data Explorer',exact:true}).click();await visible('data');
@@ -60,8 +61,9 @@ async function investigationJourney(page,surface){
  const changed=await stateOf();
  await page.reload({waitUntil:'networkidle'});await visible('data');
  assert(await page.getByText('Original investigation unavailable',{exact:true}).isVisible());
- assert(await page.getByRole('button',{name:'Back to Run Monitor',exact:true}).isDisabled());
- assert(await page.getByRole('button',{name:'Compare evaluation trust',exact:true}).isDisabled());
+ // The shared locked-state system appends "Unavailable now" to disabled controls, so
+ // address the stale return links by their stable hooks and check the label separately.
+ for(const [hook,label] of [['run','Back to Run Monitor'],['evals','Compare evaluation trust']]){const link=page.locator(`[data-dx-investigation="${hook}"]`);assert.equal(await link.count(),1,`${label} link missing on stale investigation`);assert(await link.isDisabled(),`${label} must be disabled on a stale investigation`);assert.match(await link.textContent(),new RegExp(label));}
  assert.deepEqual(await stateOf(),changed,'Stale investigation altered the replacement run');
  const malformed=await page.evaluate(()=>frontierInvestigation.status(frontierInvestigation.split('source/code/provenance/investigation/bad').context));assert.equal(malformed.available,false);
  return {phoneOrDesktop:surface,readOnly:true,source:'code',restoredSource:'web',slice:'public-code',reload:true,staleGuard:true};
@@ -69,6 +71,9 @@ async function investigationJourney(page,surface){
   await page.screenshot({path:path.join(out,surface+'-investigation-failure.png'),fullPage:true}).catch(()=>{});
   const evidence=await page.evaluate(()=>({session:window.frontierOsSessionSnapshot?.(),run:window.frontierRunMonitorSnapshot?.(),data:window.frontierDataExplorerSnapshot?.(),evals:window.frontierEvalBenchSnapshot?.(),events:window.frontierEventJournal?.({limit:200})})).catch(()=>null);
   fs.writeFileSync(path.join(out,surface+'-investigation-failure.json'),JSON.stringify({error:String(error.stack||error),evidence},null,2));
+  // Artifacts are not always reachable by reviewers; print the decisive DOM facts in the job log too.
+  const dom=await page.evaluate(()=>{const bars=[...document.querySelectorAll('.dx-investigation,.eb-investigation')];return {mobile:window.frontierMobileShellSnapshot?.(),htmlClass:document.documentElement.className,bars:bars.map(b=>{const chain=[];for(let n=b;n&&n!==document;n=n.parentElement){if(n.hidden||n.inert||n.getAttribute('aria-hidden')!=null||n.getAttribute('role')||n.getAttribute('aria-modal'))chain.push({tag:n.tagName,id:n.id,cls:String(n.className).slice(0,80),hidden:n.hidden,inert:!!n.inert,ariaHidden:n.getAttribute('aria-hidden'),role:n.getAttribute('role'),modal:n.getAttribute('aria-modal')})}const r=b.getBoundingClientRect();return {html:b.outerHTML.slice(0,900),rect:[r.x,r.y,r.width,r.height],display:getComputedStyle(b).display,chain}}),overlays:[...document.querySelectorAll('[aria-modal="true"],[role="dialog"]')].filter(x=>x.getClientRects().length).map(x=>String(x.className).slice(0,80))}}).catch(e=>({domError:String(e)}));
+  console.error('INVESTIGATION FAILURE '+surface+' '+JSON.stringify({error:String(error.message||error).slice(0,400),session:evidence?.session?.current||null,data:evidence?.data||null,dom}));
   await page.context().tracing.stop({path:path.join(out,surface+'-investigation-failure-trace.zip')}).catch(()=>{});
   throw error;
  }
