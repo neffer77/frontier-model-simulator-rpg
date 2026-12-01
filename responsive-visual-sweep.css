@@ -123,3 +123,6 @@ html[data-fl-responsive-mode="wide"] .fl-responsive-table-wrap>table{min-width:1
 }
 @media(min-width:1600px){.game-shell{max-width:1680px}}
 @media(prefers-reduced-motion:reduce){.fl-responsive-local-scroll,.fl-responsive-table-wrap{scroll-behavior:auto!important}}
+/* Phones: the menu bar is docked to the bottom edge, solid and full width, like a native tab bar, so it never floats over the page. */
+html[data-fl-responsive-mode="phone-portrait"] .gameplay-bottom-nav,html[data-fl-responsive-mode="phone-landscape"] .gameplay-bottom-nav{left:0;right:0;bottom:0;width:auto;transform:none;border-width:1px 0 0;border-radius:0;background:var(--fl-chrome);box-shadow:0 -10px 28px #0009;backdrop-filter:none;padding:4px max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+html[data-fl-responsive-mode="phone-portrait"] body:has(.gameplay-bottom-nav),html[data-fl-responsive-mode="phone-landscape"] body:has(.gameplay-bottom-nav){padding-bottom:calc(var(--gameplay-nav-h) + env(safe-area-inset-bottom,0px) + 12px)}

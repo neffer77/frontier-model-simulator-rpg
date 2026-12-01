@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 1 December 2026 | 8 | 15 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM), #150 and #151 at `39678cb` (2:14 AM), #152 at `f8c454c` (2:32 AM), #153 and #154 at `a5b7817` (3:09 AM) |
+| 1 December 2026 | 9 | 16 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM), #150 and #151 at `39678cb` (2:14 AM), #152 at `f8c454c` (2:32 AM), #153 and #154 at `a5b7817` (3:09 AM), #155 at `ba36573` (3:25 AM) |
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 1 December 2026
@@ -60,6 +60,14 @@ PR #154, squash-merged as `a5b7817`, carried #153 live with it. Pages `build-inf
    - After: the card for the new title appears where it happened: the incident debrief, the Code Lab fix, the review you answered right or the Last run card for the model that did it. It names the step, what it means at a real lab and what comes next, and it never shows for help, a repeat or anything that did not reach the step.
 
 Upkeep: #154's first CI run failed its new phone test because Code Lab opened on the recovery view; the test now opens the editor first. After the merge, the FrontierOS desktop UI evidence run on `main` failed with "Execution context was destroyed" at `tests/desktop-frontieros.mjs:3`, its fourth appearance; the deploy and its gate passed. The cause is still open and the test is unchanged.
+
+PR #155, squash-merged as `ba36573`. Pages `build-info.json` showed `gitSha` ba36573 (built 11:17 UTC); checked at 3:25 AM Pacific. Hand-checked on the live phone: the track's five steps now sit on one line. The Next up line shows only for a run or an experiment, and the live lab was on an incident, so that line was checked in CI only.
+
+9. **Next up names your track** · S · 1 · PR #155
+   - Before: your title and what the next step needs were only in Learn, two taps from where you play.
+   - After: when Next up points at a run or an experiment, it adds one line with your title and what the next step still needs, for example "Next: Senior Engineer needs 1 more concept applied on your own and 1 more model shipped." The track's ladder shows all five steps on one line.
+
+Upkeep: after the #155 merge, the Cross-device QA run on `main` failed the release screenshot shard at `desktop/company-early`: same text and layout fingerprint as before, with only bands 22 and 23 different. Those bands hold the animated campus scene under the blurred ticker, which is where the earlier `wide/company-early` mismatches were too; #155 does not touch that screen. The deploy and its own gate passed. No hash was accepted.
 
 Upkeep: PR #153 (Your engineering track) merged as `9acf621`, but its deploy stopped at the release screenshot gate on `wide/company-early`: same size and same page text as the baseline, different pixels, on the company screen #153 does not touch. No alternate hash was accepted. #153 goes live with the next change and is counted then.
 

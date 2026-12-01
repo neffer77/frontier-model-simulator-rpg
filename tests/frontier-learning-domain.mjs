@@ -276,13 +276,13 @@ function fixture(overrides={}){
   const snap=()=>JSON.stringify(context.state);
   const app=(concept,day,extra={})=>({concept,kind:'application',day,correctHypothesis:true,hints:0,falseMoves:0,independent:true,...extra});
   let m=context.frontierMasteryMap();
-  const codeTerms=['AMP','MEM','DDP'];
+  const codeTerms=['AMP','MEM','DDP','MASK'];
   assert.equal(m.total,incidentTerms.length+codeTerms.length,'the map counts incident and Code Lab concepts');assert.equal(m.onOwn,0);assert.equal(m.reviewsDue,0);assert.equal(m.recommended,'GRAD');
   assert(m.concepts.every(c=>c.level==='none'&&c.step===0&&c.review===null));
   assert(m.concepts.filter(c=>!codeTerms.includes(c.term)).every(c=>c.focusable),'incident concepts can be chosen as a focus');
   assert(m.concepts.filter(c=>codeTerms.includes(c.term)).every(c=>!c.focusable),'Code Lab concepts have no incident to focus on');
   let html=context.frontierMasteryMapHtml();
-  assert.match(html,/0 of 8<\/b><span>applied on your own/);
+  assert.match(html,/0 of 9<\/b><span>applied on your own/);
   assert.match(html,/Joins your reviews once you fix it in Code Lab/);for(const t of codeTerms)assert.match(html,new RegExp(`data-fl-map-practice="${t}"`),`${t} links to Code Lab`);
   assert.doesNotMatch(html,/data-fl-map-practice="GRAD"/,'incident concepts do not link to Code Lab');assert.doesNotMatch(html,/data-fl-map-cal/,'no calibration until a confidence has been said');assert.doesNotMatch(html,/data-fl-map-review/,'no review button with nothing due');
   assert.match(html,/Joins your reviews once you apply it/);assert.match(html,/Recommended next/);
@@ -322,7 +322,7 @@ console.log('Frontier learning domain: concept coverage, Next-up priority, maste
 // counts as on your own, a fix with help counts as assisted, and the next step points back to Code Lab.
 {
   const {context}=fixture({day:9});
-  for(const [term,scen] of [['AMP','amp'],['MEM','oom'],['DDP','sync']]){
+  for(const [term,scen] of [['AMP','amp'],['MEM','oom'],['DDP','sync'],['MASK','mask']]){
     const c=context.frontierConcept(term);assert(c,`${term} concept exists`);
     for(const key of ['objective','plain','technical','math','misconception'])assert(String(c[key]||'').length>=20,`${c.id}.${key} too thin`);
     assert(c.sources.length>=2&&c.sources.every(s=>/\(\d{4}\)/.test(s)),`${c.id} needs dated primary sources`);
@@ -402,3 +402,12 @@ console.log('track moment ok');
   assert.equal(fresh.text,'Next: Engineer II needs 2 more concepts applied on your own.');
 }
 console.log('track line ok');
+
+// Causal masking joins as a Code Lab concept with its own review case.
+{
+  const {context}=fixture({day:4});
+  const c=context.frontierConcept('MASK');assert.equal(c.domain,'Pretraining');assert.equal(c.practice,'code-lab');assert.equal(c.scenario,'mask');
+  assert.match(c.math,/e⁰ = 1/);assert.match(c.misconception,/leak/);
+  const by=Object.fromEntries(context.frontierMasteryMap().concepts.map(x=>[x.term,x]));assert.equal(by.MASK.level,'none');assert.equal(Object.keys(by).length,9);
+}
+console.log('causal mask ok');
