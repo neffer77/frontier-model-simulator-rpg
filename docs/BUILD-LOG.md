@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 1 December 2026 | 13 | 21 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM), #150 and #151 at `39678cb` (2:14 AM), #152 at `f8c454c` (2:32 AM), #153 and #154 at `a5b7817` (3:09 AM), #155 at `ba36573` (3:25 AM), #156 and #157 at `76a490a` (8:22 AM) |
+| 1 December 2026 | 15 | 23 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM), #150 and #151 at `39678cb` (2:14 AM), #152 at `f8c454c` (2:32 AM), #153 and #154 at `a5b7817` (3:09 AM), #155 at `ba36573` (3:25 AM), #156 and #157 at `76a490a` (8:22 AM), #158 at `a91674a` (9:00 AM) |
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 1 December 2026
@@ -68,6 +68,18 @@ PR #155, squash-merged as `ba36573`. Pages `build-info.json` showed `gitSha` ba3
    - After: when Next up points at a run or an experiment, it adds one line with your title and what the next step still needs, for example "Next: Senior Engineer needs 1 more concept applied on your own and 1 more model shipped." The track's ladder shows all five steps on one line.
 
 Upkeep: after the #155 merge, the Cross-device QA run on `main` failed the release screenshot shard at `desktop/company-early`: same text and layout fingerprint as before, with only bands 22 and 23 different. Those bands hold the animated campus scene under the blurred ticker, which is where the earlier `wide/company-early` mismatches were too; #155 does not touch that screen. The deploy and its own gate passed. No hash was accepted.
+
+PR #158, squash-merged as `a91674a`. Pages `build-info.json` showed `gitSha` a91674a (built 17:00 UTC, 9:00 AM Pacific). Hand-checked on the live phone with `?frontieros=1`: Learn shows its three counts side by side and the tab strip scrolls sideways with a fade at the edge.
+
+14. **A second incident no longer replays Chapter 3** · S · 1 · PR #158
+   - Before: once the first incident was solved, any later incident sent the campaign back to Chapter 3, "First failure", with its milestone toast again.
+   - After: Chapter 3 is the first failure only; later incidents keep the campaign in Recovery.
+
+15. **Learn screen fits a phone** · S · 1 · PR #158
+   - Before: on a phone the Learn summary wrapped into a lopsided two-by-two grid and the tab row showed a scrollbar, with the active tab sometimes out of view.
+   - After: the three counts sit side by side, the tabs scroll sideways with no scrollbar and a fade at the edge, and the open tab is scrolled into view.
+
+Upkeep: reviewed the one changed reference capture, `phone-portrait/route-knowledge`, from a full-page preview before accepting it. The `desktop-shell` check failed once on #159 the same way it failed on `main` at 10:59 UTC ("execution context was destroyed" when opening the Training window), then passed on the next run; the cause is still open.
 
 PR #156 (squash-merged as `6bbc1a0`) and PR #157 (squash-merged as `76a490a`) went live together: #156's own deploy stopped on the known `wide/company-early` capture. Pages `build-info.json` showed `gitSha` 76a490a (built 16:22 UTC, 8:22 AM Pacific). Hand-checked on the live phone: Code Lab opens on the four level cards with "1 of 4 fixed", and an answered find-the-line and pick-the-fix step shows no Unavailable now label. Connor reviewed and approved the docked menu bar and the reworked Code Lab screen before the merge.
 

@@ -606,10 +606,10 @@
       "screenId": null
     },
     "phone-portrait/training-incident": {
-      "sha256": "215f33a336d736cb178bf049e092faca1660e9a36749f5fa55b0e94d20fcd75d",
+      "sha256": "5b64f4340c276c1f16551dad1095c09869967ea3827243893367e7c07dcd2731",
       "width": 390,
       "height": 7668,
-      "bytes": 970800,
+      "bytes": 969422,
       "label": "Training incident investigation",
       "stateClasses": [
         "error",
