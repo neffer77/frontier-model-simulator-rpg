@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 30 November 2026 | 14 | 25 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM) |
+| 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 30 November 2026
 
@@ -77,6 +77,12 @@ PR #141, squash-merged as `5e1f4aa` (the same deploy carried #140). Pages `build
    - Before: Learn opened on the lab's lessons under a build label, and nothing showed what you had shown for each concept or let you study one outside an incident.
    - After: a Your concepts view puts every concept on one page: its evidence level as a four-step ladder, how often you solved it on your own or with help, when its review comes back, how sure you have been against how right, the three-depth explanation to study in place, and a button that makes it the next incident. The header reads Learn and the tabs have readable names. Checked on the live phone.
 
+PR #144, squash-merged as `790823c`. Pages `build-info.json` showed `gitSha` 790823c at 11:56 PM Pacific (07:56 UTC on 1 December).
+
+15. **The last run, explained** · M · 2 · PR #144
+   - Before: a finished run said only "X is finished." The capability index rose by some number with no reason given, and the tier buttons gave no idea what the next run would reach.
+   - After: the idle run control opens with a Last run card: the index, its change on the model before, the index split into base, size and research, why size counts by its logarithm (each 10× in parameters adds about 18 points, after power-law scaling), tokens per parameter against the compute-optimal ~20 (Hoffmann et al., 2022), and what the run earned. Each tier shows the index it would reach with today's research. The card says the index is the game's formula, not a benchmark.
+
 Upkeep: the release screenshot gate has failed on one unchanged capture per run in three of the last five runs (`wide/company-early` on the `965e9d7` deploy, `phone-landscape/more-unlocked` on PR #135, `desktop/company-early` on PR #136). Same size, different pixels, on screens those changes do not touch. The #136 deploy then stopped on `wide/company-early` too, so #136 goes live with the next deploy. A first guess (images or web fonts still decoding) was wrong: the page loads neither, and no timer-driven toast is open on that screen. The repeats point at host rasterization; the failing image can't be pulled from CI here to review, so no alternate hash is accepted. No alternate hash is accepted without reviewing the image, so these runs are retried by the next real change. The skip-link accessibility check now waits for its focus transition to finish instead of sampling it mid-flight, and the run control test taps Continue on the incident milestone card it opens.
 
 Upkeep: Run Monitor and EvalBench tests now find buttons by data hook, because a disabled button's accessible name gains "Unavailable now". Job logs now name screenshot mismatches and investigation failure details, because CI artifacts are not always reachable.
@@ -84,3 +90,5 @@ Upkeep: Run Monitor and EvalBench tests now find buttons by data hook, because a
 Upkeep: the docs-only #138 deploy stopped on two checks, so nothing new went live from it. One was `wide/company-early` again. The other was the NPC mail journey's desktop "Back to advice" button, which measured 39.99px against a 40px floor. That button is now 44px on every surface, so it clears the floor rather than sitting on it. On the live phone, the focus choices from #139 showed their level beside the name instead of under it, because the shared button style centres content in a row. They now stack and align left, and the phone journey checks that.
 
 Upkeep: the #140 deploy stopped on `desktop/company-early`, a new hash again, so #140 went live with #141. The changed image is printed into the job log, but the log keeps only its first 70 KB, so a full desktop capture still can't be reviewed from here and no hash was accepted. On the live phone, Your concepts drew each card's review line as a button, because it shared a class with the review button, and repeated the summary row twice. The line is plain text now, the shell summary is hidden in that view, and the tests check both.
+
+Upkeep: #142 (the Your concepts phone fixes) went live with #143 at `e34c7ad`, and the live phone now shows one summary row and a plain review line. #143 prints a text and layout fingerprint for every `company-early` capture and a small image of the first mismatch. The `790823c` push run then failed on `wide/company-early` again: its text, layout, node count, focus and scroll matched the passing deploy run exactly, so the page is the same and only the pixels differ. No hash was accepted. The next step prints a hash per horizontal band so the differing region can be found.
