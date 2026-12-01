@@ -285,6 +285,46 @@
     return `<section class="fl-focus" data-fl-focus="${esc(f?.term||'')}" data-fl-focus-recommended="${esc(top.term)}" aria-label="Next incident focus"><span class="fl-evidence-kicker">NEXT INCIDENT · YOUR CHOICE</span><strong>${head}</strong>${why?`<p class="fl-focus-why"><b>Why</b> ${esc(why)}</p>`:''}${shown.buildsOn.length?`<p class="fl-focus-builds">Builds on ${esc(shown.buildsOn.join(' and '))}.</p>`:''}<div class="fl-focus-options" role="group" aria-label="Choose what the next incident tests">${recs.map(opt).join('')}<button type="button" class="fl-focus-option${f?'':' is-picked'}" data-fl-focus-term="" aria-pressed="${f?'false':'true'}"><b>Surprise me</b><small>Any incident your role can get</small></button></div><p class="fl-focus-note">Incidents still arrive when they arrive. A focus only picks which one, and it clears after that incident.</p></section>`;
   }
 
+  // L08 engineering track: your title on a five-step ladder, met only by what you have
+  // shown (concepts applied on your own, models shipped, reviews answered right). It is
+  // replayed from the evidence ledger and the model history in day order, so it is a pure
+  // read, the day each step was reached is exact, and hints, retries or time never count.
+  const TRACK=Object.freeze([
+    {id:'eng1',title:'Engineer I',need:{},real:'At a real lab you work incidents beside a teammate who checks your reasoning before anything changes.'},
+    {id:'eng2',title:'Engineer II',need:{onOwn:2},real:'At a real lab you take routine incidents in one area on your own and ask for review on the risky ones.'},
+    {id:'senior',title:'Senior Engineer',need:{onOwn:4,domains:3,models:1},real:'At a real lab you own an area: others ask for your call before they change a run in it.'},
+    {id:'staff',title:'Staff Engineer',need:{onOwn:6,domains:4,solid:2,models:3,recalls:3},real:'At a real lab your debugging habits become the playbook other teams follow across areas.'},
+    {id:'principal',title:'Principal Engineer',need:{onOwn:8,domains:5,solid:4,models:5,recalls:8},real:'At a real lab you decide what gets trained next and defend the tradeoffs to the whole company.'}
+  ].map(Object.freeze));
+  const TRACK_NEEDS=Object.freeze([['onOwn','Concepts applied on your own'],['domains','Areas among them'],['solid','Concepts applied on your own twice'],['models','Models shipped'],['recalls','Reviews answered right']]);
+  function careerTrack(){
+    const s=live(),ev=Array.isArray(s.learningEvidence)?s.learningEvidence:[],models=Array.isArray(s.models)?s.models:[];
+    const events=[];ev.forEach((e,i)=>{if(!e)return;const c=concept(e.concept);if(!c)return;
+      if(e.kind==='application'&&e.independent)events.push({day:Number(e.day)||0,order:i,type:'own',term:c.term,domain:c.domain});
+      else if(e.kind==='recall'&&e.correct)events.push({day:Number(e.day)||0,order:i,type:'recall'})});
+    models.forEach((m,i)=>{if(m)events.push({day:Number(m.day)||0,order:ev.length+i,type:'model'})});
+    events.sort((a,b)=>a.day-b.day||a.order-b.order);
+    const own=new Map(),have={onOwn:0,domains:0,solid:0,models:0,recalls:0},reached=[{id:'eng1',day:null}];
+    const meets=t=>Object.entries(t.need).every(([k,v])=>have[k]>=v);
+    for(const e of events){
+      if(e.type==='own'){const n=(own.get(e.term)||0)+1;own.set(e.term,n);if(n===1)have.onOwn++;if(n===2)have.solid++;have.domains=new Set(CONCEPTS.filter(c=>own.has(c.term)).map(c=>c.domain)).size}
+      else if(e.type==='model')have.models++;else have.recalls++;
+      while(reached.length<TRACK.length&&meets(TRACK[reached.length]))reached.push({id:TRACK[reached.length].id,day:e.day||null});
+    }
+    const at=reached.length-1,cur=TRACK[at],next=TRACK[at+1]||null;
+    return {level:cur.id,title:cur.title,step:at,steps:TRACK.length,reachedDay:reached[at].day,real:cur.real,history:reached.map(r=>({...r,title:TRACK.find(t=>t.id===r.id).title})),have:{...have},
+      next:next?{level:next.id,title:next.title,real:next.real,needs:TRACK_NEEDS.filter(([k])=>next.need[k]).map(([k,label])=>({key:k,label,have:Math.min(have[k],next.need[k]),need:next.need[k],met:have[k]>=next.need[k]}))}:null};
+  }
+  function careerTrackHtml(){
+    const t=careerTrack(),pips=TRACK.map((x,i)=>`<i class="${i<=t.step?'on':''}"></i>`).join('');
+    return `<section class="fl-track" data-fl-track data-fl-track-level="${esc(t.level)}" aria-label="Your engineering track"><span class="fl-evidence-kicker">YOUR TRACK · STEP ${t.step+1} OF ${t.steps}</span>`+
+      `<strong data-fl-track-title>${esc(t.title)}</strong>${t.reachedDay?`<span class="fl-track-when">Reached on day ${t.reachedDay}</span>`:''}`+
+      `<div class="fl-ladder fl-track-ladder" role="img" aria-label="Step ${t.step+1} of ${t.steps}">${pips}</div><p class="fl-track-real">${esc(t.real)}</p>`+
+      (t.next?`<div class="fl-track-next" data-fl-track-next="${esc(t.next.level)}"><b>Next: ${esc(t.next.title)}</b><ul>${t.next.needs.map(n=>`<li class="${n.met?'is-met':''}" data-fl-track-need="${esc(n.key)}"><span>${esc(n.label)}</span><b>${n.have} of ${n.need}</b></li>`).join('')}</ul></div>`
+        :'<p class="fl-track-next" data-fl-track-top>Top of the track. Reviews keep it fresh.</p>')+
+      `<p class="fl-track-note">Only what you have shown counts: concepts applied on your own, models shipped and reviews answered right. Hints, retries and time spent never count, and nothing here can go down.</p></section>`;
+  }
+
   // Your concepts: every concept on one page with what you have shown, when its
   // review comes back, how sure you have been against how right, and a way to
   // study it or make it the next incident. A pure read over the evidence ledger.
@@ -295,7 +335,7 @@
       return {conceptId:c.id,term:c.term,title:c.title,domain:c.domain,level:ev.level,levelLabel:ev.label,step:LADDER.indexOf(ev.level),independent:ev.independent,assisted:ev.assisted,next:ev.next,
         review:r?{due:r.due,inDays:r.inDays,interval:r.interval,streak:r.streak}:null,recommended:c.term===top,focused:f?.term===c.term,focusable:!!rec,buildsOn:rec?.buildsOn||[]}});
     return {day:Number(s.day)||1,total:concepts.length,onOwn:concepts.filter(c=>c.independent>0).length,solid:concepts.filter(c=>c.level==='solid').length,
-      reviewsDue:sched.filter(r=>r.due).length,focus:f?.term||null,recommended:top,calibration:cal,calibrationNote:calibrationNote(cal),concepts};
+      reviewsDue:sched.filter(r=>r.due).length,track:careerTrack(),focus:f?.term||null,recommended:top,calibration:cal,calibrationNote:calibrationNote(cal),concepts};
   }
   function mapReviewLine(c){
     if(!c.review)return concept(c.term)?.practice==='code-lab'?'Joins your reviews once you fix it in Code Lab.':'Joins your reviews once you apply it in an incident.';
@@ -314,7 +354,7 @@
         (c.buildsOn.length?`<p class="fl-map-builds">Builds on ${esc(c.buildsOn.join(' and '))}.</p>`:'')+
         `<details class="fl-map-study" data-fl-map-study="${esc(c.term)}"><summary>Study it</summary>${conceptHtml(co,{open:true})}</details>`+
         (concept(c.term)?.practice==='code-lab'?`<button type="button" class="fl-map-practice" data-k-app="code-lab" data-fl-map-practice="${esc(c.term)}">Open Code Lab</button>`:'')+(c.focusable?`<button type="button" class="fl-map-focus" data-fl-map-focus="${esc(c.term)}" aria-pressed="${c.focused?'true':'false'}">${c.focused?'The next incident will test this':'Make it the next incident'}</button>`:'')+`</li>`};
-    return `<section class="fl-map" data-fl-map data-fl-map-focus-term="${esc(m.focus||'')}" aria-label="Your concepts">`+
+    return `<section class="fl-map" data-fl-map data-fl-map-focus-term="${esc(m.focus||'')}" aria-label="Your concepts">`+careerTrackHtml()+
       `<div class="fl-map-summary"><div><b>${m.onOwn} of ${m.total}</b><span>applied on your own</span></div><div><b>${m.solid}</b><span>solid</span></div><div><b>${m.reviewsDue}</b><span>review${m.reviewsDue===1?'':'s'} ready</span></div></div>`+
       (m.reviewsDue?`<div class="fl-map-due"><p>${m.reviewsDue===1?'One review is':`${m.reviewsDue} reviews are`} ready. No timer and no penalty for waiting.</p><button type="button" class="fl-map-review" data-fl-map-review>Open the review</button></div>`:'')+
       (said.length?`<div class="fl-map-cal" data-fl-map-cal><span class="fl-evidence-kicker">HOW SURE AGAINST HOW RIGHT</span><ul>${said.map(x=>`<li><b>${esc(x.label)}</b> right ${x.right} of ${x.said}</li>`).join('')}</ul>${m.calibrationNote?`<p>${esc(m.calibrationNote)}</p>`:''}</div>`:'')+
@@ -415,6 +455,8 @@
   g.frontierRecommendations=recommendations;
   g.frontierLearningFocus=focus;
   g.frontierFocusHtml=focusHtml;
+  g.frontierCareerTrack=careerTrack;
+  g.frontierCareerTrackHtml=careerTrackHtml;
   g.frontierMasteryMap=masteryMap;
   g.frontierMasteryMapHtml=masteryMapHtml;
   g.frontierNextUp=nextUp;

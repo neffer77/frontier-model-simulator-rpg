@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "39678cb941024bfeffccd3a0f95fe0b83aaddb03",
+  "main_sha": "f8c454cb1ffdc736fcf656761e7ea06f231f58a1",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "39678cb941024bfeffccd3a0f95fe0b83aaddb03",
+  "latest_deployed_sha": "f8c454cb1ffdc736fcf656761e7ea06f231f58a1",
   "items": [
     {
       "id": "P5.0",
