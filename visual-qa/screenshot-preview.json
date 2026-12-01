@@ -1,1 +1,3 @@
-{"keys": ["phone-portrait/more-locked", "phone-portrait/more-unlocked", "phone-landscape/more-locked", "phone-landscape/more-unlocked", "tablet/more-locked", "tablet/more-unlocked", "desktop/more-locked", "desktop/more-unlocked", "wide/more-locked", "wide/more-unlocked"]}
+{
+  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early"]
+}

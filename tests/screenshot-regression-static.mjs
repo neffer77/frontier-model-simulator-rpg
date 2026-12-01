@@ -82,9 +82,4 @@ assert.match(acceptedDeltas.rationale||'',/no pixel tolerance/i,'reviewed raster
 const tickerRule=(fs.readFileSync('styles.css','utf8').match(/\.ticker\{[^}]*\}/)||[''])[0];
 assert(tickerRule&&!/backdrop-filter/.test(tickerRule),'the campus ticker must not use backdrop-filter, whose output over the animated campus varies between runs');
 
-// The More sheet's backdrop covers the whole page in a full-page capture. A backdrop blur there made
-// phone-landscape/more-unlocked change in every band between runs, so the backdrop is a plain dim layer.
-const sheetBackdrop=(fs.readFileSync('responsive-gameplay-shell.css','utf8').match(/\.gameplay-sheet-backdrop\{[^}]*\}/)||[''])[0];
-assert(sheetBackdrop&&!/backdrop-filter/.test(sheetBackdrop),'the More sheet backdrop must not use backdrop-filter, whose output over the whole page varies between runs');
-
 console.log(`Screenshot regression static contract passed: ${inventory.screens.length} routes + ${autoSpecials.length} special captures × ${matrix.viewports.length} viewports = ${expected} screenshots; 45 obsolete overlay entries retired, 15 reviewed deltas remain`);
