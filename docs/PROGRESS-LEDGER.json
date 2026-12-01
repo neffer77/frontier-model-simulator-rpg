@@ -1,0 +1,377 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-30",
+  "repo": "neffer77/frontier-model-simulator-rpg",
+  "status_note": "Live ledger. Status changes only with evidence: a merged PR, green CI on its head, and the Pages build-info SHA. Pacific dates.",
+  "status_values": [
+    "audit_required",
+    "partial",
+    "open_pr_unverified",
+    "proposed",
+    "in_progress",
+    "implemented_unverified",
+    "verified",
+    "blocked"
+  ],
+  "main_sha": null,
+  "active_pr": 131,
+  "active_pr_head": null,
+  "latest_deployed_sha": null,
+  "items": [
+    {
+      "id": "P5.0",
+      "status": "audit_required",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "P5.1",
+      "status": "audit_required",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "P5.2",
+      "status": "audit_required",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "P5.3",
+      "status": "partial",
+      "evidence": [
+        "PR #118\u2013130 report Mail continuity; legacy fallback audit open"
+      ],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "P5.4",
+      "status": "audit_required",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "P5.5",
+      "status": "audit_required",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "P5.6",
+      "status": "audit_required",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "P5.7",
+      "status": "audit_required",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "P5.8",
+      "status": "audit_required",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "P5.9",
+      "status": "audit_required",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "P5.10",
+      "status": "audit_required",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "P5.11",
+      "status": "audit_required",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "P5.12",
+      "status": "audit_required",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "P5.13",
+      "status": "audit_required",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "P5.14",
+      "status": "audit_required",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "P5.4.1",
+      "status": "open_pr_unverified",
+      "evidence": [
+        "PR #131: Run Monitor contamination investigation links to Data Explorer provenance and EvalBench trust without changing the run",
+        "Boot no longer claims a funding round on load (economy.js)"
+      ],
+      "verified_sha": null,
+      "blockers": [
+        "Reconcile live PR head and exact-head CI"
+      ],
+      "owner_paths": [
+        "run-monitor-frontieros.js",
+        "data-explorer-frontieros.js",
+        "evalbench-frontieros.js",
+        "frontier-investigation.js",
+        "economy.js"
+      ],
+      "acceptance_tests": [
+        "tests/run-monitor-frontieros.mjs",
+        "tests/npc-mail-domain.mjs",
+        "release-shards (native-core, mail-journeys, screenshots)"
+      ]
+    },
+    {
+      "id": "P5.4.2",
+      "status": "proposed",
+      "depends_on": [
+        "P5.4.1"
+      ],
+      "evidence": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "L01",
+      "status": "proposed",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "L02",
+      "status": "partial",
+      "evidence": [
+        "frontier-learning.js nextUp(): one grounded next action from incident step, waiting Mail decisions, campaign objective or the active run; read-only"
+      ],
+      "owner_paths": [
+        "frontier-learning.js",
+        "frontier-learning.css",
+        "mobile-frontieros.js"
+      ],
+      "acceptance_tests": [
+        "tests/frontier-learning-domain.mjs",
+        "tests/mobile-frontieros.mjs (Next up journey)"
+      ],
+      "verified_sha": null,
+      "blockers": [
+        "Still needs consequence preview and optional hints in the first mission"
+      ]
+    },
+    {
+      "id": "L03",
+      "status": "partial",
+      "evidence": [
+        "Run Monitor decision: hypothesis gates the action, reasoning hidden until decided, rejected action shows its consequence, debrief explains each alternative and offers a transfer check"
+      ],
+      "owner_paths": [
+        "run-monitor-frontieros.js",
+        "frontier-learning.js"
+      ],
+      "acceptance_tests": [
+        "tests/run-monitor-frontieros.mjs (L03 assertions)",
+        "tests/frontier-learning-domain.mjs (transfer check)"
+      ],
+      "verified_sha": null,
+      "blockers": [
+        "No explicit prediction of the outcome yet; full contamination and instability missions still to assemble"
+      ]
+    },
+    {
+      "id": "L04",
+      "status": "partial",
+      "evidence": [
+        "Five incident concepts with plain, technical and math depths, a common trap, a transfer check and dated primary sources; shown in the Run Monitor overview"
+      ],
+      "owner_paths": [
+        "frontier-learning.js",
+        "run-monitor-frontieros.js"
+      ],
+      "acceptance_tests": [
+        "tests/frontier-learning-domain.mjs",
+        "tests/mobile-frontieros.mjs (concept depths)"
+      ],
+      "verified_sha": null,
+      "blockers": [
+        "Five incident concepts only; plots, units and the concept graph view are still to come"
+      ]
+    },
+    {
+      "id": "L05",
+      "status": "proposed",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "L06",
+      "status": "proposed",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "L07",
+      "status": "proposed",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "L08",
+      "status": "proposed",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "L09",
+      "status": "proposed",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "L10",
+      "status": "proposed",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "L11",
+      "status": "proposed",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "L12",
+      "status": "proposed",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "L13",
+      "status": "proposed",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "L14",
+      "status": "proposed",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "L15",
+      "status": "proposed",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "L16",
+      "status": "proposed",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "L17",
+      "status": "proposed",
+      "evidence": [],
+      "owner_paths": [],
+      "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    }
+  ]
+}

@@ -87,6 +87,24 @@
 <footer><small>${context?esc(context)+' ':''}Incident numbers are simulated. References: ${c.sources.map(esc).join('; ')}.</small></footer></section>`;
   }
 
+  // Transfer check: one low-stakes question that applies the concept to a new case.
+  // It never touches canonical state, costs nothing and can be answered again.
+  function checkHtml(c,{context=''}={}){
+    if(!c?.check)return '';const k=c.check;
+    return `<section class="fl-check" data-fl-check="${esc(c.id)}" aria-label="Transfer check: ${esc(c.title)}">
+<span class="fl-check-kicker">TRANSFER CHECK · OPTIONAL · NO PENALTY</span><strong>${esc(k.prompt)}</strong>${context?`<p>${esc(context)}</p>`:''}
+<div class="fl-check-options" role="group" aria-label="Answers">${k.options.map(o=>`<button type="button" class="fl-check-option" data-fl-check-option="${esc(o[0])}" aria-pressed="false">${esc(o[1])}</button>`).join('')}</div>
+<p class="fl-check-feedback" data-fl-check-feedback role="status" aria-live="polite" hidden></p></section>`;
+  }
+  function answerCheck(button){
+    const box=button.closest('[data-fl-check]');const c=concept(box?.dataset.flCheck);if(!c?.check)return null;
+    const picked=button.dataset.flCheckOption,correct=picked===c.check.answer;
+    for(const b of box.querySelectorAll('[data-fl-check-option]')){const id=b.dataset.flCheckOption;b.setAttribute('aria-pressed',String(id===picked));b.classList.toggle('is-picked',id===picked);b.classList.toggle('is-answer',id===c.check.answer)}
+    const fb=box.querySelector('[data-fl-check-feedback]');if(fb){fb.hidden=false;fb.className='fl-check-feedback '+(correct?'is-right':'is-wrong');fb.textContent=(correct?'Right. ':'Not quite. The stronger answer is marked. ')+c.check.why}
+    g.frontierEmitEvent?.('learning.transfer.answered',{conceptId:c.id,correct},{source:'frontier-learning'});
+    return {conceptId:c.id,correct};
+  }
+
   // ---------- Next up: one clear next action ----------
   function mailNeedsDecision(){
     // Only read an existing mailbox; never seed or migrate it from Home.
@@ -130,12 +148,14 @@
     g.frontierEmitEvent?.('learning.next-up.opened',{kind:n.kind,appId:n.appId,detail:n.detail||null,ok:!!result?.ok},{source:'frontier-learning'});
     return result||{ok:false,status:'unavailable'};
   }
-  document.addEventListener('click',event=>{const b=event.target.closest?.('[data-fl-next-open]');if(b){event.preventDefault();openNextUp('next-up-card')}});
+  document.addEventListener('click',event=>{const b=event.target.closest?.('[data-fl-next-open]');if(b){event.preventDefault();openNextUp('next-up-card');return}const o=event.target.closest?.('[data-fl-check-option]');if(o){event.preventDefault();answerCheck(o)}});
 
   g.frontierConcepts=()=>CONCEPTS.map(c=>({id:c.id,term:c.term,title:c.title,domain:c.domain,prerequisites:[...c.prerequisites]}));
   g.frontierConcept=concept;
   g.frontierConceptForIncident=conceptForIncident;
   g.frontierConceptHtml=conceptHtml;
+  g.frontierCheckHtml=checkHtml;
+  g.frontierCheckAnswer=answerCheck;
   g.frontierNextUp=nextUp;
   g.frontierNextUpHtml=nextUpHtml;
   g.frontierNextUpOpen=openNextUp;

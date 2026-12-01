@@ -49,6 +49,24 @@ function fixture(overrides={}){
   assert(html.includes('Incident numbers are simulated'),'simulated numbers must be labelled');
 }
 
+// Transfer checks render every option, escape content and grade only in the UI.
+{
+  const {context,events}=fixture();
+  const c=context.frontierConcept('GRAD');const html=context.frontierCheckHtml(c);
+  assert.match(html,/NO PENALTY/);for(const o of c.check.options)assert(html.includes(`data-fl-check-option="${o[0]}"`));
+  assert(!html.includes(c.check.why),'the explanation must stay hidden until an answer');
+  const buttons=c.check.options.map(o=>({dataset:{flCheckOption:o[0]},attrs:{},classes:new Set(),setAttribute(k,v){this.attrs[k]=v},classList:{toggle(){}}}));
+  const feedback={hidden:true,className:'',textContent:''};
+  const box={dataset:{flCheck:c.id},querySelectorAll:()=>buttons,querySelector:()=>feedback};
+  for(const b of buttons)b.closest=()=>box;
+  const before=JSON.stringify(context.state);
+  const r=context.frontierCheckAnswer(buttons[1]);
+  assert.equal(r.correct,false);assert.equal(feedback.hidden,false);assert.match(feedback.textContent,/Not quite/);assert(feedback.textContent.includes(c.check.why));
+  assert.equal(buttons[1].attrs['aria-pressed'],'true');assert.equal(JSON.stringify(context.state),before,'checks must not touch canonical state');
+  assert.equal(context.frontierCheckAnswer(buttons[0]).correct,true);
+  assert.equal(events.filter(e=>e.type==='learning.transfer.answered').length,2);
+}
+
 // Next up walks an incident through evidence -> second signal -> hypothesis -> action,
 // and never changes canonical state on read.
 {
