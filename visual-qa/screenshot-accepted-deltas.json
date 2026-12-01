@@ -5,80 +5,80 @@
   "sourceRun": 32593998097,
   "sourceArtifact": 9481270326,
   "sourceHeadSha": "a40a00746620df7823f8a00eae0b98ef907f598e",
-  "rationale": "Reviewed exact screenshot deltas after physically reconciling duplicate Company campaign launchers. A later reviewed workload baseline promotion supersedes 45 of the original 60 overlay entries, including the two former cross-host raster-variant captures; those entries are removed so accepted deltas cannot shadow newer canonical baseline hashes. The remaining 15 entries still represent the earlier Company reconciliation. On Dec 1 2026 Claude reviewed the solid campus ticker in these 15 captures and moved each entry to its new exact hash, matching the canonical baseline. Dimensions remain exact and there is no pixel tolerance.",
+  "rationale": "Reviewed exact screenshot deltas after physically reconciling duplicate Company campaign launchers. A later reviewed workload baseline promotion supersedes 45 of the original 60 overlay entries, including the two former cross-host raster-variant captures; those entries are removed so accepted deltas cannot shadow newer canonical baseline hashes. The remaining 15 entries still represent the earlier Company reconciliation. On Dec 1 2026 Claude reviewed the solid campus ticker in these 15 captures and moved each entry to its new exact hash, matching the canonical baseline. Dimensions remain exact and there is no pixel tolerance. Later on Dec 1 2026 Claude reviewed the fully opaque campus ticker and the blur-free More sheet scrim (PR #167) and moved the affected entries to their new exact hashes, matching the canonical baseline.",
   "captures": {
     "tablet/more-locked": {
-      "sha256": "3313b00f287f9d1e29ea7a3a60529dcca466df6d23ca149aa784cb06d298321d",
+      "sha256": "be2f5ba217d4f790323619be05f0082be0bc74247625c7505df27614e157b34a",
       "width": 834,
       "height": 5530
     },
     "tablet/more-unlocked": {
-      "sha256": "dc13f0634a2d89f4b16338e931f75ea9e408a63a71dcd28dc10f98f9b0500f76",
+      "sha256": "f2b7f5209ef8dd837a7d46ed144d5874d3e66bbe50322b0908988147cb868bd2",
       "width": 834,
       "height": 5337
     },
     "tablet/route-workstation": {
-      "sha256": "9df68cc32eefab440918e168dac39957bc9b652642328a47fa21488809c5a1c0",
+      "sha256": "fbb6ad2df7d82496e4ce030a7e0a6d66cee8caca5d5c7cf467f09e59afc270e0",
       "width": 834,
       "height": 5337
     },
     "tablet/company-populated": {
-      "sha256": "4fc92019e41ad954678aa5e584b9d8ebd38b615e615c47675b524cc0abe68454",
+      "sha256": "519630f4bb2fa65b0c176acccd6d7498e03c49da7d939e32f99735d581e1c786",
       "width": 834,
       "height": 5309
     },
     "tablet/training-incident": {
-      "sha256": "ccf458bf252c24f785c9ea008b6a3288c781bea0c1179702b9cebaeb56279065",
+      "sha256": "827715bbc05fb778d2ec3151304fdc26d0adeb9f26c56fb3b0048ce566d5a7bb",
       "width": 834,
       "height": 5202
     },
     "desktop/more-locked": {
-      "sha256": "62298dbf295a1255b44514244aa91cb289c4f02188fce4816f98a73d69053edf",
+      "sha256": "3cc877e601ecbd71744386b5c460a885e5d54ad92218f2efb6610b8ae0b2b99a",
       "width": 1440,
       "height": 3698
     },
     "desktop/more-unlocked": {
-      "sha256": "8182d11d8c887a244c52be66014d73c9fee8f41a1cae2e97170f75317096eac7",
+      "sha256": "b978cdf303cb534e0f69fe73ed0d098564b4e96d2c8b7d3158fbb6a8d075b9d1",
       "width": 1440,
       "height": 3578
     },
     "desktop/route-workstation": {
-      "sha256": "48304a55371be97fbda33610e716e194df49978a8ae39865e2eb2456459ea7d2",
+      "sha256": "fc4f48307ac45ca8dfaa2779d045f36aeb7b3dcb4e88f0c27738136a5de7b13b",
       "width": 1440,
       "height": 3578
     },
     "desktop/company-populated": {
-      "sha256": "f31cad2f23a3ab77fdde6736a6fce1bf81724f7eba0cbd75bb171feb884c44ab",
+      "sha256": "7d71a6e60acffdee16ab52b7261228f86205dd589661f3ad46884725ac1e44ea",
       "width": 1440,
       "height": 3578
     },
     "desktop/training-incident": {
-      "sha256": "e45d6f15b48e6deb404a85d4f69cb8ccb1d3f52ed953341a19d02703bd69a3e8",
+      "sha256": "f9f04ce0b13c75c370b8bf3383bad9385d6ccb1b7c90fa432e3e1baece82fc26",
       "width": 1440,
       "height": 3452
     },
     "wide/more-locked": {
-      "sha256": "c4d462d1d2b9ed03fc41646c65138824233837b7305743604762d1de04f583eb",
+      "sha256": "2645ca8da6d31105610f42bce4343313c5c3e8f28e3cedb9bb62169f259f4c40",
       "width": 1920,
       "height": 3377
     },
     "wide/more-unlocked": {
-      "sha256": "5f168aaab63df780b8359a3369ddb235dc6bf82d40bcef269a8355048bc495a4",
+      "sha256": "70f887f3ca8795f17f7aee726d6cd9542bb07bb0a642a21166a2b46145afc69d",
       "width": 1920,
       "height": 3267
     },
     "wide/route-workstation": {
-      "sha256": "7c8b41b98ebb182a79d2ee6d260c65f627d668df9f6153793ebeb7759f3eefb9",
+      "sha256": "1c4e654748eca0fe7d8a29db920f4103cef4bce44090e9413148a04375b9b466",
       "width": 1920,
       "height": 3267
     },
     "wide/company-populated": {
-      "sha256": "83801a99171bcf6b7ecd6ea1233994a6dbb2e2902ea00de3b3f931c4cfb1f742",
+      "sha256": "7426964ebc22d3c6b1a466c4c814d980b3c63ed2d555d936acef8c8a014f68ae",
       "width": 1920,
       "height": 3267
     },
     "wide/training-incident": {
-      "sha256": "986faf5dbc1386eacbbfd2ab5bca5ac4474a7ca8af48f05e8603081335b5f15c",
+      "sha256": "07555a968ad993ab1b328d3fe71f827680251339e5ec38e4fffef35d65c21262",
       "width": 1920,
       "height": 3164
     }
