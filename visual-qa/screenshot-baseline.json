@@ -151,10 +151,10 @@
       "screenId": "model-lab"
     },
     "phone-portrait/route-workstation": {
-      "sha256": "b5c47b647f7600fcf1200f6427b6126cec02cc18939ad945a3cdf1eec92c1feb",
+      "sha256": "49d4bce69c2e31b97eb3d2df9bfefb6caedff95a33204b58cae9f8c672daadc1",
       "width": 390,
       "height": 8096,
-      "bytes": 1047222,
+      "bytes": 1045694,
       "label": "Engineer Workstation",
       "stateClasses": [
         "unlocked",
@@ -593,10 +593,10 @@
       "screenId": "communications"
     },
     "phone-portrait/company-populated": {
-      "sha256": "e41f1d4802398604695a2bb4cf2de63a93a865c2b8cf02615e035f9f8a7f07b9",
+      "sha256": "ac7622d055a48cf161f009545c09f9dee779258392f7ad2d4e82d9fa8880f361",
       "width": 390,
       "height": 8061,
-      "bytes": 1041901,
+      "bytes": 1040448,
       "label": "Company / Home — representative model/run data",
       "stateClasses": [
         "populated",
