@@ -42,6 +42,15 @@ for(const device of devices){
   assert.equal(await page.locator('.workstation:visible').count(),1,`${device.name}: workstation missing`);
   assert.equal(await page.locator('.ws-tools:visible').count(),1,`${device.name}: investigation tools missing before advice`);
   assert.equal(await page.locator('.ask-team-panel:visible').count(),1,`${device.name}: Ask Team panel missing`);
+  if(device.name==='phone'){
+    // Phone: tools sit in one swipeable row. Each name stays on one line at a readable size and is a full touch target.
+    const rail=await page.evaluate(()=>{const r=document.querySelector('.ws-tools'),bs=[...r.querySelectorAll(':scope > button')];return {rows:new Set(bs.map(b=>Math.round(b.getBoundingClientRect().top))).size,minH:Math.min(...bs.map(b=>b.getBoundingClientRect().height)),wrapped:bs.filter(b=>{const sp=b.querySelector('span');const el=sp||b;const lh=parseFloat(getComputedStyle(el).lineHeight)||parseFloat(getComputedStyle(el).fontSize)*1.3;return el.getBoundingClientRect().height>lh*1.6}).map(b=>b.textContent.trim()),label:parseFloat(getComputedStyle(r.querySelector('span')).fontSize),pageWide:document.documentElement.scrollWidth>innerWidth+1}});
+    assert.equal(rail.rows,1,`${device.name}: workstation tools should sit in one row on a phone`);
+    assert.ok(rail.minH>=44,`${device.name}: workstation tool buttons are under 44px tall (${rail.minH})`);
+    assert.deepEqual(rail.wrapped,[],`${device.name}: workstation tool names wrap onto more than one line`);
+    assert.ok(rail.label>=12,`${device.name}: workstation tool labels are under 12px (${rail.label})`);
+    assert.equal(rail.pageWide,false,`${device.name}: the workstation pushes the page sideways`);
+  }
 
   const maya=page.locator('.ask-team-panel button').filter({hasText:'Maya'}).first();
   assert.equal(await maya.count(),1,`${device.name}: Maya advice button missing`);
