@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "a5b78176c8f449cc9d213568ede64354488fef30",
+  "main_sha": "ba36573d6a894a5476287808499a56d4297fbd7b",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "a5b78176c8f449cc9d213568ede64354488fef30",
+  "latest_deployed_sha": "ba36573d6a894a5476287808499a56d4297fbd7b",
   "items": [
     {
       "id": "P5.0",
@@ -333,7 +333,8 @@
       "status": "partial",
       "evidence": [
         "PR #153 (live with #154 at a5b7817, 1 Dec 2026 10:59 UTC): a five-step engineering track in Your concepts, replayed from independent applications, correct recalls and shipped models in day order; read-only, never goes down; hand-checked on the live site",
-        "PR #154: the card for a newly reached step shows where it happened (incident debrief, Code Lab fix, correct review, Last run); CI phone test only"
+        "PR #154: the card for a newly reached step shows where it happened (incident debrief, Code Lab fix, correct review, Last run); CI phone test only",
+        "PR #155 (live at ba36573, 1 Dec 2026 11:17 UTC): Next up for a run or experiment names your title and what the next step still needs; the ladder shows all five steps on one line, hand-checked on the live phone"
       ],
       "owner_paths": [
         "frontier-learning.js",
@@ -345,7 +346,7 @@
         "tests/frontier-learning-domain.mjs",
         "tests/knowledge-engineering-frontieros.mjs"
       ],
-      "verified_sha": "a5b78176c8f449cc9d213568ede64354488fef30",
+      "verified_sha": "ba36573d6a894a5476287808499a56d4297fbd7b",
       "blockers": []
     },
     {
