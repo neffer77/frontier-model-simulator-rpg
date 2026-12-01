@@ -60,8 +60,9 @@ async function investigationJourney(page,surface){
  const changed=await stateOf();
  await page.reload({waitUntil:'networkidle'});await visible('data');
  assert(await page.getByText('Original investigation unavailable',{exact:true}).isVisible());
- assert(await page.getByRole('button',{name:'Back to Run Monitor',exact:true}).isDisabled());
- assert(await page.getByRole('button',{name:'Compare evaluation trust',exact:true}).isDisabled());
+ // The shared locked-state system appends "Unavailable now" to disabled controls, so
+ // address the stale return links by their stable hooks and check the label separately.
+ for(const [hook,label] of [['run','Back to Run Monitor'],['evals','Compare evaluation trust']]){const link=page.locator(`[data-dx-investigation="${hook}"]`);assert.equal(await link.count(),1,`${label} link missing on stale investigation`);assert(await link.isDisabled(),`${label} must be disabled on a stale investigation`);assert.match(await link.textContent(),new RegExp(label));}
  assert.deepEqual(await stateOf(),changed,'Stale investigation altered the replacement run');
  const malformed=await page.evaluate(()=>frontierInvestigation.status(frontierInvestigation.split('source/code/provenance/investigation/bad').context));assert.equal(malformed.available,false);
  return {phoneOrDesktop:surface,readOnly:true,source:'code',restoredSource:'web',slice:'public-code',reload:true,staleGuard:true};
