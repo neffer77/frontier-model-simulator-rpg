@@ -87,5 +87,9 @@ assert(/background:#050a13[;}]/.test(tickerRule),'the campus ticker background m
 // under the sheet). A darker scrim with no blur reads the same and renders the same every time.
 const sheetBackdrop=(fs.readFileSync('responsive-gameplay-shell.css','utf8').match(/\.gameplay-sheet-backdrop\{[^}]*\}/)||[''])[0];
 assert(sheetBackdrop&&!/backdrop-filter/.test(sheetBackdrop),'the More sheet backdrop must not use backdrop-filter, whose output varies between runs');
+// The GPU hall's blurred, skewed box-shadow flipped the rows just under the hall (desktop/company-early band 22,
+// tablet/training-incident) while the hall itself matched. Its shadow is now a gradient on its own element.
+for(const rule of fs.readFileSync('styles.css','utf8').match(/[^{}]*\.gpu-hall\{[^}]*\}/g)||[])assert(!/box-shadow:[^;}]*\d+px\s+\d+px\s+\d+px/.test(rule.replace(/inset[^,;}]*/g,'')),'the GPU hall must not use a blurred box-shadow, whose output varies between runs');
+assert(/class="gpu-hall-shadow"/.test(fs.readFileSync('frontier-lab.js','utf8')),'the GPU hall shadow element must render before the hall');
 
 console.log(`Screenshot regression static contract passed: ${inventory.screens.length} routes + ${autoSpecials.length} special captures × ${matrix.viewports.length} viewports = ${expected} screenshots; 45 obsolete overlay entries retired, 15 reviewed deltas remain`);
