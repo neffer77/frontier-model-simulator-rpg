@@ -96,8 +96,8 @@ await p.goto(`${base}?frontieros=1`,{waitUntil:'networkidle'});await p.evaluate(
   const active=p.locator('[data-rm-runctl="active"]');await active.waitFor({state:'visible'});
   const run=await p.evaluate(()=>({run:state.activeRun,cash:state.cashM,compute:state.compute}));
   assert.equal(run.run?.tier,'350m','launch must start the chosen tier');assert(run.cash<before.cash,'launch must spend the launch budget');assert(run.compute<before.compute,'launch must spend compute');
-  // A stage change (first incident, first model) opens a milestone card over the app; the player taps Continue.
-  const continueMilestone=async()=>{const card=p.locator('.feel-milestone');if(await card.count()){await card.locator('button').first().click();await card.first().waitFor({state:'detached'})}};
+  // A stage change (first incident, first model) opens a milestone card over the app on the next frame; the player taps Continue.
+  const continueMilestone=async()=>{await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));const card=p.locator('.feel-milestone');if(await card.count()){await card.locator('button').first().click();await card.first().waitFor({state:'detached'})}};
   await continueMilestone();
   let after=run.run;
   for(let n=0;n<8&&after&&!after.incident&&after.progress===run.run.progress;n++){await p.locator('[data-rm-advance]').click();after=await p.evaluate(()=>state.activeRun);await continueMilestone()}
