@@ -98,3 +98,6 @@
 .fl-track-next li.is-met{border-color:var(--fl-accent,#4cc2c4);color:var(--fl-text-primary,#e9f4ff)}
 .fl-track-next li b{white-space:nowrap;color:var(--fl-text-primary,#e9f4ff)}
 p.fl-track-next{margin:0;color:var(--fl-text-primary,#e9f4ff)}
+.fl-track-moment{display:grid;gap:4px;margin-top:10px;padding:12px 14px;border:1px solid var(--fl-accent,#4cc2c4);background:var(--fl-surface-1,#07101b)}
+.fl-track-moment strong{font-size:17px;color:var(--fl-text-primary,#e9f4ff)}
+.fl-track-moment p{margin:0;color:var(--fl-text-secondary,#a5bdca)}

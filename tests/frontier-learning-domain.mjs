@@ -370,3 +370,21 @@ console.log('Frontier learning domain: concept coverage, Next-up priority, maste
   assert.equal(top.frontierCareerTrack().level,'principal');assert.equal(top.frontierCareerTrack().next,null);assert.match(top.frontierCareerTrackHtml(),/Top of the track/);
 }
 console.log('career track ok');
+
+// The moment a step is reached shows only where it happened.
+{
+  const app=(concept,day,independent)=>({concept,kind:'application',source:'incident',day,independent,correctHypothesis:independent,hints:independent?0:1,falseMoves:0});
+  const {context}=fixture({day:9,models:[{name:'NOVA-1',day:2}],learningEvidence:[app('GRAD',3,true),app('TTFT',5,true),app('DPO',7,false)]});
+  const before=JSON.stringify(context.state);
+  const html=context.frontierTrackMomentHtml('concept','TTFT');
+  assert.match(html,/data-fl-track-moment="eng2"/);assert.match(html,/You are now an Engineer II/);assert.match(html,/Next is Senior Engineer/);
+  assert.equal(context.frontierTrackMomentHtml('concept','GRAD'),'','GRAD did not reach a step');
+  assert.equal(context.frontierTrackMomentHtml('concept','DPO'),'','help never reaches a step');
+  assert.equal(context.frontierTrackMomentHtml('model'),'','the model came before Engineer II and met nothing');
+  assert.equal(context.frontierTrackMomentHtml('recall','GRAD'),'');
+  assert.equal(JSON.stringify(context.state),before,'the moment is a pure read');
+  // A shipped model can be what reaches Senior.
+  const sen=fixture({models:[{name:'NOVA-2',day:11}],learningEvidence:[app('GRAD',3,true),app('TTFT',5,true),app('PP',6,true),app('DPO',8,true)]}).context;
+  assert.match(sen.frontierTrackMomentHtml('model'),/You are now a Senior Engineer/);
+}
+console.log('track moment ok');
