@@ -23,3 +23,5 @@ button.cb-fix:disabled{cursor:default}
 .cb-done{margin:8px 0 0;color:#78e7bb;font-weight:600}
 .code-note{margin:8px 0 0;font-size:12px;color:#7f909d}
 button.cb-line:focus-visible,button.cb-fix:focus-visible{outline:2px solid #7fe7ff;outline-offset:-2px}
+.cb-once{margin:6px 0 0;font-size:12.5px;color:#a5bdca}
+.cb .fl-evidence{margin-top:10px}

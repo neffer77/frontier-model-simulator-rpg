@@ -70,7 +70,40 @@
       check:{prompt:'After DPO, helpfulness win-rate is +6 points but exact tool JSON is −9. A higher-β pilot recovers about 5 tool points. What is the defensible next step?',
         options:[['target','Rebalance pairs toward tool tasks and tune β, then re-run slice evals'],['release','Release now, since win-rate improved'],['revert','Abandon preference tuning entirely']],answer:'target',
         why:'The pilot shows the regression is partly controllable. Targeted data and β tuning keep part of the gain while repairing the slice that would break products.'},
-      sources:['Rafailov et al. (2023), Direct Preference Optimization','Ouyang et al. (2022), Training language models to follow instructions with human feedback']}
+      sources:['Rafailov et al. (2023), Direct Preference Optimization','Ouyang et al. (2022), Training language models to follow instructions with human feedback']},
+    {id:'training.mixed-precision',term:'AMP',domain:'Pretraining',title:'Mixed precision: range before precision',practice:'code-lab',scenario:'amp',
+      objective:'Tell a 16-bit overflow apart from a model or learning-rate problem, and know why BF16 avoids it.',
+      prerequisites:['foundations.number-formats'],
+      plain:'Training in 16-bit numbers halves memory and speeds up the math. FP16 keeps more digits but tops out near 65,504; anything larger becomes infinity, and one infinity turns the loss into NaN. BF16 gives up digits to keep the range of 32-bit floats.',
+      technical:'FP16 has 5 exponent bits and 10 mantissa bits, so its largest value is about 65,504 and its smallest normal value about 6×10⁻⁵. BF16 has 8 exponent bits and 7 mantissa bits, the same range as FP32. Under FP16 autocast, large activations can overflow in the forward pass and small gradients can underflow to zero in the backward pass; dynamic loss scaling handles the second (scale the loss up before backward, unscale before the step, skip steps with inf or NaN), but not the first. BF16 usually needs no loss scaling. Master weights and optimizer state stay in FP32 in both.',
+      math:'FP16 max = (2 − 2⁻¹⁰)·2¹⁵ = 65,504. BF16 max ≈ (2 − 2⁻⁷)·2¹²⁷ ≈ 3.4×10³⁸. Relative precision: FP16 about 2⁻¹¹ ≈ 0.05%, BF16 about 2⁻⁸ ≈ 0.4%.',
+      misconception:'"NaN means the learning rate is too high." In 16-bit training an overflow produces the same NaN with a perfectly good learning rate.',
+      check:{prompt:'A run goes NaN only on ranks whose batches hold very long sequences, right after autocast switched to FP16. The gradient norm was flat until then. What is the most likely cause?',
+        options:[['overflow','A value in the forward pass exceeded FP16\'s range'],['lr','The learning rate is too high'],['data','Those ranks read corrupted data']],answer:'overflow',
+        why:'A flat gradient norm rules out a slow divergence, and the timing matches the precision switch. Values past about 65,504 become infinity in FP16; switching to BF16, or keeping that op in FP32, is the fix to test.'},
+      sources:['Micikevicius et al. (2018), Mixed Precision Training','Kalamkar et al. (2019), A Study of BFLOAT16 for Deep Learning Training']},
+    {id:'training.memory-budget',term:'MEM',domain:'Distributed systems',title:'Where training memory goes',practice:'code-lab',scenario:'oom',
+      objective:'Find what actually fills GPU memory before cutting the batch.',
+      prerequisites:['training.backprop','inference.kv-cache'],
+      plain:'Training memory holds the weights, their gradients, the optimizer state and the activations kept for the backward pass. Activations grow with batch size and sequence length. A key/value cache is for generating text and does nothing in training, so leaving it on only costs memory.',
+      technical:'With Adam in mixed precision, weights, gradients and optimizer state take about 16 bytes per parameter (FP32 master weights and two Adam moments, plus 16-bit copies), before any activations. Activation memory grows linearly with batch and sequence length per layer, and attention scores grow with the square of the sequence length unless a fused kernel avoids storing them. Levers, cheapest first: drop what is not needed (use_cache=False in training), recompute activations in backward (activation checkpointing), shard model state across ranks (ZeRO or FSDP), then use smaller micro-batches with gradient accumulation, which keeps the effective batch the same.',
+      math:'Model state ≈ 16·N bytes for N parameters with mixed-precision Adam, so a 7B model needs about 112 GB before activations. The KV cache for one sequence holds 2·layers·L·d_model values: 32 layers, d_model 4,096 and L = 8,192 in BF16 is 2·32·8,192·4,096·2 bytes ≈ 4.3 GB.',
+      misconception:'"Out of memory, so halve the batch." That hides the cause and changes the training run. If micro-batches must shrink, gradient accumulation keeps the effective batch.',
+      check:{prompt:'After sequence length went from 4k to 8k, one rank runs out of memory in the forward pass. The model is called with use_cache=True. What do you try first?',
+        options:[['cache','Set use_cache=False'],['half','Halve the global batch'],['fp32','Run the forward pass in FP32']],answer:'cache',
+        why:'The cache keeps keys and values for every layer and grows with sequence length, but training never reads it. Dropping it costs nothing; halving the batch changes the run, and FP32 doubles activation memory.'},
+      sources:['Rajbhandari et al. (2020), ZeRO: Memory Optimizations Toward Training Trillion Parameter Models','Chen et al. (2016), Training Deep Nets with Sublinear Memory Cost']},
+    {id:'distributed.collectives',term:'DDP',domain:'Distributed systems',title:'Collectives need every rank',practice:'code-lab',scenario:'sync',
+      objective:'Explain why one rank skipping a collective hangs the whole job, and what a correct fix keeps.',
+      prerequisites:['distributed.parallelism-types'],
+      plain:'In data-parallel training every GPU computes gradients on its own data, then they average them together in an all-reduce. Everyone has to show up. If one rank skips its part, the others wait for it forever.',
+      technical:'DistributedDataParallel starts all-reduce operations from hooks during backward, grouping gradients into buckets. Every rank must call the same collectives in the same order. A rank that skips backward, or takes a different branch, leaves the others blocked until the collective timeout. A fix keeps the collective sequence identical on every rank; a barrier is a different collective and does not satisfy a pending all-reduce. A collective timeout turns a silent hang into an error you can read.',
+      math:'Ring all-reduce sends about 2·(p − 1)/p of the gradient size per rank: for 1 GB of gradients on 8 ranks, about 1.75 GB each, almost independent of p.',
+      misconception:'"The stuck ranks are the broken ones." In a hang the waiting ranks are usually fine; the rank missing from the collective is the one to read.',
+      check:{prompt:'15 of 16 ranks sit waiting inside an all-reduce; rank 7 has moved on to the next step. Where do you look first?',
+        options:[['seven','At rank 7\'s code path for that step'],['net','At the network switches'],['others','At the 15 waiting ranks\' logs']],answer:'seven',
+        why:'Every rank must enter the same collectives in the same order. The rank that did not enter is the cause; the waiting ranks are doing what they should.'},
+      sources:['Li et al. (2020), PyTorch Distributed: Experiences on Accelerating Data Parallel Training','Sergeev and Del Balso (2018), Horovod: fast and easy distributed deep learning in TensorFlow']},
   ].map(Object.freeze));
   const BY_ID=new Map(CONCEPTS.map(c=>[c.id,c])),BY_TERM=new Map(CONCEPTS.map(c=>[c.term,c]));
   function concept(key){if(!key)return null;return BY_ID.get(String(key))||BY_TERM.get(String(key).toUpperCase())||null}
@@ -88,10 +121,13 @@
     const level=independent.length>=2?'solid':independent.length?'independent':assisted.length?'assisted':exposure?'exposure':'none';
     const last=rows.length?rows[rows.length-1]:null;
     return {conceptId:c.id,term:c.term,level,label:LEVELS[level],independent:independent.length,assisted:assisted.length,lastDay:last?Number(last.day)||null:null,
-      next:level==='solid'?'Try a variant you have not seen to test transfer.':level==='independent'?'Show it once more without hints or rejected actions.':level==='assisted'?'Solve one without hints or a rejected action.':'Resolve an incident that uses it.'};
+      next:c.practice==='code-lab'?(level==='none'||level==='exposure'?'Find and fix it in Code Lab.':'Code Lab has one exercise for this, and it counts once. Keep it fresh with reviews.'):
+        level==='solid'?'Try a variant you have not seen to test transfer.':level==='independent'?'Show it once more without hints or rejected actions.':level==='assisted'?'Solve one without hints or a rejected action.':'Resolve an incident that uses it.'};
   }
   function describeEntry(e){
     if(!e)return '';
+    if(e.source==='code-lab'){if(e.independent)return 'Fixed in Code Lab on your own: right line and right fix on the first try.';
+      const p=[];if(e.lineMisses)p.push(`${e.lineMisses} wrong line${e.lineMisses===1?'':'s'}`);if(e.falseMoves)p.push(`${e.falseMoves} wrong fix${e.falseMoves===1?'':'es'}`);return `Fixed in Code Lab with help: ${p.join(', ')}.`}
     if(e.independent)return 'Applied on your own: right hypothesis, no hints, no rejected actions.';
     const parts=[];if(!e.correctHypothesis)parts.push('the hypothesis missed the cause');if(e.hints)parts.push(`${e.hints} hint${e.hints===1?'':'s'}`);if(e.falseMoves)parts.push(`${e.falseMoves} rejected action${e.falseMoves===1?'':'s'}`);
     return `Applied with help: ${parts.join(', ')}.`;
@@ -129,6 +165,18 @@
   // Cases rotate, so the same concept comes back as a different question.
   // A read model over the evidence ledger; the answer is recorded by its owner in workstation.js.
   const REVIEW=Object.freeze({
+    AMP:[
+      {id:'amp-scaler',prompt:'FP16 training runs, but many small gradients come out as exactly zero and the model learns slowly. Which tool is made for this?',
+        options:[['scale','Dynamic loss scaling'],['clip','Gradient clipping'],['lr','A higher learning rate']],answer:'scale',
+        why:'Gradients below FP16\'s smallest values underflow to zero. Scaling the loss up before backward moves them into range, and the scaler divides them back before the optimizer step.'}],
+    MEM:[
+      {id:'mem-accum',prompt:'Activations still do not fit after dropping unused buffers. How do you shrink memory without changing the effective batch size?',
+        options:[['accum','Smaller micro-batches with gradient accumulation'],['drop','Drop the longest sequences'],['lr','Lower the learning rate']],answer:'accum',
+        why:'Accumulating gradients over several smaller micro-batches gives the same summed gradient as one large batch while holding fewer activations at once. Dropping long sequences changes the data.'}],
+    DDP:[
+      {id:'ddp-barrier',prompt:'Rank 7 skips backward. Someone adds dist.barrier() on rank 7 instead. What happens?',
+        options:[['hang','The job still hangs'],['ok','The job finishes normally'],['crash','Rank 7 crashes at once']],answer:'hang',
+        why:'The other ranks are waiting in an all-reduce, not a barrier. Different collectives do not match each other, so everyone still waits.'}],
     GRAD:[
       {id:'grad-clip-hides',prompt:'Clipping is on and the loss spike is gone. What do you still not know?',
         options:[['cause','Which batch or setting triggered the spike'],['fixed','Nothing: clipping found and removed the cause'],['lr','Whether the learning rate is now right']],answer:'cause',
@@ -210,7 +258,7 @@
   // A pure read: the player's evidence, how sure they were, review misses, their role
   // and how recently they applied it. The recommendation explains itself, and every
   // concept stays one tap away, including leaving it to chance.
-  const PREREQ_NAMES=Object.freeze({'foundations.gradients':'gradients','training.learning-rate':'learning rate','distributed.parallelism-types':'parallelism types','evals.train-test-separation':'train/test separation','inference.kv-cache':'the KV cache','inference.batching':'batching','post-training.sft':'supervised fine-tuning','evals.slices':'eval slices'});
+  const PREREQ_NAMES=Object.freeze({'foundations.gradients':'gradients','training.learning-rate':'learning rate','distributed.parallelism-types':'parallelism types','evals.train-test-separation':'train/test separation','inference.kv-cache':'the KV cache','inference.batching':'batching','post-training.sft':'supervised fine-tuning','evals.slices':'eval slices','foundations.number-formats':'number formats','training.backprop':'backpropagation'});
   const NEED=Object.freeze({none:[3,'You have not met it yet.'],exposure:[3,'You have only read about it.'],assisted:[4,'You have solved it only with help so far.'],independent:[2,'Once more on your own makes it solid.'],solid:[0,'Already solid.']});
   function recommendationFor(c){
     const s=live(),inc=incidents().find(i=>i.term===c.term);if(!inc)return null;
@@ -250,7 +298,7 @@
       reviewsDue:sched.filter(r=>r.due).length,focus:f?.term||null,recommended:top,calibration:cal,calibrationNote:calibrationNote(cal),concepts};
   }
   function mapReviewLine(c){
-    if(!c.review)return 'Joins your reviews once you apply it in an incident.';
+    if(!c.review)return concept(c.term)?.practice==='code-lab'?'Joins your reviews once you fix it in Code Lab.':'Joins your reviews once you apply it in an incident.';
     if(c.review.due)return 'Review ready now in Run Monitor.';
     return `Next review in ${c.review.inDays} day${c.review.inDays===1?'':'s'}${c.review.streak?`, after ${c.review.streak} right in a row`:''}.`;
   }
@@ -265,13 +313,13 @@
         `<p class="fl-map-next"><b>Next</b> ${esc(c.next)}</p>`+
         (c.buildsOn.length?`<p class="fl-map-builds">Builds on ${esc(c.buildsOn.join(' and '))}.</p>`:'')+
         `<details class="fl-map-study" data-fl-map-study="${esc(c.term)}"><summary>Study it</summary>${conceptHtml(co,{open:true})}</details>`+
-        (c.focusable?`<button type="button" class="fl-map-focus" data-fl-map-focus="${esc(c.term)}" aria-pressed="${c.focused?'true':'false'}">${c.focused?'The next incident will test this':'Make it the next incident'}</button>`:'')+`</li>`};
+        (concept(c.term)?.practice==='code-lab'?`<button type="button" class="fl-map-practice" data-k-app="code-lab" data-fl-map-practice="${esc(c.term)}">Open Code Lab</button>`:'')+(c.focusable?`<button type="button" class="fl-map-focus" data-fl-map-focus="${esc(c.term)}" aria-pressed="${c.focused?'true':'false'}">${c.focused?'The next incident will test this':'Make it the next incident'}</button>`:'')+`</li>`};
     return `<section class="fl-map" data-fl-map data-fl-map-focus-term="${esc(m.focus||'')}" aria-label="Your concepts">`+
       `<div class="fl-map-summary"><div><b>${m.onOwn} of ${m.total}</b><span>applied on your own</span></div><div><b>${m.solid}</b><span>solid</span></div><div><b>${m.reviewsDue}</b><span>review${m.reviewsDue===1?'':'s'} ready</span></div></div>`+
       (m.reviewsDue?`<div class="fl-map-due"><p>${m.reviewsDue===1?'One review is':`${m.reviewsDue} reviews are`} ready. No timer and no penalty for waiting.</p><button type="button" class="fl-map-review" data-fl-map-review>Open the review</button></div>`:'')+
       (said.length?`<div class="fl-map-cal" data-fl-map-cal><span class="fl-evidence-kicker">HOW SURE AGAINST HOW RIGHT</span><ul>${said.map(x=>`<li><b>${esc(x.label)}</b> right ${x.right} of ${x.said}</li>`).join('')}</ul>${m.calibrationNote?`<p>${esc(m.calibrationNote)}</p>`:''}</div>`:'')+
       `<ol class="fl-map-list">${m.concepts.map(card).join('')}</ol>`+
-      `<p class="fl-map-note">Levels come from incidents you resolve: right hypothesis, no hints and no rejected actions counts as on your own. Reviews never lower a level.</p></section>`;
+      `<p class="fl-map-note">Levels come from incidents you resolve and Code Lab bugs you fix: right hypothesis (or line), no hints and no rejected actions counts as on your own. Each Code Lab bug counts once. Reviews never lower a level.</p></section>`;
   }
 
   // Three depths, revealed on demand with native <details>. No canonical state.

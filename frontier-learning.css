@@ -84,7 +84,7 @@
 .fl-map-card.is-solid .fl-ladder i.on{background:var(--fl-success,#73e2a7)}
 .fl-map-study summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600;color:var(--fl-text-primary,#e9f4ff)}
 .fl-map-study .fl-concept{margin-top:4px}
-.fl-map-focus,button.fl-map-focus.fl-btn,.fl-map-review,button.fl-map-review.fl-btn{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;padding:8px 12px;border:1px solid var(--fl-border-default,#30546c);background:var(--fl-surface-2,#091621);color:var(--fl-text-primary,#e9f4ff);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.fl-map-focus,button.fl-map-focus.fl-btn,.fl-map-practice,button.fl-map-practice.fl-btn,.fl-map-review,button.fl-map-review.fl-btn{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;padding:8px 12px;border:1px solid var(--fl-border-default,#30546c);background:var(--fl-surface-2,#091621);color:var(--fl-text-primary,#e9f4ff);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .fl-map-focus[aria-pressed=true]{border-color:var(--fl-accent,#7fe7ff);box-shadow:inset 0 0 0 1px var(--fl-accent,#7fe7ff)}
 .fl-map-focus:focus-visible,.fl-map-review:focus-visible,.fl-map-study summary:focus-visible{outline:2px solid var(--fl-accent,#7fe7ff);outline-offset:2px}
 .fl-map-note{margin:0;font-size:13px;color:var(--fl-text-secondary,#a5bdca);line-height:1.45}

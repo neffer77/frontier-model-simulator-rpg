@@ -276,10 +276,15 @@ function fixture(overrides={}){
   const snap=()=>JSON.stringify(context.state);
   const app=(concept,day,extra={})=>({concept,kind:'application',day,correctHypothesis:true,hints:0,falseMoves:0,independent:true,...extra});
   let m=context.frontierMasteryMap();
-  assert.equal(m.total,incidentTerms.length);assert.equal(m.onOwn,0);assert.equal(m.reviewsDue,0);assert.equal(m.recommended,'GRAD');
-  assert(m.concepts.every(c=>c.level==='none'&&c.step===0&&c.review===null&&c.focusable));
+  const codeTerms=['AMP','MEM','DDP'];
+  assert.equal(m.total,incidentTerms.length+codeTerms.length,'the map counts incident and Code Lab concepts');assert.equal(m.onOwn,0);assert.equal(m.reviewsDue,0);assert.equal(m.recommended,'GRAD');
+  assert(m.concepts.every(c=>c.level==='none'&&c.step===0&&c.review===null));
+  assert(m.concepts.filter(c=>!codeTerms.includes(c.term)).every(c=>c.focusable),'incident concepts can be chosen as a focus');
+  assert(m.concepts.filter(c=>codeTerms.includes(c.term)).every(c=>!c.focusable),'Code Lab concepts have no incident to focus on');
   let html=context.frontierMasteryMapHtml();
-  assert.match(html,/0 of 5<\/b><span>applied on your own/);assert.doesNotMatch(html,/data-fl-map-cal/,'no calibration until a confidence has been said');assert.doesNotMatch(html,/data-fl-map-review/,'no review button with nothing due');
+  assert.match(html,/0 of 8<\/b><span>applied on your own/);
+  assert.match(html,/Joins your reviews once you fix it in Code Lab/);for(const t of codeTerms)assert.match(html,new RegExp(`data-fl-map-practice="${t}"`),`${t} links to Code Lab`);
+  assert.doesNotMatch(html,/data-fl-map-practice="GRAD"/,'incident concepts do not link to Code Lab');assert.doesNotMatch(html,/data-fl-map-cal/,'no calibration until a confidence has been said');assert.doesNotMatch(html,/data-fl-map-review/,'no review button with nothing due');
   assert.match(html,/Joins your reviews once you apply it/);assert.match(html,/Recommended next/);
   for(const {term} of incidentTerms){assert.match(html,new RegExp(`data-fl-map-focus="${term}" aria-pressed="false"`));assert.match(html,new RegExp(`data-fl-map-study="${term}"`))}
   assert.match(html,/In plain words/,'each concept can be studied from the map');
@@ -312,3 +317,26 @@ function fixture(overrides={}){
   ctx.setLearningFocus('');assert.equal(ctx.state.learningFocus,null,'an empty term clears the focus (Surprise me)');
 }
 console.log('Frontier learning domain: concept coverage, Next-up priority, mastery evidence, confidence calibration, review spacing, recommendations, the concept map, read purity and navigation passed');
+
+// Code Lab fixes are evidence for their concepts: the wording names Code Lab, the first clean fix
+// counts as on your own, a fix with help counts as assisted, and the next step points back to Code Lab.
+{
+  const {context}=fixture({day:9});
+  for(const [term,scen] of [['AMP','amp'],['MEM','oom'],['DDP','sync']]){
+    const c=context.frontierConcept(term);assert(c,`${term} concept exists`);
+    for(const key of ['objective','plain','technical','math','misconception'])assert(String(c[key]||'').length>=20,`${c.id}.${key} too thin`);
+    assert(c.sources.length>=2&&c.sources.every(s=>/\(\d{4}\)/.test(s)),`${c.id} needs dated primary sources`);
+    assert(c.check.options.some(o=>o[0]===c.check.answer)&&c.check.options.length>=3,`${c.id} check is well formed`);
+    assert(c.prerequisites.length>=1);assert(Object.isFrozen(c));
+  }
+  let html=context.frontierMasteryEvidenceHtml('AMP',{latest:true});
+  assert.match(html,/Find and fix it in Code Lab/,'with no evidence the next step is the Code Lab exercise');
+  context.state.learningEvidence=[{concept:'AMP',kind:'application',source:'code-lab',scenario:'amp',day:9,correctHypothesis:true,lineMisses:0,hints:0,falseMoves:0,independent:true},
+    {concept:'MEM',kind:'application',source:'code-lab',scenario:'oom',day:9,correctHypothesis:false,lineMisses:2,hints:0,falseMoves:1,independent:false}];
+  html=context.frontierMasteryEvidenceHtml('AMP',{latest:true});
+  assert.match(html,/Fixed in Code Lab on your own/);assert.match(html,/counts once/);
+  html=context.frontierMasteryEvidenceHtml('MEM',{latest:true});
+  assert.match(html,/Fixed in Code Lab with help: 2 wrong lines, 1 wrong fix\./);
+  const m=context.frontierMasteryMap(),by=Object.fromEntries(m.concepts.map(c=>[c.term,c]));
+  assert.equal(by.AMP.level,'independent');assert.equal(by.MEM.level,'assisted');assert.equal(by.DDP.level,'none');assert.equal(m.onOwn,1);
+}
