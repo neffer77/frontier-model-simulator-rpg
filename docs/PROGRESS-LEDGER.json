@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "e667668004990141f072903e353367f9ec772699",
-  "active_pr": 138,
+  "main_sha": "b76df2705f5ace177f9b36225f8913eddad23ff7",
+  "active_pr": 140,
   "active_pr_head": null,
-  "latest_deployed_sha": "e667668004990141f072903e353367f9ec772699",
+  "latest_deployed_sha": "b76df2705f5ace177f9b36225f8913eddad23ff7",
   "items": [
     {
       "id": "P5.0",
@@ -282,11 +282,24 @@
     },
     {
       "id": "L06",
-      "status": "proposed",
-      "evidence": [],
-      "owner_paths": [],
-      "acceptance_tests": [],
-      "verified_sha": null,
+      "status": "partial",
+      "evidence": [
+        "PR #139: Run Monitor recommends which concept the next ordinary incident should test, with reasons (evidence level, a Certain call that missed or a right guess, a missed review, chosen role, a two-day gap after applying); every concept and 'Surprise me' stay choosable; advanceRun's incident draw honours the choice once, then clears it",
+        "Live on Pages at b76df27 (1 Dec 2026 06:41 UTC); choice checked on the live phone, draw verified by the CI phone journey",
+        "Gap: prerequisites are named on the card but not scored, because none has evidence of its own yet"
+      ],
+      "owner_paths": [
+        "frontier-learning.js",
+        "workstation.js",
+        "frontier-lab.js",
+        "run-monitor-frontieros.js",
+        "command-adapters.js"
+      ],
+      "acceptance_tests": [
+        "tests/frontier-learning-domain.mjs",
+        "tests/run-monitor-frontieros.mjs"
+      ],
+      "verified_sha": "b76df2705f5ace177f9b36225f8913eddad23ff7",
       "blockers": []
     },
     {

@@ -136,6 +136,7 @@ await p.goto(`${base}?frontieros=1`,{waitUntil:'networkidle'});await p.evaluate(
     assert.match(await card.textContent(),/Recommended: Pipeline bubbles/);assert.match(await card.textContent(),/only with help/);
     assert.equal(await card.locator('[data-fl-focus-term=""]').getAttribute('aria-pressed'),'true','Surprise me is the default');
     const ttft=card.locator('[data-fl-focus-term="TTFT"]');const tb=await ttft.boundingBox();assert(tb&&tb.height>=44,'focus choices must be at least 44px tall');
+    const stacked=await ttft.evaluate(b=>{const t=b.querySelector('b').getBoundingClientRect(),s=b.querySelector('small').getBoundingClientRect(),r=b.getBoundingClientRect();return s.top>=t.bottom-1&&Math.abs(t.left-s.left)<2&&t.left-r.left<24});assert(stacked,'a focus choice shows its level under its name, left-aligned, not squeezed beside it');
     await ttft.click();
     await p.locator('.rm-overview .fl-focus[data-fl-focus="TTFT"]').waitFor({state:'visible'});
     assert.match(await p.locator('.rm-overview .fl-focus').textContent(),/The next incident will test Time to first token/,'the player can choose against the recommendation');
