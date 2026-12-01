@@ -127,6 +127,8 @@
     const controls=root.querySelectorAll('button,input,select,textarea');
     for(const el of controls){
       if(el.classList.contains('fl-campaign-locked')){cleanupUnavailable(el);continue}
+      // A question you already answered keeps its options disabled to show your pick and the answer; they are done, not unavailable.
+      if(el.closest('[data-fl-answered]')){cleanupUnavailable(el);continue}
       const unavailable=!!el.disabled||el.getAttribute('aria-disabled')==='true';
       if(!unavailable){cleanupUnavailable(el);continue}
       el.classList.add('fl-unavailable-now');count++;

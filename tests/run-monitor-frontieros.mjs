@@ -141,7 +141,7 @@ await p.goto(`${base}?frontieros=1`,{waitUntil:'networkidle'});await p.evaluate(
     const plan=p.locator('[data-rm-scale="plan"]');await plan.waitFor({state:'visible'});
     assert.equal(await plan.locator('[data-rm-scale-result]').getAttribute('data-rm-scale-result'),'wrong');
     assert.match(await plan.textContent(),/about 2× parameters and 2× tokens/);assert.match(await plan.textContent(),/undertrained/);
-    assert(await plan.locator('[data-rm-scale-guess="params"]').isDisabled(),'a prediction is answered once');assert.match(await plan.locator('[data-rm-scale-guess="both"]').getAttribute('class'),/is-right/);
+    assert(await plan.locator('[data-rm-scale-guess="params"]').isDisabled(),'a prediction is answered once');{const nm=await p.evaluate(()=>{window.frontierLockedStateSync?.();return document.querySelectorAll('[data-fl-answered] .fl-unavailable-meta').length});assert.equal(nm,0,'scaling prediction: answered options must not say Unavailable now');}assert.match(await plan.locator('[data-rm-scale-guess="both"]').getAttribute('class'),/is-right/);
     const p1=plan.locator('[data-rm-scale-plan="1"]');assert.match(await p1.textContent(),/2\.5×10¹⁹ FLOPs/);assert.match(await p1.textContent(),/458M parameters/);assert.match(await p1.textContent(),/9\.2B tokens/);
     const m64=plan.locator('[data-rm-scale-mult="64"]');const mb=await m64.boundingBox();assert(mb&&mb.height>=44&&mb.width>=44,'budget choices must be at least 44px');
     await m64.click();const p64=p.locator('[data-rm-scale-plan="64"]');await p64.waitFor({state:'visible'});
@@ -183,7 +183,7 @@ await p.goto(`${base}?frontieros=1`,{waitUntil:'networkidle'});await p.evaluate(
     await opt.click();
     const done=p.locator('.rm-overview [data-fl-review-result="right"]');await done.waitFor({state:'visible'});
     assert.match(await done.textContent(),/comes back on day 23, in 3 days/,'a right answer spaces the next review out');
-    assert.equal(await done.locator('[data-fl-review-option]:not([disabled])').count(),0,'an answered review cannot be answered again');
+    assert.equal(await done.locator('[data-fl-review-option]:not([disabled])').count(),0,'an answered review cannot be answered again');{const nm=await p.evaluate(()=>{window.frontierLockedStateSync?.();return document.querySelectorAll('[data-fl-answered] .fl-unavailable-meta').length});assert.equal(nm,0,'review: answered options must not say Unavailable now');}
     const last=await p.evaluate(()=>state.learningEvidence.at(-1));assert.equal(last.kind,'recall');assert.equal(last.concept,'GRAD');assert.equal(last.caseId,'grad-clip-hides');assert.equal(last.correct,true);
     assert.equal(await p.evaluate(()=>recordLearningRecall('GRAD','grad-fp16','overflow')),null,'a concept that is not due cannot be reviewed again, so reviews cannot be farmed');
     assert.equal(await p.evaluate(()=>frontierMasteryEvidence('GRAD').level),'independent','a review never changes the mastery level');

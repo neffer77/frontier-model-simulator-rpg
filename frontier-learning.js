@@ -251,7 +251,7 @@
     return {correct:picked===k.answer,answer:k.answer,why:k.why};
   }
   function reviewOptionsHtml(c,k,result){
-    return `<div class="fl-check-options" role="group" aria-label="Answers">${k.options.map(o=>{const picked=result&&result.picked===o[0],ans=result&&result.answer===o[0];return `<button type="button" class="fl-check-option${picked?' is-picked':''}${ans?' is-answer':''}" data-fl-review-option="${esc(o[0])}" data-fl-review-term="${esc(c.term)}" data-fl-review-case="${esc(k.id)}" aria-pressed="${picked?'true':'false'}"${result?' disabled':''}>${esc(o[1])}</button>`}).join('')}</div>`;
+    return `<div class="fl-check-options" role="group" aria-label="Answers"${result?' data-fl-answered':''}>${k.options.map(o=>{const picked=result&&result.picked===o[0],ans=result&&result.answer===o[0];return `<button type="button" class="fl-check-option${picked?' is-picked':''}${ans?' is-answer':''}" data-fl-review-option="${esc(o[0])}" data-fl-review-term="${esc(c.term)}" data-fl-review-case="${esc(k.id)}" aria-pressed="${picked?'true':'false'}"${result?' disabled':''}>${esc(o[1])}</button>`}).join('')}</div>`;
   }
   // result: the answer just given ({term,caseId,picked,correct,answer,why}), held by the screen, not by state.
   function reviewHtml(result){
