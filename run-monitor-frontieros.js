@@ -98,8 +98,8 @@
     return didCommit;
   }
   async function onClick(event){
-    if(event.target.closest('[data-rm-open-data]')){const c=investigationContext();if(c)await investigationNavigate('data',dataDetail(c),c);else render();return}
     const returnMail=event.target.closest('[data-rm-return-mail]');if(returnMail){await window.frontierOsNavigate?.(`frontieros://mail/thread/${encodeURIComponent(returnMail.dataset.rmReturnMail)}${ui.returnFolder?'/from/'+encodeURIComponent(ui.returnFolder):''}`,{source:'run-monitor-return-to-advice'});return}
+    if(event.target.closest('[data-rm-open-data]')){const c=investigationContext();if(c)await investigationNavigate('data',dataDetail(c),c);else render();return}
     const ask=event.target.closest('[data-rm-ask-npc]');if(ask){await askTeam(ask.dataset.rmAskNpc);return}
     const view=event.target.closest('[data-rm-view]');if(view){setView(view.dataset.rmView);return}
     const inspect=event.target.closest('[data-rm-inspect]');if(inspect){const key=inspect.dataset.rmInspect;commitMutation(`inspect:${key}`,()=>{if(typeof inspectWorkstationTool==='function')inspectWorkstationTool(key)},()=>!!work()?.investigated?.includes(key));return}
