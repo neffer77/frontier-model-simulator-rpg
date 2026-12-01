@@ -108,6 +108,25 @@ await p.goto(`${base}?frontieros=1`,{waitUntil:'networkidle'});await p.evaluate(
   await p.screenshot({path:path.join(out,'phone-run-control-active.png'),fullPage:true});
   const ev=await p.evaluate(()=>frontierEventJournal({type:'run-monitor.run.*',limit:20}));
   assert(ev.some(e=>e.type==='run-monitor.run.launched'&&e.data.ok&&e.data.tier==='350m'));assert(ev.some(e=>e.type==='run-monitor.run.advanced'&&e.data.ok));
+  // L07 review: a concept applied in an earlier incident comes back as an optional, spaced question.
+  {
+    await p.evaluate(()=>{state.activeRun=null;state.selectedIncident=null;state.workstation=null;state.day=20;state.learningEvidence=[{concept:'GRAD',kind:'application',day:12,correctHypothesis:true,hints:0,falseMoves:0,independent:true,v:1}];save()});
+    assert.equal((await p.evaluate(()=>frontierOsNavigate('training'))).ok,true);await continueMilestone();
+    const card=p.locator('.rm-overview [data-fl-review="GRAD"]');await card.waitFor({state:'visible'});
+    assert.match(await card.textContent(),/REVIEW · OPTIONAL · 1 READY/);assert.match(await card.textContent(),/no penalty/i);
+    const opt=card.locator('[data-fl-review-option="cause"]');const ob=await opt.boundingBox();assert(ob&&ob.height>=44,'review answers must be at least 44px tall');
+    await opt.click();
+    const done=p.locator('.rm-overview [data-fl-review-result="right"]');await done.waitFor({state:'visible'});
+    assert.match(await done.textContent(),/comes back on day 23, in 3 days/,'a right answer spaces the next review out');
+    assert.equal(await done.locator('[data-fl-review-option]:not([disabled])').count(),0,'an answered review cannot be answered again');
+    const last=await p.evaluate(()=>state.learningEvidence.at(-1));assert.equal(last.kind,'recall');assert.equal(last.concept,'GRAD');assert.equal(last.caseId,'grad-clip-hides');assert.equal(last.correct,true);
+    assert.equal(await p.evaluate(()=>recordLearningRecall('GRAD','grad-fp16','overflow')),null,'a concept that is not due cannot be reviewed again, so reviews cannot be farmed');
+    assert.equal(await p.evaluate(()=>frontierMasteryEvidence('GRAD').level),'independent','a review never changes the mastery level');
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'the review card must not overflow the phone width');
+    await done.scrollIntoViewIfNeeded();await p.screenshot({path:path.join(out,'phone-review-answered.png'),fullPage:true});
+    const rv=await p.evaluate(()=>frontierEventJournal({type:'run-monitor.review.*',limit:5}));assert(rv.some(e=>e.data.ok&&e.data.correct&&e.data.term==='GRAD'),'the answer emits run-monitor.review.answered');
+    const cmd=await p.evaluate(()=>frontierCommandRegistry().some(c=>c.name==='learning.review.answer'));assert(cmd,'learning.review.answer is registered');
+  }
   // The incident journey below seeds a paged run. Seed it here and render once, so its stage change shows
   // the incident milestone now (and is continued) rather than over the investigation that follows.
   await p.evaluate(()=>{state.activeRun={name:'NOVA-TEST',tier:'7b',progress:44,phase:'pretraining',physics:{steps:1000,batch:1048576,tokens:1048576000,flops:1.2e20,gpuHours:240},startedDay:8,loss:1.928,incident:'nan'};save();if(typeof render==='function')render()});

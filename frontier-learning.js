@@ -98,7 +98,7 @@
   }
   function evidenceHtml(key,{latest=false}={}){
     const ev=evidenceFor(key);if(!ev)return '';const s=live();
-    const entry=latest?[...(Array.isArray(s.learningEvidence)?s.learningEvidence:[])].reverse().find(e=>e&&e.concept===ev.term):null;
+    const entry=latest?[...(Array.isArray(s.learningEvidence)?s.learningEvidence:[])].reverse().find(e=>e&&e.concept===ev.term&&e.kind==='application'):null;
     return `<section class="fl-evidence is-${ev.level}" data-fl-evidence="${esc(ev.conceptId)}" data-fl-level="${ev.level}" aria-label="Your evidence for ${esc(ev.term)}"><span class="fl-evidence-kicker">YOUR EVIDENCE · ${esc(ev.term)}</span><strong>${esc(ev.label)}</strong>${entry?`<p data-fl-evidence-latest>${esc(describeEntry(entry))}</p>`:''}<p>${ev.independent||ev.assisted?`${ev.independent} on your own, ${ev.assisted} with help${ev.lastDay?`, last on day ${ev.lastDay}`:''}. `:''}Next: ${esc(ev.next)}</p></section>`;
   }
 
@@ -120,6 +120,90 @@
     if(!entry||!CONFIDENCE[entry.confidence])return '';
     const cal=calibration(),mine=cal.find(x=>x.level===entry.confidence),note=calibrationNote(cal);
     return `<section class="fl-calibration" data-fl-calibration="${esc(entry.confidence)}" aria-label="Confidence check"><span class="fl-evidence-kicker">CONFIDENCE CHECK</span><strong>You said ${esc(CONFIDENCE[entry.confidence])}, and your hypothesis ${entry.correctHypothesis?'was right':'missed the cause'}.</strong><p>When you say ${esc(CONFIDENCE[entry.confidence])}, you have been right ${mine.right} of ${mine.said} ${mine.said===1?'time':'times'}.</p>${note?`<p data-fl-calibration-note>${esc(note)}</p>`:''}</section>`;
+  }
+
+  // L07 retrieval and spacing. An optional review queue over concepts you have already
+  // applied in an incident. Each right answer spaces the next review further out
+  // (1, 3, 7, then 14 simulated days); a miss brings it back the next day. Nothing
+  // decays and nothing is lost while you are away: an overdue review simply waits.
+  // Cases rotate, so the same concept comes back as a different question.
+  // A read model over the evidence ledger; the answer is recorded by its owner in workstation.js.
+  const REVIEW=Object.freeze({
+    GRAD:[
+      {id:'grad-clip-hides',prompt:'Clipping is on and the loss spike is gone. What do you still not know?',
+        options:[['cause','Which batch or setting triggered the spike'],['fixed','Nothing: clipping found and removed the cause'],['lr','Whether the learning rate is now right']],answer:'cause',
+        why:'Clipping caps the size of each update. It does not tell you which batch, precision setting or schedule produced the huge gradient.'},
+      {id:'grad-fp16',prompt:'In an fp16 run the gradient norm turns to inf at a step where the data shard and learning rate did not change. The same config in bf16 is fine. What do you test first?',
+        options:[['overflow','Low-precision overflow'],['batch','A pathological batch'],['lr','The learning-rate schedule']],answer:'overflow',
+        why:'fp16 tops out near 65,504, so large values overflow to inf; bf16 keeps fp32\'s exponent range. With data and schedule unchanged, precision is the explanation to test.'}],
+    PP:[
+      {id:'pp-bubble-math',prompt:'A pipeline has 4 stages and 4 microbatches per step. Roughly how much of each step is idle fill and drain?',
+        options:[['43','About 43%'],['25','About 25%'],['0','Close to none']],answer:'43',
+        why:'Bubble ≈ (p − 1)/(m + p − 1) = 3/7, about 43%. Raising microbatches to 16 cuts it to 3/19, about 16%.'},
+      {id:'pp-idle-edges',prompt:'After adding pipeline stages, the profiler shows busy kernels but long idle gaps at the start and end of every step. What are you looking at?',
+        options:[['bubble','The pipeline filling and draining'],['comm','An all-reduce bottleneck'],['mem','Memory bandwidth limits']],answer:'bubble',
+        why:'Idle time at the edges of each step is the pipeline bubble. It grows with more stages and shrinks with more microbatches or an interleaved schedule.'}],
+    CONTAM:[
+      {id:'contam-holdout',prompt:'Which evidence best shows a benchmark gain is skill rather than overlap with training data?',
+        options:[['holdout','The same gain on a clean, independent holdout'],['bigger','A bigger gain on the public benchmark'],['catalog','A catalog of approved data sources']],answer:'holdout',
+        why:'A holdout the training data never touched cannot be inflated by overlap. A source catalog says what was allowed, not what this run actually saw.'},
+      {id:'contam-small-overlap',prompt:'40 of 2,000 benchmark prompts closely match training documents. The score rose 3 points, the same as the controls. What follows?',
+        options:[['bounded','Overlap is real but cannot explain a gain above the controls'],['proof','Any overlap proves the gain is contamination'],['ignore','Overlap never matters for this benchmark']],answer:'bounded',
+        why:'40 prompts are 2% of the set, so even if every one flipped to correct they could add at most 2 points, and the gain matches the controls anyway. Report the overlap and keep the holdout.'}],
+    TTFT:[
+      {id:'ttft-which-metric',prompt:'Which metric tells you that writing the answer (decode) has slowed, rather than reading the prompt?',
+        options:[['itl','Inter-token latency'],['ttft','Time to first token'],['rps','Requests per second']],answer:'itl',
+        why:'Inter-token latency is the time between generated tokens, which is decode. Time to first token mixes queueing and prefill.'},
+      {id:'ttft-decode-slow',prompt:'After moving to a larger model, inter-token latency doubles from 30 ms to 60 ms while time to first token is flat. Which lever fits?',
+        options:[['spec','Speed up decode, for example with speculative decoding'],['route','Prompt-cost-aware routing'],['chunk','Chunked prefill']],answer:'spec',
+        why:'Decode is the slow phase here. Routing and chunked prefill shorten prefill queues, which are not the problem.'}],
+    DPO:[
+      {id:'dpo-beta',prompt:'In DPO, what does raising β do?',
+        options:[['closer','Keeps the tuned model closer to the reference model'],['further','Lets it move further toward the preferred style'],['lr','Raises the learning rate']],answer:'closer',
+        why:'β scales how strongly moving away from the reference model is penalized. Higher β means smaller, safer shifts; lower β lets style preferences pull further.'},
+      {id:'dpo-refusals',prompt:'After preference tuning, win-rate is up 4 points, but refusals of harmless requests rose from 2% to 7%. Is the model better?',
+        options:[['slice','Not yet: fix the refusal slice before release'],['yes','Yes, win-rate is the release metric'],['noise','Ignore it, refusals are noise']],answer:'slice',
+        why:'An aggregate win-rate can rise while a slice the preference pairs barely cover gets worse. Refusing harmless requests is something users feel directly.'}]
+  });
+  const REVIEW_INTERVALS=Object.freeze([1,3,7,14]);
+  function reviewCases(c){return [...(REVIEW[c.term]||[]),...(c.check?[{id:'check',...c.check}]:[])]}
+  function reviewState(c){
+    const s=live(),rows=(Array.isArray(s.learningEvidence)?s.learningEvidence:[]).filter(e=>e&&e.concept===c.term&&(e.kind==='application'||e.kind==='recall'));
+    if(!rows.some(e=>e.kind==='application'))return null;
+    let streak=0,recalls=0,anchor=0;
+    for(const e of rows){anchor=Math.max(anchor,Number(e.day)||0);if(e.kind==='recall'){recalls++;streak=e.correct?streak+1:0}}
+    const cases=reviewCases(c);if(!cases.length)return null;
+    const interval=REVIEW_INTERVALS[Math.min(streak,REVIEW_INTERVALS.length-1)],dueDay=anchor+interval,day=Number(s.day)||1;
+    return {conceptId:c.id,term:c.term,title:c.title,domain:c.domain,streak,recalls,interval,dueDay,due:day>=dueDay,inDays:Math.max(0,dueDay-day),case:cases[recalls%cases.length]};
+  }
+  function reviewSchedule(){return CONCEPTS.map(reviewState).filter(Boolean).sort((a,b)=>a.dueDay-b.dueDay||a.term.localeCompare(b.term))}
+  // Interleave: the most overdue first, then never two from the same domain in a row when another is waiting.
+  function reviewQueue(){
+    const due=reviewSchedule().filter(x=>x.due),out=[];
+    while(due.length){const last=out.at(-1);const i=Math.max(0,due.findIndex(x=>!last||x.domain!==last.domain));out.push(due.splice(i,1)[0])}
+    return out;
+  }
+  function reviewGrade(term,caseId,picked){
+    const c=concept(term);if(!c)return null;const k=reviewCases(c).find(x=>x.id===caseId);if(!k||!k.options.some(o=>o[0]===picked))return null;
+    return {correct:picked===k.answer,answer:k.answer,why:k.why};
+  }
+  function reviewOptionsHtml(c,k,result){
+    return `<div class="fl-check-options" role="group" aria-label="Answers">${k.options.map(o=>{const picked=result&&result.picked===o[0],ans=result&&result.answer===o[0];return `<button type="button" class="fl-check-option${picked?' is-picked':''}${ans?' is-answer':''}" data-fl-review-option="${esc(o[0])}" data-fl-review-term="${esc(c.term)}" data-fl-review-case="${esc(k.id)}" aria-pressed="${picked?'true':'false'}"${result?' disabled':''}>${esc(o[1])}</button>`}).join('')}</div>`;
+  }
+  // result: the answer just given ({term,caseId,picked,correct,answer,why}), held by the screen, not by state.
+  function reviewHtml(result){
+    const queue=reviewQueue();
+    if(result){
+      const c=concept(result.term),k=c&&reviewCases(c).find(x=>x.id===result.caseId);if(!c||!k)return '';
+      const after=reviewState(c),more=queue.length;
+      return `<section class="fl-review is-answered" data-fl-review="${esc(c.term)}" data-fl-review-result="${result.correct?'right':'missed'}" aria-label="Review: ${esc(c.title)}"><span class="fl-evidence-kicker">REVIEW · ${esc(c.term)}</span><strong>${esc(k.prompt)}</strong>${reviewOptionsHtml(c,k,result)}<p class="fl-review-feedback" role="status">${result.correct?'Right. ':'Not quite. The stronger answer is marked. '}${esc(k.why)}</p><p class="fl-review-when" data-fl-review-next-day>${after?`${esc(c.term)} comes back on day ${after.dueDay}, in ${after.interval} ${after.interval===1?'day':'days'}.`:''}${result.correct?'':' A miss brings it back sooner, with a different case.'}</p>${more?`<button type="button" class="fl-btn fl-review-next" data-fl-review-next>Next review (${more} ready)</button>`:'<p class="fl-review-when">That is everything due. More come back as days pass.</p>'}</section>`;
+    }
+    if(!queue.length){
+      const soon=reviewSchedule()[0];if(!soon)return '';
+      return `<section class="fl-review is-idle" data-fl-review-idle aria-label="Review"><span class="fl-evidence-kicker">REVIEW · NOTHING DUE</span><p>Next: ${esc(soon.title)} on day ${soon.dueDay}. Reviews space out as you get them right.</p></section>`;
+    }
+    const q=queue[0],c=concept(q.term);
+    return `<section class="fl-review" data-fl-review="${esc(q.term)}" data-fl-review-case-id="${esc(q.case.id)}" aria-label="Review: ${esc(q.title)}"><span class="fl-evidence-kicker">REVIEW · OPTIONAL · ${queue.length} READY</span><span class="fl-review-concept">${esc(q.title)}</span><strong>${esc(q.case.prompt)}</strong>${reviewOptionsHtml(c,q.case,null)}<p class="fl-review-when">No timer and no penalty for waiting. Recalling it after a gap is what makes it stick.</p></section>`;
   }
 
   // Three depths, revealed on demand with native <details>. No canonical state.
@@ -184,7 +268,7 @@
   }
   function nextUpHtml(){
     const n=nextUp();if(!n)return '';
-    return `<section class="fl-next is-${esc(n.tone)}" data-fl-next="${esc(n.kind)}" aria-label="Next up"><span class="fl-next-kicker">NEXT UP · ${esc(n.kicker)}</span><strong>${esc(n.title)}</strong><p>${esc(n.body)}</p>${n.why?`<p class="fl-next-why"><b>Why now</b> ${esc(n.why)}</p>`:''}${n.conceptTitle?`<p class="fl-next-concept">Concept: ${esc(n.conceptTitle)}</p>`:''}<button type="button" class="fl-next-cta" data-fl-next-open>${esc(n.cta)} →</button></section>`;
+    return `<section class="fl-next is-${esc(n.tone)}" data-fl-next="${esc(n.kind)}" aria-label="Next up"><span class="fl-next-kicker">NEXT UP · ${esc(n.kicker)}</span><strong>${esc(n.title)}</strong><p>${esc(n.body)}</p>${n.why?`<p class="fl-next-why"><b>Why now</b> ${esc(n.why)}</p>`:''}${n.conceptTitle?`<p class="fl-next-concept">Concept: ${esc(n.conceptTitle)}</p>`:''}${(n.kind==='run'||n.kind==='experiment')&&reviewQueue().length?`<p class="fl-next-review" data-fl-next-review>Optional: ${reviewQueue().length===1?'1 concept is':`${reviewQueue().length} concepts are`} ready for a quick review in Run Monitor.</p>`:''}<button type="button" class="fl-next-cta" data-fl-next-open>${esc(n.cta)} →</button></section>`;
   }
   async function openNextUp(source='next-up'){
     const n=nextUp();if(!n)return {ok:false,status:'none'};
@@ -208,6 +292,10 @@
   g.frontierConfidenceLabels=CONFIDENCE;
   g.frontierCalibration=calibration;
   g.frontierCalibrationHtml=calibrationHtml;
+  g.frontierReviewSchedule=reviewSchedule;
+  g.frontierReviewQueue=reviewQueue;
+  g.frontierReviewGrade=reviewGrade;
+  g.frontierReviewHtml=reviewHtml;
   g.frontierNextUp=nextUp;
   g.frontierNextUpHtml=nextUpHtml;
   g.frontierNextUpOpen=openNextUp;

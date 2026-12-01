@@ -168,4 +168,66 @@ function fixture(overrides={}){
   context.frontierCalibration();context.frontierCalibrationHtml(context.state.learningEvidence[0]);
   assert.equal(snap(),before,'calibration reads never change state');assert.equal(storage.size,0,'calibration reads never write storage');
 }
-console.log('Frontier learning domain: concept coverage, Next-up priority, mastery evidence, confidence calibration, read purity and navigation passed');
+// L07 retrieval and spacing: an optional review queue over applied concepts, spaced by
+// right answers, with no penalty for waiting and cases that rotate.
+{
+  const {context,storage}=fixture({activeRun:{name:'NOVA-12',progress:40,phase:'pretraining',incident:null},selectedIncident:null,day:10});
+  const snap=()=>JSON.stringify(context.state);
+  assert.equal(context.frontierReviewSchedule().length,0,'nothing to review before a concept is applied');
+  assert.equal(context.frontierReviewHtml(null),'','no review card before any application');
+  context.state.knowledge={GRAD:9};
+  assert.equal(context.frontierReviewSchedule().length,0,'old XP alone never schedules a review');
+  const app=(concept,day)=>({concept,kind:'application',day,correctHypothesis:true,hints:0,falseMoves:0,independent:true});
+  context.state.learningEvidence=[app('GRAD',10)];
+  let s=context.frontierReviewSchedule()[0];
+  assert.equal(s.term,'GRAD');assert.equal(s.dueDay,11);assert.equal(s.due,false);assert.equal(s.case.id,'grad-clip-hides');
+  assert.match(context.frontierReviewHtml(null),/data-fl-review-idle/);assert.match(context.frontierReviewHtml(null),/on day 11/);
+  context.state.day=11;
+  assert.equal(context.frontierReviewQueue().length,1);
+  let html=context.frontierReviewHtml(null);
+  assert.match(html,/REVIEW · OPTIONAL · 1 READY/);assert.match(html,/data-fl-review-option="cause"/);assert.match(html,/data-fl-review-case="grad-clip-hides"/);assert.match(html,/no penalty/);
+  assert.equal(context.frontierReviewGrade('GRAD','grad-clip-hides','cause').correct,true);
+  assert.equal(context.frontierReviewGrade('GRAD','grad-clip-hides','fixed').correct,false);
+  assert.equal(context.frontierReviewGrade('GRAD','grad-clip-hides','nope'),null,'unknown answers are rejected');
+  assert.equal(context.frontierReviewGrade('GRAD','missing','cause'),null,'unknown cases are rejected');
+  // a right answer spaces it out to 3 days and rotates the case
+  context.state.learningEvidence.push({concept:'GRAD',kind:'recall',day:11,caseId:'grad-clip-hides',picked:'cause',correct:true});
+  s=context.frontierReviewSchedule()[0];assert.equal(s.interval,3);assert.equal(s.dueDay,14);assert.equal(s.due,false);assert.equal(s.case.id,'grad-fp16','the next review is a different case');
+  const answered=context.frontierReviewHtml({term:'GRAD',caseId:'grad-clip-hides',picked:'cause',correct:true,answer:'cause',why:'w'});
+  assert.match(answered,/data-fl-review-result="right"/);assert.match(answered,/comes back on day 14, in 3 days/);assert.match(answered,/That is everything due/);assert.match(answered,/disabled/);
+  // waiting is never punished: weeks later it is simply due, with the same spacing
+  context.state.day=40;s=context.frontierReviewSchedule()[0];assert.equal(s.due,true);assert.equal(s.interval,3,'an overdue review keeps its spacing');
+  // a miss brings it back the next day
+  context.state.learningEvidence.push({concept:'GRAD',kind:'recall',day:40,caseId:'grad-fp16',picked:'batch',correct:false});
+  s=context.frontierReviewSchedule()[0];assert.equal(s.interval,1);assert.equal(s.dueDay,41);assert.equal(s.case.id,'check','cases rotate through the transfer check too');
+  // spacing grows 1, 3, 7, 14 and stays at 14
+  context.state.learningEvidence=[app('PP',1),...[1,2,3,4,5].map(d=>({concept:'PP',kind:'recall',day:d,caseId:'x',correct:true}))];
+  assert.equal(context.frontierReviewSchedule()[0].interval,14);
+  // the mastery line ignores recall rows; reviews never change the mastery level
+  context.state.learningEvidence=[app('GRAD',3),{concept:'GRAD',kind:'recall',day:5,caseId:'grad-fp16',correct:false}];
+  assert.match(context.frontierMasteryEvidenceHtml('GRAD',{latest:true}),/Applied on your own: right hypothesis/);
+  assert.equal(context.frontierMasteryEvidence('GRAD').independent,1);
+  // interleaving: several due concepts, most overdue first, no two domains in a row
+  context.state.day=50;context.state.learningEvidence=[app('CONTAM',2),app('GRAD',2),app('PP',9),app('TTFT',30)];
+  const q=context.frontierReviewQueue();
+  assert.equal(q.map(x=>x.term).join(','),'CONTAM,GRAD,PP,TTFT');
+  for(let i=1;i<q.length;i++)assert.notEqual(q[i].domain,q[i-1].domain);
+  // Next up mentions due reviews only when nothing more pressing waits
+  assert.match(context.frontierNextUpHtml(),/data-fl-next-review/);assert.match(context.frontierNextUpHtml(),/4 concepts are ready/);
+  context.state.activeRun.incident='nan';context.state.selectedIncident='nan';
+  assert.doesNotMatch(context.frontierNextUpHtml(),/data-fl-next-review/,'an incident comes before any review');
+  // every concept has two review cases whose answers are among their options
+  for(const c of context.frontierConcepts()){
+    context.state.day=100;context.state.learningEvidence=[app(c.term,1)];
+    const first=context.frontierReviewQueue()[0];assert.equal(first.term,c.term);
+    assert(first.case.options.some(o=>o[0]===first.case.answer),`${c.term}: answer must be an option`);
+    assert(first.case.why&&first.case.prompt,`${c.term}: case needs a prompt and an explanation`);
+    context.state.learningEvidence.push({concept:c.term,kind:'recall',day:1,caseId:first.case.id,correct:true});
+    const second=context.frontierReviewQueue()[0];assert.notEqual(second.case.id,first.case.id,`${c.term}: needs a second, different case`);
+    assert(second.case.options.some(o=>o[0]===second.case.answer));
+  }
+  const before=snap();
+  context.frontierReviewSchedule();context.frontierReviewQueue();context.frontierReviewHtml(null);context.frontierReviewGrade('GRAD','grad-fp16','overflow');
+  assert.equal(snap(),before,'review reads never change state');assert.equal(storage.size,0,'review reads never write storage');
+}
+console.log('Frontier learning domain: concept coverage, Next-up priority, mastery evidence, confidence calibration, review spacing, read purity and navigation passed');
