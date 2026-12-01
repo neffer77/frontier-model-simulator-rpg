@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 30 November 2026 | 10 | 18 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM) |
+| 30 November 2026 | 12 | 21 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM) |
 
 ## 30 November 2026
 
@@ -55,6 +55,15 @@ PR #134 (squash-merged as `965e9d7`) and PR #135 (squash-merged as `7e1dde0`) we
 10. **Say how sure you are before acting** · M · 2 · PR #135
    - Before: you committed a hypothesis and acted, and nothing asked what you expected.
    - After: the decision asks Guessing, Fairly sure or Certain before any action unlocks. The debrief says whether that confidence was borne out and how often each level has been right, with a gentle note when Certain calls keep missing.
+
+PR #136 (squash-merged as `e9bc260`) and PR #137 (squash-merged as `e667668`) went live together after #136's own deploy stopped on the same `wide/company-early` capture. Pages `build-info.json` showed `gitSha` e667668 at 10:08 PM Pacific (06:08 UTC on 1 December). The tab fix was checked on the live phone. The review queue was checked by the phone journey in CI, not by hand on the live site, since a review first needs an applied concept and a few simulated days.
+
+11. **Run Monitor tabs readable on the phone** · S · 1 · PR #136
+   - Before: the seven view tabs squeezed into one row and clipped to "Overvie", "Checkpoin" and "Evidenc".
+   - After: each tab keeps its whole label at 44px or more, and the strip scrolls sideways.
+12. **Spaced review of concepts you have applied** · M · 2 · PR #137
+   - Before: once an incident was solved, its concept never came back.
+   - After: Run Monitor offers an optional review, one question at a time. A right answer spaces the next one out (1, 3, 7, then 14 simulated days); a miss brings it back the next day with a different case. Nothing decays while you are away, and Next up mentions due reviews only when nothing more pressing waits.
 
 Upkeep: the release screenshot gate has failed on one unchanged capture per run in three of the last five runs (`wide/company-early` on the `965e9d7` deploy, `phone-landscape/more-unlocked` on PR #135, `desktop/company-early` on PR #136). Same size, different pixels, on screens those changes do not touch. The #136 deploy then stopped on `wide/company-early` too, so #136 goes live with the next deploy. A first guess (images or web fonts still decoding) was wrong: the page loads neither, and no timer-driven toast is open on that screen. The repeats point at host rasterization; the failing image can't be pulled from CI here to review, so no alternate hash is accepted. No alternate hash is accepted without reviewing the image, so these runs are retried by the next real change. The skip-link accessibility check now waits for its focus transition to finish instead of sampling it mid-flight, and the run control test taps Continue on the incident milestone card it opens.
 
