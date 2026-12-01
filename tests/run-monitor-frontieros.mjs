@@ -96,10 +96,14 @@ await p.goto(`${base}?frontieros=1`,{waitUntil:'networkidle'});await p.evaluate(
   const active=p.locator('[data-rm-runctl="active"]');await active.waitFor({state:'visible'});
   const run=await p.evaluate(()=>({run:state.activeRun,cash:state.cashM,compute:state.compute}));
   assert.equal(run.run?.tier,'350m','launch must start the chosen tier');assert(run.cash<before.cash,'launch must spend the launch budget');assert(run.compute<before.compute,'launch must spend compute');
+  // A stage change (first incident, first model) opens a milestone card over the app; the player taps Continue.
+  const continueMilestone=async()=>{const card=p.locator('.feel-milestone');if(await card.count()){await card.locator('button').first().click();await card.first().waitFor({state:'detached'})}};
+  await continueMilestone();
   let after=run.run;
-  for(let n=0;n<8&&after&&!after.incident&&after.progress===run.run.progress;n++){await p.locator('[data-rm-advance]').click();after=await p.evaluate(()=>state.activeRun)}
+  for(let n=0;n<8&&after&&!after.incident&&after.progress===run.run.progress;n++){await p.locator('[data-rm-advance]').click();after=await p.evaluate(()=>state.activeRun);await continueMilestone()}
   assert(!after||after.incident||after.progress>run.run.progress,'advance must move the run, page an incident, or finish it');
   if(after?.incident){assert.equal(await p.locator('[data-rm-advance]').count(),0,'the run waits while an incident is open');assert(await p.locator('.rm-callout').isVisible(),'the paged incident must show')}
+  await continueMilestone();assert.equal(await p.locator('.feel-milestone').count(),0,'the milestone card must close on Continue');
   await p.screenshot({path:path.join(out,'phone-run-control-active.png'),fullPage:true});
   const ev=await p.evaluate(()=>frontierEventJournal({type:'run-monitor.run.*',limit:20}));
   assert(ev.some(e=>e.type==='run-monitor.run.launched'&&e.data.ok&&e.data.tier==='350m'));assert(ev.some(e=>e.type==='run-monitor.run.advanced'&&e.data.ok));
