@@ -5,7 +5,7 @@
   "sourceRun": 32593998097,
   "sourceArtifact": 9481270326,
   "sourceHeadSha": "a40a00746620df7823f8a00eae0b98ef907f598e",
-  "rationale": "Reviewed exact screenshot deltas after physically reconciling duplicate Company campaign launchers. A later reviewed workload baseline promotion supersedes 45 of the original 60 overlay entries, including the two former cross-host raster-variant captures; those entries are removed so accepted deltas cannot shadow newer canonical baseline hashes. The remaining 15 entries still represent the earlier Company reconciliation. On Dec 1 2026 Claude reviewed the solid campus ticker in these 15 captures and moved each entry to its new exact hash, matching the canonical baseline. Dimensions remain exact and there is no pixel tolerance.",
+  "rationale": "Reviewed exact screenshot deltas after physically reconciling duplicate Company campaign launchers. A later reviewed workload baseline promotion supersedes 45 of the original 60 overlay entries, including the two former cross-host raster-variant captures; those entries are removed so accepted deltas cannot shadow newer canonical baseline hashes. The remaining 15 entries still represent the earlier Company reconciliation. On Dec 1 2026 Claude reviewed the solid campus ticker in these 15 captures and moved each entry to its new exact hash, matching the canonical baseline. Dimensions remain exact and there is no pixel tolerance. Later on Dec 1 2026 Claude reviewed the readable phone workstation text (PR #166) in the desktop and wide route-workstation, company-populated and training-incident captures and moved those six entries to their new exact hashes, again matching the canonical baseline.",
   "captures": {
     "tablet/more-locked": {
       "sha256": "3313b00f287f9d1e29ea7a3a60529dcca466df6d23ca149aa784cb06d298321d",
@@ -43,17 +43,17 @@
       "height": 3578
     },
     "desktop/route-workstation": {
-      "sha256": "48304a55371be97fbda33610e716e194df49978a8ae39865e2eb2456459ea7d2",
+      "sha256": "f5822c7f7fec8ee29438be2bd0f63153f05a2d0a97d4e3d7814dec71ce4cd719",
       "width": 1440,
       "height": 3578
     },
     "desktop/company-populated": {
-      "sha256": "f31cad2f23a3ab77fdde6736a6fce1bf81724f7eba0cbd75bb171feb884c44ab",
+      "sha256": "b7fde65e17b18bcfc8dcc65194b543430f4c8fc5ba77d5b659d38ccfe26500dc",
       "width": 1440,
       "height": 3578
     },
     "desktop/training-incident": {
-      "sha256": "e45d6f15b48e6deb404a85d4f69cb8ccb1d3f52ed953341a19d02703bd69a3e8",
+      "sha256": "6c44c62f6523690e6c97d3408306d276514ebe24ed092722af1bd0e58c956779",
       "width": 1440,
       "height": 3452
     },
@@ -68,17 +68,17 @@
       "height": 3267
     },
     "wide/route-workstation": {
-      "sha256": "7c8b41b98ebb182a79d2ee6d260c65f627d668df9f6153793ebeb7759f3eefb9",
+      "sha256": "d0239a08a79885cf35f3032b21f01e5eeb9c291825bc21db0445a72abc920a2c",
       "width": 1920,
       "height": 3267
     },
     "wide/company-populated": {
-      "sha256": "83801a99171bcf6b7ecd6ea1233994a6dbb2e2902ea00de3b3f931c4cfb1f742",
+      "sha256": "76254fdd8c5b84a8fdc5dec94396ca9905a226921093efc7bef7a3eed2579b03",
       "width": 1920,
       "height": 3267
     },
     "wide/training-incident": {
-      "sha256": "986faf5dbc1386eacbbfd2ab5bca5ac4474a7ca8af48f05e8603081335b5f15c",
+      "sha256": "67984dc4529dab069e7998647d73d17ee5051d670f2ae210d7ea17b22d72352a",
       "width": 1920,
       "height": 3164
     }
