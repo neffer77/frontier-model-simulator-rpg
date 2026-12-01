@@ -102,6 +102,26 @@
     return `<section class="fl-evidence is-${ev.level}" data-fl-evidence="${esc(ev.conceptId)}" data-fl-level="${ev.level}" aria-label="Your evidence for ${esc(ev.term)}"><span class="fl-evidence-kicker">YOUR EVIDENCE · ${esc(ev.term)}</span><strong>${esc(ev.label)}</strong>${entry?`<p data-fl-evidence-latest>${esc(describeEntry(entry))}</p>`:''}<p>${ev.independent||ev.assisted?`${ev.independent} on your own, ${ev.assisted} with help${ev.lastDay?`, last on day ${ev.lastDay}`:''}. `:''}Next: ${esc(ev.next)}</p></section>`;
   }
 
+  // L03 prediction: confidence said before acting, compared with whether the hypothesis was right.
+  // A read model over the evidence ledger; it never writes state.
+  const CONFIDENCE=Object.freeze({guess:'Guessing',likely:'Fairly sure',sure:'Certain'});
+  function calibration(){
+    const rows=(Array.isArray(live().learningEvidence)?live().learningEvidence:[]).filter(e=>e&&e.kind==='application'&&CONFIDENCE[e.confidence]);
+    return Object.keys(CONFIDENCE).map(level=>{const r=rows.filter(e=>e.confidence===level);return {level,label:CONFIDENCE[level],said:r.length,right:r.filter(e=>e.correctHypothesis).length}});
+  }
+  function calibrationNote(cal){
+    const by=Object.fromEntries(cal.map(x=>[x.level,x]));
+    if(by.sure.said>=3&&by.sure.right/by.sure.said<.67)return 'Your Certain calls are right less often than they feel. Look for one more signal before you commit.';
+    if(by.guess.said>=3&&by.guess.right/by.guess.said>.67)return 'You are right more often than you think when you guess. Your evidence reading is better than your confidence.';
+    if(cal.reduce((n,x)=>n+x.said,0)>=5)return 'Your confidence tracks your results. Keep saying it before you act.';
+    return '';
+  }
+  function calibrationHtml(entry){
+    if(!entry||!CONFIDENCE[entry.confidence])return '';
+    const cal=calibration(),mine=cal.find(x=>x.level===entry.confidence),note=calibrationNote(cal);
+    return `<section class="fl-calibration" data-fl-calibration="${esc(entry.confidence)}" aria-label="Confidence check"><span class="fl-evidence-kicker">CONFIDENCE CHECK</span><strong>You said ${esc(CONFIDENCE[entry.confidence])}, and your hypothesis ${entry.correctHypothesis?'was right':'missed the cause'}.</strong><p>When you say ${esc(CONFIDENCE[entry.confidence])}, you have been right ${mine.right} of ${mine.said} ${mine.said===1?'time':'times'}.</p>${note?`<p data-fl-calibration-note>${esc(note)}</p>`:''}</section>`;
+  }
+
   // Three depths, revealed on demand with native <details>. No canonical state.
   function conceptHtml(c,{open=false,context=''}={}){
     if(!c)return '';
@@ -185,6 +205,9 @@
   g.frontierCheckAnswer=answerCheck;
   g.frontierMasteryEvidence=evidenceFor;
   g.frontierMasteryEvidenceHtml=evidenceHtml;
+  g.frontierConfidenceLabels=CONFIDENCE;
+  g.frontierCalibration=calibration;
+  g.frontierCalibrationHtml=calibrationHtml;
   g.frontierNextUp=nextUp;
   g.frontierNextUpHtml=nextUpHtml;
   g.frontierNextUpOpen=openNextUp;

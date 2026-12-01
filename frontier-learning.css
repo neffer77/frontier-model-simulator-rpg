@@ -40,3 +40,5 @@
 .fl-evidence-kicker{font:700 10.5px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;color:var(--fl-text-accent,#8fd8f2)}
 .fl-evidence strong{font-size:15px;line-height:1.3}
 .fl-evidence p{margin:0;color:var(--fl-text-secondary,#b8cad6);font-size:13.5px;line-height:1.45}
+.fl-calibration{display:grid;gap:4px;margin-top:14px;padding:12px 14px;border:1px solid var(--fl-border-default,#30546c);border-left:4px solid var(--fl-accent,#7fe7ff);background:var(--fl-surface-2,#091621);color:var(--fl-text-primary,#e9f4ff)}
+.fl-calibration p{margin:0;color:var(--fl-text-secondary,#a5bdca);line-height:1.45}
