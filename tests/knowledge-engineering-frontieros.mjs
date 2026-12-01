@@ -15,7 +15,7 @@ async function run(viewport,label){const phone=viewport.width<600,context=await 
   assert.match(await page.locator('[data-fl-map-cal]').innerText(),/Certain\s+right 1 of 2/i);assert.equal(await page.locator('.kb-head .eyebrow').innerText(),'LEARN',`${label}: header must not show a build label`);
   await page.locator('[data-fl-map-focus="TTFT"]').click();await page.locator('[data-fl-map-focus="TTFT"][aria-pressed="true"]').waitFor({state:'visible'});
   assert.equal(await page.evaluate(()=>state.learningFocus?.term),'TTFT',`${label}: choosing TTFT must set the next incident`);assert.equal((await page.evaluate(()=>frontierKnowledgeSnapshot())).view,'concepts','choosing keeps you on Your concepts');
-  await page.locator('[data-fl-map-study="GRAD"] summary').click();await page.locator('[data-fl-map-study="GRAD"] [data-fl-depth="plain"]').waitFor({state:'visible'});
+  await page.locator('[data-fl-map-study="GRAD"] > summary').click();await page.locator('[data-fl-map-study="GRAD"] [data-fl-depth="plain"]').waitFor({state:'visible'});
   const targets=await page.evaluate(()=>[...document.querySelectorAll('.kb-shell [data-k-view],[data-fl-map-focus],[data-fl-map-review],.fl-map-study>summary')].map(e=>({h:e.getBoundingClientRect().height,t:e.textContent.trim().slice(0,32)})));
   assert(targets.length>=15,`${label}: expected tabs, five choose buttons, five study toggles and the review button`);for(const x of targets)assert(x.h>=44,`${label}: "${x.t}" is ${x.h}px tall`);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),`${label}: Your concepts overflows sideways`);
