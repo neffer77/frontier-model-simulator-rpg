@@ -1,1 +1,1 @@
-{"keys": ["phone-portrait/training-incident", "phone-landscape/training-incident", "tablet/training-incident", "desktop/training-incident", "wide/training-incident"], "focus": [".ask-team-panel", ".ws-header"]}
+{"keys": ["phone-portrait/training-incident", "phone-portrait/route-workstation", "phone-portrait/company-populated", "desktop/training-incident", "desktop/route-workstation", "desktop/company-populated", "wide/route-workstation"], "focus": [".ask-team-panel", ".ws-header"]}
