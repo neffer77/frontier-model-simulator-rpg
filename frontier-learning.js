@@ -93,6 +93,17 @@
         options:[['cache','Set use_cache=False'],['half','Halve the global batch'],['fp32','Run the forward pass in FP32']],answer:'cache',
         why:'The cache keeps keys and values for every layer and grows with sequence length, but training never reads it. Dropping it costs nothing; halving the batch changes the run, and FP32 doubles activation memory.'},
       sources:['Rajbhandari et al. (2020), ZeRO: Memory Optimizations Toward Training Trillion Parameter Models','Chen et al. (2016), Training Deep Nets with Sublinear Memory Cost']},
+    {id:'pretraining.causal-mask',term:'MASK',domain:'Pretraining',title:'Causal masking: no reading ahead',practice:'code-lab',scenario:'mask',
+      objective:'Recognize a leak of future tokens from its loss curves, and know why the mask must be minus infinity and not zero.',
+      prerequisites:['foundations.attention'],
+      plain:'A language model learns by guessing each next word. If it can see the words that come after, it just copies the answer: training loss drops to almost nothing, and it learns nothing it can use on new text. A causal mask hides everything after each position.',
+      technical:'In self-attention each position scores every other position, then softmax turns the scores into weights. A decoder-only model trained on next-token prediction must give zero weight to positions after the current one, or position t can read token t+1, the token it is asked to predict. The mask is an upper-triangular matrix above the diagonal, applied by setting those scores to minus infinity before softmax. The tell-tale sign of a missing or broken mask is a training loss far below what the model size and data allow, with held-out loss that does not follow it. Fused kernels take is_causal=True instead of an explicit matrix; padding masks are a separate thing and do not replace the causal one.',
+      math:'softmax(s)ᵢ = e^{sᵢ} / Σⱼ e^{sⱼ}. With sⱼ = −∞, e^{sⱼ} = 0, so the weight is exactly 0. With sⱼ = 0, e⁰ = 1, which is a real share of the weight. For T tokens the mask hides T(T−1)/2 of the T² scores, almost half.',
+      misconception:'"Training loss near zero means the model is excellent." From a small model on real text it usually means a leak: the model can see the answer.',
+      check:{prompt:'A 120M-parameter model reaches training loss 0.05 in 300 steps on web text, while held-out loss rises. What do you check first?',
+        options:[['mask','Whether the attention mask hides future tokens'],['lr','Whether the learning rate is too low'],['bigger','Whether a bigger model would generalize better']],answer:'mask',
+        why:'No 120M model predicts web text that well that fast. A loss that low with held-out loss going the other way points at a leak of the answer, and the causal mask is where that leak usually is.'},
+      sources:['Vaswani et al. (2017), Attention Is All You Need','Radford et al. (2018), Improving Language Understanding by Generative Pre-Training']},
     {id:'distributed.collectives',term:'DDP',domain:'Distributed systems',title:'Collectives need every rank',practice:'code-lab',scenario:'sync',
       objective:'Explain why one rank skipping a collective hangs the whole job, and what a correct fix keeps.',
       prerequisites:['distributed.parallelism-types'],
@@ -173,6 +184,10 @@
       {id:'mem-accum',prompt:'Activations still do not fit after dropping unused buffers. How do you shrink memory without changing the effective batch size?',
         options:[['accum','Smaller micro-batches with gradient accumulation'],['drop','Drop the longest sequences'],['lr','Lower the learning rate']],answer:'accum',
         why:'Accumulating gradients over several smaller micro-batches gives the same summed gradient as one large batch while holding fewer activations at once. Dropping long sequences changes the data.'}],
+    MASK:[
+      {id:'mask-zero',prompt:'Someone masks future positions by setting their scores to 0 before softmax. What happens?',
+        options:[['leak','Future tokens still get weight, so the leak stays'],['ok','The mask works: those positions get no weight'],['nan','Softmax returns NaN']],answer:'leak',
+        why:'Softmax exponentiates first, and e⁰ = 1. Only minus infinity becomes a weight of exactly zero.'}],
     DDP:[
       {id:'ddp-barrier',prompt:'Rank 7 skips backward. Someone adds dist.barrier() on rank 7 instead. What happens?',
         options:[['hang','The job still hangs'],['ok','The job finishes normally'],['crash','Rank 7 crashes at once']],answer:'hang',
@@ -258,7 +273,7 @@
   // A pure read: the player's evidence, how sure they were, review misses, their role
   // and how recently they applied it. The recommendation explains itself, and every
   // concept stays one tap away, including leaving it to chance.
-  const PREREQ_NAMES=Object.freeze({'foundations.gradients':'gradients','training.learning-rate':'learning rate','distributed.parallelism-types':'parallelism types','evals.train-test-separation':'train/test separation','inference.kv-cache':'the KV cache','inference.batching':'batching','post-training.sft':'supervised fine-tuning','evals.slices':'eval slices','foundations.number-formats':'number formats','training.backprop':'backpropagation'});
+  const PREREQ_NAMES=Object.freeze({'foundations.gradients':'gradients','training.learning-rate':'learning rate','distributed.parallelism-types':'parallelism types','evals.train-test-separation':'train/test separation','inference.kv-cache':'the KV cache','inference.batching':'batching','post-training.sft':'supervised fine-tuning','evals.slices':'eval slices','foundations.number-formats':'number formats','training.backprop':'backpropagation','foundations.attention':'attention'});
   const NEED=Object.freeze({none:[3,'You have not met it yet.'],exposure:[3,'You have only read about it.'],assisted:[4,'You have solved it only with help so far.'],independent:[2,'Once more on your own makes it solid.'],solid:[0,'Already solid.']});
   function recommendationFor(c){
     const s=live(),inc=incidents().find(i=>i.term===c.term);if(!inc)return null;
