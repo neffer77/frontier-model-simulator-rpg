@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 30 November 2026 | 8 | 14 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM) |
+| 30 November 2026 | 10 | 18 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM) |
 
 ## 30 November 2026
 
@@ -47,10 +47,15 @@ PR #133, squash-merged as `0b0fb2c`. Pages `build-info.json` showed `gitSha` 0b0
    - Before: solving an incident added points, and the points were the only sign of mastery. A diagnosis with three hints and a rejected action counted like a clean one.
    - After: each resolution records what you showed. Run Monitor's overview and debrief say Not met yet, Seen before, Applied with help, Applied on your own, or Applied on your own twice, with the last day and what to show next. Old points count only as exposure.
 
-### Merged, waiting to deploy
+PR #134 (squash-merged as `965e9d7`) and PR #135 (squash-merged as `7e1dde0`) went live together. #134's own deploy stopped on one screenshot capture of a screen it does not touch, so #135's deploy carried both. Pages `build-info.json` showed `gitSha` 7e1dde0 at 9:25 PM Pacific (05:25 UTC on 1 December). Run control was checked on the live phone: a fresh lab launched NOVA-1 at 350M and advanced it to 9%.
 
-PR #134 (launch and advance training runs from Run Monitor) was squash-merged as `965e9d7` at 8:55 PM Pacific. Its Pages deploy stopped on one screenshot capture (`wide/company-early`), a screen the PR does not touch; the same tree had passed every check on the PR. It counts on the day the next deploy carries it live.
+9. **Launch and advance runs from Run Monitor** · M · 2 · PR #134
+   - Before: the phone's Next up card said "Choose a training run", but Run Monitor said "No active run" and had nothing to press.
+   - After: with no run, Run Monitor lists every model tier with tokens, H100-hours and budget, or why it is locked. With a run, it shows progress and loss and an Advance training button. When an incident pages, the run waits for your diagnosis.
+10. **Say how sure you are before acting** · M · 2 · PR #135
+   - Before: you committed a hypothesis and acted, and nothing asked what you expected.
+   - After: the decision asks Guessing, Fairly sure or Certain before any action unlocks. The debrief says whether that confidence was borne out and how often each level has been right, with a gentle note when Certain calls keep missing.
 
-Upkeep: the release screenshot gate has failed on one unchanged capture per run in two of the last four runs (`wide/company-early` on the `965e9d7` deploy, `phone-landscape/more-unlocked` on PR #135). No alternate hash is accepted without reviewing the image, so these runs are retried by the next real change. The skip-link accessibility check now waits for its focus transition to finish instead of sampling it mid-flight, and the run control test taps Continue on the incident milestone card it opens.
+Upkeep: the release screenshot gate has failed on one unchanged capture per run in three of the last five runs (`wide/company-early` on the `965e9d7` deploy, `phone-landscape/more-unlocked` on PR #135, `desktop/company-early` on PR #136). Same size, different pixels, on screens those changes do not touch. `company-early` is captured straight after the story overlay closes and the capture does not wait for images or fonts to finish decoding, which is the likeliest cause; making the capture wait for them is queued as its own change, since it may move every baseline and each one has to be reviewed. No alternate hash is accepted without reviewing the image, so these runs are retried by the next real change. The skip-link accessibility check now waits for its focus transition to finish instead of sampling it mid-flight, and the run control test taps Continue on the incident milestone card it opens.
 
 Upkeep: Run Monitor and EvalBench tests now find buttons by data hook, because a disabled button's accessible name gains "Unavailable now". Job logs now name screenshot mismatches and investigation failure details, because CI artifacts are not always reachable.

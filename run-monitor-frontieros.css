@@ -26,3 +26,7 @@
 .rm-confidence{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .rm-confidence .rm-choice{min-height:44px;margin:0;text-align:center}
 .rm-note{margin:6px 0 0;color:#a5bdca;font-size:13px;line-height:1.4}
+/* Phone: view tabs keep their full label and scroll sideways instead of shrinking into each other. */
+.rm-nav{scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}
+.rm-nav::-webkit-scrollbar{display:none}
+.rm-nav button,.rm-nav button.fl-btn{flex:0 0 auto;min-width:max-content;scroll-snap-align:start}

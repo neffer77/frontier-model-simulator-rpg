@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "965e9d705a72902234278af1240f2e386bddbf8d",
-  "active_pr": 135,
+  "main_sha": "7e1dde092a52282eba6ccd5bcd3eca94f918a76b",
+  "active_pr": 136,
   "active_pr_head": null,
-  "latest_deployed_sha": "0b0fb2c097c66d41f660fc97d2b69243c68e65d4",
+  "latest_deployed_sha": "7e1dde092a52282eba6ccd5bcd3eca94f918a76b",
   "items": [
     {
       "id": "P5.0",
@@ -224,7 +224,8 @@
       "evidence": [
         "Run Monitor decision: hypothesis gates the action, reasoning hidden until decided, rejected action shows its consequence, debrief explains each alternative and offers a transfer check",
         "PR #132 merged as d035553 and live on Pages 1 Dec 2026 03:59 UTC (all exact-head checks green on 9c30d96)",
-        "PR #135: say how sure you are before acting; the debrief compares that confidence with whether the hypothesis was right and tracks calibration over time"
+        "PR #135: say how sure you are before acting; the debrief compares that confidence with whether the hypothesis was right and tracks calibration over time",
+        "PR #135 merged as 7e1dde0 and live on Pages 1 Dec 2026 05:25 UTC"
       ],
       "owner_paths": [
         "run-monitor-frontieros.js",
@@ -235,7 +236,7 @@
         "tests/frontier-learning-domain.mjs (transfer check)",
         "tests/run-monitor-frontieros.mjs (L03 assertions)"
       ],
-      "verified_sha": "d035553490683a9a2b98c1c51c5781d072f67c43",
+      "verified_sha": "7e1dde092a52282eba6ccd5bcd3eca94f918a76b",
       "blockers": [
         "Full contamination and instability missions still to assemble"
       ]
@@ -389,13 +390,14 @@
     },
     {
       "id": "P5.GAP.run-control",
-      "status": "in_progress",
+      "status": "verified",
       "evidence": [
         "Live phone check 1 Dec 2026: the Next up card sends Chapter 1 players to Run Monitor, which shows No active run and offers no way to launch or advance a run; no native command launches a tier or advances a run",
         "PR #134: Run Monitor overview launches tiers via launchTier and advances via advanceRun",
-        "PR #134 squash-merged as 965e9d7 on 1 Dec 2026 04:55 UTC; its Pages deploy stopped on a one-capture screenshot mismatch (wide/company-early) although the identical tree passed on the PR, so it deploys with the next merge"
+        "PR #134 squash-merged as 965e9d7 on 1 Dec 2026 04:55 UTC; its Pages deploy stopped on a one-capture screenshot mismatch (wide/company-early) although the identical tree passed on the PR, so it deploys with the next merge",
+        "Live on Pages at 7e1dde0 (1 Dec 2026 05:25 UTC); a fresh phone lab launched NOVA-1 at 350M and advanced it to 9% on the live site"
       ],
-      "verified_sha": null,
+      "verified_sha": "7e1dde092a52282eba6ccd5bcd3eca94f918a76b",
       "blockers": []
     }
   ]
