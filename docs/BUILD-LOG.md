@@ -26,7 +26,6 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 4. **Incident concepts in three depths** · M · 2 · Next-up PR
    - Before: an incident named its acronym (GRAD, PP, CONTAM, TTFT, DPO) and moved on.
    - After: the Run Monitor overview explains the concept in plain words, technically and with the math, names the common trap, and cites dated primary sources. Numbers in incidents are labelled as simulated.
-
 5. **Decide before the reasoning shows** · S · 1 · Next-up PR
    - Before: the native Run Monitor printed each production action's explanation, so the right answer could be read off the buttons.
    - After: the explanations stay hidden until you decide, as in the classic workstation.
