@@ -92,6 +92,16 @@ async function logCaptureEvidence(page,key,status,buffer){
       const bands=await bp.evaluate(async b64=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);
         const n=32,bh=Math.ceil(img.height/n),out=[];for(let b=0;b<n;b++){const y=b*bh,h=Math.min(bh,img.height-y);if(h<=0)break;const d=new Uint32Array(g.getImageData(0,y,img.width,h).data.buffer);let x=0x811c9dc5;for(let i=0;i<d.length;i++){x^=d[i];x=Math.imul(x,0x01000193)>>>0}out.push(x.toString(16).padStart(8,'0').slice(0,6))}return {bh,w:img.width,h:img.height,out}},buffer.toString('base64'));
       await bp.close();console.error(`BANDS ${key} ${status} ${bands.w}x${bands.h} band=${bands.bh} ${bands.out.join(',')}`)}
+    // On a mismatch, name what sits in each band and any animation still running, so a band that
+    // differs from a matching run points at an element, not only a y-range.
+    if(status==='mismatch'){
+      const map=await page.evaluate(n=>{const H=document.documentElement.scrollHeight,bh=Math.ceil(H/n),bands=[];
+        const els=[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.height<bh*4});
+        const name=e=>`${e.tagName.toLowerCase()}${e.id?'#'+e.id:''}${e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/).slice(0,2).join('.'):''}`;
+        for(let b=0;b<n;b++){const y0=b*bh,y1=y0+bh;const hit=els.map(e=>{const r=e.getBoundingClientRect(),t=r.top+scrollY;return {e,t,b:t+r.height,a:r.width*r.height}}).filter(x=>x.b>y0&&x.t<y1).sort((a,c)=>c.a-a.a).slice(0,4).map(x=>`${name(x.e)}@${Math.round(x.t)}`);bands.push(`b${b}[${y0}-${y1}] ${hit.join(' ')}`)}
+        const anim=(document.getAnimations?document.getAnimations():[]).map(a=>{const t=a.effect&&a.effect.target;const r=t&&t.getBoundingClientRect?t.getBoundingClientRect():null;return `${a.constructor.name}:${a.animationName||a.transitionProperty||''}:${a.playState}:${Math.round(Number(a.currentTime)||0)}ms ${t?name(t):'?'}@${r?Math.round(r.top+scrollY):'?'}`});
+        return {bands,anim}},32);
+      console.error(`BANDMAP ${key} ${map.bands.join(' | ')}`);console.error(`ANIMATIONS ${key} ${map.anim.length} ${map.anim.slice(0,20).join(' ; ')}`)}
     if(status==='mismatch'&&mismatchThumbs.size<1){
       const tp=await page.context().newPage();
       const jpeg=await tp.evaluate(async b64=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();const w=360,h=Math.round(img.height*w/img.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);return c.toDataURL('image/jpeg',.55).split(',')[1]},buffer.toString('base64'));

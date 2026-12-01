@@ -121,6 +121,13 @@ await p.goto(`${base}?frontieros=1`,{waitUntil:'networkidle'});await p.evaluate(
     const rs=await p.evaluate(()=>{const before=JSON.stringify({h:state.runHistory,e:state.learningEvidence,n:state.npcEmployees??null});const r=frontierRunStory('ATLAS-2');return {r,same:before===JSON.stringify({h:state.runHistory,e:state.learningEvidence,n:state.npcEmployees??null})}});
     assert.equal(rs.same,true,'telling the story changes nothing');assert.equal(rs.r[0].how,'with-help');assert.equal(rs.r[1].how,'on-your-own');
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'the run story must not overflow the phone width');
+    // Your models so far: every finished model's index side by side, best marked.
+    const lin=card.locator('[data-rm-lineage]');assert.equal(await lin.getAttribute('data-rm-lineage'),'2');
+    assert.match(await lin.textContent(),/2 finished\. Best: ATLAS-2 at 47\./);assert.equal(await lin.locator('li').count(),2);
+    assert.match(await lin.locator('[data-rm-lineage-row="ATLAS-2"]').getAttribute('class'),/is-best/);assert.match(await lin.locator('[data-rm-lineage-row="ATLAS-2"]').getAttribute('class'),/is-last/);
+    const ln=await p.evaluate(()=>{const ms=state.models;state.models=Array.from({length:10},(_,i)=>({name:`M-${i+1}`,tier:'350M Dense',paramsB:.35,day:i+1,score:44+(i%4)}));const r=frontierLineage();state.models=ms;return r});
+    assert.equal(ln.count,10);assert.equal(ln.rows.length,8,'only the last eight are shown');assert.equal(ln.rows[0].name,'M-3');assert.equal(ln.best.name,'M-8','the latest of equal bests is named');
+    assert.equal(await p.evaluate(()=>{const ms=state.models;state.models=[ms[1]];const r=frontierLineage();state.models=ms;return r}),null,'one model needs no comparison');
     await card.screenshot({path:path.join(out,'phone-run-result.png')});
     await p.evaluate(()=>{const k=window.__rmPrev;state.tech=[];state.models=[];state.runHistory=k.h;state.learningEvidence=k.e;state.npcEmployees=k.n;state.npcTeam=k.t;save();frontierRunMonitorSetView('overview')});await p.locator('[data-rm-result]').waitFor({state:'detached'});
   }
