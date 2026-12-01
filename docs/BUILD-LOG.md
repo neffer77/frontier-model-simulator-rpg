@@ -8,7 +8,18 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
+| 1 December 2026 | 1 | 2 | #146 live at `2bd20b4` (12:22 AM) |
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
+
+## 1 December 2026
+
+### Live
+
+PR #146, squash-merged as `2bd20b4`. Pages `build-info.json` showed `gitSha` 2bd20b4 at 12:22 AM Pacific (08:22 UTC). Checked in CI on the phone only; not hand-played on the live site.
+
+1. **Scaling-law planner, predict first** · M · 2 · PR #146
+   - Before: nothing in the game showed how a lab should spend more compute, so model size and data looked like separate dials.
+   - After: the idle run control asks first how a 4× compute budget should be split (bigger model, more data, or both), says why after you answer, then opens a planner. For 1×, 4×, 16× and 64× of the smallest run's compute it shows the FLOPs, the compute-optimal size and tokens (about 20 tokens per parameter, Hoffmann et al. 2022), the index that size would reach and the closest run you can launch. It changes nothing in the lab, and a wrong guess costs nothing.
 
 ## 30 November 2026
 

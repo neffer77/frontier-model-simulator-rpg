@@ -64,7 +64,7 @@
         `<p class="rm-result-why">Size counts by its logarithm here: each 10× in parameters adds about ${CAP.perDecade} points. Scaling studies find loss falls as a power law in model size and data, so each 10× buys a similar step, not 10× the capability.</p>`:'')+
       (x.tokensPerParam?`<p class="rm-result-tokens">Trained on ${+x.tokensB.toFixed(1)}B tokens, about ${Math.round(x.tokensPerParam)} per parameter. Compute-optimal training (Hoffmann et al., 2022) lands near 20.</p>`:'')+
       (x.earned?`<p class="rm-result-earned">Earned ${x.earned.reputation} reputation, ${x.earned.research} research and ${cash} back.${x.incidents?` ${x.incidents} incident${x.incidents===1?'':'s'} along the way.`:''}</p>`:'')+
-      `<small>Simulated: the index is this game's formula, not a benchmark.</small></section>`;
+      storyHtml(x.name)+`<small>Simulated: the index is this game's formula, not a benchmark.</small></section>`;
   }
   // Scaling-law planner. Predict first, then explore: for a compute budget C ≈ 6·N·D, the
   // compute-optimal split keeps about 20 tokens per parameter (Hoffmann et al., 2022), so
@@ -89,6 +89,37 @@
       `<dl class="rm-scale-plan" data-rm-scale-plan="${p.mult}"><div><dt>Compute</dt><dd>${fmtFlops(p.flops)} FLOPs</dd></div><div><dt>Optimal size</dt><dd>${esc(fmtParams(p.paramsB))} parameters</dd></div><div><dt>Optimal data</dt><dd>${+p.tokensB.toFixed(1)}B tokens</dd></div><div><dt>Index here</dt><dd>≈ ${p.index}</dd></div></dl>`+
       `<p class="rm-scale-near">Closest run you can name: ${esc(p.nearest.name)} on ${p.nearest.tokensB}B tokens, about ${Math.round(p.nearest.tokensPerParam)} per parameter.</p>`;
     return `<section class="rm-scale" data-rm-scale="plan" aria-label="Scaling laws"><header><span>SCALING LAWS · PLANNER</span><strong>Spend the next 4× of compute well</strong></header>${q}${fb}<p class="rm-scale-lead">Budgets are multiples of the ${esc(p.base.name)} run's compute. Pick one to see the compute-optimal model.</p>${plan}<small>Rule of thumb from Hoffmann et al. (2022). Real labs often train smaller models on more data because serving is cheaper. The index assumes no research upgrades.</small></section>`;
+  }
+  // How the run went: every incident of the last finished run, in order, with what you did
+  // and a word from the teammate who owns that area. Built only from runHistory and the
+  // evidence ledger, so the story is what actually happened. A pure read.
+  function teammateFor(inc){
+    const s=live(),pool=Array.isArray(s.npcEmployees)&&s.npcEmployees.length?s.npcEmployees:(typeof NPC_TEMPLATES!=='undefined'?NPC_TEMPLATES:[]);if(!pool.length)return null;
+    const d=typeof incidentDomain==='function'?incidentDomain(inc):'training';
+    return [...pool].filter(e=>e&&e.name&&e.skills).sort((a,b)=>(b.skills[d]||0)-(a.skills[d]||0))[0]||null;
+  }
+  function storyLine(ev){
+    if(!ev)return 'We fixed it. Next time, say your hypothesis before you act so we can learn from it.';
+    if(ev.falseMoves)return `${ev.falseMoves===1?'The first fix missed the cause and cost us a day.':`${ev.falseMoves} fixes missed the cause and cost us ${ev.falseMoves} days.`} Test the hypothesis before you change production.`;
+    if(!ev.correctHypothesis)return 'The fix held, but the hypothesis named a different cause. Read the debrief once more before the next one.';
+    if(ev.hints)return `You took ${ev.hints===1?'a hint':`${ev.hints} hints`} early instead of guessing. That is cheaper than a wrong fix.`;
+    return 'You named the cause before you changed anything. I would run it the same way.';
+  }
+  function runStory(name){
+    const s=live(),hist=(Array.isArray(s.runHistory)?s.runHistory:[]).filter(h=>h&&h.run===name),ledger=Array.isArray(s.learningEvidence)?s.learningEvidence:[];
+    return hist.map(h=>{
+      const inc=defs().find(i=>i.id===h.incident)||null,ev=[...ledger].reverse().find(e=>e&&e.kind==='application'&&e.incident===h.incident&&Number(e.day)===Number(h.day))||null,mate=inc?teammateFor(inc):null;
+      return {incident:h.incident,title:inc?inc.title:String(h.incident||'Incident'),term:inc?inc.term:null,day:Number(h.day)||null,grade:h.grade||null,tools:Array.isArray(h.tools)?h.tools.length:0,minutes:Number(h.minutes)||0,
+        how:ev?(ev.independent?'on-your-own':'with-help'):'unrecorded',hints:ev?Number(ev.hints)||0:0,falseMoves:ev?Number(ev.falseMoves)||0:0,correctHypothesis:ev?!!ev.correctHypothesis:null,
+        teammate:mate?{id:mate.id,name:mate.name,role:mate.role||''}:null,says:mate?storyLine(ev):null};
+    });
+  }
+  function storyHtml(name){
+    const rows=runStory(name);if(!rows.length)return '';
+    return `<div class="rm-story" data-rm-story aria-label="How the run went"><span class="rm-story-kicker">HOW THE RUN WENT</span>${rows.map(x=>{
+      const facts=[x.grade?`Grade ${x.grade}`:'',x.tools?`${x.tools} tool${x.tools===1?'':'s'} checked`:'',x.minutes?`${x.minutes} min`:''].filter(Boolean).join(' · ');
+      const how=x.how==='on-your-own'?'Solved on your own.':x.how==='with-help'?`Solved with help: ${[x.correctHypothesis===false?'the hypothesis missed the cause':'',x.hints?`${x.hints} hint${x.hints===1?'':'s'}`:'',x.falseMoves?`${x.falseMoves} rejected fix${x.falseMoves===1?'':'es'}`:''].filter(Boolean).join(', ')}.`:'';
+      return `<article class="rm-story-row is-${x.how}" data-rm-story-row="${esc(x.incident)}"><b>${x.day?`Day ${x.day} · `:''}${esc(x.title)}</b>${facts?`<span>${esc(facts)}</span>`:''}${how?`<p>${esc(how)}</p>`:''}${x.teammate?`<q data-rm-story-voice="${esc(x.teammate.id)}"><cite>${esc(x.teammate.name.split(' ')[0])}, ${esc(x.teammate.role)}</cite>${esc(x.says)}</q>`:''}</article>`}).join('')}</div>`;
   }
   function runControl(){
     const s=live(),r=s.activeRun;
@@ -214,7 +245,7 @@ ${window.frontierCheckHtml?.(concept,{context:'Same concept, new situation. Your
   function parseDetail(detail){let bits;try{bits=String(detail||'').split('/').filter(Boolean).map(decodeURIComponent)}catch{bits=[]}let id=null,view='overview',returnThreadId=null,returnFolder=null;if(bits[0]&&cases()[bits[0]])id=bits.shift();if(bits[0]&&VIEWS.includes(bits[0]))view=bits.shift();const marker=bits.indexOf('return');if(marker>=0){returnThreadId=bits[marker+1]||null;if(bits[marker+2]==='from')returnFolder=bits[marker+3]||null}return{id,view,returnThreadId,returnFolder}}
   function open(options={}){const detail=typeof options==='string'?options:options.detail;const parsed=parseDetail(detail);const requested=options.incidentId||parsed.id||currentId();if(requested)ensureIncident(requested);ui.view=VIEWS.includes(options.view)?options.view:parsed.view;ui.returnThreadId=options.returnThreadId||parsed.returnThreadId||null;ui.returnFolder=ui.returnThreadId?(options.returnFolder||parsed.returnFolder||null):null;ui.error=null;render();window.frontierEmitEvent?.('run-monitor.opened',{incidentId:currentId(),view:ui.view,returnThreadId:ui.returnThreadId,returnFolder:ui.returnFolder},{source:'run-monitor-frontieros'});return {ok:true,status:'opened',appId:'training',incidentId:currentId(),view:ui.view,returnThreadId:ui.returnThreadId,returnFolder:ui.returnFolder}}
   function snapshot(){const w=work();return {schemaVersion:2,incidentId:currentId(),view:ui.view,returnThreadId:ui.returnThreadId,returnFolder:ui.returnFolder,busyEmployeeId:ui.busyEmployeeId,error:ui.error,team:team().map(person=>({id:person.id,name:person.name,incidentsHelped:person.incidentsHelped,workload:person.workload,trust:person.trust})),views:[...VIEWS],run:live().activeRun?{name:live().activeRun.name,progress:live().activeRun.progress,phase:live().activeRun.phase,incident:live().activeRun.incident}:null,workstation:w?{investigated:[...w.investigated],evidence:w.evidence.length,hypothesis:w.hypothesis,resolved:w.resolved,debrief:w.debrief?{grade:w.debrief.grade,why:w.debrief.why}:null,minutes:w.minutes,computeSpent:w.computeSpent}:null}}
-  window.frontierRunMonitorOpen=open;window.frontierRunMonitorSetView=setView;window.frontierRunMonitorAskTeam=askTeam;window.frontierRunMonitorSnapshot=snapshot;window.frontierRunReport=runReport;window.frontierScalePlan=scalePlan;window.frontierCapabilityParts=capabilityParts;
+  window.frontierRunMonitorOpen=open;window.frontierRunMonitorSetView=setView;window.frontierRunMonitorAskTeam=askTeam;window.frontierRunMonitorSnapshot=snapshot;window.frontierRunReport=runReport;window.frontierScalePlan=scalePlan;window.frontierRunStory=runStory;window.frontierCapabilityParts=capabilityParts;
   try{window.frontierRegisterCommand?.('run-monitor.open',payload=>open(payload||{}),{replace:true,source:'run-monitor-frontieros',description:'Open the native FrontierOS Run Monitor',idempotent:true});}catch(e){}
   window.frontierEmitEvent?.('run-monitor.ready',{schemaVersion:2,views:VIEWS,journeys:['npc-advice-mail']},{source:'run-monitor-frontieros'});
 })();

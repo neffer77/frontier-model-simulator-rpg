@@ -107,8 +107,22 @@ await p.goto(`${base}?frontieros=1`,{waitUntil:'networkidle'});await p.evaluate(
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'the run result must not overflow the phone width');
     assert.equal(await p.evaluate(()=>{state.models[1].score=99;return frontierRunReport().parts}),null,'a score that the formula did not produce shows no breakdown');
     await p.evaluate(()=>{state.models[1].score=47;frontierRunMonitorSetView('overview')});
+    // How the run went: each incident of the run, what the player did, and a word from the owning teammate.
+    await p.evaluate(()=>{window.__rmPrev={h:state.runHistory,e:state.learningEvidence,n:state.npcEmployees,t:state.npcTeam};state.runHistory=[{run:'PREV-1',incident:'ttft',day:2,grade:'A',minutes:9,compute:1,tools:['metrics']},{run:'ATLAS-2',incident:'nan',day:6,grade:'B',minutes:21,compute:2,tools:['metrics','data','systems']},{run:'ATLAS-2',incident:'contam',day:8,grade:'S',minutes:7,compute:1,tools:['data']}];
+      state.learningEvidence=[{concept:'GRAD',incident:'nan',kind:'application',day:6,grade:'B',correctHypothesis:true,hints:0,falseMoves:1,independent:false},{concept:'CONTAM',incident:'contam',kind:'application',day:8,grade:'S',correctHypothesis:true,hints:0,falseMoves:0,independent:true}];
+      state.npcEmployees=undefined;state.npcTeam=undefined;frontierRunMonitorSetView('overview')});
+    const story=card.locator('[data-rm-story]');await story.waitFor({state:'visible'});
+    assert.equal(await story.locator('[data-rm-story-row]').count(),2,'only incidents of the last run are told');
+    const nan=story.locator('[data-rm-story-row="nan"]');const nanTxt=await nan.textContent();
+    assert.match(nanTxt,/Day 6 · Run anomaly: gradient explosion/);assert.match(nanTxt,/Grade B · 3 tools checked · 21 min/);assert.match(nanTxt,/Solved with help: 1 rejected fix\./);
+    assert.match(nanTxt,/first fix missed the cause and cost us a day/);assert.equal(await nan.locator('[data-rm-story-voice]').getAttribute('data-rm-story-voice'),'maya','the training teammate speaks for a training incident');
+    const con=story.locator('[data-rm-story-row="contam"]');assert.match(await con.textContent(),/Solved on your own\./);assert.match(await con.textContent(),/named the cause before you changed anything/);
+    assert.equal(await con.locator('[data-rm-story-voice]').getAttribute('data-rm-story-voice'),'zoe','the evals teammate speaks for contamination');
+    const rs=await p.evaluate(()=>{const before=JSON.stringify({h:state.runHistory,e:state.learningEvidence,n:state.npcEmployees??null});const r=frontierRunStory('ATLAS-2');return {r,same:before===JSON.stringify({h:state.runHistory,e:state.learningEvidence,n:state.npcEmployees??null})}});
+    assert.equal(rs.same,true,'telling the story changes nothing');assert.equal(rs.r[0].how,'with-help');assert.equal(rs.r[1].how,'on-your-own');
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'the run story must not overflow the phone width');
     await card.screenshot({path:path.join(out,'phone-run-result.png')});
-    await p.evaluate(()=>{state.tech=[];state.models=[];save();frontierRunMonitorSetView('overview')});await p.locator('[data-rm-result]').waitFor({state:'detached'});
+    await p.evaluate(()=>{const k=window.__rmPrev;state.tech=[];state.models=[];state.runHistory=k.h;state.learningEvidence=k.e;state.npcEmployees=k.n;state.npcTeam=k.t;save();frontierRunMonitorSetView('overview')});await p.locator('[data-rm-result]').waitFor({state:'detached'});
   }
   // Scaling-law planner: predict first, then explore compute-optimal size and data for each budget.
   {
