@@ -77,4 +77,9 @@ assert.equal(Object.keys(acceptedDeltas.captures||{}).length,15,'only the 15 sti
 assert.deepEqual(reviewedMultiHashKeys,[],'former raster variants were superseded by the later canonical workload promotion');
 assert.match(acceptedDeltas.rationale||'',/no pixel tolerance/i,'reviewed raster rationale must explicitly preserve zero-tolerance semantics');
 
+// The Company campus ticker sits over the animated campus. A backdrop blur there rendered differently between
+// runs (wide/company-early, bands 21 and 22), so the ticker uses a near-opaque background instead.
+const tickerRule=(fs.readFileSync('styles.css','utf8').match(/\.ticker\{[^}]*\}/)||[''])[0];
+assert(tickerRule&&!/backdrop-filter/.test(tickerRule),'the campus ticker must not use backdrop-filter, whose output over the animated campus varies between runs');
+
 console.log(`Screenshot regression static contract passed: ${inventory.screens.length} routes + ${autoSpecials.length} special captures × ${matrix.viewports.length} viewports = ${expected} screenshots; 45 obsolete overlay entries retired, 15 reviewed deltas remain`);

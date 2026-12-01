@@ -86,6 +86,9 @@ const mismatchThumbs=new Map();
 const previewKeys=(()=>{try{return JSON.parse(fs.readFileSync(path.resolve('visual-qa/screenshot-preview.json'),'utf8')).keys||[]}catch{return[]}})();
 // "*" previews every changed capture. The per-band flake diagnostics are skipped then, to keep the run inside its time limit.
 const previewAll=previewKeys.includes('*');let thumbPage=null;
+// "focus" names CSS selectors; each previewed capture that changes also prints a close crop around the first visible
+// match, so a change below the first screen (a strip, a ticker) can be reviewed from the job log. Evidence only.
+const previewFocus=(()=>{try{const f=JSON.parse(fs.readFileSync(path.resolve('visual-qa/screenshot-preview.json'),'utf8')).focus;return Array.isArray(f)?f.filter(s=>typeof s==='string'&&s):[]}catch{return[]}})();
 async function logCaptureEvidence(page,key,status,buffer){
   try{
     const fp=await page.evaluate(()=>{const els=[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0});
@@ -113,6 +116,13 @@ async function logCaptureEvidence(page,key,status,buffer){
       const jpeg=await tp.evaluate(async ([b64,vh])=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();const src=vh?Math.min(vh,img.height):img.height,w=360,h=Math.round(src*w/img.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,img.width,src,0,0,w,h);return c.toDataURL('image/jpeg',.6).split(',')[1]},[buffer.toString('base64'),vh]);
       if(!previewAll)await tp.close();const t={jpeg,text:fp.text.replace(/\s+/g,' ').slice(0,1500),printed:named};mismatchThumbs.set(key,t);
       if(named)console.error(`MISMATCH-JPEG ${key} first-screen ${jpeg}`);
+      if(named&&previewFocus.length){
+        const boxes=await page.evaluate(sels=>sels.map(s=>{let e=null;try{e=[...document.querySelectorAll(s)].find(x=>{const r=x.getBoundingClientRect();return r.width>0&&r.height>0})}catch{}if(!e)return null;const r=e.getBoundingClientRect();return {s,x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height}}).filter(Boolean),previewFocus);
+        if(boxes.length){const fpage=previewAll?thumbPage:await page.context().newPage();
+          for(const b of boxes){const crop=await fpage.evaluate(async ([b64,b])=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();const m=40,x=Math.max(0,Math.floor(b.x-m)),y=Math.max(0,Math.floor(b.y-m)),w=Math.min(img.width-x,Math.ceil(b.w+2*m)),h=Math.min(img.height-y,Math.ceil(b.h+2*m),900);if(w<=0||h<=0)return null;const s=Math.min(1,720/w),c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(img,x,y,w,h,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7).split(',')[1]},[buffer.toString('base64'),b]);
+            if(crop)console.error(`MISMATCH-FOCUS ${key} ${b.s.replace(/\s+/g,'_')} ${crop}`)}
+          if(!previewAll)await fpage.close()}
+      }
     }
   }catch(error){console.error(`FINGERPRINT ${key} failed: ${String(error?.message||error).slice(0,200)}`)}
 }
