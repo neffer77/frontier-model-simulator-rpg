@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "2bd20b4813e78af5a7564757d5956659d9f78a17",
+  "main_sha": "a69ee5569a263b784273b4ac7a72680f08c5cf12",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "2bd20b4813e78af5a7564757d5956659d9f78a17",
+  "latest_deployed_sha": "a69ee5569a263b784273b4ac7a72680f08c5cf12",
   "items": [
     {
       "id": "P5.0",
@@ -339,8 +339,10 @@
     },
     {
       "id": "L09",
-      "status": "proposed",
-      "evidence": [],
+      "status": "partial",
+      "evidence": [
+        "PR #147 (live with #148 at a69ee55, 1 Dec 2026 09:19 UTC): the Last run card retells each incident of the run with a line from the owning teammate that follows what the player actually did (rejected fixes, hints, hypothesis); read-only, built from runHistory and the evidence ledger; CI phone test only"
+      ],
       "owner_paths": [],
       "acceptance_tests": [],
       "verified_sha": null,
@@ -348,8 +350,10 @@
     },
     {
       "id": "L10",
-      "status": "proposed",
-      "evidence": [],
+      "status": "partial",
+      "evidence": [
+        "PR #148 live at a69ee55 (1 Dec 2026 09:19 UTC): the Last run debrief lists the last eight finished models with tier, day and capability index, marking the best; read-only; CI phone test only"
+      ],
       "owner_paths": [],
       "acceptance_tests": [],
       "verified_sha": null,
