@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 30 November 2026 | 12 | 21 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM) |
+| 30 November 2026 | 13 | 23 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM) |
 
 ## 30 November 2026
 
@@ -65,6 +65,14 @@ PR #136 (squash-merged as `e9bc260`) and PR #137 (squash-merged as `e667668`) we
    - Before: once an incident was solved, its concept never came back.
    - After: Run Monitor offers an optional review, one question at a time. A right answer spaces the next one out (1, 3, 7, then 14 simulated days); a miss brings it back the next day with a different case. Nothing decays while you are away, and Next up mentions due reviews only when nothing more pressing waits.
 
+PR #139, squash-merged as `b76df27`. Pages `build-info.json` showed `gitSha` b76df27 at 10:41 PM Pacific (06:41 UTC on 1 December).
+
+13. **Choose what the next incident teaches** · M · 2 · PR #139
+   - Before: incidents arrived at random, and nothing used your evidence to suggest what to work on next.
+   - After: with no incident open, Run Monitor recommends one concept and says why (unmet or help-only evidence, a Certain call that missed, a missed review, your role, a gap since you last applied it). Every concept stays choosable, with "Surprise me" as the default. The next ordinary incident uses your choice once, then the choice clears. Checked on the live phone.
+
 Upkeep: the release screenshot gate has failed on one unchanged capture per run in three of the last five runs (`wide/company-early` on the `965e9d7` deploy, `phone-landscape/more-unlocked` on PR #135, `desktop/company-early` on PR #136). Same size, different pixels, on screens those changes do not touch. The #136 deploy then stopped on `wide/company-early` too, so #136 goes live with the next deploy. A first guess (images or web fonts still decoding) was wrong: the page loads neither, and no timer-driven toast is open on that screen. The repeats point at host rasterization; the failing image can't be pulled from CI here to review, so no alternate hash is accepted. No alternate hash is accepted without reviewing the image, so these runs are retried by the next real change. The skip-link accessibility check now waits for its focus transition to finish instead of sampling it mid-flight, and the run control test taps Continue on the incident milestone card it opens.
 
 Upkeep: Run Monitor and EvalBench tests now find buttons by data hook, because a disabled button's accessible name gains "Unavailable now". Job logs now name screenshot mismatches and investigation failure details, because CI artifacts are not always reachable.
+
+Upkeep: the docs-only #138 deploy stopped on two checks, so nothing new went live from it. One was `wide/company-early` again. The other was the NPC mail journey's desktop "Back to advice" button, which measured 39.99px against a 40px floor. That button is now 44px on every surface, so it clears the floor rather than sitting on it. On the live phone, the focus choices from #139 showed their level beside the name instead of under it, because the shared button style centres content in a row. They now stack and align left, and the phone journey checks that.
