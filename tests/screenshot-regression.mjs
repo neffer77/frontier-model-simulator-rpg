@@ -100,6 +100,16 @@ async function logCaptureEvidence(page,key,status,buffer){
       const bands=await bp.evaluate(async b64=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);
         const n=32,bh=Math.ceil(img.height/n),out=[];for(let b=0;b<n;b++){const y=b*bh,h=Math.min(bh,img.height-y);if(h<=0)break;const d=new Uint32Array(g.getImageData(0,y,img.width,h).data.buffer);let x=0x811c9dc5;for(let i=0;i<d.length;i++){x^=d[i];x=Math.imul(x,0x01000193)>>>0}out.push(x.toString(16).padStart(8,'0').slice(0,6))}return {bh,w:img.width,h:img.height,out}},buffer.toString('base64'));
       await bp.close();console.error(`BANDS ${key} ${status} ${bands.w}x${bands.h} band=${bands.bh} ${bands.out.join(',')}`)}
+    // company-early flips between two exact images. Hash the same capture per 128px tile and per campus element,
+    // so two runs show which element's pixels change, not only which rows.
+    if(!previewAll&&key.endsWith('/company-early')){
+      const rects=await page.evaluate(()=>['.campus-scene','.sky-glow','.gpu-hall','.racks','.ticker','.tier-grid','.tier.locked','.satellite','.network-line'].flatMap(sel=>[...document.querySelectorAll(sel)].map((e,i)=>{const r=e.getBoundingClientRect();return {sel,i,x:Math.max(0,Math.floor(r.left)),y:Math.max(0,Math.floor(r.top+scrollY)),w:Math.ceil(r.width),h:Math.ceil(r.height)}})).filter(r=>r.w>0&&r.h>0));
+      const tp=await page.context().newPage();
+      const hashed=await tp.evaluate(async ({b64,rects})=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);
+        const h=(x,y,w,hh)=>{w=Math.min(w,img.width-x);hh=Math.min(hh,img.height-y);if(w<=0||hh<=0)return'------';const d=new Uint32Array(g.getImageData(x,y,w,hh).data.buffer);let v=0x811c9dc5;for(let i=0;i<d.length;i++){v^=d[i];v=Math.imul(v,0x01000193)>>>0}return v.toString(16).padStart(8,'0').slice(0,6)};
+        const T=128,tiles=[];for(let y=0;y<img.height;y+=T){const row=[];for(let x=0;x<img.width;x+=T)row.push(h(x,y,T,T));tiles.push(row.join(','))}
+        return {tiles,els:rects.map(r=>`${r.sel}#${r.i}@${r.x},${r.y},${r.w}x${r.h}=${h(r.x,r.y,r.w,r.h)}`)}},{b64:buffer.toString('base64'),rects});
+      await tp.close();console.error(`ELEMHASH ${key} ${status} ${hashed.els.join(' ')}`);hashed.tiles.forEach((row,i)=>console.error(`TILES ${key} ${status} y=${i*128} ${row}`))}
     // On a mismatch, name what sits in each band and any animation still running, so a band that
     // differs from a matching run points at an element, not only a y-range.
     if(status==='mismatch'&&!previewAll){
@@ -149,6 +159,10 @@ async function capture(page,viewport,id,label,stateClasses,extra={}){
 }
 
 const browser=await chromium.launch({headless:true});
+// company-early flips between exactly two hashes, with identical text and layout. Log the runner's CPU so a
+// cross-host raster difference (CPU features change software rasterizer rounding) can be told apart from in-run drift.
+{const info=(()=>{try{return fs.readFileSync('/proc/cpuinfo','utf8')}catch{return''}})();const model=(info.match(/model name\s*:\s*(.+)/)||[])[1]||'unknown';const flags=((info.match(/^flags\s*:\s*(.+)$/m)||[])[1]||'').split(' ');
+console.log(`HOST cpu=${model.trim()} avx512f=${flags.includes('avx512f')} avx2=${flags.includes('avx2')} cores=${(info.match(/^processor/gm)||[]).length} browser=${browser.version()}`);}
 for(const viewport of matrix.viewports){
   const ctx=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},isMobile:viewport.isMobile,hasTouch:viewport.hasTouch,deviceScaleFactor:1,locale:'en-US',timezoneId:'UTC',colorScheme:'dark',reducedMotion:'reduce'});
   await ctx.addInitScript(()=>{
