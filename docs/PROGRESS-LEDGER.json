@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "ba36573d6a894a5476287808499a56d4297fbd7b",
+  "main_sha": "76a490a7a927f61321d114133c02b5858db34223",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "ba36573d6a894a5476287808499a56d4297fbd7b",
+  "latest_deployed_sha": "76a490a7a927f61321d114133c02b5858db34223",
   "items": [
     {
       "id": "P5.0",
@@ -387,11 +387,12 @@
       "status": "partial",
       "evidence": [
         "PR #149 live at aabd9d9 (1 Dec 2026 09:35 UTC): each Code Lab scenario starts with find-the-line and pick-the-fix steps that explain the cause and the cost of wrong fixes; the pick is written into the editor and judged by the existing deterministic tests; labelled as text checks, not executed code; CI phone and desktop tests",
-        "PR #151 live at 39678cb (1 Dec 2026 10:14 UTC): the first correct fix of each Code Lab bug records one application evidence entry for its concept, a repeat is labelled practice; checked in CI on phone and desktop and by hand on the live phone"
+        "PR #151 live at 39678cb (1 Dec 2026 10:14 UTC): the first correct fix of each Code Lab bug records one application evidence entry for its concept, a repeat is labelled practice; checked in CI on phone and desktop and by hand on the live phone",
+        "PR #156 (live at 76a490a, 1 Dec 2026 16:22 UTC): fourth Code Lab bug, an unapplied causal mask, with the concept Causal masking; level-card bug picker; hand-checked on the live phone"
       ],
       "owner_paths": [],
       "acceptance_tests": [],
-      "verified_sha": null,
+      "verified_sha": "76a490a7a927f61321d114133c02b5858db34223",
       "blockers": []
     },
     {
