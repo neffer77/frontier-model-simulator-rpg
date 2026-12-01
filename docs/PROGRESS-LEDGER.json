@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "8be541eced3e8fb30e39e12ab26e8c734ffac2bc",
-  "active_pr": 132,
+  "main_sha": "d035553490683a9a2b98c1c51c5781d072f67c43",
+  "active_pr": 133,
   "active_pr_head": null,
-  "latest_deployed_sha": "8be541eced3e8fb30e39e12ab26e8c734ffac2bc",
+  "latest_deployed_sha": "d035553490683a9a2b98c1c51c5781d072f67c43",
   "items": [
     {
       "id": "P5.0",
@@ -201,7 +201,8 @@
       "id": "L02",
       "status": "partial",
       "evidence": [
-        "frontier-learning.js nextUp(): one grounded next action from incident step, waiting Mail decisions, campaign objective or the active run; read-only"
+        "frontier-learning.js nextUp(): one grounded next action from incident step, waiting Mail decisions, campaign objective or the active run; read-only",
+        "PR #132 merged as d035553 and live on Pages 1 Dec 2026 03:59 UTC (all exact-head checks green on 9c30d96)"
       ],
       "owner_paths": [
         "frontier-learning.js",
@@ -212,7 +213,7 @@
         "tests/frontier-learning-domain.mjs",
         "tests/mobile-frontieros.mjs (Next up journey)"
       ],
-      "verified_sha": null,
+      "verified_sha": "d035553490683a9a2b98c1c51c5781d072f67c43",
       "blockers": [
         "Still needs consequence preview and optional hints in the first mission"
       ]
@@ -221,7 +222,8 @@
       "id": "L03",
       "status": "partial",
       "evidence": [
-        "Run Monitor decision: hypothesis gates the action, reasoning hidden until decided, rejected action shows its consequence, debrief explains each alternative and offers a transfer check"
+        "Run Monitor decision: hypothesis gates the action, reasoning hidden until decided, rejected action shows its consequence, debrief explains each alternative and offers a transfer check",
+        "PR #132 merged as d035553 and live on Pages 1 Dec 2026 03:59 UTC (all exact-head checks green on 9c30d96)"
       ],
       "owner_paths": [
         "run-monitor-frontieros.js",
@@ -231,7 +233,7 @@
         "tests/run-monitor-frontieros.mjs (L03 assertions)",
         "tests/frontier-learning-domain.mjs (transfer check)"
       ],
-      "verified_sha": null,
+      "verified_sha": "d035553490683a9a2b98c1c51c5781d072f67c43",
       "blockers": [
         "No explicit prediction of the outcome yet; full contamination and instability missions still to assemble"
       ]
@@ -240,7 +242,8 @@
       "id": "L04",
       "status": "partial",
       "evidence": [
-        "Five incident concepts with plain, technical and math depths, a common trap, a transfer check and dated primary sources; shown in the Run Monitor overview"
+        "Five incident concepts with plain, technical and math depths, a common trap, a transfer check and dated primary sources; shown in the Run Monitor overview",
+        "PR #132 merged as d035553 and live on Pages 1 Dec 2026 03:59 UTC (all exact-head checks green on 9c30d96)"
       ],
       "owner_paths": [
         "frontier-learning.js",
@@ -250,17 +253,26 @@
         "tests/frontier-learning-domain.mjs",
         "tests/mobile-frontieros.mjs (concept depths)"
       ],
-      "verified_sha": null,
+      "verified_sha": "d035553490683a9a2b98c1c51c5781d072f67c43",
       "blockers": [
         "Five incident concepts only; plots, units and the concept graph view are still to come"
       ]
     },
     {
       "id": "L05",
-      "status": "proposed",
-      "evidence": [],
-      "owner_paths": [],
-      "acceptance_tests": [],
+      "status": "in_progress",
+      "evidence": [
+        "PR #133: learning evidence recorded by the workstation on resolution; read-only mastery levels shown in Run Monitor overview and debrief; old XP counts as exposure only"
+      ],
+      "owner_paths": [
+        "workstation.js",
+        "frontier-learning.js",
+        "run-monitor-frontieros.js"
+      ],
+      "acceptance_tests": [
+        "tests/frontier-learning-domain.mjs",
+        "tests/run-monitor-frontieros.mjs"
+      ],
       "verified_sha": null,
       "blockers": []
     },
@@ -369,6 +381,15 @@
       "evidence": [],
       "owner_paths": [],
       "acceptance_tests": [],
+      "verified_sha": null,
+      "blockers": []
+    },
+    {
+      "id": "P5.GAP.run-control",
+      "status": "proposed",
+      "evidence": [
+        "Live phone check 1 Dec 2026: the Next up card sends Chapter 1 players to Run Monitor, which shows No active run and offers no way to launch or advance a run; no native command launches a tier or advances a run"
+      ],
       "verified_sha": null,
       "blockers": []
     }
