@@ -23,7 +23,7 @@
     if(shell())return;
     const root=document.createElement('section');
     root.className='frontieros-phone-shell';root.hidden=true;root.setAttribute('aria-label','FrontierOS Home');
-    root.innerHTML=`<header class="frontieros-phone-status"><span data-os-time></span><span>FRONTIER LAB · <span data-os-build></span></span></header><section class="frontieros-phone-brand"><strong>FrontierOS</strong><span>Company workstation · tap an app to begin</span></section><main class="frontieros-app-grid" data-os-grid></main><footer class="frontieros-phone-dock"><div class="frontieros-dock-inner"><button class="frontieros-dock-btn" data-os-home><strong>⌂</strong><span>Home</span></button><button class="frontieros-dock-btn" data-os-alerts><strong>!</strong><span>Pager</span></button><button class="frontieros-dock-btn" data-os-system><strong>⚙</strong><span>System</span></button></div></footer><div class="frontieros-phone-toast" role="status" aria-live="polite" hidden></div>`;
+    root.innerHTML=`<header class="frontieros-phone-status"><span data-os-time></span><span>FRONTIER LAB · <span data-os-build></span></span></header><section class="frontieros-phone-brand"><strong>FrontierOS</strong><span>Company workstation · tap an app to begin</span></section><div class="frontieros-next-slot" data-os-next></div><main class="frontieros-app-grid" data-os-grid></main><footer class="frontieros-phone-dock"><div class="frontieros-dock-inner"><button class="frontieros-dock-btn" data-os-home><strong>⌂</strong><span>Home</span></button><button class="frontieros-dock-btn" data-os-alerts><strong>!</strong><span>Pager</span></button><button class="frontieros-dock-btn" data-os-system><strong>⚙</strong><span>System</span></button></div></footer><div class="frontieros-phone-toast" role="status" aria-live="polite" hidden></div>`;
     document.body.appendChild(root);
     const bar=document.createElement('nav');bar.className='frontieros-mobile-appbar';bar.hidden=true;bar.setAttribute('aria-label','FrontierOS app navigation');
     bar.innerHTML=`<button type="button" data-os-app-home>⌂ Home</button><span class="frontieros-mobile-appbar-title" data-os-app-title>FrontierOS</span>`;
@@ -40,6 +40,7 @@
     ensureDom();const root=shell();
     const apps=window.frontierApps?.({surface:'phone'})||[];
     root.querySelector('[data-os-grid]').innerHTML=apps.map(appButton).join('');
+    const next=root.querySelector('[data-os-next]');if(next)next.innerHTML=window.frontierNextUpHtml?.()||'';
     root.querySelector('[data-os-time]').textContent=timeText();
     root.querySelector('[data-os-build]').textContent=window.frontierDiagnostics?.().build?.buildId||'local';
   }

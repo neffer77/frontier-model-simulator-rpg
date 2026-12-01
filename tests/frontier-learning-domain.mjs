@@ -1,0 +1,105 @@
+// Phase 6 L02/L04 domain contract: concept coverage, Next-up priority and read purity.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+const labSource=fs.readFileSync('frontier-lab.js','utf8');
+const incidentTerms=[...labSource.matchAll(/\{id:"(\w+)",role:"[^"]+",title:"[^"]+",term:"(\w+)"/g)].map(m=>({id:m[1],term:m[2]}));
+assert(incidentTerms.length>=5,'expected canonical incident definitions');
+
+function fixture(overrides={}){
+  const storage=new Map(),events=[],navigations=[];
+  const context={console,Math,JSON,Map,Set,Object,String,Number,Array,structuredClone,
+    INCIDENTS:incidentTerms.map(x=>({id:x.id,term:x.term,title:x.id+' title',brief:x.id+' brief'})),
+    WORKSTATION_CASES:{nan:{tools:{metrics:{},data:{},config:{}}},contam:{tools:{metrics:{},data:{}}}},
+    state:{started:true,day:12,activeRun:{name:'NOVA-12',progress:40,phase:'pretraining',incident:'nan'},selectedIncident:'nan',workstation:null,campaign:{graduated:false},...overrides},
+    localStorage:{getItem:k=>storage.has(k)?storage.get(k):null,setItem:(k,v)=>storage.set(k,String(v)),removeItem:k=>storage.delete(k)},
+    document:{documentElement:{classList:{contains:()=>false}},addEventListener(){}},
+    frontierEmitEvent:(type,data)=>events.push({type,data}),
+    frontierOsNavigate:async(app,options)=>{navigations.push({app,options});return {ok:true}},
+    frontierMailSnapshot:()=>{throw Error('Mail must not be read when no mailbox exists')}
+  };
+  context.window=context;vm.createContext(context);
+  vm.runInContext(fs.readFileSync('frontier-learning.js','utf8'),context,{filename:'frontier-learning.js'});
+  return {context,storage,events,navigations};
+}
+
+// Every canonical incident has a concept with all three depths, a misconception,
+// a transfer check whose answer is one of its options, and checkable sources.
+{
+  const {context}=fixture();
+  const ids=new Set();
+  for(const {id,term} of incidentTerms){
+    const c=context.frontierConceptForIncident(id);
+    assert(c,`incident ${id} (${term}) has no concept`);
+    assert(!ids.has(c.id),`concept ${c.id} reused`);ids.add(c.id);
+    assert(String(c.title||'').length>=8,`${c.id}.title missing`);
+    for(const key of ['objective','plain','technical','math','misconception'])assert(String(c[key]||'').length>=20,`${c.id}.${key} too thin`);
+    assert(Array.isArray(c.prerequisites));
+    assert(c.sources.length>=1&&c.sources.every(s=>/\(\d{4}\)/.test(s)),`${c.id} needs dated primary sources`);
+    assert(c.check.options.some(o=>o[0]===c.check.answer),`${c.id} check answer missing from options`);
+    assert(c.check.options.length>=3,`${c.id} check needs distractors`);
+    assert(Object.isFrozen(c),'concept nodes are immutable');
+  }
+  assert.equal(context.frontierConcept('grad').id,'training.gradient-explosion','term lookup is case-insensitive');
+  assert.equal(context.frontierConcept('nope'),null);
+  const html=context.frontierConceptHtml(context.frontierConcept('CONTAM'),{context:'<script>x</script>'});
+  assert(!html.includes('<script>'),'concept context must be escaped');
+  for(const depth of ['plain','technical','math'])assert(html.includes(`data-fl-depth="${depth}"`));
+  assert(html.includes('Incident numbers are simulated'),'simulated numbers must be labelled');
+}
+
+// Next up walks an incident through evidence -> second signal -> hypothesis -> action,
+// and never changes canonical state on read.
+{
+  const {context,storage}=fixture();
+  const snap=()=>JSON.stringify(context.state);
+  const before=snap();
+  let n=context.frontierNextUp();
+  assert.equal(n.kind,'incident');assert.equal(n.appId,'training');assert.equal(n.detail,'nan/metrics');assert.equal(n.conceptId,'training.gradient-explosion');
+  assert.match(n.kicker,/STEP 1 OF 4/);
+  context.frontierNextUpHtml();context.frontierNextUp();
+  assert.equal(snap(),before,'Next up mutated canonical state');
+  assert.equal(storage.size,0,'Next up wrote storage');
+  context.state.workstation={incidentId:'nan',investigated:['metrics'],evidence:[{},{}],hypothesis:null,resolved:false};
+  n=context.frontierNextUp();assert.equal(n.detail,'nan/data');assert.match(n.kicker,/STEP 2/);
+  context.state.workstation.investigated.push('data');
+  n=context.frontierNextUp();assert.equal(n.detail,'nan/decision');assert.match(n.title,/hypothesis/i);
+  context.state.workstation.hypothesis='data_pathology';
+  n=context.frontierNextUp();assert.match(n.title,/production action/i);assert.match(n.kicker,/STEP 4/);
+  // A workstation for another incident is not progress on this one.
+  context.state.workstation={incidentId:'contam',investigated:['metrics','data'],evidence:[],hypothesis:'x',resolved:false};
+  assert.equal(context.frontierNextUp().detail,'nan/metrics');
+  // Resolved incident falls through to the run / campaign.
+  context.state.workstation={incidentId:'nan',investigated:['metrics','data'],evidence:[],hypothesis:'x',resolved:true};
+  assert.notEqual(context.frontierNextUp().kind,'incident');
+}
+
+// Decisions waiting in an existing mailbox beat the campaign; a missing mailbox is never seeded.
+{
+  const {context,storage}=fixture({activeRun:{name:'NOVA-12',progress:40,phase:'pretraining',incident:null},selectedIncident:null});
+  let n=context.frontierNextUp();assert.notEqual(n.kind,'mail');assert.equal(storage.size,0);
+  storage.set('frontier.os.mail.v1','{}');context.frontierMailSnapshot=()=>({counts:{'needs-decision':2}});
+  n=context.frontierNextUp();assert.equal(n.kind,'mail');assert.equal(n.appId,'mail');assert.equal(n.detail,'needs-decision');assert.match(n.title,/2 requests/);
+}
+
+// Campaign objective routes to the owning app; graduated saves fall back to the run or a new experiment.
+{
+  const {context}=fixture({activeRun:null,selectedIncident:null});
+  context.campaignObjective=()=>({kicker:'CHAPTER 5 · FIRST MODEL',title:'Turn a model into organizational memory',body:'b',cta:'Open Model Lab',action:'gameplayGoModels'});
+  let n=context.frontierNextUp();assert.equal(n.kind,'campaign');assert.equal(n.appId,'model-lab');
+  context.state.campaign.graduated=true;
+  n=context.frontierNextUp();assert.equal(n.kind,'experiment');assert.equal(n.appId,'training');
+  context.state.activeRun={name:'NOVA-13',progress:12.4,phase:'pretraining'};
+  n=context.frontierNextUp();assert.equal(n.kind,'run');assert.match(n.body,/12%/);
+  context.state.started=false;assert.equal(context.frontierNextUp(),null,'No Next up before the founder story finishes');
+}
+
+// Opening uses the existing navigation owner with the projected deep link and records telemetry.
+{
+  const {context,navigations,events}=fixture();
+  const result=await context.frontierNextUpOpen('test');
+  assert.equal(result.ok,true);assert.equal(JSON.stringify(navigations[0]),JSON.stringify({app:'training',options:{detail:'nan/metrics',source:'test'}}));
+  assert(events.some(e=>e.type==='learning.next-up.opened'&&e.data.kind==='incident'&&e.data.ok));
+}
+console.log('Frontier learning domain: concept coverage, Next-up priority, read purity and navigation passed');
