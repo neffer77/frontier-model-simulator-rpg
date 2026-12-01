@@ -77,7 +77,7 @@
     head?.classList.add('fl-page-head');
     for(const el of root.querySelectorAll('*')){
       const cs=[...el.classList];
-      if(cs.some(c=>c.endsWith('-grid')||c==='grid'))el.classList.add('fl-page-grid');
+      if(cs.some(c=>(c.endsWith('-grid')&&c!=='fl-kpi-grid')||c==='grid'))el.classList.add('fl-page-grid'); // a summary strip of counts (fl-kpi-grid) keeps its own phone columns
       if(cs.some(c=>c.endsWith('-tabs')||c==='tabs'))el.classList.add('fl-page-tabs');
       if(cs.some(c=>c.endsWith('-empty')||c==='empty-state'||c==='fl-empty'))el.classList.add('fl-page-empty');
     }

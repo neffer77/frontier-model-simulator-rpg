@@ -22,6 +22,8 @@ for(const contract of ['frontierPageSweepSync','frontierPageSweepRegistry','fron
 for(const selector of ['#app[data-fl-page-id]','.fl-page-shell','.fl-page-head','.fl-page-grid','.fl-page-tabs','.fl-page-empty','.fl-page-bright-repair','.fl-page-overflow-guard'])assert(css.includes(selector),`page sweep CSS missing ${selector}`);
 for(const token of ['--fl-text-primary','--fl-text-muted','--fl-surface-2','--fl-border-default','--fl-radius-lg','--fl-shadow-soft','--fl-accent-teal','--fl-accent-gold'])assert(css.includes(`var(${token})`),`page sweep should consume theme token ${token}`);
 
+assert(js.includes("c!=='fl-kpi-grid'"),'a summary strip of counts must not be tagged as a page grid, which forces it to one column on a phone');
+
 const styles=[...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(m=>m[1]);
 const scripts=[...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]);
 assert(styles.includes('page-visual-sweep.css'),'browser build must load page-visual-sweep.css');

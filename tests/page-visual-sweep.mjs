@@ -40,7 +40,7 @@ for(const d of devices){
 
   const registry=await page.evaluate(()=>window.frontierPageSweepRegistry?.()||[]);
   assert.equal(registry.length,inventory.screens.length,`${d.name}: runtime registry should cover all inventory screens`);
-  const tested=[];
+  const tested=[],kpiIssues=[];let kpiChecked=0;
 
   for(const screen of inventory.screens){
     await goHome(page);
@@ -57,10 +57,14 @@ for(const d of devices){
     assert.equal(meta.rootId,screen.id,`${d.name}/${screen.id}: primary root not tagged with page id`);
     assert(meta.bodyWidth<=meta.viewport+8,`${d.name}/${screen.id}: horizontal document overflow ${meta.bodyWidth}px > ${meta.viewport}px`);
     const bright=await unresolvedBright(page);assert.equal(bright.length,0,`${d.name}/${screen.id}: unresolved near-white surfaces ${JSON.stringify(bright)}`);
+    if(d.isMobile){const kpi=await page.evaluate(()=>{const out=[];for(const g of document.querySelectorAll('#app .fl-kpi-grid')){if([...g.classList].some(c=>c.endsWith('-grid')&&c!=='fl-kpi-grid')||g.classList.contains('resource-strip'))continue;const gr=g.getBoundingClientRect();if(gr.width<1||gr.height<1)continue;const tiles=[...g.children].filter(t=>{const r=t.getBoundingClientRect();return r.width>0&&r.height>0});if(tiles.length<2)continue;const top=Math.min(...tiles.map(t=>t.getBoundingClientRect().top));const firstRow=tiles.filter(t=>Math.abs(t.getBoundingClientRect().top-top)<4).length;const spill=tiles.filter(t=>t.scrollWidth>t.clientWidth+1).map(t=>t.textContent.trim().slice(0,40));out.push({cls:g.className,tiles:tiles.length,firstRow,spill,tagged:g.classList.contains('fl-page-grid')})}return out});
+      for(const k of kpi){if(k.tagged)kpiIssues.push(`${screen.id}: the summary strip ${k.cls} was forced into a page grid`);if(k.firstRow<2)kpiIssues.push(`${screen.id}: the summary strip ${k.cls} stacks its ${k.tiles} tiles one per row`);if(k.spill.length)kpiIssues.push(`${screen.id}: summary tiles cut off ${JSON.stringify(k.spill)}`)}kpiChecked+=kpi.length}
     const newErrors=errors.slice(before);assert.equal(newErrors.length,0,`${d.name}/${screen.id}: runtime errors ${newErrors.join(' | ')}`);
     tested.push({id:screen.id,entry,repairs:meta.repairs});
   }
 
+  // Summary strips of counts keep two or more tiles to a row on a phone, with no tile text cut off.
+  assert.deepEqual(kpiIssues,[],`${d.name}: summary strips on a phone:\n${kpiIssues.join('\n')}`);if(d.isMobile)assert(kpiChecked>=5,`${d.name}: expected to check the summary strips, found ${kpiChecked}`);
   assert.equal(tested.length,inventory.screens.length,`${d.name}: incomplete page sweep`);
   const categories=new Set(tested.map(x=>inventory.screens.find(s=>s.id===x.id)?.category));
   for(const category of ['core','learning','engineering','company','external'])assert(categories.has(category),`${d.name}: category ${category} not exercised`);
