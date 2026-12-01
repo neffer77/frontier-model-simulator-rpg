@@ -244,7 +244,7 @@
     if(result){
       const c=concept(result.term),k=c&&reviewCases(c).find(x=>x.id===result.caseId);if(!c||!k)return '';
       const after=reviewState(c),more=queue.length;
-      return `<section class="fl-review is-answered" data-fl-review="${esc(c.term)}" data-fl-review-result="${result.correct?'right':'missed'}" aria-label="Review: ${esc(c.title)}"><span class="fl-evidence-kicker">REVIEW · ${esc(c.term)}</span><strong>${esc(k.prompt)}</strong>${reviewOptionsHtml(c,k,result)}<p class="fl-review-feedback" role="status">${result.correct?'Right. ':'Not quite. The stronger answer is marked. '}${esc(k.why)}</p><p class="fl-review-when" data-fl-review-next-day>${after?`${esc(c.term)} comes back on day ${after.dueDay}, in ${after.interval} ${after.interval===1?'day':'days'}.`:''}${result.correct?'':' A miss brings it back sooner, with a different case.'}</p>${more?`<button type="button" class="fl-btn fl-review-next" data-fl-review-next>Next review (${more} ready)</button>`:'<p class="fl-review-when">That is everything due. More come back as days pass.</p>'}</section>`;
+      return `<section class="fl-review is-answered" data-fl-review="${esc(c.term)}" data-fl-review-result="${result.correct?'right':'missed'}" aria-label="Review: ${esc(c.title)}"><span class="fl-evidence-kicker">REVIEW · ${esc(c.term)}</span><strong>${esc(k.prompt)}</strong>${reviewOptionsHtml(c,k,result)}<p class="fl-review-feedback" role="status">${result.correct?'Right. ':'Not quite. The stronger answer is marked. '}${esc(k.why)}</p>${result.correct?trackMomentHtml('recall',c.term):''}<p class="fl-review-when" data-fl-review-next-day>${after?`${esc(c.term)} comes back on day ${after.dueDay}, in ${after.interval} ${after.interval===1?'day':'days'}.`:''}${result.correct?'':' A miss brings it back sooner, with a different case.'}</p>${more?`<button type="button" class="fl-btn fl-review-next" data-fl-review-next>Next review (${more} ready)</button>`:'<p class="fl-review-when">That is everything due. More come back as days pass.</p>'}</section>`;
     }
     if(!queue.length){
       const soon=reviewSchedule()[0];if(!soon)return '';
@@ -297,22 +297,24 @@
     {id:'principal',title:'Principal Engineer',need:{onOwn:8,domains:5,solid:4,models:5,recalls:8},real:'At a real lab you decide what gets trained next and defend the tradeoffs to the whole company.'}
   ].map(Object.freeze));
   const TRACK_NEEDS=Object.freeze([['onOwn','Concepts applied on your own'],['domains','Areas among them'],['solid','Concepts applied on your own twice'],['models','Models shipped'],['recalls','Reviews answered right']]);
+  let trackCauses=[];
   function careerTrack(){
     const s=live(),ev=Array.isArray(s.learningEvidence)?s.learningEvidence:[],models=Array.isArray(s.models)?s.models:[];
     const events=[];ev.forEach((e,i)=>{if(!e)return;const c=concept(e.concept);if(!c)return;
-      if(e.kind==='application'&&e.independent)events.push({day:Number(e.day)||0,order:i,type:'own',term:c.term,domain:c.domain});
-      else if(e.kind==='recall'&&e.correct)events.push({day:Number(e.day)||0,order:i,type:'recall'})});
-    models.forEach((m,i)=>{if(m)events.push({day:Number(m.day)||0,order:ev.length+i,type:'model'})});
+      if(e.kind==='application'&&e.independent)events.push({day:Number(e.day)||0,order:i,type:'own',term:c.term,domain:c.domain,ref:e});
+      else if(e.kind==='recall'&&e.correct)events.push({day:Number(e.day)||0,order:i,type:'recall',ref:e})});
+    models.forEach((m,i)=>{if(m)events.push({day:Number(m.day)||0,order:ev.length+i,type:'model',ref:m})});
     events.sort((a,b)=>a.day-b.day||a.order-b.order);
     const own=new Map(),have={onOwn:0,domains:0,solid:0,models:0,recalls:0},reached=[{id:'eng1',day:null}];
     const meets=t=>Object.entries(t.need).every(([k,v])=>have[k]>=v);
     for(const e of events){
       if(e.type==='own'){const n=(own.get(e.term)||0)+1;own.set(e.term,n);if(n===1)have.onOwn++;if(n===2)have.solid++;have.domains=new Set(CONCEPTS.filter(c=>own.has(c.term)).map(c=>c.domain)).size}
       else if(e.type==='model')have.models++;else have.recalls++;
-      while(reached.length<TRACK.length&&meets(TRACK[reached.length]))reached.push({id:TRACK[reached.length].id,day:e.day||null});
+      while(reached.length<TRACK.length&&meets(TRACK[reached.length]))reached.push({id:TRACK[reached.length].id,day:e.day||null,cause:e.ref});
     }
     const at=reached.length-1,cur=TRACK[at],next=TRACK[at+1]||null;
-    return {level:cur.id,title:cur.title,step:at,steps:TRACK.length,reachedDay:reached[at].day,real:cur.real,history:reached.map(r=>({...r,title:TRACK.find(t=>t.id===r.id).title})),have:{...have},
+    trackCauses=reached;
+    return {level:cur.id,title:cur.title,step:at,steps:TRACK.length,reachedDay:reached[at].day,real:cur.real,history:reached.map(r=>({id:r.id,day:r.day,title:TRACK.find(t=>t.id===r.id).title})),have:{...have},
       next:next?{level:next.id,title:next.title,real:next.real,needs:TRACK_NEEDS.filter(([k])=>next.need[k]).map(([k,label])=>({key:k,label,have:Math.min(have[k],next.need[k]),need:next.need[k],met:have[k]>=next.need[k]}))}:null};
   }
   function careerTrackHtml(){
@@ -323,6 +325,17 @@
       (t.next?`<div class="fl-track-next" data-fl-track-next="${esc(t.next.level)}"><b>Next: ${esc(t.next.title)}</b><ul>${t.next.needs.map(n=>`<li class="${n.met?'is-met':''}" data-fl-track-need="${esc(n.key)}"><span>${esc(n.label)}</span><b>${n.have} of ${n.need}</b></li>`).join('')}</ul></div>`
         :'<p class="fl-track-next" data-fl-track-top>Top of the track. Reviews keep it fresh.</p>')+
       `<p class="fl-track-note">Only what you have shown counts: concepts applied on your own, models shipped and reviews answered right. Hints, retries and time spent never count, and nothing here can go down.</p></section>`;
+  }
+
+  // The moment a step is reached, shown where it happened: the incident debrief, the
+  // review answer, the Code Lab fix or the last run. 'concept' and 'recall' look at the
+  // latest entry of that kind for the term, 'model' at the last model shipped.
+  function trackMomentHtml(kind,term){
+    const s=live(),ev=Array.isArray(s.learningEvidence)?s.learningEvidence:[],c=term?concept(term):null;
+    const ref=kind==='model'?(Array.isArray(s.models)?s.models.at(-1):null):c?[...ev].reverse().find(e=>e&&e.concept===c.term&&e.kind===(kind==='recall'?'recall':'application')):null;
+    if(!ref)return '';const t=careerTrack(),hit=trackCauses.findIndex(r=>r.cause===ref);if(hit<1)return '';
+    const step=TRACK[hit],next=TRACK[hit+1];
+    return `<section class="fl-track-moment" data-fl-track-moment="${esc(step.id)}" role="status"><span class="fl-evidence-kicker">NEW ON YOUR TRACK · STEP ${hit+1} OF ${TRACK.length}</span><strong>You are now ${/^[AEIOU]/.test(step.title)?'an':'a'} ${esc(step.title)}</strong><p>${esc(step.real)}</p><p class="fl-track-moment-next">${next?`Next is ${esc(next.title)}. Learn shows what it needs.`:'That is the top of the track.'}</p></section>`;
   }
 
   // Your concepts: every concept on one page with what you have shown, when its
@@ -457,6 +470,7 @@
   g.frontierFocusHtml=focusHtml;
   g.frontierCareerTrack=careerTrack;
   g.frontierCareerTrackHtml=careerTrackHtml;
+  g.frontierTrackMomentHtml=trackMomentHtml;
   g.frontierMasteryMap=masteryMap;
   g.frontierMasteryMapHtml=masteryMapHtml;
   g.frontierNextUp=nextUp;
