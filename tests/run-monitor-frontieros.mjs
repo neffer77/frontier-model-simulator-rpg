@@ -107,6 +107,10 @@ await p.goto(`${base}?frontieros=1`,{waitUntil:'networkidle'});await p.evaluate(
   await p.screenshot({path:path.join(out,'phone-run-control-active.png'),fullPage:true});
   const ev=await p.evaluate(()=>frontierEventJournal({type:'run-monitor.run.*',limit:20}));
   assert(ev.some(e=>e.type==='run-monitor.run.launched'&&e.data.ok&&e.data.tier==='350m'));assert(ev.some(e=>e.type==='run-monitor.run.advanced'&&e.data.ok));
+  // The incident journey below seeds a paged run. Seed it here and render once, so its stage change shows
+  // the incident milestone now (and is continued) rather than over the investigation that follows.
+  await p.evaluate(()=>{state.activeRun={name:'NOVA-TEST',tier:'7b',progress:44,phase:'pretraining',physics:{},startedDay:8,loss:1.928,incident:'nan'};save();if(typeof render==='function')render()});
+  await continueMilestone();assert.equal(await p.locator('.feel-milestone').count(),0,'no milestone may stay open over the next journey');
 }
 await p.evaluate(()=>{state.started=true;state.activeRun={name:'NOVA-TEST',tier:'7b',progress:44,phase:'pretraining',physics:{},startedDay:8,loss:1.928,incident:'nan'};state.selectedIncident='nan';state.workstation=null;save();});
 const launch=await p.evaluate(()=>frontierOsNavigate('training'));assert.equal(launch.ok,true,`Run Monitor launch failed: ${JSON.stringify(launch)}`);await p.locator('[data-frontieros-native-app="training"]').waitFor({timeout:8000});let snap=await p.evaluate(()=>frontierRunMonitorSnapshot());assert.equal(snap.incidentId,'nan');assert.equal(snap.view,'overview');assert.equal(snap.views.length,7);
