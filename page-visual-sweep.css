@@ -29,8 +29,8 @@
 .fl-page-head :where(h1,h2){text-wrap:balance}
 .fl-page-head :where(p,.lead){max-width:860px}
 
-.fl-page-grid{min-width:0;max-width:100%}
-.fl-page-grid>*{min-width:0}
+.fl-page-grid,.fl-page-shell .fl-kpi-grid{min-width:0;max-width:100%}
+.fl-page-grid>*,.fl-page-shell .fl-kpi-grid>*{min-width:0}
 .fl-page-tabs{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
 
 .fl-page-empty{
