@@ -83,5 +83,9 @@ assert.match(acceptedDeltas.rationale||'',/no pixel tolerance/i,'reviewed raster
 const tickerRule=(fs.readFileSync('styles.css','utf8').match(/\.ticker\{[^}]*\}/)||[''])[0];
 assert(tickerRule&&!/backdrop-filter/.test(tickerRule),'the campus ticker must not use backdrop-filter, whose output over the animated campus varies between runs');
 assert(/background:#050a13[;}]/.test(tickerRule),'the campus ticker background must be fully opaque so the shadow behind it cannot change its pixels');
+// The More sheet's backdrop blur gave phone-landscape/more-unlocked several exact images across runs (bands 0 to 2,
+// under the sheet). A darker scrim with no blur reads the same and renders the same every time.
+const sheetBackdrop=(fs.readFileSync('responsive-gameplay-shell.css','utf8').match(/\.gameplay-sheet-backdrop\{[^}]*\}/)||[''])[0];
+assert(sheetBackdrop&&!/backdrop-filter/.test(sheetBackdrop),'the More sheet backdrop must not use backdrop-filter, whose output varies between runs');
 
 console.log(`Screenshot regression static contract passed: ${inventory.screens.length} routes + ${autoSpecials.length} special captures × ${matrix.viewports.length} viewports = ${expected} screenshots; 45 obsolete overlay entries retired, 15 reviewed deltas remain`);
