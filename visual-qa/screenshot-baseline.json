@@ -177,10 +177,10 @@
       "screenId": "code-lab"
     },
     "phone-portrait/route-knowledge": {
-      "sha256": "4110ecffad4b834c0b0684ce19868c8e5e94201de60730ae9ce8296c22524ba4",
+      "sha256": "ad5e1c4ada2a4bb92d8e30161720e3a87b1ee20ea66cd933f7d54916e6fa3ee4",
       "width": 390,
       "height": 1486,
-      "bytes": 160905,
+      "bytes": 161561,
       "label": "Knowledge / Mastery",
       "stateClasses": [
         "unlocked",

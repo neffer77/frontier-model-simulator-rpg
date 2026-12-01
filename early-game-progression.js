@@ -19,7 +19,8 @@
 
   function ensure(){state.campaign ||= {version:VERSION,failureInjected:false,modelReviewed:false,companyPriority:null,graduated:false};state.campaign.modelReviewed=!!state.campaign.modelReviewed;state.campaign.version=VERSION}
   function hired(){return (state.hiring?.candidates||[]).some(c=>c.status==='hired')||(state.npcEmployees||[]).some(e=>String(e.id||'').startsWith('hire-'))}
-  function stageId(){ensure();if(state.campaign.graduated||state.campaign.companyPriority)return 'graduated';const models=state.models?.length||0,r=state.activeRun,history=state.runHistory||[];if(models>0&&!state.campaign.modelReviewed)return 'firstModel';if(models>0&&!hired())return 'firstHire';if(models>0&&hired())return 'tradeoff';if(r?.incident)return 'failure';if(r&&history.length>0)return 'recover';if(r)return 'training';if(history.length>0&&!models)return 'recover';return 'firstCall'}
+  // Chapter 3 is the first failure only: once an incident is solved, a later one keeps the campaign in Recovery instead of replaying Chapter 3.
+  function stageId(){ensure();if(state.campaign.graduated||state.campaign.companyPriority)return 'graduated';const models=state.models?.length||0,r=state.activeRun,history=state.runHistory||[];if(models>0&&!state.campaign.modelReviewed)return 'firstModel';if(models>0&&!hired())return 'firstHire';if(models>0&&hired())return 'tradeoff';if(r?.incident&&!history.length)return 'failure';if(r&&history.length>0)return 'recover';if(r)return 'training';if(history.length>0&&!models)return 'recover';return 'firstCall'}
   function current(){const id=stageId();return {id,...STAGES[id]}}
   function resolveTarget(target){
     const raw=String(target||'').trim();
