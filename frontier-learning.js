@@ -1,4 +1,5 @@
-// Phase 6 learning layer (L02 guided next action + L04 just-in-time concepts).
+// Phase 6 learning layer (L02 guided next action, L04 just-in-time concepts,
+// L05 mastery evidence).
 // Read-only projections over canonical state. Nothing in this file mutates the
 // simulation, the mailbox or navigation history on read; opening a suggestion
 // goes through the existing FrontierOS launch/navigation owners.
@@ -74,6 +75,32 @@
   const BY_ID=new Map(CONCEPTS.map(c=>[c.id,c])),BY_TERM=new Map(CONCEPTS.map(c=>[c.term,c]));
   function concept(key){if(!key)return null;return BY_ID.get(String(key))||BY_TERM.get(String(key).toUpperCase())||null}
   function conceptForIncident(incidentId){const i=incidents().find(x=>x.id===incidentId);return i?concept(i.term):null}
+
+  // L05 mastery evidence. A read-only projection: what the player has shown for a
+  // concept, with or without help. Old XP (state.knowledge) only ever counts as
+  // exposure, so rewards never imply mastery.
+  const LEVELS=Object.freeze({none:'Not met yet',exposure:'Seen before',assisted:'Applied with help',independent:'Applied on your own',solid:'Applied on your own twice'});
+  function evidenceFor(key){
+    const c=concept(key);if(!c)return null;const s=live();
+    const rows=(Array.isArray(s.learningEvidence)?s.learningEvidence:[]).filter(e=>e&&e.concept===c.term&&e.kind==='application');
+    const independent=rows.filter(e=>e.independent),assisted=rows.filter(e=>!e.independent);
+    const exposure=Number(s.knowledge?.[c.term]||0)>0||rows.length>0;
+    const level=independent.length>=2?'solid':independent.length?'independent':assisted.length?'assisted':exposure?'exposure':'none';
+    const last=rows.length?rows[rows.length-1]:null;
+    return {conceptId:c.id,term:c.term,level,label:LEVELS[level],independent:independent.length,assisted:assisted.length,lastDay:last?Number(last.day)||null:null,
+      next:level==='solid'?'Try a variant you have not seen to test transfer.':level==='independent'?'Show it once more without hints or rejected actions.':level==='assisted'?'Solve one without hints or a rejected action.':'Resolve an incident that uses it.'};
+  }
+  function describeEntry(e){
+    if(!e)return '';
+    if(e.independent)return 'Applied on your own: right hypothesis, no hints, no rejected actions.';
+    const parts=[];if(!e.correctHypothesis)parts.push('the hypothesis missed the cause');if(e.hints)parts.push(`${e.hints} hint${e.hints===1?'':'s'}`);if(e.falseMoves)parts.push(`${e.falseMoves} rejected action${e.falseMoves===1?'':'s'}`);
+    return `Applied with help: ${parts.join(', ')}.`;
+  }
+  function evidenceHtml(key,{latest=false}={}){
+    const ev=evidenceFor(key);if(!ev)return '';const s=live();
+    const entry=latest?[...(Array.isArray(s.learningEvidence)?s.learningEvidence:[])].reverse().find(e=>e&&e.concept===ev.term):null;
+    return `<section class="fl-evidence is-${ev.level}" data-fl-evidence="${esc(ev.conceptId)}" data-fl-level="${ev.level}" aria-label="Your evidence for ${esc(ev.term)}"><span class="fl-evidence-kicker">YOUR EVIDENCE · ${esc(ev.term)}</span><strong>${esc(ev.label)}</strong>${entry?`<p data-fl-evidence-latest>${esc(describeEntry(entry))}</p>`:''}<p>${ev.independent||ev.assisted?`${ev.independent} on your own, ${ev.assisted} with help${ev.lastDay?`, last on day ${ev.lastDay}`:''}. `:''}Next: ${esc(ev.next)}</p></section>`;
+  }
 
   // Three depths, revealed on demand with native <details>. No canonical state.
   function conceptHtml(c,{open=false,context=''}={}){
@@ -156,6 +183,8 @@
   g.frontierConceptHtml=conceptHtml;
   g.frontierCheckHtml=checkHtml;
   g.frontierCheckAnswer=answerCheck;
+  g.frontierMasteryEvidence=evidenceFor;
+  g.frontierMasteryEvidenceHtml=evidenceHtml;
   g.frontierNextUp=nextUp;
   g.frontierNextUpHtml=nextUpHtml;
   g.frontierNextUpOpen=openNextUp;

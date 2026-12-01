@@ -120,4 +120,31 @@ function fixture(overrides={}){
   assert.equal(result.ok,true);assert.equal(JSON.stringify(navigations[0]),JSON.stringify({app:'training',options:{detail:'nan/metrics',source:'test'}}));
   assert(events.some(e=>e.type==='learning.next-up.opened'&&e.data.kind==='incident'&&e.data.ok));
 }
-console.log('Frontier learning domain: concept coverage, Next-up priority, read purity and navigation passed');
+// L05: mastery comes from evidence of application, never from points. Old XP is exposure only.
+{
+  const {context,storage}=fixture({knowledge:{GRAD:9}});
+  const snap=()=>JSON.stringify(context.state);
+  let ev=context.frontierMasteryEvidence('GRAD');
+  assert.equal(ev.level,'exposure','legacy points alone are exposure, not mastery');assert.equal(ev.independent,0);
+  assert.equal(context.frontierMasteryEvidence('PP').level,'none');
+  assert.equal(context.frontierMasteryEvidence('nope'),null);
+  context.state.learningEvidence=[{concept:'GRAD',kind:'application',day:5,correctHypothesis:true,hints:1,falseMoves:0,independent:false}];
+  ev=context.frontierMasteryEvidence('training.gradient-explosion');assert.equal(ev.level,'assisted');assert.equal(ev.lastDay,5);assert.match(ev.next,/without hints/i);
+  context.state.learningEvidence.push({concept:'GRAD',kind:'application',day:9,correctHypothesis:true,hints:0,falseMoves:0,independent:true});
+  assert.equal(context.frontierMasteryEvidence('GRAD').level,'independent');
+  context.state.learningEvidence.push({concept:'PP',kind:'application',day:10,independent:true});
+  assert.equal(context.frontierMasteryEvidence('GRAD').level,'independent','other concepts do not count');
+  context.state.learningEvidence.push({concept:'GRAD',kind:'application',day:12,correctHypothesis:true,hints:0,falseMoves:0,independent:true});
+  ev=context.frontierMasteryEvidence('GRAD');assert.equal(ev.level,'solid');assert.equal(ev.independent,2);assert.equal(ev.assisted,1);assert.equal(ev.lastDay,12);
+  let html=context.frontierMasteryEvidenceHtml('GRAD',{latest:true});
+  assert.match(html,/Applied on your own twice/);assert.match(html,/2 on your own, 1 with help, last on day 12/);assert.match(html,/no hints, no rejected actions/);
+  context.state.learningEvidence.push({concept:'GRAD',kind:'application',day:13,correctHypothesis:false,hints:2,falseMoves:1,independent:false});
+  html=context.frontierMasteryEvidenceHtml('GRAD',{latest:true});
+  assert.match(html,/hypothesis missed the cause, 2 hints, 1 rejected action\./);
+  assert.equal(context.frontierMasteryEvidenceHtml('nope'),'');
+  assert.equal(JSON.stringify(JSON.parse(snap()).knowledge),JSON.stringify({GRAD:9}),'evidence reads never touch points');
+  assert.equal(storage.size,0,'evidence reads never write storage');
+  context.frontierMasteryEvidenceHtml('GRAD');context.frontierMasteryEvidence('GRAD');
+  assert.equal(JSON.parse(snap()).learningEvidence.length,5,'evidence reads never append');
+}
+console.log('Frontier learning domain: concept coverage, Next-up priority, mastery evidence, read purity and navigation passed');
