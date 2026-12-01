@@ -84,6 +84,8 @@ const mismatchThumbs=new Map();
 // Reviewers can name the captures they need to see in visual-qa/screenshot-preview.json; each one that changes is printed
 // as a JPEG of its first screen, as soon as it is captured, so it survives the job log's size cap. Evidence only.
 const previewKeys=(()=>{try{return JSON.parse(fs.readFileSync(path.resolve('visual-qa/screenshot-preview.json'),'utf8')).keys||[]}catch{return[]}})();
+// "*" previews every changed capture. The per-band flake diagnostics are skipped then, to keep the run inside its time limit.
+const previewAll=previewKeys.includes('*');let thumbPage=null;
 async function logCaptureEvidence(page,key,status,buffer){
   try{
     const fp=await page.evaluate(()=>{const els=[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0});
@@ -91,13 +93,13 @@ async function logCaptureEvidence(page,key,status,buffer){
     console.error(`FINGERPRINT ${key} ${status} text=${sha256(fp.text).slice(0,12)} layout=${sha256(fp.layout).slice(0,12)} nodes=${fp.nodes} focus=${fp.focus} scrollY=${fp.scrollY}`);
     // Where the pixels differ: a hash per 32 horizontal bands of the exact capture, so a failing run and a
     // matching run can be compared band by band. Text and layout already match on the flaky captures.
-    {const bp=await page.context().newPage();
+    if(!previewAll){const bp=await page.context().newPage();
       const bands=await bp.evaluate(async b64=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);
         const n=32,bh=Math.ceil(img.height/n),out=[];for(let b=0;b<n;b++){const y=b*bh,h=Math.min(bh,img.height-y);if(h<=0)break;const d=new Uint32Array(g.getImageData(0,y,img.width,h).data.buffer);let x=0x811c9dc5;for(let i=0;i<d.length;i++){x^=d[i];x=Math.imul(x,0x01000193)>>>0}out.push(x.toString(16).padStart(8,'0').slice(0,6))}return {bh,w:img.width,h:img.height,out}},buffer.toString('base64'));
       await bp.close();console.error(`BANDS ${key} ${status} ${bands.w}x${bands.h} band=${bands.bh} ${bands.out.join(',')}`)}
     // On a mismatch, name what sits in each band and any animation still running, so a band that
     // differs from a matching run points at an element, not only a y-range.
-    if(status==='mismatch'){
+    if(status==='mismatch'&&!previewAll){
       const map=await page.evaluate(n=>{const H=document.documentElement.scrollHeight,bh=Math.ceil(H/n),bands=[];
         const els=[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.height<bh*4});
         const name=e=>`${e.tagName.toLowerCase()}${e.id?'#'+e.id:''}${e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/).slice(0,2).join('.'):''}`;
@@ -105,11 +107,11 @@ async function logCaptureEvidence(page,key,status,buffer){
         const anim=(document.getAnimations?document.getAnimations():[]).map(a=>{const t=a.effect&&a.effect.target;const r=t&&t.getBoundingClientRect?t.getBoundingClientRect():null;return `${a.constructor.name}:${a.animationName||a.transitionProperty||''}:${a.playState}:${Math.round(Number(a.currentTime)||0)}ms ${t?name(t):'?'}@${r?Math.round(r.top+scrollY):'?'}`});
         return {bands,anim}},32);
       console.error(`BANDMAP ${key} ${map.bands.join(' | ')}`);console.error(`ANIMATIONS ${key} ${map.anim.length} ${map.anim.slice(0,20).join(' ; ')}`)}
-    const named=previewKeys.includes(key);
+    const named=previewAll||previewKeys.includes(key);
     if(status==='mismatch'&&(named||(!previewKeys.length&&mismatchThumbs.size<1))){
-      const tp=await page.context().newPage(),vh=named?(page.viewportSize()?.height||0):0;
+      if(previewAll)thumbPage??=await browser.newPage();const tp=previewAll?thumbPage:await page.context().newPage(),vh=named?(page.viewportSize()?.height||0):0;
       const jpeg=await tp.evaluate(async ([b64,vh])=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();const src=vh?Math.min(vh,img.height):img.height,w=360,h=Math.round(src*w/img.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,img.width,src,0,0,w,h);return c.toDataURL('image/jpeg',.6).split(',')[1]},[buffer.toString('base64'),vh]);
-      await tp.close();const t={jpeg,text:fp.text.replace(/\s+/g,' ').slice(0,1500),printed:named};mismatchThumbs.set(key,t);
+      if(!previewAll)await tp.close();const t={jpeg,text:fp.text.replace(/\s+/g,' ').slice(0,1500),printed:named};mismatchThumbs.set(key,t);
       if(named)console.error(`MISMATCH-JPEG ${key} first-screen ${jpeg}`);
     }
   }catch(error){console.error(`FINGERPRINT ${key} failed: ${String(error?.message||error).slice(0,200)}`)}
@@ -124,7 +126,7 @@ async function capture(page,viewport,id,label,stateClasses,extra={}){
   const entry={sha256:digest,width:dims.width,height:dims.height,bytes:buffer.length,label,stateClasses,kind:extra.kind||'special',screenId:extra.screenId||null};candidate.captures[key]=entry;
   const expected=acceptedDeltas.captures?.[key]||baseline.captures?.[key]||null;let status='match';
   if(!expected){status='missing-baseline';recordProblem('missingBaseline',{key,actual:entry})}
-  else if(!matchesExpected(expected,digest,dims)){status='mismatch';recordProblem('mismatches',{key,expected:{sha256:expected.sha256||null,sha256AnyOf:acceptedHashes(expected),width:expected.width,height:expected.height},actual:{sha256:digest,width:dims.width,height:dims.height,bytes:buffer.length}})}
+  else if(!matchesExpected(expected,digest,dims)){status='mismatch';console.error(`MISMATCH-HASH ${key} ${digest} ${dims.width}x${dims.height} ${buffer.length}`);recordProblem('mismatches',{key,expected:{sha256:expected.sha256||null,sha256AnyOf:acceptedHashes(expected),width:expected.width,height:expected.height},actual:{sha256:digest,width:dims.width,height:dims.height,bytes:buffer.length}})}
   // Recurring company-early flake: log a text and layout fingerprint for every capture of it, so matching and
   // mismatching runs can be compared, and keep a small JPEG of any mismatch for a human look. Evidence only.
   if(id==='company-early'||status==='mismatch')await logCaptureEvidence(page,key,status,buffer);

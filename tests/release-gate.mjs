@@ -118,4 +118,5 @@ try{
     }
   }
 }catch(error){blocker('release-gate-runner-error',{error:String(error?.stack||error)})}finally{if(server&&server.exitCode===null)server.kill('SIGTERM');if(serverLogFd!==null)try{fs.closeSync(serverLogFd)}catch{}try{report.buildHash=buildFingerprint()}catch(error){blocker('build-fingerprint-error',{error:String(error)})}writeReport()}
-console.log(JSON.stringify({releaseGate:report.releaseDecision,partition,blockers:report.blockers.length,advisories:report.advisories.length,report:path.join(outRoot,'REPORT.md')},null,2));if(report.releaseDecision!=='pass')process.exit(1);
+console.log(JSON.stringify({releaseGate:report.releaseDecision,partition,blockers:report.blockers.length,advisories:report.advisories.length,report:path.join(outRoot,'REPORT.md')},null,2));// Set the code and let Node exit on its own: process.exit() drops piped gate output past 64 KB, which hid the end of failing gates' logs.
+if(report.releaseDecision!=='pass')process.exitCode=1;
