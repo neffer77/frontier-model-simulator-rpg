@@ -10,7 +10,7 @@ async function run(viewport,label){const phone=viewport.width<600,context=await 
   // Your concepts: evidence per concept, reviews ready, study in place, choose the next incident from here.
   await page.evaluate(()=>{state.day=20;state.learningFocus=null;state.learningEvidence=[{concept:'GRAD',kind:'application',day:2,correctHypothesis:true,hints:0,falseMoves:0,independent:true,confidence:'sure'},{concept:'PP',kind:'application',day:10,correctHypothesis:false,hints:2,falseMoves:1,independent:false,confidence:'sure'}];save()});
   result=await page.evaluate(()=>frontierOpenDeepLink('frontieros://knowledge/concepts',{source:'qa'}));assert.equal(result.ok,true);await page.locator('[data-frontieros-native-app="knowledge"] [data-fl-map]').waitFor({state:'visible'});
-  knowledge=await page.evaluate(()=>frontierKnowledgeSnapshot());assert.equal(knowledge.view,'concepts',`${label}: concepts deep link failed`);assert.equal(knowledge.concepts.length,5);
+  knowledge=await page.evaluate(()=>frontierKnowledgeSnapshot());assert.equal(knowledge.view,'concepts',`${label}: concepts deep link failed`);assert.equal(knowledge.concepts.length,8,`${label}: five incident concepts and three Code Lab concepts`);
   assert.equal(knowledge.concepts.find(c=>c.term==='GRAD').level,'independent');assert.equal(knowledge.concepts.find(c=>c.term==='PP').level,'assisted');assert(knowledge.concepts.find(c=>c.term==='PP').reviewDue,`${label}: PP review should be ready`);
   assert.match(await page.locator('[data-fl-map-cal]').innerText(),/Certain\s+right 1 of 2/i);assert.equal(await page.locator('.kb-head .eyebrow').innerText(),'LEARN',`${label}: header must not show a build label`);
   await page.locator('[data-fl-map-focus="TTFT"]').click();await page.locator('[data-fl-map-focus="TTFT"][aria-pressed="true"]').waitFor({state:'visible'});
@@ -40,6 +40,13 @@ async function run(viewport,label){const phone=viewport.width<600,context=await 
   assert.match(await page.locator('[data-c-bug-done]').innerText(),/Found in 2 taps, fixed on pick 2\./);assert.match(await page.locator('[data-c-editor]').inputValue(),/dtype=torch\.bfloat16/);
   await page.locator('[data-c-action="tests"]').click();code=await page.evaluate(()=>frontierCodeLabSnapshot());assert(code.tests.length>=3&&code.tests.every(t=>t.pass),`${label}: the right fix must pass the tests`);
   assert.deepEqual(code.bug,{scenarioId:'amp',found:true,misses:1,fix:'bf16',tries:2});
+  // The first fix is evidence for the mixed-precision concept, shown in the done state; a repeat counts for nothing.
+  const amp=()=>page.evaluate(()=>(state.learningEvidence||[]).filter(e=>e&&e.source==='code-lab'&&e.concept==='AMP').map(e=>({kind:e.kind,scenario:e.scenario,correctHypothesis:e.correctHypothesis,lineMisses:e.lineMisses,falseMoves:e.falseMoves,independent:e.independent})));
+  assert.deepEqual(await amp(),[{kind:'application',scenario:'amp',correctHypothesis:false,lineMisses:1,falseMoves:1,independent:false}],`${label}: one Code Lab fix records one piece of evidence`);
+  assert.match(await bug.innerText(),/Fixed in Code Lab with help: 1 wrong line, 1 wrong fix\./,`${label}: the done state shows what the fix counted for`);
+  await page.evaluate(()=>frontierCodeLabUiAction('scenario','amp'));await page.locator('[data-c-bug="amp"] [data-c-action="bug-line"][data-value="2"]').click();
+  await page.locator('[data-c-bug="amp"] [data-c-action="bug-fix"][data-value="bf16"]').click();await page.locator('[data-c-bug-once]').waitFor({state:'visible'});
+  assert.match(await page.locator('[data-c-bug-once]').innerText(),/practice and does not change your level/);assert.equal((await amp()).length,1,`${label}: a repeat fix is not new evidence`);
   const applied=await page.evaluate(()=>({all:frontierCodeBugApply('sync','all'),drop:frontierCodeBugApply('sync','drop'),barrier:frontierCodeBugApply('sync','barrier')}));
   assert(!/if rank/.test(applied.all)&&/loss\.backward\(\)/.test(applied.all),'the sync fix calls backward on every rank');assert(!/loss\.backward/.test(applied.drop),'deleting the lines removes backward');assert(/barrier\(\)/.test(applied.barrier)&&/if rank != 7/.test(applied.barrier),'the barrier choice keeps the skip');
   assert(await page.evaluate(()=>frontierEventJournal({type:'code-lab.bug.answered',limit:20}).filter(e=>e.data?.scenarioId==='amp').length>=4),`${label}: bug answers must be journaled`);
