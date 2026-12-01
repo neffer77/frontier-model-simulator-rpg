@@ -8,11 +8,13 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 30 November 2026 | 0 | 0 | #131 and the Next-up slice in CI, not yet live |
+| 30 November 2026 | 2 | 3 | #131 live at `8be541e` (7:45 PM). Next-up slice (#132) in CI |
 
 ## 30 November 2026
 
-### In review, not counted yet
+### Live
+
+PR #131, squash-merged as `8be541e`. Pages `build-info.json` showed `gitSha` 8be541e at 7:45 PM Pacific (03:45 UTC on 1 December).
 
 1. **Contamination investigation across apps** · M · 2 · PR #131
    - Before: a contamination incident in Run Monitor had no way to check the training data or the evals that might be contaminated.
@@ -20,20 +22,25 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 2. **Loading a save no longer claims a funding round** · S · 1 · PR #131
    - Before: reloading the page could close a seed round and add 20,000 compute, skipping the difficulty rules.
    - After: rounds close only through play, so a reload is a pure read.
-3. **Next up on the phone home** · M · 2 · Next-up PR
+
+### In review, not counted yet
+
+PR #132, the Next-up slice.
+
+3. **Next up on the phone home** · M · 2 · PR #132
    - Before: the phone home was a grid of 15 apps with nothing saying what to do next.
    - After: one card names the next grounded action (incident step 1 of 4, waiting decisions, the campaign goal or the run), says why now, and opens the right app at the right view.
-4. **Incident concepts in three depths** · M · 2 · Next-up PR
+4. **Incident concepts in three depths** · M · 2 · PR #132
    - Before: an incident named its acronym (GRAD, PP, CONTAM, TTFT, DPO) and moved on.
    - After: the Run Monitor overview explains the concept in plain words, technically and with the math, names the common trap, and cites dated primary sources. Numbers in incidents are labelled as simulated.
-5. **Decide before the reasoning shows** · S · 1 · Next-up PR
+5. **Decide before the reasoning shows** · S · 1 · PR #132
    - Before: the native Run Monitor printed each production action's explanation, so the right answer could be read off the buttons.
    - After: the explanations stay hidden until you decide, as in the classic workstation.
-6. **Hypothesis before action** · M · 2 · Next-up PR
+6. **Hypothesis before action** · M · 2 · PR #132
    - Before: you could press a production action without committing to any explanation.
    - After: actions unlock once a hypothesis is committed, and a rejected action says why and what it cost (a day and 1% run progress).
-7. **Incident debrief with a transfer check** · M · 2 · Next-up PR
+7. **Incident debrief with a transfer check** · M · 2 · PR #132
    - Before: a solved incident showed a grade and one sentence.
    - After: the debrief says whether your hypothesis matched the cause, what the diagnosis cost, why each other action fails, and offers one optional question that applies the concept to a new case. It is not graded or saved.
 
-Upkeep: job logs now name screenshot mismatches and investigation failure details, because CI artifacts are not always reachable.
+Upkeep: Run Monitor and EvalBench tests now find buttons by data hook, because a disabled button's accessible name gains "Unavailable now". Job logs now name screenshot mismatches and investigation failure details, because CI artifacts are not always reachable.

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-01",
   "repo": "neffer77/frontier-model-simulator-rpg",
   "status_note": "Live ledger. Status changes only with evidence: a merged PR, green CI on its head, and the Pages build-info SHA. Pacific dates.",
   "status_values": [
@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": null,
-  "active_pr": 131,
+  "main_sha": "8be541eced3e8fb30e39e12ab26e8c734ffac2bc",
+  "active_pr": 132,
   "active_pr_head": null,
-  "latest_deployed_sha": null,
+  "latest_deployed_sha": "8be541eced3e8fb30e39e12ab26e8c734ffac2bc",
   "items": [
     {
       "id": "P5.0",
@@ -157,15 +157,14 @@
     },
     {
       "id": "P5.4.1",
-      "status": "open_pr_unverified",
+      "status": "verified",
       "evidence": [
         "PR #131: Run Monitor contamination investigation links to Data Explorer provenance and EvalBench trust without changing the run",
-        "Boot no longer claims a funding round on load (economy.js)"
+        "Boot no longer claims a funding round on load (economy.js)",
+        "Squash-merged as 8be541e on 1 Dec 2026 03:45 UTC after all 28 exact-head checks passed on 6fdc300; Pages build-info gitSha matched"
       ],
-      "verified_sha": null,
-      "blockers": [
-        "Reconcile live PR head and exact-head CI"
-      ],
+      "verified_sha": "8be541eced3e8fb30e39e12ab26e8c734ffac2bc",
+      "blockers": [],
       "owner_paths": [
         "run-monitor-frontieros.js",
         "data-explorer-frontieros.js",
