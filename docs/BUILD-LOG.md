@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 1 December 2026 | 6 | 11 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM), #150 and #151 at `39678cb` (2:14 AM), #152 at `f8c454c` (2:32 AM) |
+| 1 December 2026 | 8 | 15 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM), #150 and #151 at `39678cb` (2:14 AM), #152 at `f8c454c` (2:32 AM), #153 and #154 at `a5b7817` (3:09 AM) |
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 1 December 2026
@@ -49,6 +49,17 @@ PR #152, squash-merged as `f8c454c`. Pages `build-info.json` showed `gitSha` f8c
 6. **Phone app bar follows the app on screen** · S · 1 · PR #152
    - Before: on the phone, opening Code Lab from Learn (or any app from inside another) kept the old app's title in the bar and the old scroll position.
    - After: the bar names the app now on screen, and it opens at the top.
+
+PR #154, squash-merged as `a5b7817`, carried #153 live with it. Pages `build-info.json` showed `gitSha` a5b7817 (built 10:59 UTC); checked at 3:09 AM Pacific. Hand-checked on the live site: Your concepts opens on the track card, Engineer I with "Concepts applied on your own 1 of 2". The check found the ladder wrapping its fifth step onto a second line; the fix ships next. The moment card was checked in CI on the phone only.
+
+7. **Your engineering track** · M · 2 · PR #153
+   - Before: Learn showed each concept's level, but nothing said what all of it added up to.
+   - After: Your concepts opens on a five-step track (Engineer I, Engineer II, Senior, Staff, Principal), with the day you reached your step, what that step means at a real lab, and exactly what the next one needs: concepts applied on your own, how many areas they cover, concepts applied twice, models shipped and reviews answered right. It is replayed from what you have shown, so hints, retries and time never count, and it never goes down.
+8. **The moment you reach a new step** · M · 2 · PR #154
+   - Before: reaching a new step showed nowhere; you had to open Learn to notice.
+   - After: the card for the new title appears where it happened: the incident debrief, the Code Lab fix, the review you answered right or the Last run card for the model that did it. It names the step, what it means at a real lab and what comes next, and it never shows for help, a repeat or anything that did not reach the step.
+
+Upkeep: #154's first CI run failed its new phone test because Code Lab opened on the recovery view; the test now opens the editor first. After the merge, the FrontierOS desktop UI evidence run on `main` failed with "Execution context was destroyed" at `tests/desktop-frontieros.mjs:3`, its fourth appearance; the deploy and its gate passed. The cause is still open and the test is unchanged.
 
 Upkeep: PR #153 (Your engineering track) merged as `9acf621`, but its deploy stopped at the release screenshot gate on `wide/company-early`: same size and same page text as the baseline, different pixels, on the company screen #153 does not touch. No alternate hash was accepted. #153 goes live with the next change and is counted then.
 
