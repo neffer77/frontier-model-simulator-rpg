@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "790823cd325cc43e49183cb2421195b6e6fc7874",
+  "main_sha": "2bd20b4813e78af5a7564757d5956659d9f78a17",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "790823cd325cc43e49183cb2421195b6e6fc7874",
+  "latest_deployed_sha": "2bd20b4813e78af5a7564757d5956659d9f78a17",
   "items": [
     {
       "id": "P5.0",
@@ -247,7 +247,8 @@
       "evidence": [
         "Five incident concepts with plain, technical and math depths, a common trap, a transfer check and dated primary sources; shown in the Run Monitor overview",
         "PR #132 merged as d035553 and live on Pages 1 Dec 2026 03:59 UTC (all exact-head checks green on 9c30d96)",
-        "PR #144 merged as 790823c and live on Pages 1 Dec 2026 07:56 UTC: the Run Monitor Last run card explains the capability index term by term (log scaling, tokens per parameter against the compute-optimal ~20) and projects each tier; tests/run-monitor-frontieros.mjs"
+        "PR #144 merged as 790823c and live on Pages 1 Dec 2026 07:56 UTC: the Run Monitor Last run card explains the capability index term by term (log scaling, tokens per parameter against the compute-optimal ~20) and projects each tier; tests/run-monitor-frontieros.mjs",
+        "PR #146 merged as 2bd20b4 and live on Pages 1 Dec 2026 08:22 UTC: Run Monitor scaling-law planner asks a prediction first, then shows the compute-optimal size and data for 1x to 64x compute (C = 6ND, about 20 tokens per parameter); CI phone test only"
       ],
       "owner_paths": [
         "frontier-learning.js",
