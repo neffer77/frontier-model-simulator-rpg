@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 30 November 2026 | 7 | 12 | #131 live at `8be541e` (7:45 PM), #132 live at `d035553` (7:59 PM) |
+| 30 November 2026 | 8 | 14 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM) |
 
 ## 30 November 2026
 
@@ -40,5 +40,11 @@ PR #132, squash-merged as `d035553`. Pages `build-info.json` showed `gitSha` d03
 7. **Incident debrief with a transfer check** · M · 2 · PR #132
    - Before: a solved incident showed a grade and one sentence.
    - After: the debrief says whether your hypothesis matched the cause, what the diagnosis cost, why each other action fails, and offers one optional question that applies the concept to a new case. It is not graded or saved.
+
+PR #133, squash-merged as `0b0fb2c`. Pages `build-info.json` showed `gitSha` 0b0fb2c at 8:21 PM Pacific (04:21 UTC on 1 December).
+
+8. **Mastery evidence instead of points** · M · 2 · PR #133
+   - Before: solving an incident added points, and the points were the only sign of mastery. A diagnosis with three hints and a rejected action counted like a clean one.
+   - After: each resolution records what you showed. Run Monitor's overview and debrief say Not met yet, Seen before, Applied with help, Applied on your own, or Applied on your own twice, with the last day and what to show next. Old points count only as exposure.
 
 Upkeep: Run Monitor and EvalBench tests now find buttons by data hook, because a disabled button's accessible name gains "Unavailable now". Job logs now name screenshot mismatches and investigation failure details, because CI artifacts are not always reachable.
