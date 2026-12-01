@@ -90,6 +90,7 @@ await p.goto(`${base}?frontieros=1`,{waitUntil:'networkidle'});await p.evaluate(
   const big=idle.locator('[data-rm-launch="70b"]');assert(await big.isDisabled(),'a locked tier must not launch');assert.match(await big.textContent(),/Needs infrastructure/);
   const box=await small.boundingBox();assert(box&&box.height>=44,'tier buttons must be at least 44px tall');
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'run control must not overflow the phone width');
+  assert(await p.evaluate(()=>{const b=[...document.querySelectorAll('.rm-nav button')];return b.length===7&&b.every(x=>x.scrollWidth<=x.clientWidth+1&&x.getBoundingClientRect().width>=44)}),'Run Monitor tabs must show their whole label on the phone, not shrink into each other');
   await p.screenshot({path:path.join(out,'phone-run-control-idle.png'),fullPage:true});
   const before=await p.evaluate(()=>({cash:state.cashM,compute:state.compute}));
   await small.click();
