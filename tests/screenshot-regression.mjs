@@ -149,6 +149,10 @@ async function capture(page,viewport,id,label,stateClasses,extra={}){
 }
 
 const browser=await chromium.launch({headless:true});
+// company-early flips between exactly two hashes, with identical text and layout. Log the runner's CPU so a
+// cross-host raster difference (CPU features change software rasterizer rounding) can be told apart from in-run drift.
+{const info=(()=>{try{return fs.readFileSync('/proc/cpuinfo','utf8')}catch{return''}})();const model=(info.match(/model name\s*:\s*(.+)/)||[])[1]||'unknown';const flags=((info.match(/^flags\s*:\s*(.+)$/m)||[])[1]||'').split(' ');
+console.log(`HOST cpu=${model.trim()} avx512f=${flags.includes('avx512f')} avx2=${flags.includes('avx2')} cores=${(info.match(/^processor/gm)||[]).length} browser=${browser.version()}`);}
 for(const viewport of matrix.viewports){
   const ctx=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},isMobile:viewport.isMobile,hasTouch:viewport.hasTouch,deviceScaleFactor:1,locale:'en-US',timezoneId:'UTC',colorScheme:'dark',reducedMotion:'reduce'});
   await ctx.addInitScript(()=>{
