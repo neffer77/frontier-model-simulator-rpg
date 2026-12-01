@@ -43,7 +43,7 @@ async function investigationJourney(page,surface){
  assert(await page.getByText(/private holdout: 61/).isVisible(),'Collected incident metrics missing');
  await page.locator('[data-eb-slice="coding"]').click();
  await page.getByRole('button',{name:'Scorecard',exact:true}).click();
- assert(await page.getByRole('button',{name:'Run release gate',exact:true}).isDisabled(),'Linked release action must be disabled');
+ {const gate=page.locator('[data-eb-run-gate]');assert.equal(await gate.count(),1,'one release gate button');assert(await gate.isDisabled(),'Linked release action must be disabled');assert.match(await gate.innerText(),/Run release gate/)}
  await page.getByRole('button',{name:'Slices',exact:true}).click();
  assert.equal((await page.evaluate(()=>frontierEvalBenchSnapshot())).selectedSlice,'coding');
  await page.reload({waitUntil:'networkidle'});await visible('evals');
