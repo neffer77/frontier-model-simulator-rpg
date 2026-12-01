@@ -39,6 +39,8 @@ function wsJuice(kind,message){try{document.body.classList.remove("signal-flash"
 function recordLearningEvidence(entry){if(!Array.isArray(state.learningEvidence))state.learningEvidence=[];state.learningEvidence.push({...entry,v:1});if(state.learningEvidence.length>200)state.learningEvidence.splice(0,state.learningEvidence.length-200)}
 // L07 retrieval: an optional delayed-recall answer. Only a concept that is due can be answered, so reviews cannot be farmed.
 function recordLearningRecall(term,caseId,picked){const q=typeof window.frontierReviewQueue==='function'?window.frontierReviewQueue().find(x=>x.term===term):null;if(!q||q.case.id!==caseId)return null;const g=window.frontierReviewGrade?.(term,caseId,picked);if(!g)return null;recordLearningEvidence({concept:term,kind:'recall',day:state.day||1,caseId,picked,correct:g.correct});save();render();return {term,caseId,picked,...g}}
+// L06: the player's choice of what the next ordinary incident tests. Cleared when that incident arrives.
+function setLearningFocus(term){const t=term?String(term).toUpperCase():'';if(t&&!INCIDENTS.some(i=>i.term===t))return null;state.learningFocus=t?{term:t,day:state.day||1}:null;save();render();return {term:t||null}}
 function ensureWorkstation(){if(!state.workstation)state.workstation=null;if(!state.diagnosticMastery)state.diagnosticMastery={}}
 function newWorkstation(id){return {incidentId:id,tool:"metrics",investigated:[],evidence:[],minutes:0,computeSpent:0,falseMoves:0,hints:0,hypothesis:null,terminalOutput:["Frontier Lab diagnostic shell. Type 'help' for commands."],resolved:false,debrief:null,npcSubview:"investigation"}}
 

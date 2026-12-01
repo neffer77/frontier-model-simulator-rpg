@@ -127,6 +127,31 @@ await p.goto(`${base}?frontieros=1`,{waitUntil:'networkidle'});await p.evaluate(
     const rv=await p.evaluate(()=>frontierEventJournal({type:'run-monitor.review.*',limit:5}));assert(rv.some(e=>e.data.ok&&e.data.correct&&e.data.term==='GRAD'),'the answer emits run-monitor.review.answered');
     const cmd=await p.evaluate(()=>frontierCommandRegistry().some(c=>c.name==='learning.review.answer'));assert(cmd,'learning.review.answer is registered');
   }
+  // L06 focus: choose what the next ordinary incident tests; the draw honours it once, then clears it.
+  {
+    await p.evaluate(()=>{state.activeRun={name:'NOVA-FOCUS',tier:'350m',progress:30,phase:'pretraining',physics:{steps:1000,batch:1048576,tokens:1048576000,flops:1.2e20,gpuHours:240},startedDay:20,loss:2.1,incident:null,balanceIncidentCount:0};state.selectedIncident=null;state.workstation=null;state.learningFocus=null;state.role='Full-Stack Frontier Engineer';state.learningEvidence=[{concept:'PP',kind:'application',day:12,correctHypothesis:false,hints:2,falseMoves:1,independent:false,v:1}];if(state.balancePacing)state.balancePacing.lastResolvedIncidentDay=null;if(state.campaign)state.campaign.failureInjected=true;save()});
+    assert.equal((await p.evaluate(()=>frontierOsNavigate('training'))).ok,true);await continueMilestone();
+    const card=p.locator('.rm-overview .fl-focus');await card.waitFor({state:'visible'});
+    assert.equal(await card.getAttribute('data-fl-focus-recommended'),'PP','help-only evidence is recommended first');
+    assert.match(await card.textContent(),/Recommended: Pipeline bubbles/);assert.match(await card.textContent(),/only with help/);
+    assert.equal(await card.locator('[data-fl-focus-term=""]').getAttribute('aria-pressed'),'true','Surprise me is the default');
+    const ttft=card.locator('[data-fl-focus-term="TTFT"]');const tb=await ttft.boundingBox();assert(tb&&tb.height>=44,'focus choices must be at least 44px tall');
+    await ttft.click();
+    await p.locator('.rm-overview .fl-focus[data-fl-focus="TTFT"]').waitFor({state:'visible'});
+    assert.match(await p.locator('.rm-overview .fl-focus').textContent(),/The next incident will test Time to first token/,'the player can choose against the recommendation');
+    assert.equal(await p.evaluate(()=>state.learningFocus?.term),'TTFT');
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'the focus card must not overflow the phone width');
+    await p.locator('.rm-overview .fl-focus').scrollIntoViewIfNeeded();await p.screenshot({path:path.join(out,'phone-focus-chosen.png'),fullPage:true});
+    // Force the incident roll so the draw runs: the focus picks the incident, then clears.
+    await p.evaluate(()=>{window.__rnd=Math.random;Math.random=()=>0.1;window.__debt=window.maybeTriggerDebtIncident;window.maybeTriggerDebtIncident=()=>false});
+    try{await p.locator('[data-rm-advance]').click()}finally{await p.evaluate(()=>{Math.random=window.__rnd;window.maybeTriggerDebtIncident=window.__debt})}
+    const drawn=await p.evaluate(()=>({incident:state.activeRun?.incident,focus:state.learningFocus}));
+    assert.equal(drawn.incident,'ttft','the focused concept is the incident that arrives');assert.equal(drawn.focus,null,'the focus clears once its incident arrives');
+    await continueMilestone();
+    const fe=await p.evaluate(()=>frontierEventJournal({type:'run-monitor.focus.*',limit:5}));assert(fe.some(e=>e.data.ok&&e.data.term==='TTFT'),'choosing emits run-monitor.focus.set');
+    assert(await p.evaluate(()=>frontierCommandRegistry().some(c=>c.name==='learning.focus.set')),'learning.focus.set is registered');
+    await p.evaluate(()=>{state.activeRun=null;state.selectedIncident=null;state.workstation=null;save()});
+  }
   // The incident journey below seeds a paged run. Seed it here and render once, so its stage change shows
   // the incident milestone now (and is continued) rather than over the investigation that follows.
   await p.evaluate(()=>{state.activeRun={name:'NOVA-TEST',tier:'7b',progress:44,phase:'pretraining',physics:{steps:1000,batch:1048576,tokens:1048576000,flops:1.2e20,gpuHours:240},startedDay:8,loss:1.928,incident:'nan'};save();if(typeof render==='function')render()});
