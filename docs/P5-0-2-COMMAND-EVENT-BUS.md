@@ -95,6 +95,7 @@ training.incident.open
 training.diagnostic.run
 training.hypothesis.commit
 training.confidence.commit
+learning.focus.set
 learning.review.answer
 npc.advice.request
 mail.message.open

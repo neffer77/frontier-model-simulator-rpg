@@ -13,6 +13,7 @@
   register('training.hint.request','takeWorkstationHint',{replayable:false,description:'Request a senior diagnostic hint'});
   register('training.hypothesis.commit','commitWorkstationHypothesis',{args:p=>[p.hypothesisId],description:'Commit the current incident hypothesis'});
   register('training.confidence.commit','commitWorkstationConfidence',{args:p=>[p.level],description:'Say how sure you are of the committed hypothesis (guess, likely or sure)'});
+  register('learning.focus.set','setLearningFocus',{args:p=>[p.term||''],description:'Choose which concept the next ordinary incident tests, or clear the choice (empty term)'});
   register('learning.review.answer','recordLearningRecall',{args:p=>[p.term,p.caseId,p.answer],description:'Answer the due review question for a concept you have applied (optional, no penalty)'});
   register('training.production.execute','executeWorkstationAction',{args:p=>[p.actionId],replayable:false,description:'Execute the selected production response'});
   register('npc.advice.request','askNpcDuringIncident',{args:p=>[p.employeeId],description:'Request a teammate second opinion during an incident'});

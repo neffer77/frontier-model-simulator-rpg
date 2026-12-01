@@ -4,13 +4,13 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 const labSource=fs.readFileSync('frontier-lab.js','utf8');
-const incidentTerms=[...labSource.matchAll(/\{id:"(\w+)",role:"[^"]+",title:"[^"]+",term:"(\w+)"/g)].map(m=>({id:m[1],term:m[2]}));
+const incidentTerms=[...labSource.matchAll(/\{id:"(\w+)",role:"([^"]+)",title:"[^"]+",term:"(\w+)"/g)].map(m=>({id:m[1],role:m[2],term:m[3]}));
 assert(incidentTerms.length>=5,'expected canonical incident definitions');
 
 function fixture(overrides={}){
   const storage=new Map(),events=[],navigations=[];
   const context={console,Math,JSON,Map,Set,Object,String,Number,Array,structuredClone,
-    INCIDENTS:incidentTerms.map(x=>({id:x.id,term:x.term,title:x.id+' title',brief:x.id+' brief'})),
+    INCIDENTS:incidentTerms.map(x=>({id:x.id,role:x.role,term:x.term,title:x.id+' title',brief:x.id+' brief'})),
     WORKSTATION_CASES:{nan:{tools:{metrics:{},data:{},config:{}}},contam:{tools:{metrics:{},data:{}}}},
     state:{started:true,day:12,activeRun:{name:'NOVA-12',progress:40,phase:'pretraining',incident:'nan'},selectedIncident:'nan',workstation:null,campaign:{graduated:false},...overrides},
     localStorage:{getItem:k=>storage.has(k)?storage.get(k):null,setItem:(k,v)=>storage.set(k,String(v)),removeItem:k=>storage.delete(k)},
@@ -230,4 +230,54 @@ function fixture(overrides={}){
   context.frontierReviewSchedule();context.frontierReviewQueue();context.frontierReviewHtml(null);context.frontierReviewGrade('GRAD','grad-fp16','overflow');
   assert.equal(snap(),before,'review reads never change state');assert.equal(storage.size,0,'review reads never write storage');
 }
-console.log('Frontier learning domain: concept coverage, Next-up priority, mastery evidence, confidence calibration, review spacing, read purity and navigation passed');
+// L06 adaptive recommendation: what the next ordinary incident should test, explained,
+// with every concept and "Surprise me" always available.
+{
+  const {context,storage}=fixture({activeRun:{name:'NOVA-12',progress:40,phase:'pretraining',incident:null},selectedIncident:null,day:30,role:'Full-Stack Frontier Engineer'});
+  const snap=()=>JSON.stringify(context.state);
+  const app=(concept,day,extra={})=>({concept,kind:'application',day,correctHypothesis:true,hints:0,falseMoves:0,independent:true,...extra});
+  // Nothing met yet: every concept is new, so the first in curriculum order is recommended.
+  let recs=context.frontierRecommendations();
+  assert.equal(recs.length,incidentTerms.length,'every incident concept can be chosen');
+  assert.equal(recs[0].term,'GRAD');assert.match(recs[0].reasons[0],/not met it yet/);
+  let html=context.frontierFocusHtml();
+  assert.match(html,/NEXT INCIDENT · YOUR CHOICE/);assert.match(html,/Recommended: Gradient explosion/);assert.match(html,/data-fl-focus-recommended="GRAD"/);
+  for(const {term} of incidentTerms)assert.match(html,new RegExp(`data-fl-focus-term="${term}"`),`${term} must be choosable`);
+  assert.match(html,/data-fl-focus-term="" aria-pressed="true"/,'with no focus, Surprise me is the current choice');
+  assert.match(html,/Builds on gradients and learning rate/);assert.match(html,/clears after that incident/);
+  // Help-only evidence outranks unmet concepts; solid evidence drops to the bottom.
+  context.state.learningEvidence=[app('GRAD',2),app('GRAD',4),app('PP',3,{independent:false,hints:2})];
+  recs=context.frontierRecommendations();
+  assert.equal(recs[0].term,'PP');assert.match(recs[0].reasons[0],/only with help/);
+  assert.equal(recs.at(-1).term,'GRAD');assert.equal(recs.at(-1).score,0);
+  // Overconfidence counts as uncertainty: a Certain call that missed lifts a concept.
+  context.state.learningEvidence=[app('CONTAM',3,{confidence:'sure',correctHypothesis:false,independent:false})];
+  recs=context.frontierRecommendations();assert.equal(recs[0].term,'CONTAM');assert(recs[0].reasons.some(r=>/certain and the hypothesis missed/.test(r)));
+  // A missed review adds a reason; applying it in the last two days lowers it so there is a gap first.
+  context.state.learningEvidence=[app('TTFT',10),{concept:'TTFT',kind:'recall',day:12,caseId:'x',correct:false}];
+  let ttft=context.frontierRecommendations().find(r=>r.term==='TTFT');assert(ttft.reasons.some(r=>/missed its last review/.test(r)));assert.equal(ttft.score,3);
+  context.state.learningEvidence=[app('TTFT',29)];
+  ttft=context.frontierRecommendations().find(r=>r.term==='TTFT');assert.equal(ttft.score,0);assert(ttft.reasons.some(r=>/last two days/.test(r)));
+  // Role interest breaks ties between equally new concepts.
+  context.state.learningEvidence=[];context.state.role='Inference Engineer';
+  recs=context.frontierRecommendations();assert.equal(recs[0].term,'TTFT');assert(recs[0].reasons.some(r=>/Inference Engineer job you chose/.test(r)));
+  // A chosen focus is shown as the choice, with its own reasons; an unknown focus is ignored.
+  context.state.learningFocus={term:'DPO',day:30};
+  assert.equal(context.frontierLearningFocus().term,'DPO');
+  html=context.frontierFocusHtml();assert.match(html,/The next incident will test DPO/);assert.match(html,/data-fl-focus="DPO"/);assert.match(html,/data-fl-focus-term="DPO" aria-pressed="true"/);assert.match(html,/data-fl-focus-term="" aria-pressed="false"/);
+  context.state.learningFocus={term:'NOPE'};assert.equal(context.frontierLearningFocus(),null);
+  const before=snap();
+  context.frontierRecommendations();context.frontierFocusHtml();context.frontierLearningFocus();
+  assert.equal(snap(),before,'recommendation reads never change state');assert.equal(storage.size,0,'recommendation reads never write storage');
+}
+// The incident draw honours the focus once, then clears it (frontier-lab.js owns the draw).
+{
+  const draw=labSource.match(/const focus=state\.learningFocus\?[^;]+;r\.incident=\(focus\|\|pool\[[^;]+;if\(focus\)state\.learningFocus=null;/);
+  assert(draw,'advanceRun must pick the focused incident and clear the focus');
+  const ws=fs.readFileSync('workstation.js','utf8'),owner=ws.match(/function setLearningFocus\(term\)\{[^\n]+\}/)[0];
+  const ctx={state:{day:7,learningFocus:null},INCIDENTS:incidentTerms,saved:0,rendered:0};ctx.save=()=>ctx.saved++;ctx.render=()=>ctx.rendered++;vm.createContext(ctx);vm.runInContext(owner,ctx);
+  assert.deepEqual(JSON.parse(JSON.stringify(ctx.setLearningFocus('ttft'))),{term:'TTFT'});assert.equal(ctx.state.learningFocus.term,'TTFT');assert.equal(ctx.state.learningFocus.day,7);
+  assert.equal(ctx.setLearningFocus('MADEUP'),null,'an unknown concept is refused');assert.equal(ctx.state.learningFocus.term,'TTFT','a refused focus leaves the choice alone');
+  ctx.setLearningFocus('');assert.equal(ctx.state.learningFocus,null,'an empty term clears the focus (Surprise me)');
+}
+console.log('Frontier learning domain: concept coverage, Next-up priority, mastery evidence, confidence calibration, review spacing, recommendations, read purity and navigation passed');

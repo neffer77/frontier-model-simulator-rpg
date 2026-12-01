@@ -1,5 +1,5 @@
 // Phase 6 learning layer (L02 guided next action, L04 just-in-time concepts,
-// L05 mastery evidence).
+// L05 mastery evidence, L06 adaptive recommendation, L07 spacing).
 // Read-only projections over canonical state. Nothing in this file mutates the
 // simulation, the mailbox or navigation history on read; opening a suggestion
 // goes through the existing FrontierOS launch/navigation owners.
@@ -206,6 +206,37 @@
     return `<section class="fl-review" data-fl-review="${esc(q.term)}" data-fl-review-case-id="${esc(q.case.id)}" aria-label="Review: ${esc(q.title)}"><span class="fl-evidence-kicker">REVIEW · OPTIONAL · ${queue.length} READY</span><span class="fl-review-concept">${esc(q.title)}</span><strong>${esc(q.case.prompt)}</strong>${reviewOptionsHtml(c,q.case,null)}<p class="fl-review-when">No timer and no penalty for waiting. Recalling it after a gap is what makes it stick.</p></section>`;
   }
 
+  // L06 adaptive recommendation. Which concept the next ordinary incident should test.
+  // A pure read: the player's evidence, how sure they were, review misses, their role
+  // and how recently they applied it. The recommendation explains itself, and every
+  // concept stays one tap away, including leaving it to chance.
+  const PREREQ_NAMES=Object.freeze({'foundations.gradients':'gradients','training.learning-rate':'learning rate','distributed.parallelism-types':'parallelism types','evals.train-test-separation':'train/test separation','inference.kv-cache':'the KV cache','inference.batching':'batching','post-training.sft':'supervised fine-tuning','evals.slices':'eval slices'});
+  const NEED=Object.freeze({none:[3,'You have not met it yet.'],exposure:[3,'You have only read about it.'],assisted:[4,'You have solved it only with help so far.'],independent:[2,'Once more on your own makes it solid.'],solid:[0,'Already solid.']});
+  function recommendationFor(c){
+    const s=live(),inc=incidents().find(i=>i.term===c.term);if(!inc)return null;
+    const ev=evidenceFor(c.term),all=(Array.isArray(s.learningEvidence)?s.learningEvidence:[]).filter(e=>e&&e.concept===c.term);
+    const apps=all.filter(e=>e.kind==='application'),lastApp=apps.at(-1),lastRecall=all.filter(e=>e.kind==='recall').at(-1);
+    const day=Number(s.day)||1,reasons=[];let score=NEED[ev.level][0];reasons.push({w:NEED[ev.level][0],text:NEED[ev.level][1]});
+    if(lastApp&&lastApp.confidence==='sure'&&!lastApp.correctHypothesis){score+=2;reasons.push({w:2,text:'Last time you were certain and the hypothesis missed.'})}
+    else if(lastApp&&lastApp.confidence==='guess'&&lastApp.correctHypothesis){score+=1;reasons.push({w:1,text:'Last time you guessed and were right, so it is worth confirming.'})}
+    if(lastRecall&&!lastRecall.correct){score+=1;reasons.push({w:1,text:'You missed its last review.'})}
+    if(s.role&&s.role===inc.role){score+=1;reasons.push({w:1,text:`It is the ${inc.role} job you chose.`})}
+    if(lastApp&&day-(Number(lastApp.day)||0)<=2){score-=2;reasons.push({w:-2,text:'You applied it in the last two days, so a gap first helps it stick.'})}
+    const builds=c.prerequisites.map(p=>PREREQ_NAMES[p]).filter(Boolean);
+    return {conceptId:c.id,term:c.term,title:c.title,domain:c.domain,incidentId:inc.id,role:inc.role,level:ev.level,levelLabel:ev.label,score,
+      reasons:reasons.filter(r=>r.w>0||r.w<0).sort((a,b)=>b.w-a.w).map(r=>r.text),buildsOn:builds};
+  }
+  function recommendations(){return CONCEPTS.map(recommendationFor).filter(Boolean).map((r,i)=>({...r,order:i})).sort((a,b)=>b.score-a.score||a.order-b.order).map(({order,...r})=>r)}
+  function focus(){const f=live().learningFocus;const c=f&&concept(f.term);return c&&incidents().some(i=>i.term===c.term)?{term:c.term,title:c.title,day:Number(f.day)||null}:null}
+  function focusHtml(){
+    const recs=recommendations();if(!recs.length)return '';
+    const top=recs[0],f=focus(),chosen=f?recs.find(r=>r.term===f.term):null,shown=chosen||top;
+    const why=shown.reasons.filter(x=>!/^Already solid/.test(x)).slice(0,2).join(' ');
+    const head=chosen?`The next incident will test ${esc(chosen.title)}.`:`Recommended: ${esc(top.title)}.`;
+    const opt=r=>`<button type="button" class="fl-focus-option${f?.term===r.term?' is-picked':''}" data-fl-focus-term="${esc(r.term)}" aria-pressed="${f?.term===r.term?'true':'false'}"><b>${esc(r.title)}</b><small>${esc(r.levelLabel)}${r.term===top.term?' · recommended':''}</small></button>`;
+    return `<section class="fl-focus" data-fl-focus="${esc(f?.term||'')}" data-fl-focus-recommended="${esc(top.term)}" aria-label="Next incident focus"><span class="fl-evidence-kicker">NEXT INCIDENT · YOUR CHOICE</span><strong>${head}</strong>${why?`<p class="fl-focus-why"><b>Why</b> ${esc(why)}</p>`:''}${shown.buildsOn.length?`<p class="fl-focus-builds">Builds on ${esc(shown.buildsOn.join(' and '))}.</p>`:''}<div class="fl-focus-options" role="group" aria-label="Choose what the next incident tests">${recs.map(opt).join('')}<button type="button" class="fl-focus-option${f?'':' is-picked'}" data-fl-focus-term="" aria-pressed="${f?'false':'true'}"><b>Surprise me</b><small>Any incident your role can get</small></button></div><p class="fl-focus-note">Incidents still arrive when they arrive. A focus only picks which one, and it clears after that incident.</p></section>`;
+  }
+
   // Three depths, revealed on demand with native <details>. No canonical state.
   function conceptHtml(c,{open=false,context=''}={}){
     if(!c)return '';
@@ -296,6 +327,9 @@
   g.frontierReviewQueue=reviewQueue;
   g.frontierReviewGrade=reviewGrade;
   g.frontierReviewHtml=reviewHtml;
+  g.frontierRecommendations=recommendations;
+  g.frontierLearningFocus=focus;
+  g.frontierFocusHtml=focusHtml;
   g.frontierNextUp=nextUp;
   g.frontierNextUpHtml=nextUpHtml;
   g.frontierNextUpOpen=openNextUp;
