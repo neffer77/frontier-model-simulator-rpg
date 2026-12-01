@@ -81,6 +81,9 @@ async function clearIncident(page){await page.evaluate(()=>{state.activeRun=null
 async function normalizeForCapture(page){await sync(page);await page.evaluate(()=>{window.scrollTo(0,0);const active=document.activeElement;if(active&&typeof active.blur==='function')active.blur()});await settle(page,40)}
 
 const mismatchThumbs=new Map();
+// Reviewers can name the captures they need to see in visual-qa/screenshot-preview.json; each one that changes is printed
+// as a JPEG of its first screen, as soon as it is captured, so it survives the job log's size cap. Evidence only.
+const previewKeys=(()=>{try{return JSON.parse(fs.readFileSync(path.resolve('visual-qa/screenshot-preview.json'),'utf8')).keys||[]}catch{return[]}})();
 async function logCaptureEvidence(page,key,status,buffer){
   try{
     const fp=await page.evaluate(()=>{const els=[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0});
@@ -102,10 +105,12 @@ async function logCaptureEvidence(page,key,status,buffer){
         const anim=(document.getAnimations?document.getAnimations():[]).map(a=>{const t=a.effect&&a.effect.target;const r=t&&t.getBoundingClientRect?t.getBoundingClientRect():null;return `${a.constructor.name}:${a.animationName||a.transitionProperty||''}:${a.playState}:${Math.round(Number(a.currentTime)||0)}ms ${t?name(t):'?'}@${r?Math.round(r.top+scrollY):'?'}`});
         return {bands,anim}},32);
       console.error(`BANDMAP ${key} ${map.bands.join(' | ')}`);console.error(`ANIMATIONS ${key} ${map.anim.length} ${map.anim.slice(0,20).join(' ; ')}`)}
-    if(status==='mismatch'&&mismatchThumbs.size<1){
-      const tp=await page.context().newPage();
-      const jpeg=await tp.evaluate(async b64=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();const w=360,h=Math.round(img.height*w/img.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);return c.toDataURL('image/jpeg',.55).split(',')[1]},buffer.toString('base64'));
-      await tp.close();mismatchThumbs.set(key,{jpeg,text:fp.text.replace(/\s+/g,' ').slice(0,1500)});
+    const named=previewKeys.includes(key);
+    if(status==='mismatch'&&(named||(!previewKeys.length&&mismatchThumbs.size<1))){
+      const tp=await page.context().newPage(),vh=named?(page.viewportSize()?.height||0):0;
+      const jpeg=await tp.evaluate(async ([b64,vh])=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();const src=vh?Math.min(vh,img.height):img.height,w=360,h=Math.round(src*w/img.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,img.width,src,0,0,w,h);return c.toDataURL('image/jpeg',.6).split(',')[1]},[buffer.toString('base64'),vh]);
+      await tp.close();const t={jpeg,text:fp.text.replace(/\s+/g,' ').slice(0,1500),printed:named};mismatchThumbs.set(key,t);
+      if(named)console.error(`MISMATCH-JPEG ${key} first-screen ${jpeg}`);
     }
   }catch(error){console.error(`FINGERPRINT ${key} failed: ${String(error?.message||error).slice(0,200)}`)}
 }
@@ -212,6 +217,6 @@ if(baselineInactive){console.error(`Screenshot baseline is ${baseline.status||'m
 if(regressions&&!updateMode){for(const m of report.mismatches)console.error('MISMATCH '+JSON.stringify(m).slice(0,600));
   // CI artifacts are not always reachable and the job log keeps only about 70 KB of this output, so print a
   // 360px JPEG of the first changed capture and its page text. Evidence for a human review only; it never accepts a hash.
-  for(const [key,t] of mismatchThumbs){console.error(`MISMATCH-TEXT ${key} ${t.text}`);console.error(`MISMATCH-JPEG ${key} ${t.jpeg}`)}
+  for(const [key,t] of mismatchThumbs){if(t.printed)continue;console.error(`MISMATCH-TEXT ${key} ${t.text}`);console.error(`MISMATCH-JPEG ${key} ${t.jpeg}`)}
   for(const m of report.missingBaseline)console.error('MISSING-BASELINE '+JSON.stringify(m).slice(0,300));console.error(`Screenshot regression failed: mismatches=${report.mismatches.length}, missingBaseline=${report.missingBaseline.length}, extraBaseline=${report.extraBaseline.length}`);process.exit(1)}
 console.log(`Screenshot regression passed for ${inventory.screens.length} routes + ${autoSpecials.length} automated special captures across ${matrix.viewports.length} canonical viewports (${expectedCaptureCount} screenshots)`);
