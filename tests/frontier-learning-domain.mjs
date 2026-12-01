@@ -270,6 +270,37 @@ function fixture(overrides={}){
   context.frontierRecommendations();context.frontierFocusHtml();context.frontierLearningFocus();
   assert.equal(snap(),before,'recommendation reads never change state');assert.equal(storage.size,0,'recommendation reads never write storage');
 }
+// Your concepts: one page with every concept's evidence, review timing, calibration and a way to choose it.
+{
+  const {context,storage}=fixture({activeRun:{name:'NOVA-12',progress:40,phase:'pretraining',incident:null},selectedIncident:null,day:20,role:'Full-Stack Frontier Engineer'});
+  const snap=()=>JSON.stringify(context.state);
+  const app=(concept,day,extra={})=>({concept,kind:'application',day,correctHypothesis:true,hints:0,falseMoves:0,independent:true,...extra});
+  let m=context.frontierMasteryMap();
+  assert.equal(m.total,incidentTerms.length);assert.equal(m.onOwn,0);assert.equal(m.reviewsDue,0);assert.equal(m.recommended,'GRAD');
+  assert(m.concepts.every(c=>c.level==='none'&&c.step===0&&c.review===null&&c.focusable));
+  let html=context.frontierMasteryMapHtml();
+  assert.match(html,/0 of 5<\/b><span>applied on your own/);assert.doesNotMatch(html,/data-fl-map-cal/,'no calibration until a confidence has been said');assert.doesNotMatch(html,/data-fl-map-review/,'no review button with nothing due');
+  assert.match(html,/Joins your reviews once you apply it/);assert.match(html,/Recommended next/);
+  for(const {term} of incidentTerms){assert.match(html,new RegExp(`data-fl-map-focus="${term}" aria-pressed="false"`));assert.match(html,new RegExp(`data-fl-map-study="${term}"`))}
+  assert.match(html,/In plain words/,'each concept can be studied from the map');
+  // Evidence, reviews and calibration show up on the right cards.
+  context.state.learningEvidence=[app('GRAD',2,{confidence:'sure'}),app('GRAD',4,{confidence:'sure'}),app('PP',10,{independent:false,hints:2,confidence:'sure',correctHypothesis:false}),app('TTFT',20,{confidence:'guess'}),{concept:'GRAD',kind:'recall',day:5,caseId:'x',correct:true}];
+  context.state.learningFocus={term:'PP',day:20};
+  m=context.frontierMasteryMap();
+  const by=Object.fromEntries(m.concepts.map(c=>[c.term,c]));
+  assert.equal(by.GRAD.level,'solid');assert.equal(by.GRAD.step,4);assert.equal(by.GRAD.independent,2);
+  assert.equal(by.PP.level,'assisted');assert.equal(by.PP.assisted,1);assert.equal(by.PP.focused,true);
+  assert.equal(by.TTFT.level,'independent');assert.equal(by.TTFT.review.due,false);assert.equal(by.TTFT.review.inDays,1);
+  assert.equal(by.GRAD.review.due,true,'GRAD was last seen on day 5 with one right recall, so its 3-day review is due');assert.equal(by.PP.review.due,true);
+  assert.equal(m.onOwn,2);assert.equal(m.solid,1);assert.equal(m.reviewsDue,2);assert.equal(m.focus,'PP');
+  html=context.frontierMasteryMapHtml();
+  assert.match(html,/data-fl-map-focus="PP" aria-pressed="true">The next incident will test this/);
+  assert.match(html,/2 reviews are ready/);assert.match(html,/data-fl-map-review/);
+  assert.match(html,/<b>Certain<\/b> right 2 of 3/);assert.match(html,/<b>Guessing<\/b> right 1 of 1/);assert.doesNotMatch(html,/<b>Fairly sure<\/b>/,'levels never said are left out');
+  assert.match(html,/Next review in 1 day/);assert.match(html,/1 on your own, 0 with help/);assert.match(html,/data-fl-map-concept="GRAD" data-fl-level="solid"/);
+  const before=snap();context.frontierMasteryMap();context.frontierMasteryMapHtml();
+  assert.equal(snap(),before,'map reads never change state');assert.equal(storage.size,0,'map reads never write storage');
+}
 // The incident draw honours the focus once, then clears it (frontier-lab.js owns the draw).
 {
   const draw=labSource.match(/const focus=state\.learningFocus\?[^;]+;r\.incident=\(focus\|\|pool\[[^;]+;if\(focus\)state\.learningFocus=null;/);
@@ -280,4 +311,4 @@ function fixture(overrides={}){
   assert.equal(ctx.setLearningFocus('MADEUP'),null,'an unknown concept is refused');assert.equal(ctx.state.learningFocus.term,'TTFT','a refused focus leaves the choice alone');
   ctx.setLearningFocus('');assert.equal(ctx.state.learningFocus,null,'an empty term clears the focus (Surprise me)');
 }
-console.log('Frontier learning domain: concept coverage, Next-up priority, mastery evidence, confidence calibration, review spacing, recommendations, read purity and navigation passed');
+console.log('Frontier learning domain: concept coverage, Next-up priority, mastery evidence, confidence calibration, review spacing, recommendations, the concept map, read purity and navigation passed');
