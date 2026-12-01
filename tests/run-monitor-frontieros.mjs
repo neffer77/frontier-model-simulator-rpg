@@ -112,7 +112,7 @@ await p.goto(`${base}?frontieros=1`,{waitUntil:'networkidle'});await p.evaluate(
       state.learningEvidence=[{concept:'GRAD',incident:'nan',kind:'application',day:6,grade:'B',correctHypothesis:true,hints:0,falseMoves:1,independent:false},{concept:'CONTAM',incident:'contam',kind:'application',day:8,grade:'S',correctHypothesis:true,hints:0,falseMoves:0,independent:true}];
       state.npcEmployees=undefined;state.npcTeam=undefined;frontierRunMonitorSetView('overview')});
     const story=card.locator('[data-rm-story]');await story.waitFor({state:'visible'});
-    assert.equal(await story.locator('[data-rm-story-row]').count(),2,'only incidents of the last run are told');
+    assert.equal(await story.locator('[data-rm-story-row]').count(),2,'only incidents of the last run are told');assert.equal((await story.locator('[data-rm-story-sum]').textContent()).trim(),'2 incidents, 1 solved on your own.');
     const nan=story.locator('[data-rm-story-row="nan"]');const nanTxt=await nan.textContent();
     assert.match(nanTxt,/Day 6 · Run anomaly: gradient explosion/);assert.match(nanTxt,/Grade B · 3 tools checked · 21 min/);assert.match(nanTxt,/Solved with help: 1 rejected fix\./);
     assert.match(nanTxt,/first fix missed the cause and cost us a day/);assert.equal(await nan.locator('[data-rm-story-voice]').getAttribute('data-rm-story-voice'),'maya','the training teammate speaks for a training incident');

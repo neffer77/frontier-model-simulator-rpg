@@ -116,7 +116,7 @@
   }
   function storyHtml(name){
     const rows=runStory(name);if(!rows.length)return '';
-    return `<div class="rm-story" data-rm-story aria-label="How the run went"><span class="rm-story-kicker">HOW THE RUN WENT</span>${rows.map(x=>{
+    return `<div class="rm-story" data-rm-story aria-label="How the run went"><span class="rm-story-kicker">HOW THE RUN WENT</span><p class="rm-story-sum" data-rm-story-sum>${rows.length} incident${rows.length===1?'':'s'}, ${rows.filter(x=>x.how==='on-your-own').length} solved on your own.</p>${rows.map(x=>{
       const facts=[x.grade?`Grade ${x.grade}`:'',x.tools?`${x.tools} tool${x.tools===1?'':'s'} checked`:'',x.minutes?`${x.minutes} min`:''].filter(Boolean).join(' · ');
       const how=x.how==='on-your-own'?'Solved on your own.':x.how==='with-help'?`Solved with help: ${[x.correctHypothesis===false?'the hypothesis missed the cause':'',x.hints?`${x.hints} hint${x.hints===1?'':'s'}`:'',x.falseMoves?`${x.falseMoves} rejected fix${x.falseMoves===1?'':'es'}`:''].filter(Boolean).join(', ')}.`:'';
       return `<article class="rm-story-row is-${x.how}" data-rm-story-row="${esc(x.incident)}"><b>${x.day?`Day ${x.day} · `:''}${esc(x.title)}</b>${facts?`<span>${esc(facts)}</span>`:''}${how?`<p>${esc(how)}</p>`:''}${x.teammate?`<q data-rm-story-voice="${esc(x.teammate.id)}"><cite>${esc(x.teammate.name.split(' ')[0])}, ${esc(x.teammate.role)}</cite>${esc(x.says)}</q>`:''}</article>`}).join('')}</div>`;

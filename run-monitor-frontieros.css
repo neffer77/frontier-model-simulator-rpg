@@ -74,3 +74,4 @@ button.rm-scale-opt:focus-visible,button.rm-scale-mult:focus-visible{outline:2px
 .rm-story-row p{margin:0;color:#a5bdca}
 .rm-story-row q{display:block;margin:2px 0 0;padding-left:10px;border-left:2px solid #35627b;color:#dff5ff;font-style:italic;quotes:none}
 .rm-story-row q cite{display:block;font-style:normal;font-size:12px;color:#8fe0df;margin-bottom:2px}
+.rm-story .rm-story-sum{margin:0;color:#e9f4ff}
