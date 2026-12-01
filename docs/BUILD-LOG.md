@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 1 December 2026 | 3 | 6 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM) |
+| 1 December 2026 | 4 | 8 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM) |
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 1 December 2026
@@ -30,7 +30,17 @@ PR #147, squash-merged as `d944f18`, and PR #148, squash-merged as `a69ee55`. Th
    - Before: the Last run card compared the new model only with the one before it.
    - After: once you have two finished models, the card lists the last eight with tier, day and capability index as a bar, marks the best and names it.
 
+PR #149, squash-merged as `aabd9d9`. Pages `build-info.json` showed `gitSha` aabd9d9 at 1:35 AM Pacific (09:35 UTC). Checked in CI on the phone and desktop; the live check found the service worker problem below, so it was not hand-played on the live site.
+
+4. **Code Lab: find the bug first** · M · 2 · PR #149
+   - Before: each Code Lab scenario opened on a text box of PyTorch to edit, which is slow on a phone, and the tests' PASS read as if code had run.
+   - After: each scenario starts with the symptom and the starter code as tappable lines. A wrong line says why it is not the cause; the right one explains the cause (FP16's range ends near 65,504; a KV cache nobody reads in training; a rank that skips the all-reduce). Then three fixes, one right and two plausible; the pick is written into the editor so the existing tests judge it, and a wrong pick says what it would cost. A note says the tests check the code's text, and nothing runs PyTorch or a GPU.
+
 Upkeep: the story overlay no longer rebuilds itself on every render, so its Continue button stays attached while it is pressed (this had failed the legacy gameplay shard on #148). The screenshot gate now prints which elements sit in each band, and any running animation, when a capture mismatches. #148 needed a merge of main after #147 landed.
+
+Upkeep: the release screenshot gate failed once on #149 at `phone-landscape/more-unlocked` (same size, different pixels, a screen #149 does not touch); the next run passed. After the #149 deploy, the Cross-device QA run on `main` failed the desktop shell test with "Execution context was destroyed" on its first `frontierDesktopAppOpen` call, the same failure seen on `6ff38fe`; the deploy's own gate passed. Cause not found yet; the test is unchanged.
+
+Upkeep (found on the live site): the service worker serves every script and stylesheet cache-first under a cache name that changes only when someone edits `sw.js`, and asset URLs carry no version. `sw.js` last changed in #132, so a browser that had loaded the game before then kept running #132's code, though Pages served the new files. The deployed `sw.js` now ends with the build id, so every release installs a new worker, and the install refetches each core file past the HTTP cache. A returning player gets the new release on the load after it installs.
 
 ## 30 November 2026
 

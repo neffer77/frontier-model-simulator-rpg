@@ -44,6 +44,13 @@ const buildId=(gitSha||'local').slice(0,12);
 const runtimeBuild={schemaVersion:1,buildId,gitSha,builtAt,ref};
 fs.writeFileSync(path.join(out,'frontier-build.js'),`window.__FRONTIER_BUILD__=Object.freeze(${JSON.stringify(runtimeBuild)});\n`);
 
+// Asset URLs carry no version and the service worker serves them cache-first, so a returning
+// player only gets a release when sw.js itself changes. Stamp every build into the deployed
+// sw.js: the browser sees new bytes, installs the worker, and refetches every core file.
+const swOut=path.join(out,'sw.js'),swText=fs.readFileSync(swOut,'utf8');
+if(!/const CACHE=['"]frontier-lab-v\d+['"]/.test(swText))throw new Error('sw.js has no versioned CACHE to stamp');
+fs.writeFileSync(swOut,`${swText.replace(/\n*$/,'\n')}// release ${buildId}\n`);
+
 fs.writeFileSync(path.join(out,'.nojekyll'),'');
 fs.writeFileSync(path.join(out,'build-info.json'),JSON.stringify({
   version:buildId,

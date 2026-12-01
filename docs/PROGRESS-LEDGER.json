@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "a69ee5569a263b784273b4ac7a72680f08c5cf12",
+  "main_sha": "aabd9d99aff6f8949e248335dafe4e48bc634ae3",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "a69ee5569a263b784273b4ac7a72680f08c5cf12",
+  "latest_deployed_sha": "aabd9d99aff6f8949e248335dafe4e48bc634ae3",
   "items": [
     {
       "id": "P5.0",
@@ -370,8 +370,10 @@
     },
     {
       "id": "L12",
-      "status": "proposed",
-      "evidence": [],
+      "status": "partial",
+      "evidence": [
+        "PR #149 live at aabd9d9 (1 Dec 2026 09:35 UTC): each Code Lab scenario starts with find-the-line and pick-the-fix steps that explain the cause and the cost of wrong fixes; the pick is written into the editor and judged by the existing deterministic tests; labelled as text checks, not executed code; CI phone and desktop tests"
+      ],
       "owner_paths": [],
       "acceptance_tests": [],
       "verified_sha": null,
