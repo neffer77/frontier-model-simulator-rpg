@@ -13,8 +13,8 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "7e1dde092a52282eba6ccd5bcd3eca94f918a76b",
-  "active_pr": 136,
+  "main_sha": "e9bc2600638212b6c8c62086a22025ebe9baf96b",
+  "active_pr": 137,
   "active_pr_head": null,
   "latest_deployed_sha": "7e1dde092a52282eba6ccd5bcd3eca94f918a76b",
   "items": [
@@ -291,10 +291,20 @@
     },
     {
       "id": "L07",
-      "status": "proposed",
-      "evidence": [],
-      "owner_paths": [],
-      "acceptance_tests": [],
+      "status": "in_progress",
+      "evidence": [
+        "PR #137: optional review queue over applied concepts, spaced 1/3/7/14 simulated days by right answers, a miss returns next day, no decay or penalty for waiting, two varied cases per concept plus the transfer check in rotation, interleaved by domain, recorded as kind recall that never changes mastery level"
+      ],
+      "owner_paths": [
+        "frontier-learning.js",
+        "workstation.js",
+        "run-monitor-frontieros.js",
+        "command-adapters.js"
+      ],
+      "acceptance_tests": [
+        "tests/frontier-learning-domain.mjs",
+        "tests/run-monitor-frontieros.mjs"
+      ],
       "verified_sha": null,
       "blockers": []
     },
