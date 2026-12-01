@@ -53,4 +53,7 @@ const _completeRun=completeRun;
 completeRun=function(){_completeRun();checkFunding();save();render()};
 const _advanceRun=advanceRun;
 advanceRun=function(){_advanceRun();if(state.activeRun&&!state.selectedIncident){maybeWorldEvent();checkFunding();save();render()}};
-ensureMeta();checkFunding();save();render();
+// Funding closes through gameplay events (completeRun/advanceRun) so the difficulty
+// and diminishing-credibility wrappers loaded later always apply. Loading a save is a
+// read: it must not claim a round, grant compute or advance the company.
+ensureMeta();save();render();
