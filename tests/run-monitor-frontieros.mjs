@@ -110,6 +110,31 @@ await p.goto(`${base}?frontieros=1`,{waitUntil:'networkidle'});await p.evaluate(
     await card.screenshot({path:path.join(out,'phone-run-result.png')});
     await p.evaluate(()=>{state.tech=[];state.models=[];save();frontierRunMonitorSetView('overview')});await p.locator('[data-rm-result]').waitFor({state:'detached'});
   }
+  // Scaling-law planner: predict first, then explore compute-optimal size and data for each budget.
+  {
+    const ask=p.locator('[data-rm-scale="ask"]');await ask.waitFor({state:'visible'});
+    assert.match(await ask.textContent(),/compute budget grows 4×/);assert.equal(await p.locator('[data-rm-scale-plan]').count(),0,'the planner opens only after a prediction');
+    const opts=ask.locator('[data-rm-scale-guess]');assert.equal(await opts.count(),3);
+    for(let k=0;k<3;k++){const b=await opts.nth(k).boundingBox();assert(b&&b.height>=44,'prediction answers must be at least 44px tall')}
+    await ask.locator('[data-rm-scale-guess="params"]').click();
+    const plan=p.locator('[data-rm-scale="plan"]');await plan.waitFor({state:'visible'});
+    assert.equal(await plan.locator('[data-rm-scale-result]').getAttribute('data-rm-scale-result'),'wrong');
+    assert.match(await plan.textContent(),/about 2× parameters and 2× tokens/);assert.match(await plan.textContent(),/undertrained/);
+    assert(await plan.locator('[data-rm-scale-guess="params"]').isDisabled(),'a prediction is answered once');assert.match(await plan.locator('[data-rm-scale-guess="both"]').getAttribute('class'),/is-right/);
+    const p1=plan.locator('[data-rm-scale-plan="1"]');assert.match(await p1.textContent(),/2\.5×10¹⁹ FLOPs/);assert.match(await p1.textContent(),/458M parameters/);assert.match(await p1.textContent(),/9\.2B tokens/);
+    const m64=plan.locator('[data-rm-scale-mult="64"]');const mb=await m64.boundingBox();assert(mb&&mb.height>=44&&mb.width>=44,'budget choices must be at least 44px');
+    await m64.click();const p64=p.locator('[data-rm-scale-plan="64"]');await p64.waitFor({state:'visible'});
+    assert.match(await p64.textContent(),/3\.7B parameters/);assert.match(await p.locator('.rm-scale-near').textContent(),/7B Dense/);
+    const sp=await p.evaluate(()=>({a:frontierScalePlan(1),b:frontierScalePlan(4),c:frontierScalePlan(16)}));
+    assert(Math.abs(sp.b.paramsB/sp.a.paramsB-2)<1e-9&&Math.abs(sp.b.tokensB/sp.a.tokensB-2)<1e-9,'4× compute is 2× parameters and 2× tokens');
+    assert(Math.abs(sp.c.tokensB/sp.c.paramsB-20)<1e-9,'the plan keeps 20 tokens per parameter');
+    const before=await p.evaluate(()=>JSON.stringify({c:state.cashM,k:state.compute,r:state.activeRun,m:state.models,e:state.learningEvidence}));
+    await plan.locator('[data-rm-scale-mult="4"]').click();
+    assert.equal(await p.evaluate(()=>JSON.stringify({c:state.cashM,k:state.compute,r:state.activeRun,m:state.models,e:state.learningEvidence})),before,'the planner changes nothing in the lab');
+    const sev=await p.evaluate(()=>frontierEventJournal({type:'run-monitor.scaling.answered',limit:5}));assert(sev.some(e=>e.data.guess==='params'&&e.data.correct===false));
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'the planner must not overflow the phone width');
+    await plan.screenshot({path:path.join(out,'phone-scaling-planner.png')});
+  }
   await p.screenshot({path:path.join(out,'phone-run-control-idle.png'),fullPage:true});
   const before=await p.evaluate(()=>({cash:state.cashM,compute:state.compute}));
   await small.click();
