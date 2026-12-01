@@ -85,5 +85,8 @@
   window.frontierMobileShellSnapshot=snapshot;
   addEventListener('resize',()=>{if(state.active){refreshHome();applyView()}else activate(false)});
   addEventListener('frontier:state-saved',()=>{if(state.active&&state.view==='home')refreshHome()});
+  // An app opened from inside another app (Learn's Code Lab button, say) takes over the app bar
+  // and starts at the top, as it would from the launcher.
+  addEventListener('frontier:event',e=>{const ev=e.detail;if(!state.active||state.view!=='app'||ev?.type!=='os.app.launch.completed'||!ev.data?.ok)return;const id=ev.data.appId;if(!id||id===state.currentApp)return;state.currentApp=id;applyView();scrollTo(0,0)});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>activate(false));else queueMicrotask(()=>activate(false));
 })();

@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 1 December 2026 | 4 | 8 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM) |
+| 1 December 2026 | 5 | 10 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM), #150 and #151 at `39678cb` (2:14 AM) |
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 1 December 2026
@@ -38,9 +38,17 @@ PR #149, squash-merged as `aabd9d9`. Pages `build-info.json` showed `gitSha` aab
 
 Upkeep: the story overlay no longer rebuilds itself on every render, so its Continue button stays attached while it is pressed (this had failed the legacy gameplay shard on #148). The screenshot gate now prints which elements sit in each band, and any running animation, when a capture mismatches. #148 needed a merge of main after #147 landed.
 
+PR #151, squash-merged as `39678cb`, went live with the #150 service worker fix. Pages `build-info.json` showed `gitSha` 39678cb at 2:14 AM Pacific (10:14 UTC). Hand-checked on the live phone: Your concepts lists eight concepts, and the collectives bug fixed from Open Code Lab recorded "Applied on your own".
+
+5. **Code Lab fixes count toward three new concepts** · M · 2 · PR #151
+   - Before: Code Lab's bugs taught mixed precision, memory and collectives, but fixing one counted for nothing, and Your concepts listed only the five incident concepts.
+   - After: Your concepts adds mixed precision (FP16 tops out near 65,504; BF16 keeps FP32's range), where training memory goes (about 16 bytes per parameter with Adam; a KV cache training never reads) and collectives need every rank (ring all-reduce sends about 2(p−1)/p of the gradients per rank). Each has plain, technical and math depths, a misconception, a check, a review case and dated sources. The first correct fix of each bug records one piece of evidence, on your own or with help; a repeat says it is practice. Each of these concepts has an Open Code Lab button that opens its own bug.
+
 Upkeep: the release screenshot gate failed once on #149 at `phone-landscape/more-unlocked` (same size, different pixels, a screen #149 does not touch); the next run passed. After the #149 deploy, the Cross-device QA run on `main` failed the desktop shell test with "Execution context was destroyed" on its first `frontierDesktopAppOpen` call, the same failure seen on `6ff38fe`; the deploy's own gate passed. Cause not found yet; the test is unchanged.
 
-Upkeep (found on the live site): the service worker serves every script and stylesheet cache-first under a cache name that changes only when someone edits `sw.js`, and asset URLs carry no version. `sw.js` last changed in #132, so a browser that had loaded the game before then kept running #132's code, though Pages served the new files. The deployed `sw.js` now ends with the build id, so every release installs a new worker, and the install refetches each core file past the HTTP cache. A returning player gets the new release on the load after it installs.
+Upkeep (found on the live site): the service worker serves every script and stylesheet cache-first under a cache name that changes only when someone edits `sw.js`, and asset URLs carry no version. `sw.js` last changed in #132, so a browser that had loaded the game before then kept running #132's code, though Pages served the new files. The deployed `sw.js` now ends with the build id, so every release installs a new worker, and the install refetches each core file past the HTTP cache. A returning player gets the new release on the load after it installs. This went live with #151, and the live phone then ran the new code on its first load.
+
+Upkeep: #151's first CI run failed the desktop shell test the same way ("Execution context was destroyed" at `tests/desktop-frontieros.mjs:3`, two seconds after load), its third appearance. No app code navigates the page; the cause is still open, and the test is unchanged. The second push passed.
 
 ## 30 November 2026
 
