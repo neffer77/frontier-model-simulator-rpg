@@ -147,4 +147,25 @@ function fixture(overrides={}){
   context.frontierMasteryEvidenceHtml('GRAD');context.frontierMasteryEvidence('GRAD');
   assert.equal(JSON.parse(snap()).learningEvidence.length,5,'evidence reads never append');
 }
-console.log('Frontier learning domain: concept coverage, Next-up priority, mastery evidence, read purity and navigation passed');
+// L03 prediction: confidence said before acting is compared with whether the hypothesis was right.
+{
+  const {context,storage}=fixture({});
+  const snap=()=>JSON.stringify(context.state);
+  assert.deepEqual(JSON.parse(JSON.stringify(context.frontierCalibration())).map(x=>x.said),[0,0,0],'no confidence said yet');
+  assert.equal(context.frontierCalibrationHtml({concept:'GRAD',kind:'application',correctHypothesis:true}),'','no confidence, no check');
+  const row=(confidence,correctHypothesis)=>({concept:'GRAD',kind:'application',day:3,correctHypothesis,hints:0,falseMoves:0,independent:correctHypothesis,confidence});
+  context.state.learningEvidence=[row('sure',false),row('sure',true),row('sure',false),row('likely',true)];
+  const cal=Object.fromEntries(context.frontierCalibration().map(x=>[x.level,x]));
+  assert.equal(cal.sure.said,3);assert.equal(cal.sure.right,1);assert.equal(cal.likely.said,1);assert.equal(cal.likely.right,1);assert.equal(cal.guess.said,0);
+  const before=snap();
+  const html=context.frontierCalibrationHtml(context.state.learningEvidence[2]);
+  assert.match(html,/data-fl-calibration="sure"/);assert.match(html,/You said Certain, and your hypothesis missed the cause\./);
+  assert.match(html,/right 1 of 3 times/);assert.match(html,/less often than they feel/,'over-confidence gets a gentle note');
+  assert.match(context.frontierCalibrationHtml(context.state.learningEvidence[3]),/right 1 of 1 time\./);
+  context.state.learningEvidence=[row('guess',true),row('guess',true),row('guess',true)];
+  assert.match(context.frontierCalibrationHtml(context.state.learningEvidence[0]),/more often than you think/,'under-confidence gets its own note');
+  context.state.learningEvidence=JSON.parse(before).learningEvidence;
+  context.frontierCalibration();context.frontierCalibrationHtml(context.state.learningEvidence[0]);
+  assert.equal(snap(),before,'calibration reads never change state');assert.equal(storage.size,0,'calibration reads never write storage');
+}
+console.log('Frontier learning domain: concept coverage, Next-up priority, mastery evidence, confidence calibration, read purity and navigation passed');

@@ -23,3 +23,6 @@
 .rm-tier:disabled{opacity:.55;cursor:not-allowed}
 .rm-runctl-go:focus-visible,.rm-tier:focus-visible{outline:none;box-shadow:0 0 0 3px #7fe7ff}
 @media (prefers-reduced-motion:no-preference){.rm-runctl-bar i{transition:width .25s ease}}
+.rm-confidence{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.rm-confidence .rm-choice{min-height:44px;margin:0;text-align:center}
+.rm-note{margin:6px 0 0;color:#a5bdca;font-size:13px;line-height:1.4}

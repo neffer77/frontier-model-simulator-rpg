@@ -94,6 +94,7 @@ training.run.launch
 training.incident.open
 training.diagnostic.run
 training.hypothesis.commit
+training.confidence.commit
 npc.advice.request
 mail.message.open
 evals.run.start
