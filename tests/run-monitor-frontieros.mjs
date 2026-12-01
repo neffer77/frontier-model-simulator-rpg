@@ -109,7 +109,7 @@ await p.goto(`${base}?frontieros=1`,{waitUntil:'networkidle'});await p.evaluate(
   assert(ev.some(e=>e.type==='run-monitor.run.launched'&&e.data.ok&&e.data.tier==='350m'));assert(ev.some(e=>e.type==='run-monitor.run.advanced'&&e.data.ok));
   // The incident journey below seeds a paged run. Seed it here and render once, so its stage change shows
   // the incident milestone now (and is continued) rather than over the investigation that follows.
-  await p.evaluate(()=>{state.activeRun={name:'NOVA-TEST',tier:'7b',progress:44,phase:'pretraining',physics:{},startedDay:8,loss:1.928,incident:'nan'};save();if(typeof render==='function')render()});
+  await p.evaluate(()=>{state.activeRun={name:'NOVA-TEST',tier:'7b',progress:44,phase:'pretraining',physics:{steps:1000,batch:1048576,tokens:1048576000,flops:1.2e20,gpuHours:240},startedDay:8,loss:1.928,incident:'nan'};save();if(typeof render==='function')render()});
   await continueMilestone();assert.equal(await p.locator('.feel-milestone').count(),0,'no milestone may stay open over the next journey');
 }
 await p.evaluate(()=>{state.started=true;state.activeRun={name:'NOVA-TEST',tier:'7b',progress:44,phase:'pretraining',physics:{},startedDay:8,loss:1.928,incident:'nan'};state.selectedIncident='nan';state.workstation=null;save();});
