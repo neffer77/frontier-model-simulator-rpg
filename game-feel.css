@@ -4,7 +4,7 @@ body{background:radial-gradient(circle at 50% -20%,#142b4a 0,#07111f 35%,#04070d
 @keyframes feel-enter{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
 button{transition:transform .1s ease,filter .15s ease,box-shadow .15s ease,border-color .15s ease}
 button:not(:disabled):active{transform:translateY(2px) scale(.985)}
-.gameplay-guidance,.campaign-progress{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+
 .feel-toast{position:fixed;z-index:9998;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);width:min(92vw,560px);padding:12px 16px;border:1px solid var(--fl-border-strong);border-radius:var(--fl-radius-lg);background:var(--fl-chrome-translucent);box-shadow:var(--fl-shadow-elevated);color:var(--fl-text-primary);animation:feel-toast .35s cubic-bezier(.2,.9,.2,1)}
 .feel-toast b{display:block;color:var(--fl-text-accent);font-size:12px;letter-spacing:.12em}.feel-toast span{display:block;margin-top:3px;font-weight:800}.feel-toast.danger{border-color:var(--fl-danger-border)}.feel-toast.danger b{color:var(--fl-danger-strong)}.feel-toast.win{border-color:var(--fl-warning-border)}.feel-toast.win b{color:var(--fl-accent-gold)}
 @keyframes feel-toast{from{opacity:0;transform:translate(-50%,-18px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
