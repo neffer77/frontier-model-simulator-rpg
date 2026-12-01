@@ -29,8 +29,8 @@
 .fl-page-head :where(h1,h2){text-wrap:balance}
 .fl-page-head :where(p,.lead){max-width:860px}
 
-.fl-page-grid{min-width:0;max-width:100%}
-.fl-page-grid>*{min-width:0}
+.fl-page-grid,.fl-page-shell .fl-kpi-grid{min-width:0;max-width:100%}
+.fl-page-grid>*,.fl-page-shell .fl-kpi-grid>*{min-width:0}
 .fl-page-tabs{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
 
 .fl-page-empty{
@@ -85,6 +85,19 @@
   .fl-page-shell>:where(.fl-page-grid),
   .fl-page-shell>main>:where(.fl-page-grid){grid-template-columns:minmax(0,1fr)!important}
   .fl-page-empty{min-height:82px;padding:18px 14px}
+}
+
+/* A summary strip of counts fits two tiles to a row on a phone, three when it has exactly three,
+   and a lone last tile spans the row, so the counts take one short band instead of a screenful. */
+@media(max-width:620px){
+  #app .fl-kpi-grid:is([class*="-summary"],.slo-kpis,.maint-kpis){grid-template-columns:repeat(2,minmax(0,1fr))}
+  #app .fl-kpi-grid:is([class*="-summary"],.slo-kpis,.maint-kpis):not(:has(>.pd-toggle:first-child)):has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+  #app .fl-kpi-grid:is([class*="-summary"],.slo-kpis,.maint-kpis)>*{min-width:0;overflow-wrap:anywhere}
+  #app .fl-kpi-grid:is([class*="-summary"],.slo-kpis,.maint-kpis):not(:has(>.pd-toggle:first-child))>:last-child:nth-child(odd):not(:first-child):not(:nth-child(3)){grid-column:1/-1}
+  /* A strip that folds behind a "Show details" toggle keeps the toggle as a full-width header above its tiles. */
+  #app .fl-kpi-grid:is([class*="-summary"],.slo-kpis,.maint-kpis)>.pd-toggle{grid-column:1/-1}
+  #app .fl-kpi-grid:is([class*="-summary"],.slo-kpis,.maint-kpis):has(>.pd-toggle:first-child):has(>:nth-child(4):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+  #app .fl-kpi-grid:is([class*="-summary"],.slo-kpis,.maint-kpis):has(>.pd-toggle:first-child)>:last-child:nth-child(even):not(:nth-child(2)):not(:nth-child(4)){grid-column:1/-1}
 }
 
 @media(prefers-reduced-motion:reduce){
