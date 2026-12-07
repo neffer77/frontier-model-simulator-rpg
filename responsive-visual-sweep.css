@@ -162,3 +162,8 @@ html[data-fl-responsive-mode="phone-portrait"] .campus .market-pulse{left:calc(5
 html[data-fl-responsive-mode="phone-portrait"] .campus .market-pulse span{font-size:10px;letter-spacing:.12em}
 html[data-fl-responsive-mode="phone-portrait"] .campus .market-pulse b{font-size:12px;line-height:1.3}
 html[data-fl-responsive-mode="phone-portrait"] .campus .market-pulse i{font-size:12px;line-height:1.3;text-align:left}
+/* Model race card text on tablet, desktop and landscape phone: the card was
+   7-10px, below a readable floor; bring it to 11-13px (phone portrait has its own rules above). */
+html:not([data-fl-responsive-mode="phone-portrait"]) .campus .market-pulse span{font-size:11px;letter-spacing:.14em}
+html:not([data-fl-responsive-mode="phone-portrait"]) .campus .market-pulse b{font-size:13px}
+html:not([data-fl-responsive-mode="phone-portrait"]) .campus .market-pulse i{font-size:12px}
