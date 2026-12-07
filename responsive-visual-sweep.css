@@ -150,3 +150,15 @@ html[data-fl-responsive-mode="wide"] .fl-responsive-table-wrap>table{min-width:1
 /* Phones: the menu bar is docked to the bottom edge, solid and full width, like a native tab bar, so it never floats over the page. */
 html[data-fl-responsive-mode="phone-portrait"] .gameplay-bottom-nav,html[data-fl-responsive-mode="phone-landscape"] .gameplay-bottom-nav{left:0;right:0;bottom:0;width:auto;transform:none;border-width:1px 0 0;border-radius:0;background:var(--fl-chrome);box-shadow:0 -10px 28px #0009;backdrop-filter:none;padding:4px max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
 html[data-fl-responsive-mode="phone-portrait"] body:has(.gameplay-bottom-nav),html[data-fl-responsive-mode="phone-landscape"] body:has(.gameplay-bottom-nav){padding-bottom:calc(var(--gameplay-nav-h) + env(safe-area-inset-bottom,0px) + 12px)}
+/* Phone portrait campus: the Focus Thread and Model Race cards sat over the art and covered the DATA and GPU HALL signs,
+   and the Model Race figures were 7 to 10px. The art now ends above a row that holds the two cards side by side over the
+   ticker, the building signs are 10px, and the Model Race card reads at 10 to 12px. */
+html[data-fl-responsive-mode="phone-portrait"] .campus.panel{min-height:430px}
+html[data-fl-responsive-mode="phone-portrait"] .campus .campus-scene{bottom:130px}
+html[data-fl-responsive-mode="phone-portrait"] .campus :is(.building span,.gpu-hall>span){font-size:10px;letter-spacing:.12em}
+html[data-fl-responsive-mode="phone-portrait"] .campus :is(.focus-thread-chip,.market-pulse){bottom:58px;max-width:none;min-height:64px;box-sizing:border-box;align-content:center}
+html[data-fl-responsive-mode="phone-portrait"] .campus .focus-thread-chip{left:14px;right:calc(50% + 4px)}
+html[data-fl-responsive-mode="phone-portrait"] .campus .market-pulse{left:calc(50% + 4px);right:14px;grid-template-columns:minmax(0,1fr);gap:2px}
+html[data-fl-responsive-mode="phone-portrait"] .campus .market-pulse span{font-size:10px;letter-spacing:.12em}
+html[data-fl-responsive-mode="phone-portrait"] .campus .market-pulse b{font-size:12px;line-height:1.3}
+html[data-fl-responsive-mode="phone-portrait"] .campus .market-pulse i{font-size:12px;line-height:1.3;text-align:left}
