@@ -1,3 +1,9 @@
 {
-  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early"]
+  "keys": [
+    "phone-portrait/company-early",
+    "phone-portrait/company-populated"
+  ],
+  "focus": [
+    ".gameplay-guidance"
+  ]
 }

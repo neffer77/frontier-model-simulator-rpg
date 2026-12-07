@@ -60,6 +60,9 @@ for(const d of devices){
   {const order=await page.evaluate(()=>{const h=document.querySelector('.game-shell > .company-system-hub'),w=document.querySelector('.game-shell > .world-grid');return h&&w?(h.compareDocumentPosition(w)&Node.DOCUMENT_POSITION_FOLLOWING?'hub-first':'world-first'):null});
    assert.equal(order,/^phone/.test(d.mode)?'world-first':'hub-first',`${d.name}: system hub placement relative to the lab`)}
 
+  // Phone portrait: the help line, milestone, tempo strip and install offer stay compact, so the lab's name sits in the top half of the first screen.
+  if(d.mode==='phone-portrait'){const top=await page.evaluate(()=>{scrollTo(0,0);const h=document.querySelector('.game-shell .hud h1');return h?{y:Math.round(h.getBoundingClientRect().top+scrollY),vh:innerHeight}:null});
+   assert(top&&top.y<=top.vh/2,`${d.name}: the lab's name should start in the top half of the first screen: ${JSON.stringify(top)}`)}
   assert.equal(await columns(page,'.company-system-groups'),d.expect.companyGroups,`${d.name}: Company system group columns drifted`);
   assert.equal(await columns(page,'.resource-strip'),d.expect.resourceColumns,`${d.name}: resource strip columns drifted`);
   assert.equal(await columns(page,'.world-grid'),d.expect.worldColumns,`${d.name}: world-grid columns drifted`);
