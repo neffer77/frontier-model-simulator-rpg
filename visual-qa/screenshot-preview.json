@@ -1,7 +1,9 @@
 {
   "keys": [
-    "phone-portrait/company-early",
-    "phone-portrait/company-populated"
+    "phone-portrait/route-hiring",
+    "phone-portrait/route-code-lab",
+    "phone-portrait/milestone",
+    "phone-portrait/story-intro"
   ],
   "focus": [
     ".gameplay-guidance"
