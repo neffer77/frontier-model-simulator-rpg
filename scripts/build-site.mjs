@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
+import {stampRelease} from './stamp-release.mjs';
 
 const root=process.cwd();
 const out=path.join(root,'_site');
@@ -44,12 +45,18 @@ const buildId=(gitSha||'local').slice(0,12);
 const runtimeBuild={schemaVersion:1,buildId,gitSha,builtAt,ref};
 fs.writeFileSync(path.join(out,'frontier-build.js'),`window.__FRONTIER_BUILD__=Object.freeze(${JSON.stringify(runtimeBuild)});\n`);
 
-// Asset URLs carry no version and the service worker serves them cache-first, so a returning
-// player only gets a release when sw.js itself changes. Stamp every build into the deployed
-// sw.js: the browser sees new bytes, installs the worker, and refetches every core file.
+// The service worker serves assets cache-first, so a returning player only gets a release
+// when sw.js itself changes. Stamp every build into the deployed sw.js: the browser sees new
+// bytes, installs the worker, and refetches every core file. The old worker still answers the
+// first open after a deploy, so the deployed index.html and precache list also carry
+// ?v=<build> on each stylesheet and script: those URLs miss the old cache and load fresh.
 const swOut=path.join(out,'sw.js'),swText=fs.readFileSync(swOut,'utf8');
 if(!/const CACHE=['"]frontier-lab-v\d+['"]/.test(swText))throw new Error('sw.js has no versioned CACHE to stamp');
-fs.writeFileSync(swOut,`${swText.replace(/\n*$/,'\n')}// release ${buildId}\n`);
+const htmlOut=path.join(out,'index.html');
+const stamped=stampRelease(fs.readFileSync(htmlOut,'utf8'),swText,buildId);
+if(stamped.missing.length)throw new Error(`index.html loads assets the service worker does not precache: ${stamped.missing.join(', ')}`);
+fs.writeFileSync(htmlOut,stamped.html);
+fs.writeFileSync(swOut,`${stamped.sw.replace(/\n*$/,'\n')}// release ${buildId}\n`);
 
 fs.writeFileSync(path.join(out,'.nojekyll'),'');
 fs.writeFileSync(path.join(out,'build-info.json'),JSON.stringify({
@@ -65,4 +72,4 @@ fs.writeFileSync(path.join(out,'build-info.json'),JSON.stringify({
 const forbidden=['package.json','tests','docs','.github','node_modules','release-budgets.json','scripts'];
 for(const name of forbidden){if(fs.existsSync(path.join(out,name)))throw new Error(`Repo-only path leaked into release artifact: ${name}`)}
 const total=files.reduce((n,f)=>n+fs.statSync(path.join(out,f)).size,0);
-console.log(`Built minimal _site: ${files.length} runtime files, ${total} bytes, ${runtimeScripts.length} scripts syntax-checked, build ${buildId}`);
+console.log(`Built minimal _site: ${files.length} runtime files, ${total} bytes, ${runtimeScripts.length} scripts syntax-checked, ${stamped.assets.length} asset URLs versioned, build ${buildId}`);
