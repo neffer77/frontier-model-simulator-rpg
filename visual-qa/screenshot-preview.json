@@ -1,1 +1,3 @@
-{"keys": ["phone-portrait/story-intro","phone-landscape/story-intro","tablet/story-intro","desktop/story-intro","wide/story-intro"], "focus": [".story-scene-card"]}
+{
+  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early"]
+}
