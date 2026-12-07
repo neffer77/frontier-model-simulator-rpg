@@ -56,6 +56,9 @@ for(const d of devices){
   await assertBounds(page,page.locator('[data-fl-overlay-panel="story"]'),d,'intro story');
   await dismissStory(page);await sync(page);await assertRoleTabsFit(page,d);assert.equal(await assertCampusCardsApart(page,d,'early campus'),3,`${d.name}: early campus should show the focus card, the Model Race card and the ticker`);
   await graduate(page);await goHome(page);await assertCampusCardsApart(page,d,'graduated campus');
+  // Phones put the lab (campus, training run, models) before the system hub; larger screens keep the hub above it.
+  {const order=await page.evaluate(()=>{const h=document.querySelector('.game-shell > .company-system-hub'),w=document.querySelector('.game-shell > .world-grid');return h&&w?(h.compareDocumentPosition(w)&Node.DOCUMENT_POSITION_FOLLOWING?'hub-first':'world-first'):null});
+   assert.equal(order,/^phone/.test(d.mode)?'world-first':'hub-first',`${d.name}: system hub placement relative to the lab`)}
 
   assert.equal(await columns(page,'.company-system-groups'),d.expect.companyGroups,`${d.name}: Company system group columns drifted`);
   assert.equal(await columns(page,'.resource-strip'),d.expect.resourceColumns,`${d.name}: resource strip columns drifted`);
