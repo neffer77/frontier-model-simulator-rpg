@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-01",
+  "as_of": "2026-12-07",
   "repo": "neffer77/frontier-model-simulator-rpg",
   "status_note": "Live ledger. Status changes only with evidence: a merged PR, green CI on its head, and the Pages build-info SHA. Pacific dates.",
   "status_values": [
@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "480845f76afb04955d0da4deaf93e7625f71af3f",
+  "main_sha": "bcdfdb44b836c8e428a0ded9b810a92d88095e15",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "480845f76afb04955d0da4deaf93e7625f71af3f",
+  "latest_deployed_sha": "395a98c1af1374498fa4273aab92a34644e1071f",
   "items": [
     {
       "id": "P5.0",

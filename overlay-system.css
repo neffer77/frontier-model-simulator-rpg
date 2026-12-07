@@ -32,6 +32,13 @@ body.fl-overlay-open .gameplay-bottom-nav{pointer-events:none}
   backdrop-filter:blur(14px) saturate(.9)!important;
   -webkit-backdrop-filter:blur(14px) saturate(.9)!important;
 }
+/* The story scene sits over the HUD's own backdrop blur, and blurring that blur gave tablet/story-intro a different
+   exact image on different runs. The story scrim is nearly opaque instead, so the blur bought almost nothing. */
+.story-overlay.fl-overlay-host{
+  background:#02050bf5!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
 .fl-overlay-backdrop{
   background:var(--fl-overlay-strong)!important;
   backdrop-filter:blur(12px) saturate(.9)!important;
