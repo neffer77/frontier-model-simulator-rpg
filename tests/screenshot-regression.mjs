@@ -103,7 +103,7 @@ async function logCaptureEvidence(page,key,status,buffer){
     // company-early flips between two exact images. Hash the same capture per 128px tile and per campus element,
     // so two runs show which element's pixels change, not only which rows.
     if(!previewAll&&key.endsWith('/company-early')){
-      const rects=await page.evaluate(()=>['.campus-scene','.sky-glow','.gpu-hall','.racks','.ticker','.tier-grid','.tier.locked','.satellite','.network-line'].flatMap(sel=>[...document.querySelectorAll(sel)].map((e,i)=>{const r=e.getBoundingClientRect();return {sel,i,x:Math.max(0,Math.floor(r.left)),y:Math.max(0,Math.floor(r.top+scrollY)),w:Math.ceil(r.width),h:Math.ceil(r.height)}})).filter(r=>r.w>0&&r.h>0));
+      const rects=await page.evaluate(()=>['.campus-scene','.sky-glow','.gpu-hall','.racks','.ticker','.tier-grid','.tier.locked','.satellite','.network-line','.market-pulse'].flatMap(sel=>[...document.querySelectorAll(sel)].map((e,i)=>{const r=e.getBoundingClientRect();return {sel,i,x:Math.max(0,Math.floor(r.left)),y:Math.max(0,Math.floor(r.top+scrollY)),w:Math.ceil(r.width),h:Math.ceil(r.height)}})).filter(r=>r.w>0&&r.h>0));
       const tp=await page.context().newPage();
       const hashed=await tp.evaluate(async ({b64,rects})=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);
         const h=(x,y,w,hh)=>{w=Math.min(w,img.width-x);hh=Math.min(hh,img.height-y);if(w<=0||hh<=0)return'------';const d=new Uint32Array(g.getImageData(x,y,w,hh).data.buffer);let v=0x811c9dc5;for(let i=0;i<d.length;i++){v^=d[i];v=Math.imul(v,0x01000193)>>>0}return v.toString(16).padStart(8,'0').slice(0,6)};
@@ -177,7 +177,7 @@ async function capture(page,viewport,id,label,stateClasses,extra={}){
   else if(!matchesExpected(expected,digest,dims)){status='mismatch';console.error(`MISMATCH-HASH ${key} ${digest} ${dims.width}x${dims.height} ${buffer.length}`);recordProblem('mismatches',{key,expected:{sha256:expected.sha256||null,sha256AnyOf:acceptedHashes(expected),width:expected.width,height:expected.height},actual:{sha256:digest,width:dims.width,height:dims.height,bytes:buffer.length}})}
   // Recurring company-early flake: log a text and layout fingerprint for every capture of it, so matching and
   // mismatching runs can be compared, and keep a small JPEG of any mismatch for a human look. Evidence only.
-  if(id==='company-early'||status==='mismatch')await logCaptureEvidence(page,key,status,buffer);
+  if(id==='company-early'||key==='tablet/story-intro'||status==='mismatch')await logCaptureEvidence(page,key,status,buffer);
   // company-early still flips after the campus blurs were removed. Shoot it a second time on the same page: if the two
   // shots differ, the drift is inside one run, and the box and crops below show exactly which pixels move. Evidence only.
   if(id==='company-early')await logRepeatCapture(page,key,buffer);

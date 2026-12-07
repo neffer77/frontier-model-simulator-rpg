@@ -98,6 +98,13 @@ for(const [file,sel] of [['responsive-gameplay-shell.css','.gameplay-guidance{po
   assert(!/backdrop-filter/.test(css.slice(at,css.indexOf('}',at))),`${sel} must not use backdrop-filter, whose output varies between runs`);
 }
 assert(!/\.campaign-progress\{[^}]*backdrop-filter/.test(fs.readFileSync('game-feel.css','utf8')+fs.readFileSync('early-game-progression.css','utf8')),'the campaign strip must not use backdrop-filter, whose output varies between runs');
+// The Model Race card sits on the campus just above the ticker. Its backdrop blur and blurred drop shadow flipped
+// wide/company-early between two exact images, changing only the tiles under the card and the right end of the ticker
+// (PR #170). It is now near-opaque with a crisp shadow.
+{const pulse=(fs.readFileSync('v3-extra.css','utf8').match(/\.market-pulse\{position:absolute[^}]*\}/)||[''])[0];
+  assert(pulse,'the Model Race card rule is missing from v3-extra.css');
+  assert(!/backdrop-filter/.test(pulse),'the Model Race card must not use backdrop-filter, whose output varies between runs');
+  assert(!/box-shadow:\s*-?\d+(?:px)?\s+-?\d+(?:px)?\s+[1-9]\d*px/.test(pulse),'the Model Race card must not use a blurred box-shadow, whose output varies between runs')}
 assert(/class="gpu-hall-shadow"/.test(fs.readFileSync('frontier-lab.js','utf8')),'the GPU hall shadow element must render before the hall');
 
 console.log(`Screenshot regression static contract passed: ${inventory.screens.length} routes + ${autoSpecials.length} special captures × ${matrix.viewports.length} viewports = ${expected} screenshots; 45 obsolete overlay entries retired, 15 reviewed deltas remain`);
