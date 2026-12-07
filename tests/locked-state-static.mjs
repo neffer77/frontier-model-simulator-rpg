@@ -38,4 +38,9 @@ assert(lockedScreens.length>=20,`expected broad locked-state inventory coverage,
 for(const id of ['company-home','hiring','data-evals','tech-debt','operations','reliability','release-governance','roadmap','capital','governance','workforce','portfolio','programs','strategy','investment','competition','ecosystem','policy','communications'])assert(lockedScreens.some(x=>x.id===id),`Item 13.1 locked-state inventory missing ${id}`);
 assert(inventory.specialCaptures.some(x=>x.id==='more-locked'&&x.requiredStates.includes('locked')),'More-sheet locked capture must remain in the visual inventory');
 
+// Bottom nav: the unlock chapter sits under the label, never over the icon, and the tab draws one padlock.
+const navMeta=css.match(/\.gameplay-bottom-nav \.fl-campaign-locked \.fl-lock-meta\{([^}]*)\}/)?.[1]||'';
+assert(/position:static/.test(navMeta)&&!/position:absolute/.test(navMeta),'bottom-nav lock chapter must flow under the label, not overlay the icon');
+assert(/\.gameplay-bottom-nav button\.fl-campaign-locked:after\{content:none!important\}/.test(css),'locked bottom-nav tab must not draw a second padlock');
+
 console.log(JSON.stringify({lockedStateStatic:'pass',lockedScreens:lockedScreens.length,minimumCache:'frontier-lab-v19',currentCache:`frontier-lab-v${cacheVersion}`},null,2));

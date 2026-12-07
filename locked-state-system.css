@@ -34,17 +34,31 @@
   text-transform:uppercase;
   white-space:normal;
 }
+/* Bottom nav: a locked tab reads like the other tabs (no box, no overlay),
+   with its unlock chapter as one quiet line under the label. The chip used to
+   sit over the icon and the tab drew a second padlock below it. */
+.gameplay-bottom-nav button.fl-campaign-locked{
+  border-color:transparent!important;
+  background:transparent!important;
+  opacity:1!important;
+  gap:1px;
+}
+.gameplay-bottom-nav button.fl-campaign-locked:after{content:none!important}
+.gameplay-bottom-nav button.fl-campaign-locked>i,
+.gameplay-bottom-nav button.fl-campaign-locked>span:not(.fl-lock-meta){color:var(--fl-disabled-text);opacity:.75}
 .gameplay-bottom-nav .fl-campaign-locked .fl-lock-meta{
-  position:absolute;
-  top:4px;
-  right:5px;
-  min-width:18px;
-  height:18px;
+  position:static;
+  justify-self:center;
+  min-width:0;
+  height:auto;
   margin:0;
-  padding:0 4px;
-  justify-content:center;
+  padding:0;
+  border:0;
+  background:none;
   font-size:8px;
-  line-height:1;
+  line-height:1.1;
+  letter-spacing:.04em;
+  white-space:nowrap;
 }
 .gameplay-system-grid .fl-campaign-locked .fl-lock-meta{margin-top:4px}
 .company-system-launch-grid .fl-campaign-locked .fl-lock-meta,
