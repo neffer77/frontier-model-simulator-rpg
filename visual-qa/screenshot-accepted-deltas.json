@@ -5,12 +5,12 @@
   "sourceRun": 32593998097,
   "sourceArtifact": 9481270326,
   "sourceHeadSha": "a40a00746620df7823f8a00eae0b98ef907f598e",
-  "rationale": "Reviewed exact screenshot deltas after physically reconciling duplicate Company campaign launchers. A later reviewed workload baseline promotion supersedes 45 of the original 60 overlay entries, including the two former cross-host raster-variant captures; those entries are removed so accepted deltas cannot shadow newer canonical baseline hashes. The remaining 15 entries still represent the earlier Company reconciliation. On Dec 1 2026 Claude reviewed the solid campus ticker in these 15 captures and moved each entry to its new exact hash, matching the canonical baseline. Dimensions remain exact and there is no pixel tolerance. Later on Dec 1 2026 Claude reviewed the fully opaque campus ticker and the blur-free More sheet scrim (PR #167), then the GPU hall shadow drawn as a gradient, and moved the affected entries to their new exact hashes, matching the canonical baseline. PR #167 also drops the backdrop blur from the guidance bar, campaign strip, bottom nav and focus chip after back-to-back captures in one run differed at their edges; every changed capture was reviewed by Claude on all five viewports.",
+  "rationale": "Reviewed exact screenshot deltas after physically reconciling duplicate Company campaign launchers. A later reviewed workload baseline promotion supersedes 45 of the original 60 overlay entries, including the two former cross-host raster-variant captures; those entries are removed so accepted deltas cannot shadow newer canonical baseline hashes. The remaining 15 entries still represent the earlier Company reconciliation. On Dec 1 2026 Claude reviewed the solid campus ticker in these 15 captures and moved each entry to its new exact hash, matching the canonical baseline. Dimensions remain exact and there is no pixel tolerance. Later on Dec 1 2026 Claude reviewed the fully opaque campus ticker and the blur-free More sheet scrim (PR #167), then the GPU hall shadow drawn as a gradient, and moved the affected entries to their new exact hashes, matching the canonical baseline. PR #167 also drops the backdrop blur from the guidance bar, campaign strip, bottom nav and focus chip after back-to-back captures in one run differed at their edges; every changed capture was reviewed by Claude on all five viewports. On Dec 7 2026 Claude reviewed the Home fold (PR #168): locked systems in the hub become one row each, a long name keeps whole words with its chapter chip wrapping below, and duplicate placeholder tiles are gone. The three more-locked entries moved to their new exact hashes and heights, matching the canonical baseline.",
   "captures": {
     "tablet/more-locked": {
-      "sha256": "87fa5058040e41c166130dd4086efbf2ada2d7a7edb8fba9a405d0c6170390db",
+      "sha256": "7b2fbed1210a0467ca91715b0764d87f54879eda0a1b81486079241f4282a58b",
       "width": 834,
-      "height": 5530
+      "height": 5131
     },
     "tablet/more-unlocked": {
       "sha256": "e23e89ce5c6bda20e94ad5292ab7fc60e47043b3a4bf61f1288c01af01cd9a34",
@@ -33,9 +33,9 @@
       "height": 5202
     },
     "desktop/more-locked": {
-      "sha256": "e1092450353b92ae2c8398b6fbccfb3852688bfe3346023ba855f67c157ae3f6",
+      "sha256": "279e4f89ec18e1dbd92f027c3b2193ff372956a488972e1661316143524f7019",
       "width": 1440,
-      "height": 3698
+      "height": 3489
     },
     "desktop/more-unlocked": {
       "sha256": "e2963738b1119a6728768a31dd63d9a6dc46fe1f3f48b9fe72fd8a0f0a816927",
@@ -58,9 +58,9 @@
       "height": 3452
     },
     "wide/more-locked": {
-      "sha256": "f2d2b853c74bb613363c13fb72f91f9bb9b40f8e6afe8a5010e34d83533d3e43",
+      "sha256": "fdd1b77ac7ae12842a474e0c0692e79140b0136e68ec0085c820aaca26b334cd",
       "width": 1920,
-      "height": 3377
+      "height": 3213
     },
     "wide/more-unlocked": {
       "sha256": "be906fe2558bcf31bc398d5ccf3c3cf65e53daaaf4deb9e13da323745063bb9e",

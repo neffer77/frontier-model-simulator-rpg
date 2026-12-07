@@ -49,10 +49,10 @@
       "screenId": null
     },
     "phone-portrait/company-early": {
-      "sha256": "406464df368043d9c4652007dcf1c3b812e0cb1cd6e908631ad4407f4182838a",
+      "sha256": "69e0ec8c3e9dd0c7aee3aecd3e63188d099a73ac6492609b2f6144a1dd5c0f6a",
       "width": 390,
-      "height": 8618,
-      "bytes": 1043730,
+      "height": 7652,
+      "bytes": 966631,
       "label": "Company / Home \u2014 early campaign",
       "stateClasses": [
         "locked",
@@ -62,10 +62,10 @@
       "screenId": null
     },
     "phone-portrait/more-locked": {
-      "sha256": "33221ef8419efc635c3edf35ce318c70839e1d7f9c906e201c1ddf656adfc8e2",
+      "sha256": "b559e9c6d4a47c2e3effdf89bf910cf17c3f72c6501b3ac47ff1c71794dda89b",
       "width": 390,
-      "height": 8618,
-      "bytes": 1108699,
+      "height": 7652,
+      "bytes": 1034455,
       "label": "More sheet \u2014 early campaign locks",
       "stateClasses": [
         "locked"
@@ -74,10 +74,10 @@
       "screenId": null
     },
     "phone-portrait/training-empty": {
-      "sha256": "406464df368043d9c4652007dcf1c3b812e0cb1cd6e908631ad4407f4182838a",
+      "sha256": "69e0ec8c3e9dd0c7aee3aecd3e63188d099a73ac6492609b2f6144a1dd5c0f6a",
       "width": 390,
-      "height": 8618,
-      "bytes": 1043730,
+      "height": 7652,
+      "bytes": 966631,
       "label": "Training Operations \u2014 no active run",
       "stateClasses": [
         "empty",
@@ -705,10 +705,10 @@
       "screenId": null
     },
     "phone-landscape/company-early": {
-      "sha256": "283b9e5149f42c5b8686716b64b104085a72d3532266149b5b08f055acb181b0",
+      "sha256": "b694dbb57ae2dcc6f93dac721b8cef9e280096ecf764b3bdbf75f6afa941b7d6",
       "width": 844,
-      "height": 5397,
-      "bytes": 1464272,
+      "height": 4998,
+      "bytes": 1404980,
       "label": "Company / Home \u2014 early campaign",
       "stateClasses": [
         "locked",
@@ -718,10 +718,10 @@
       "screenId": null
     },
     "phone-landscape/more-locked": {
-      "sha256": "34ee092946d28a89f034fd661f00d02bfe46b94cff67b5f22dbff58daebf962b",
+      "sha256": "2a26cbcd1d51c47ee419d774fb066c6758ba4750b28fd1e37966094cfab38ef0",
       "width": 844,
-      "height": 5397,
-      "bytes": 1553964,
+      "height": 4998,
+      "bytes": 1494515,
       "label": "More sheet \u2014 early campaign locks",
       "stateClasses": [
         "locked"
@@ -730,10 +730,10 @@
       "screenId": null
     },
     "phone-landscape/training-empty": {
-      "sha256": "283b9e5149f42c5b8686716b64b104085a72d3532266149b5b08f055acb181b0",
+      "sha256": "b694dbb57ae2dcc6f93dac721b8cef9e280096ecf764b3bdbf75f6afa941b7d6",
       "width": 844,
-      "height": 5397,
-      "bytes": 1464272,
+      "height": 4998,
+      "bytes": 1404980,
       "label": "Training Operations \u2014 no active run",
       "stateClasses": [
         "empty",
@@ -1361,10 +1361,10 @@
       "screenId": null
     },
     "tablet/company-early": {
-      "sha256": "457b6e315b1a5343e1d13da6c830d6096de8cdfa2335fef6d27e9a24fbaf0856",
+      "sha256": "99a0fe79e2d1857c40e3017542d10175bf1dd3e212aa3d5aa987fed75da392c3",
       "width": 834,
-      "height": 5530,
-      "bytes": 1487929,
+      "height": 5131,
+      "bytes": 1431202,
       "label": "Company / Home \u2014 early campaign",
       "stateClasses": [
         "locked",
@@ -1374,10 +1374,10 @@
       "screenId": null
     },
     "tablet/more-locked": {
-      "sha256": "87fa5058040e41c166130dd4086efbf2ada2d7a7edb8fba9a405d0c6170390db",
+      "sha256": "7b2fbed1210a0467ca91715b0764d87f54879eda0a1b81486079241f4282a58b",
       "width": 834,
-      "height": 5530,
-      "bytes": 1481366,
+      "height": 5131,
+      "bytes": 1417603,
       "label": "More sheet \u2014 early campaign locks",
       "stateClasses": [
         "locked"
@@ -1386,10 +1386,10 @@
       "screenId": null
     },
     "tablet/training-empty": {
-      "sha256": "10562024945f1cbf4e53e6c535a96c67e93650a1c07e60954bd07d507c263ba1",
+      "sha256": "1329b9f78fde717081c600dbe804df0ea63170a10faa8805786798a246cffff9",
       "width": 834,
-      "height": 5530,
-      "bytes": 1487842,
+      "height": 5131,
+      "bytes": 1431077,
       "label": "Training Operations \u2014 no active run",
       "stateClasses": [
         "empty",
@@ -2017,10 +2017,10 @@
       "screenId": null
     },
     "desktop/company-early": {
-      "sha256": "e11b9db244cc8655987073d77e7a1291cc058c87aa99fb8a385bc346c61bd3c6",
+      "sha256": "1e86206ca42e13161e66edc089e8d2ce524e43a76f178a11e2cd671e22ed8b64",
       "width": 1440,
-      "height": 3698,
-      "bytes": 1651973,
+      "height": 3489,
+      "bytes": 1608278,
       "label": "Company / Home \u2014 early campaign",
       "stateClasses": [
         "locked",
@@ -2030,10 +2030,10 @@
       "screenId": null
     },
     "desktop/more-locked": {
-      "sha256": "e1092450353b92ae2c8398b6fbccfb3852688bfe3346023ba855f67c157ae3f6",
+      "sha256": "279e4f89ec18e1dbd92f027c3b2193ff372956a488972e1661316143524f7019",
       "width": 1440,
-      "height": 3698,
-      "bytes": 1564543,
+      "height": 3489,
+      "bytes": 1511098,
       "label": "More sheet \u2014 early campaign locks",
       "stateClasses": [
         "locked"
@@ -2042,10 +2042,10 @@
       "screenId": null
     },
     "desktop/training-empty": {
-      "sha256": "644ef121276be8345ea9b5686e7e12d003780a0a5e302661cf47db6e4ab70ef1",
+      "sha256": "45b20c9ad58e4ddc78d2b6892beba81271d656ad300b37689c7e64b71316b285",
       "width": 1440,
-      "height": 3698,
-      "bytes": 1652055,
+      "height": 3489,
+      "bytes": 1608345,
       "label": "Training Operations \u2014 no active run",
       "stateClasses": [
         "empty",
@@ -2673,10 +2673,10 @@
       "screenId": null
     },
     "wide/company-early": {
-      "sha256": "5657d27293b726810e7c9074ecd1a4ba83922327dec17fa3ad7144a30ce2f7f1",
+      "sha256": "0f4a7a509c3d186338d049042a762b1ef9f9d70ed9bc43d3f9f3238c0e21a4b3",
       "width": 1920,
-      "height": 3377,
-      "bytes": 1876934,
+      "height": 3213,
+      "bytes": 1796891,
       "label": "Company / Home \u2014 early campaign",
       "stateClasses": [
         "locked",
@@ -2686,10 +2686,10 @@
       "screenId": null
     },
     "wide/more-locked": {
-      "sha256": "f2d2b853c74bb613363c13fb72f91f9bb9b40f8e6afe8a5010e34d83533d3e43",
+      "sha256": "fdd1b77ac7ae12842a474e0c0692e79140b0136e68ec0085c820aaca26b334cd",
       "width": 1920,
-      "height": 3377,
-      "bytes": 1616279,
+      "height": 3213,
+      "bytes": 1546089,
       "label": "More sheet \u2014 early campaign locks",
       "stateClasses": [
         "locked"
@@ -2698,10 +2698,10 @@
       "screenId": null
     },
     "wide/training-empty": {
-      "sha256": "5657d27293b726810e7c9074ecd1a4ba83922327dec17fa3ad7144a30ce2f7f1",
+      "sha256": "0f4a7a509c3d186338d049042a762b1ef9f9d70ed9bc43d3f9f3238c0e21a4b3",
       "width": 1920,
-      "height": 3377,
-      "bytes": 1876934,
+      "height": 3213,
+      "bytes": 1796891,
       "label": "Training Operations \u2014 no active run",
       "stateClasses": [
         "empty",
