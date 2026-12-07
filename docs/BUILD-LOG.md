@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 7 December 2026 | 7 | 7 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM), #169 and #170 (upkeep) at `d6a1625` (9:19 AM), #171 at `2077122` (9:45 AM), #172 at `9630152` (10:09 AM), #173 at `873386e` (10:21 AM), #174 at `ccbcaed` (10:47 AM) |
+| 7 December 2026 | 8 | 8 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM), #169 and #170 (upkeep) at `d6a1625` (9:19 AM), #171 at `2077122` (9:45 AM), #172 at `9630152` (10:09 AM), #173 at `873386e` (10:21 AM), #174 at `ccbcaed` (10:47 AM), #176 at `ef487cc` (11:09 AM) |
 | 1 December 2026 | 17 | 25 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM), #150 and #151 at `39678cb` (2:14 AM), #152 at `f8c454c` (2:32 AM), #153 and #154 at `a5b7817` (3:09 AM), #155 at `ba36573` (3:25 AM), #156 and #157 at `76a490a` (8:22 AM), #158 at `a91674a` (9:00 AM), #161 at `d9bdc91` (9:59 AM), #159 at `bd6fa69` (10:12 AM), #162 at `747191a` (10:23 AM), #163 at `ecbcaa2` (10:38 AM), #160 and #164 at `480845f` (11:10 AM) |
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
@@ -61,6 +61,12 @@ PR #174, squash-merged as `ccbcaed`. Pages `build-info.json` showed `gitSha` ccb
 7. **Lab name reaches the first phone screen** · S · 1 · PR #174
    - Before: on a phone the Home screen opened with a help line, the milestone card, a three-box tempo panel and a tall install card, and the lab's name started about 730px down, below the first screen.
    - After: on phone portrait the help line is hidden, the milestone puts its button beside its title, the tempo is one row of three figures and the install offer is one line with its button, so the lab's name and stats are on the first screen. Tablet, desktop and landscape are unchanged. A test checks that the lab's name starts in the top half of the first phone screen.
+
+PR #176, squash-merged as `ef487cc`. Pages `build-info.json` showed `gitSha` ef487cc (built 19:02 UTC) at 11:09 AM Pacific. The deployed `sw.js` lists every stylesheet and script with `?v=ef487cc08e24`, and the first plain load of the live site at 500px wide, with no cache-busting query, showed the #174 layout.
+
+8. **Fresh styles on the first open after a deploy** · S · 1 · PR #176
+   - Before: the first open after a deploy was answered by the previous release's service worker, which served its cached stylesheets and scripts, so #172, #173 and #174 each showed the old layout until a second load.
+   - After: the build adds the release id to every local stylesheet and script URL in the page and in the service worker's precache list, so a new release's files never match the old cache or a stale CDN copy, and still precache for offline play. A static test checks all 180 asset URLs are versioned, that a new build changes them, and that the build fails if an asset is missing from the precache list.
 
 Upkeep: PR #170 fixed the two captures that changed between runs with nothing near them changing. `wide/company-early` flipped because of the Model Race card's backdrop blur and soft shadow; the card is now near-opaque with a crisp edge, and its crop matched across runs. `tablet/story-intro` gave a different image on each run, all in the band where the story scrim's blur sat over the HUD's own blur; the story scrim no longer blurs. The static screenshot contract guards both. 65 captures changed (every Company, story and route screen); Claude reviewed the Model Race card crops on every Company capture and the story intro on all five screen sizes before accepting them.
 
