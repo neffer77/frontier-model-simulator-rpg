@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 7 December 2026 | 4 | 4 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM), #169 and #170 (upkeep) at `d6a1625` (9:19 AM), #171 at `2077122` (9:45 AM) |
+| 7 December 2026 | 7 | 7 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM), #169 and #170 (upkeep) at `d6a1625` (9:19 AM), #171 at `2077122` (9:45 AM), #172 at `9630152` (10:09 AM), #173 at `873386e` (10:21 AM), #174 at `ccbcaed` (10:47 AM) |
 | 1 December 2026 | 17 | 25 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM), #150 and #151 at `39678cb` (2:14 AM), #152 at `f8c454c` (2:32 AM), #153 and #154 at `a5b7817` (3:09 AM), #155 at `ba36573` (3:25 AM), #156 and #157 at `76a490a` (8:22 AM), #158 at `a91674a` (9:00 AM), #161 at `d9bdc91` (9:59 AM), #159 at `bd6fa69` (10:12 AM), #162 at `747191a` (10:23 AM), #163 at `ecbcaa2` (10:38 AM), #160 and #164 at `480845f` (11:10 AM) |
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
@@ -43,6 +43,24 @@ PR #171, squash-merged as `2077122`. Pages `build-info.json` showed `gitSha` 207
 4. **Campus cards stop stacking on each other** · S · 1 · PR #171
    - Before: on a phone the Focus Thread card sat on top of the Model Race card in the Live Company campus, with its text at 7 and 9px under a blurred shadow.
    - After: the Focus Thread card sits above the Model Race card with its own space, its text is 10 and 12px, and its edge is crisp. A test checks that the Focus Thread, Model Race and ticker cards never overlap on any screen size. Upkeep in the same PR: the desktop shell test now waits for the page to finish loading after its reload, which fixes a check that failed about once in 25 runs.
+
+PR #172, squash-merged as `9630152`. Pages `build-info.json` showed `gitSha` 9630152 (deploy finished 18:08 UTC) at 10:09 AM Pacific. Checked on the live site in a 500px-wide browser.
+
+5. **Lab comes before the system hub on phones** · S · 1 · PR #172
+   - Before: on a phone the Run the lab hub (36 system cards in six groups) sat between the header and the campus, so the training run and its Advance button were several screens down.
+   - After: on a phone the campus, training run and models come first and the system hub follows them. Tablet and wider screens keep the hub above the lab. A test checks the order on all five screen sizes.
+
+PR #173, squash-merged as `873386e`. Pages `build-info.json` showed `gitSha` 873386e (built 18:13 UTC) at 10:21 AM Pacific. The first load after the deploy still showed the old tabs from the cached stylesheet; a second load showed the fix.
+
+6. **Role tabs keep their full width on phones** · S · 1 · PR #173
+   - Before: on a phone the engineering role row squeezed all nine role buttons into the screen width, so their labels ran into each other as one unreadable line, with a scrollbar under them.
+   - After: each role tab keeps the width of its label and the row scrolls sideways with no scrollbar. Inactive tabs get a thin pill edge so each reads as its own button. A test checks on every screen size that no tab is narrower than its label or overlaps the next.
+
+PR #174, squash-merged as `ccbcaed`. Pages `build-info.json` showed `gitSha` ccbcaed (built 18:40 UTC) at 10:47 AM Pacific. Checked on the live site in a 500px-wide browser.
+
+7. **Lab name reaches the first phone screen** · S · 1 · PR #174
+   - Before: on a phone the Home screen opened with a help line, the milestone card, a three-box tempo panel and a tall install card, and the lab's name started about 730px down, below the first screen.
+   - After: on phone portrait the help line is hidden, the milestone puts its button beside its title, the tempo is one row of three figures and the install offer is one line with its button, so the lab's name and stats are on the first screen. Tablet, desktop and landscape are unchanged. A test checks that the lab's name starts in the top half of the first phone screen.
 
 Upkeep: PR #170 fixed the two captures that changed between runs with nothing near them changing. `wide/company-early` flipped because of the Model Race card's backdrop blur and soft shadow; the card is now near-opaque with a crisp edge, and its crop matched across runs. `tablet/story-intro` gave a different image on each run, all in the band where the story scrim's blur sat over the HUD's own blur; the story scrim no longer blurs. The static screenshot contract guards both. 65 captures changed (every Company, story and route screen); Claude reviewed the Model Race card crops on every Company capture and the story intro on all five screen sizes before accepting them.
 
