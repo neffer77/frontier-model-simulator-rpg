@@ -148,9 +148,15 @@ async function logCaptureEvidence(page,key,status,buffer){
 function special(id){const item=autoSpecials.find(x=>x.id===id);if(!item)throw new Error(`Missing special capture definition: ${id}`);return item}
 function expectedKey(viewportId,captureId){return `${viewportId}/${captureId}`}
 function recordProblem(kind,row){report[kind].push(row)}
+async function startMutationLog(page){await page.evaluate(()=>{window.__captureMutations?.observer.disconnect();const log={rows:[],count:0};const name=n=>{const e=n.nodeType===1?n:n.parentElement;if(!e)return '?';return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.classList.length?'.'+[...e.classList].slice(0,2).join('.'):'')};
+  log.observer=new MutationObserver(records=>{for(const r of records){log.count++;if(log.rows.length<12)log.rows.push(`${r.type}:${name(r.target)}${r.attributeName?'@'+r.attributeName+'='+String(r.target.getAttribute?.(r.attributeName)??'').slice(0,60):''}${r.type==='childList'?`+${r.addedNodes.length}-${r.removedNodes.length}`:''}`)}});
+  log.observer.observe(document,{attributes:true,attributeOldValue:false,childList:true,subtree:true,characterData:true});window.__captureMutations=log}).catch(()=>{})}
+async function readMutationLog(page){return page.evaluate(async()=>{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const log=window.__captureMutations;if(!log)return 'none';log.observer.takeRecords().forEach(()=>log.count++);log.observer.disconnect();return `count=${log.count} ${log.rows.join(' | ')}`}).catch(error=>`error ${String(error?.message||error).slice(0,80)}`)}
 async function logRepeatCapture(page,key,first){
   try{
+    await startMutationLog(page);
     const second=await page.screenshot({fullPage:true,type:'png',animations:'disabled',caret:'hide'});
+    console.error(`MUTATIONS ${key} second ${await readMutationLog(page)}`);
     if(sha256(second)===sha256(first)){console.error(`REPEAT-SAME ${key}`);return}
     const dp=await page.context().newPage();
     const out=await dp.evaluate(async ({a,b})=>{const load=async src=>{const i=new Image();i.src='data:image/png;base64,'+src;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0);return {c,d:g.getImageData(0,0,i.width,i.height).data,w:i.width,h:i.height}};
@@ -169,7 +175,12 @@ async function logRepeatCapture(page,key,first){
 }
 async function capture(page,viewport,id,label,stateClasses,extra={}){
   await normalizeForCapture(page);
+  // Evidence only: record any DOM change that happens while company-early is being shot (a full-page shot resizes the
+  // viewport, and resize handlers may change the page mid-capture).
+  const watchMutations=id==='company-early';
+  if(watchMutations)await startMutationLog(page);
   const buffer=await page.screenshot({fullPage:true,type:'png',animations:'disabled',caret:'hide'});
+  if(watchMutations)console.error(`MUTATIONS ${expectedKey(viewport.id,id)} first ${await readMutationLog(page)}`);
   const digest=sha256(buffer);const dims=pngDimensions(buffer);const key=expectedKey(viewport.id,id);
   const entry={sha256:digest,width:dims.width,height:dims.height,bytes:buffer.length,label,stateClasses,kind:extra.kind||'special',screenId:extra.screenId||null};candidate.captures[key]=entry;
   const expected=acceptedDeltas.captures?.[key]||baseline.captures?.[key]||null;let status='match';
