@@ -13,6 +13,14 @@ async function assertCampusCardsApart(page,d,label){
   for(let i=0;i<cards.length;i++)for(let j=i+1;j<cards.length;j++){const a=cards[i],b=cards[j];const ox=Math.min(a.right,b.right)-Math.max(a.left,b.left),oy=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);assert(!(ox>1&&oy>1),`${d.name}/${label}: ${a.sel} covers ${b.sel} on the campus (${Math.round(ox)}x${Math.round(oy)}px)`)}
   return cards.length;
 }
+// On phones the focus and Model Race cards once covered the DATA and GPU HALL signs of the campus art (PR #178), so no
+// campus card may cover a building sign at any size.
+async function assertCampusSignsClear(page,d,label){
+  const found=await page.evaluate(()=>{const box=sel=>[...document.querySelectorAll(sel)].map(e=>{const r=e.getBoundingClientRect();return r.width&&r.height?{sel,text:e.textContent.trim(),left:r.left,right:r.right,top:r.top,bottom:r.bottom}:null}).filter(Boolean);
+    return {signs:box('.campus .building>span').concat(box('.campus .gpu-hall>span')),cards:['.focus-thread-chip','.market-pulse','.campus .ticker'].flatMap(box)}});
+  assert(found.signs.length>=3,`${d.name}/${label}: campus building signs missing`);
+  for(const s of found.signs)for(const c of found.cards){const ox=Math.min(s.right,c.right)-Math.max(s.left,c.left),oy=Math.min(s.bottom,c.bottom)-Math.max(s.top,c.top);assert(!(ox>1&&oy>1),`${d.name}/${label}: ${c.sel} covers the ${s.text} sign on the campus (${Math.round(ox)}x${Math.round(oy)}px)`)}
+}
 async function assertRoleTabsFit(page,d){
   const tabs=await page.evaluate(()=>[...document.querySelectorAll('.game-shell .rolebar>button')].map(b=>{const r=b.getBoundingClientRect();return {text:b.textContent.trim(),left:r.left,right:r.right,fits:b.scrollWidth<=b.clientWidth+1}}));
   assert(tabs.length>=2,`${d.name}: role tabs missing`);
@@ -54,8 +62,8 @@ for(const d of devices){
 
   const founder=page.getByRole('button',{name:/found the lab/i});assert.equal(await founder.count(),1,`${d.name}: founder CTA missing`);await founder.click();await settle(page,100);await sync(page);
   await assertBounds(page,page.locator('[data-fl-overlay-panel="story"]'),d,'intro story');
-  await dismissStory(page);await sync(page);await assertRoleTabsFit(page,d);assert.equal(await assertCampusCardsApart(page,d,'early campus'),3,`${d.name}: early campus should show the focus card, the Model Race card and the ticker`);
-  await graduate(page);await goHome(page);await assertCampusCardsApart(page,d,'graduated campus');
+  await dismissStory(page);await sync(page);await assertRoleTabsFit(page,d);assert.equal(await assertCampusCardsApart(page,d,'early campus'),3,`${d.name}: early campus should show the focus card, the Model Race card and the ticker`);await assertCampusSignsClear(page,d,'early campus');
+  await graduate(page);await goHome(page);await assertCampusCardsApart(page,d,'graduated campus');await assertCampusSignsClear(page,d,'graduated campus');
   // Phones put the lab (campus, training run, models) before the system hub; larger screens keep the hub above it.
   {const order=await page.evaluate(()=>{const h=document.querySelector('.game-shell > .company-system-hub'),w=document.querySelector('.game-shell > .world-grid');return h&&w?(h.compareDocumentPosition(w)&Node.DOCUMENT_POSITION_FOLLOWING?'hub-first':'world-first'):null});
    assert.equal(order,/^phone/.test(d.mode)?'world-first':'hub-first',`${d.name}: system hub placement relative to the lab`)}

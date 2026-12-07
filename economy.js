@@ -44,8 +44,9 @@ function marketPulse(){
   const host=document.querySelector(".campus");
   if(!host)return;
   const old=host.querySelector(".market-pulse");if(old)old.remove();
-  const gap=playerScore()-rivalScore();
-  host.insertAdjacentHTML("beforeend",`<div class="market-pulse"><span>MODEL RACE</span><b>${esc(state.company)} ${playerScore()||"—"}</b><i>${gap>=0?"▲":"▼"} ${Math.abs(gap)} vs Helix ${rivalScore()}</i></div>`);
+  const mine=playerScore(),rival=rivalScore(),gap=mine-rival;
+  const standing=mine?`${gap>=0?"▲":"▼"} ${Math.abs(gap)} vs Helix ${rival}`:`No model yet · Helix ${rival}`;
+  host.insertAdjacentHTML("beforeend",`<div class="market-pulse"><span>MODEL RACE</span><b>${esc(state.company)}${mine?` ${mine}`:""}</b><i>${standing}</i></div>`);
 }
 const _render=render;
 render=function(){_render();marketPulse()};
