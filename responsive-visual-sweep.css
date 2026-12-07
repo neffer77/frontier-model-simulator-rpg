@@ -167,3 +167,13 @@ html[data-fl-responsive-mode="phone-portrait"] .campus .market-pulse i{font-size
 html:not([data-fl-responsive-mode="phone-portrait"]) .campus .market-pulse span{font-size:11px;letter-spacing:.14em}
 html:not([data-fl-responsive-mode="phone-portrait"]) .campus .market-pulse b{font-size:13px}
 html:not([data-fl-responsive-mode="phone-portrait"]) .campus .market-pulse i{font-size:12px}
+
+/* More sheet system names: a name wraps between words, never inside one ("Communic ations"),
+   and a locked system shows its name over one readable chapter line instead of two padlocks
+   squeezing the name. */
+.gameplay-system-grid button{overflow-wrap:normal;word-break:normal;hyphens:none}
+.gameplay-system-grid .gameplay-system-name{min-width:0;flex:1 1 auto;color:inherit}
+.gameplay-system-grid .gameplay-system-go{flex:0 0 auto}
+.gameplay-system-grid button.fl-campaign-locked{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:start;gap:3px}
+.gameplay-system-grid button.fl-campaign-locked>.gameplay-system-go{display:none}
+.gameplay-system-grid .fl-campaign-locked .fl-lock-meta{margin:0;font-size:11px;line-height:1.2;letter-spacing:.04em}
