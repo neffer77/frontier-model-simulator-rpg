@@ -1,3 +1,4 @@
 {
-  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early"]
+  "keys": ["phone-portrait/company-early", "phone-portrait/company-populated", "phone-landscape/company-early", "tablet/company-early", "desktop/company-early", "wide/company-early", "phone-portrait/story-intro"],
+  "focus": [".campus-scene", ".story-overlay"]
 }
