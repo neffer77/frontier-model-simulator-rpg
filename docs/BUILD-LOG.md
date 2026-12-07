@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 1 December 2026 | 15 | 23 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM), #150 and #151 at `39678cb` (2:14 AM), #152 at `f8c454c` (2:32 AM), #153 and #154 at `a5b7817` (3:09 AM), #155 at `ba36573` (3:25 AM), #156 and #157 at `76a490a` (8:22 AM), #158 at `a91674a` (9:00 AM) |
+| 1 December 2026 | 17 | 25 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM), #150 and #151 at `39678cb` (2:14 AM), #152 at `f8c454c` (2:32 AM), #153 and #154 at `a5b7817` (3:09 AM), #155 at `ba36573` (3:25 AM), #156 and #157 at `76a490a` (8:22 AM), #158 at `a91674a` (9:00 AM), #161 at `d9bdc91` (9:59 AM), #159 at `bd6fa69` (10:12 AM), #162 at `747191a` (10:23 AM), #163 at `ecbcaa2` (10:38 AM), #160 and #164 at `480845f` (11:10 AM) |
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 1 December 2026
@@ -80,6 +80,24 @@ PR #158, squash-merged as `a91674a`. Pages `build-info.json` showed `gitSha` a91
    - After: the three counts sit side by side, the tabs scroll sideways with no scrollbar and a fade at the edge, and the open tab is scrolled into view.
 
 Upkeep: reviewed the one changed reference capture, `phone-portrait/route-knowledge`, from a full-page preview before accepting it. The `desktop-shell` check failed once on #159 the same way it failed on `main` at 10:59 UTC ("execution context was destroyed" when opening the Training window), then passed on the next run; the cause is still open.
+
+PR #159, squash-merged as `bd6fa69`, deployed at 10:12 AM Pacific (18:12 UTC). Hand-checked on the live phone at 11:10 AM on `480845f`: an incident opens with its tools in one row across the top and the evidence board full width below.
+
+16. **Incident workstation fits a phone** · S · 1 · PR #159
+   - Before: on a phone the incident tools sat in a narrow side rail with their names stacked one letter per line, the rail and the evidence board showed desktop scrollbars, and the tool view was squeezed to about 170 pixels wide.
+   - After: the tools are one swipeable row that stays at the top, the workstation scrolls as one page, the tool view gets at least half the screen, and the evidence board and Ask Team run full width with readable text.
+
+PR #160, squash-merged as `7eaa661`. Its own deploy stopped at the release screenshot gate on the two known flaky captures (`wide/company-early` and `phone-landscape/more-unlocked`), so it went live with #164: Pages `build-info.json` showed `gitSha` 480845f (built 19:02 UTC), checked at 11:10 AM Pacific. The summary strips were checked in CI previews on the phone, not hand-played live, because the live save is on an incident.
+
+17. **Summary tiles two per row on a phone** · S · 1 · PR #160
+   - Before: on a phone the summary strips at the top of the system pages (Capital, Governance, Roadmap, Reliability, Tech Debt and about twenty more) stacked one card per row, a column of tall boxes before any content.
+   - After: the cards sit two per row, or three across when a strip has exactly three, so the numbers fit in one glance.
+
+Upkeep: #161 (`d9bdc91`, 9:59 AM) made the campus ticker solid instead of blurred, on the theory that its backdrop blur caused the `company-early` flip. It did not stop it: the Cross-device QA run on `747191a` failed at `desktop/company-early` with the same bands changed. #164 then tried two more fixes in its own runs, a still campus under reduced motion and a More sheet backdrop without blur; neither changed anything, so both were dropped and players keep both effects. What #164 kept (`480845f`, 11:10 AM) is evidence: every screenshot run now logs its runner's CPU, and each `company-early` capture logs a hash per 128-pixel tile and per campus element. The capture has now matched on Intel Xeon 6975P-C, Intel Xeon Platinum 8573C and AMD EPYC 7763 runners, so the next failing run will show which host and which element.
+
+Upkeep: `phone-landscape/more-unlocked` failed again in the Cross-device QA run on `480845f` on an AMD EPYC runner, while the deploy gate on the same CPU passed it. Its page height has varied between runs (5181 and 5205 pixels) with the same text, so this one is a layout race rather than a host difference. No hash was accepted.
+
+Upkeep: #162 (`747191a`, 10:23 AM) logs navigations, console errors and workers in the desktop tests, and #163 (`ecbcaa2`, 10:38 AM) has the desktop and pager tests wait for the service worker before they act. The logs showed the worker's first install landing about 300 ms before the tests' reload, which matches the "Execution context was destroyed" and "frontierDesktopAppOpen is not defined" failures. The desktop tests have passed on every run since.
 
 PR #156 (squash-merged as `6bbc1a0`) and PR #157 (squash-merged as `76a490a`) went live together: #156's own deploy stopped on the known `wide/company-early` capture. Pages `build-info.json` showed `gitSha` 76a490a (built 16:22 UTC, 8:22 AM Pacific). Hand-checked on the live phone: Code Lab opens on the four level cards with "1 of 4 fixed", and an answered find-the-line and pick-the-fix step shows no Unavailable now label. Connor reviewed and approved the docked menu bar and the reworked Code Lab screen before the merge.
 

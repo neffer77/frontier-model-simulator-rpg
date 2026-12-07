@@ -81,6 +81,12 @@
       hub=document.createElement('section');hub.className='company-system-hub';hub.setAttribute('aria-label','Company systems');
       shell.appendChild(hub);
     }
+    // A real launcher may still sit directly under .game-shell before the dashboard
+    // moves it into the hub; count it so no placeholder twin is made for it, and
+    // drop any placeholder whose real launcher has since arrived.
+    const shellLaunchers=[...(app.querySelector('.game-shell')?.children||[])].filter(el=>el instanceof HTMLButtonElement&&[...el.classList].some(c=>c.endsWith('-launch')));
+    const realTargets=new Set([...hub.querySelectorAll('button:not(.fl-launch-placeholder)'),...shellLaunchers].map(targetFor).filter(Boolean));
+    for(const placeholder of hub.querySelectorAll('button.fl-launch-placeholder'))if(realTargets.has(placeholder.dataset.campaignTarget))placeholder.remove();
     const existingTargets=new Set([...hub.querySelectorAll('button')].map(targetFor).filter(Boolean));
     const missing=registry.filter(plan=>!existingTargets.has(plan.target));
     let group=hub.querySelector('[data-fl-placeholder-group]');

@@ -5,80 +5,80 @@
   "sourceRun": 32593998097,
   "sourceArtifact": 9481270326,
   "sourceHeadSha": "a40a00746620df7823f8a00eae0b98ef907f598e",
-  "rationale": "Reviewed exact screenshot deltas after physically reconciling duplicate Company campaign launchers. A later reviewed workload baseline promotion supersedes 45 of the original 60 overlay entries, including the two former cross-host raster-variant captures; those entries are removed so accepted deltas cannot shadow newer canonical baseline hashes. The remaining 15 entries still represent the earlier Company reconciliation. On Dec 1 2026 Claude reviewed the solid campus ticker in these 15 captures and moved each entry to its new exact hash, matching the canonical baseline. Dimensions remain exact and there is no pixel tolerance. Later on Dec 1 2026 Claude reviewed the readable phone workstation text (PR #166) in the desktop and wide route-workstation, company-populated and training-incident captures and moved those six entries to their new exact hashes, again matching the canonical baseline.",
+  "rationale": "Reviewed exact screenshot deltas after physically reconciling duplicate Company campaign launchers. A later reviewed workload baseline promotion supersedes 45 of the original 60 overlay entries, including the two former cross-host raster-variant captures; those entries are removed so accepted deltas cannot shadow newer canonical baseline hashes. The remaining 15 entries still represent the earlier Company reconciliation. On Dec 1 2026 Claude reviewed the solid campus ticker in these 15 captures and moved each entry to its new exact hash, matching the canonical baseline. Dimensions remain exact and there is no pixel tolerance. Later on Dec 1 2026 Claude reviewed the fully opaque campus ticker and the blur-free More sheet scrim (PR #167), then the GPU hall shadow drawn as a gradient, and moved the affected entries to their new exact hashes, matching the canonical baseline. PR #167 also drops the backdrop blur from the guidance bar, campaign strip, bottom nav and focus chip after back-to-back captures in one run differed at their edges; every changed capture was reviewed by Claude on all five viewports. On Dec 7 2026 Claude reviewed the Home fold (PR #168): locked systems in the hub become one row each, a long name keeps whole words with its chapter chip wrapping below, and duplicate placeholder tiles are gone. The three more-locked entries moved to their new exact hashes and heights, matching the canonical baseline.",
   "captures": {
     "tablet/more-locked": {
-      "sha256": "3313b00f287f9d1e29ea7a3a60529dcca466df6d23ca149aa784cb06d298321d",
+      "sha256": "7b2fbed1210a0467ca91715b0764d87f54879eda0a1b81486079241f4282a58b",
       "width": 834,
-      "height": 5530
+      "height": 5131
     },
     "tablet/more-unlocked": {
-      "sha256": "dc13f0634a2d89f4b16338e931f75ea9e408a63a71dcd28dc10f98f9b0500f76",
+      "sha256": "e23e89ce5c6bda20e94ad5292ab7fc60e47043b3a4bf61f1288c01af01cd9a34",
       "width": 834,
       "height": 5337
     },
     "tablet/route-workstation": {
-      "sha256": "9df68cc32eefab440918e168dac39957bc9b652642328a47fa21488809c5a1c0",
+      "sha256": "013806c28420cd96e9505c7a39c3cc594eb0e72a72b6fdd15809ef4e25b2d2b7",
       "width": 834,
       "height": 5337
     },
     "tablet/company-populated": {
-      "sha256": "4fc92019e41ad954678aa5e584b9d8ebd38b615e615c47675b524cc0abe68454",
+      "sha256": "1f97ebba16d70444c2ccb9e16ab6b398184f33fd3790b1e4c7a778c783e9bd82",
       "width": 834,
       "height": 5309
     },
     "tablet/training-incident": {
-      "sha256": "ccf458bf252c24f785c9ea008b6a3288c781bea0c1179702b9cebaeb56279065",
+      "sha256": "5b442ac7dc6454595ec48afe41aedf4a9f086320c1f0ebcc215adbd52de8ef82",
       "width": 834,
       "height": 5202
     },
     "desktop/more-locked": {
-      "sha256": "62298dbf295a1255b44514244aa91cb289c4f02188fce4816f98a73d69053edf",
+      "sha256": "279e4f89ec18e1dbd92f027c3b2193ff372956a488972e1661316143524f7019",
       "width": 1440,
-      "height": 3698
+      "height": 3489
     },
     "desktop/more-unlocked": {
-      "sha256": "8182d11d8c887a244c52be66014d73c9fee8f41a1cae2e97170f75317096eac7",
+      "sha256": "e2963738b1119a6728768a31dd63d9a6dc46fe1f3f48b9fe72fd8a0f0a816927",
       "width": 1440,
       "height": 3578
     },
     "desktop/route-workstation": {
-      "sha256": "f5822c7f7fec8ee29438be2bd0f63153f05a2d0a97d4e3d7814dec71ce4cd719",
+      "sha256": "18bf760e487eab78cb5924d5dca5f88ea5dbf3a1b3cf0572fa97c2f230b270a3",
       "width": 1440,
       "height": 3578
     },
     "desktop/company-populated": {
-      "sha256": "b7fde65e17b18bcfc8dcc65194b543430f4c8fc5ba77d5b659d38ccfe26500dc",
+      "sha256": "edada55b397b011988d1920f55567a732d990e25abd5a2fb00889d6e0a3fa409",
       "width": 1440,
       "height": 3578
     },
     "desktop/training-incident": {
-      "sha256": "6c44c62f6523690e6c97d3408306d276514ebe24ed092722af1bd0e58c956779",
+      "sha256": "1b3c04c9f5b266ba8ddc05e874118c77c7309b01694fb5efd0012a852f7cf2c6",
       "width": 1440,
       "height": 3452
     },
     "wide/more-locked": {
-      "sha256": "c4d462d1d2b9ed03fc41646c65138824233837b7305743604762d1de04f583eb",
+      "sha256": "fdd1b77ac7ae12842a474e0c0692e79140b0136e68ec0085c820aaca26b334cd",
       "width": 1920,
-      "height": 3377
+      "height": 3213
     },
     "wide/more-unlocked": {
-      "sha256": "5f168aaab63df780b8359a3369ddb235dc6bf82d40bcef269a8355048bc495a4",
+      "sha256": "be906fe2558bcf31bc398d5ccf3c3cf65e53daaaf4deb9e13da323745063bb9e",
       "width": 1920,
       "height": 3267
     },
     "wide/route-workstation": {
-      "sha256": "d0239a08a79885cf35f3032b21f01e5eeb9c291825bc21db0445a72abc920a2c",
+      "sha256": "a1268841bcc2dfe643232866a451ca610b73b077c571fbc09e4d8dfb75a70138",
       "width": 1920,
       "height": 3267
     },
     "wide/company-populated": {
-      "sha256": "76254fdd8c5b84a8fdc5dec94396ca9905a226921093efc7bef7a3eed2579b03",
+      "sha256": "10ef3939526bc106aa5a92a7fc278f2086f76b8a6ab2a7c92cd99712a07e8184",
       "width": 1920,
       "height": 3267
     },
     "wide/training-incident": {
-      "sha256": "67984dc4529dab069e7998647d73d17ee5051d670f2ae210d7ea17b22d72352a",
+      "sha256": "dea17f140b57cb779ba1a70badfef8ef81efe22783f94ca5d5e4228e9e60e393",
       "width": 1920,
       "height": 3164
     }

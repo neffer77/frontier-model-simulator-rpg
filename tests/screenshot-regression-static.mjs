@@ -78,8 +78,26 @@ assert.deepEqual(reviewedMultiHashKeys,[],'former raster variants were supersede
 assert.match(acceptedDeltas.rationale||'',/no pixel tolerance/i,'reviewed raster rationale must explicitly preserve zero-tolerance semantics');
 
 // The Company campus ticker sits over the animated campus. A backdrop blur there rendered differently between
-// runs (wide/company-early, bands 21 and 22), so the ticker uses a near-opaque background instead.
+// runs (wide/company-early, bands 21 and 22), so the ticker dropped the blur. A 94% background still let the
+// gpu-hall's blurred shadow show through and flip the same tiles, so the ticker is now fully opaque.
 const tickerRule=(fs.readFileSync('styles.css','utf8').match(/\.ticker\{[^}]*\}/)||[''])[0];
 assert(tickerRule&&!/backdrop-filter/.test(tickerRule),'the campus ticker must not use backdrop-filter, whose output over the animated campus varies between runs');
+assert(/background:#050a13[;}]/.test(tickerRule),'the campus ticker background must be fully opaque so the shadow behind it cannot change its pixels');
+// The More sheet's backdrop blur gave phone-landscape/more-unlocked several exact images across runs (bands 0 to 2,
+// under the sheet). A darker scrim with no blur reads the same and renders the same every time.
+const sheetBackdrop=(fs.readFileSync('responsive-gameplay-shell.css','utf8').match(/\.gameplay-sheet-backdrop\{[^}]*\}/)||[''])[0];
+assert(sheetBackdrop&&!/backdrop-filter/.test(sheetBackdrop),'the More sheet backdrop must not use backdrop-filter, whose output varies between runs');
+// The GPU hall's blurred, skewed box-shadow flipped the rows just under the hall (desktop/company-early band 22,
+// tablet/training-incident) while the hall itself matched. Its shadow is now a gradient on its own element.
+for(const rule of fs.readFileSync('styles.css','utf8').match(/[^{}]*\.gpu-hall\{[^}]*\}/g)||[])assert(!/box-shadow:[^;}]*\d+px\s+\d+px\s+\d+px/.test(rule.replace(/inset[^,;}]*/g,'')),'the GPU hall must not use a blurred box-shadow, whose output varies between runs');
+// Shooting company-early twice in one run (PR #167) showed the guidance bar and campaign strip edges, the bottom nav
+// and the focus chip changing between back-to-back captures: their backdrop blurs resample the page each paint.
+// They now use the opaque chrome colour instead.
+for(const [file,sel] of [['responsive-gameplay-shell.css','.gameplay-guidance{position:sticky'],['responsive-gameplay-shell.css','.gameplay-bottom-nav{position:fixed'],['workstation.css','.focus-thread-chip{']]){
+  const css=fs.readFileSync(file,'utf8');const at=css.indexOf(sel);assert(at>=0,`${sel} rule missing from ${file}`);
+  assert(!/backdrop-filter/.test(css.slice(at,css.indexOf('}',at))),`${sel} must not use backdrop-filter, whose output varies between runs`);
+}
+assert(!/\.campaign-progress\{[^}]*backdrop-filter/.test(fs.readFileSync('game-feel.css','utf8')+fs.readFileSync('early-game-progression.css','utf8')),'the campaign strip must not use backdrop-filter, whose output varies between runs');
+assert(/class="gpu-hall-shadow"/.test(fs.readFileSync('frontier-lab.js','utf8')),'the GPU hall shadow element must render before the hall');
 
 console.log(`Screenshot regression static contract passed: ${inventory.screens.length} routes + ${autoSpecials.length} special captures × ${matrix.viewports.length} viewports = ${expected} screenshots; 45 obsolete overlay entries retired, 15 reviewed deltas remain`);
