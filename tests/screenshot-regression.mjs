@@ -169,6 +169,10 @@ async function logRepeatCapture(page,key,first){
 }
 async function capture(page,viewport,id,label,stateClasses,extra={}){
   await normalizeForCapture(page);
+  // The first full-page shot of a page can rasterise a few edge pixels differently from every shot after it (seen on
+  // the Expand campus button: shot one and shot two differ by 4 px, shots two and three match, and some hosts give the
+  // later state from the start). Take one unscored warm-up shot so the shot that is compared is always a settled one.
+  await page.screenshot({fullPage:true,type:'png',animations:'disabled',caret:'hide'});
   const buffer=await page.screenshot({fullPage:true,type:'png',animations:'disabled',caret:'hide'});
   const digest=sha256(buffer);const dims=pngDimensions(buffer);const key=expectedKey(viewport.id,id);
   const entry={sha256:digest,width:dims.width,height:dims.height,bytes:buffer.length,label,stateClasses,kind:extra.kind||'special',screenId:extra.screenId||null};candidate.captures[key]=entry;
