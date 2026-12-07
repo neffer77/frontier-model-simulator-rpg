@@ -62,10 +62,10 @@
       "screenId": null
     },
     "phone-portrait/more-locked": {
-      "sha256": "5819cda541a836ecd19664c38d1f08d12c43ae6180afa3239fe1b5b5a4f7416c",
+      "sha256": "dd1c9dc91ce3434d17ff6512078fa05a5aeb88aeeefc8072137467a4a60f7c5d",
       "width": 390,
       "height": 7490,
-      "bytes": 1011024,
+      "bytes": 1000569,
       "label": "More sheet \u2014 early campaign locks",
       "stateClasses": [
         "locked"
@@ -87,10 +87,10 @@
       "screenId": null
     },
     "phone-portrait/more-unlocked": {
-      "sha256": "d4b2cefdf2be0b335fc837c3f0874948a32c086da51efa4725274100a025cb85",
+      "sha256": "3e5639d2205fea8fb62a0934e13d71cb738fa9c970d083afa4d2ea7efca4800d",
       "width": 390,
       "height": 7934,
-      "bytes": 1004442,
+      "bytes": 1005773,
       "label": "More sheet \u2014 graduated campaign",
       "stateClasses": [
         "unlocked"
@@ -718,10 +718,10 @@
       "screenId": null
     },
     "phone-landscape/more-locked": {
-      "sha256": "4e374da13241bf4bb6f1b8c531dac8d46a7a4f35a22f9ad5a7d3c656e956afb1",
+      "sha256": "341871f348282441448ee124ee306a872797f766c721706a57eef617254b0730",
       "width": 844,
       "height": 4998,
-      "bytes": 1491662,
+      "bytes": 1480318,
       "label": "More sheet \u2014 early campaign locks",
       "stateClasses": [
         "locked"
@@ -743,10 +743,10 @@
       "screenId": null
     },
     "phone-landscape/more-unlocked": {
-      "sha256": "bc2c3b84031f378f73d57122e1caa151e5466411efaa7e5359fdde5af4898021",
+      "sha256": "6792f3af1bf9e1e8a7c23d23fff6c044d2de780d283eebd83da48b7579b07856",
       "width": 844,
       "height": 5205,
-      "bytes": 1717074,
+      "bytes": 1715746,
       "label": "More sheet \u2014 graduated campaign",
       "stateClasses": [
         "unlocked"
@@ -1374,10 +1374,10 @@
       "screenId": null
     },
     "tablet/more-locked": {
-      "sha256": "47c264600da24a36bb268ec4e78e996327600c339db2c7f86eac5f50a07f37ed",
+      "sha256": "84cdc8d768aae448bb7e9cd7cee22a2027900ea4805ce68493e25bfc4b41fa2d",
       "width": 834,
       "height": 5131,
-      "bytes": 1427229,
+      "bytes": 1401556,
       "label": "More sheet \u2014 early campaign locks",
       "stateClasses": [
         "locked"
@@ -1399,10 +1399,10 @@
       "screenId": null
     },
     "tablet/more-unlocked": {
-      "sha256": "45d42d5d8f3fb626f783305b3a421b3cb66d05bdba0fbd0f4e417d56db301cd2",
+      "sha256": "cfc961f398cbdb4c81f943b89ee042beb91939d4f2b46029ac44609727b65554",
       "width": 834,
       "height": 5337,
-      "bytes": 1573486,
+      "bytes": 1569754,
       "label": "More sheet \u2014 graduated campaign",
       "stateClasses": [
         "unlocked"
@@ -2030,10 +2030,10 @@
       "screenId": null
     },
     "desktop/more-locked": {
-      "sha256": "5e91524f35cfa64ed7bd387b3e833122a78ac2fc33ccd916f2a1bf42b92809e7",
+      "sha256": "b0ad2ed4e17660ae7108b90a3e7bb97dd157f1e77919fe3dff8b5170d57fe214",
       "width": 1440,
       "height": 3489,
-      "bytes": 1536370,
+      "bytes": 1510629,
       "label": "More sheet \u2014 early campaign locks",
       "stateClasses": [
         "locked"
@@ -2055,10 +2055,10 @@
       "screenId": null
     },
     "desktop/more-unlocked": {
-      "sha256": "b8b49a5655acc5aad7c985d4c436f0bc8ca70bf1e2aab7757eacaf9a42366e0a",
+      "sha256": "46ace3f243a92e3f8ef51bc39f2dc82349a0765a7e89fdfbdc85ae0927592af9",
       "width": 1440,
       "height": 3578,
-      "bytes": 1643029,
+      "bytes": 1639072,
       "label": "More sheet \u2014 graduated campaign",
       "stateClasses": [
         "unlocked"
@@ -2686,10 +2686,10 @@
       "screenId": null
     },
     "wide/more-locked": {
-      "sha256": "0347a4913eb482638a3c854b970c074f6de72b2144f1ab1acd0ed27aba7df6f5",
+      "sha256": "15fc378dd497d8fca2f71f659036eedaf99527a6d67398c1ac99161725b317cd",
       "width": 1920,
       "height": 3213,
-      "bytes": 1569433,
+      "bytes": 1535869,
       "label": "More sheet \u2014 early campaign locks",
       "stateClasses": [
         "locked"
@@ -2711,10 +2711,10 @@
       "screenId": null
     },
     "wide/more-unlocked": {
-      "sha256": "1f73d50de696d92f54921d94dbabb5f802b7ab6082fcbb9d1602c263f443747c",
+      "sha256": "baee530936083c9bb75898c736f4b0b2ac34301d679bdf1395ec2a9465ad9826",
       "width": 1920,
       "height": 3267,
-      "bytes": 1610500,
+      "bytes": 1612645,
       "label": "More sheet \u2014 graduated campaign",
       "stateClasses": [
         "unlocked"
