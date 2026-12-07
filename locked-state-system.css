@@ -50,6 +50,24 @@
 .company-system-launch-grid .fl-campaign-locked .fl-lock-meta,
 .company-system-hub .fl-campaign-locked .fl-lock-meta{grid-column:1/-1}
 
+/* Home fold: a locked system is a promise, not a dashboard. Inside the hub it
+   collapses to one 44px row (name + unlock chapter) and sinks below the systems
+   the player can open now, so the phone home is not a wall of greyed cards.
+   The row stays visible and clickable: tapping it still opens the lock explainer. */
+.company-system-hub .fl-launch.fl-campaign-locked{
+  order:1;
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-height:44px;
+  padding:8px 11px;
+  font-size:0;
+}
+.company-system-hub .fl-launch.fl-campaign-locked>:not(:first-child):not(.fl-lock-meta){display:none!important}
+.company-system-hub .fl-launch.fl-campaign-locked>:first-child{min-width:0;font-size:12px;letter-spacing:.06em;color:var(--fl-text-secondary)}
+.company-system-hub .fl-launch.fl-campaign-locked>.fl-lock-meta{flex:none;margin:0;font-size:10px}
+
 .fl-lock-explainer{
   --fl-lock-accent:var(--fl-warning);
   width:min(980px,calc(100% - 32px));
