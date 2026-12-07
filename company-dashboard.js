@@ -105,6 +105,7 @@
     if(existing?.querySelector('.company-system-groups')&&existing.dataset.dashboardSignature===sig&&!stray.length&&!ungrouped.length&&actualMounted===buttons.length){
       existing.dataset.companyDashboard='1';
       const count=existing.querySelector('.company-system-count');if(count)count.textContent=`${buttons.length} system${buttons.length===1?'':'s'}`;
+      placeHub(shell,existing);
       return;
     }
     const hub=canonicalHub(existing);
@@ -114,11 +115,19 @@
     pruneEmptyPlaceholderGroups(hub);
     hub.dataset.dashboardSignature=sig;
     const count=hub.querySelector('.company-system-count');if(count)count.textContent=`${buttons.length} system${buttons.length===1?'':'s'}`;
-    if(!hub.isConnected){
-      const world=shell.querySelector(':scope > .world-grid');
-      const rolebar=shell.querySelector(':scope > .rolebar');
-      if(world)shell.insertBefore(hub,world);else if(rolebar)rolebar.insertAdjacentElement('afterend',hub);else shell.appendChild(hub);
-    }
+    placeHub(shell,hub);
+  }
+  // On a phone the lab itself (campus, training run, models) comes first and the system hub follows it, so the next
+  // training step is not two screens of system cards below the header. Larger screens keep the hub above the world.
+  function placeHub(shell,hub){
+    const world=shell.querySelector(':scope > .world-grid');
+    const rolebar=shell.querySelector(':scope > .rolebar');
+    const phone=/^phone/.test(document.documentElement.dataset.flResponsiveMode||'');
+    if(world){
+      if(phone){if(world.nextElementSibling!==hub)world.insertAdjacentElement('afterend',hub)}
+      else if(hub.nextElementSibling!==world)shell.insertBefore(hub,world);
+    }else if(!hub.isConnected){if(rolebar)rolebar.insertAdjacentElement('afterend',hub);else shell.appendChild(hub)}
+    hub.dataset.companyHubPlacement=world?(phone?'after-world':'before-world'):'fallback';
   }
   function schedule(){if(queued)return;queued=true;requestAnimationFrame(()=>requestAnimationFrame(organize))}
 
