@@ -105,6 +105,14 @@ assert(!/\.campaign-progress\{[^}]*backdrop-filter/.test(fs.readFileSync('game-f
   assert(pulse,'the Model Race card rule is missing from v3-extra.css');
   assert(!/backdrop-filter/.test(pulse),'the Model Race card must not use backdrop-filter, whose output varies between runs');
   assert(!/box-shadow:\s*-?\d+(?:px)?\s+-?\d+(?:px)?\s+[1-9]\d*px/.test(pulse),'the Model Race card must not use a blurred box-shadow, whose output varies between runs')}
+// Phone-portrait/company-early flipped between two exact images after PR #178, changing only rounded corners near the
+// HUD's resource strip; the campus sky glow was the other blur in that capture. Both are now drawn without a blur:
+// the strip is near-opaque with a crisp edge and the glow is a radial gradient (PR #179).
+{const css=fs.readFileSync('styles.css','utf8');const strip=(css.match(/\.resource-strip\{display:grid[^}]*\}/)||[''])[0];const glow=(css.match(/\.sky-glow\{[^}]*\}/)||[''])[0];
+  assert(strip&&glow,'the resource strip or sky glow rule is missing from styles.css');
+  assert(!/backdrop-filter/.test(strip),'the resource strip must not use backdrop-filter, whose output varies between runs');
+  assert(!/box-shadow:\s*-?\d+(?:px)?\s+-?\d+(?:px)?\s+[1-9]\d*px/.test(strip),'the resource strip must not use a blurred box-shadow, whose output varies between runs');
+  assert(!/filter:\s*blur/.test(glow),'the campus sky glow must not use a blur filter, whose output varies between runs')}
 // The Focus Thread card shares the campus with the Model Race card, so it gets the same crisp edge (PR #171).
 {const chip=(fs.readFileSync('workstation.css','utf8').match(/\.focus-thread-chip\{position:absolute[^}]*\}/)||[''])[0];
   assert(chip,'the Focus Thread card rule is missing from workstation.css');
