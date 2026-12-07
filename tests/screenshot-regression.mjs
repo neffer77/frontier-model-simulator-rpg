@@ -139,6 +139,25 @@ async function logCaptureEvidence(page,key,status,buffer){
 function special(id){const item=autoSpecials.find(x=>x.id===id);if(!item)throw new Error(`Missing special capture definition: ${id}`);return item}
 function expectedKey(viewportId,captureId){return `${viewportId}/${captureId}`}
 function recordProblem(kind,row){report[kind].push(row)}
+async function logRepeatCapture(page,key,first){
+  try{
+    const second=await page.screenshot({fullPage:true,type:'png',animations:'disabled',caret:'hide'});
+    if(sha256(second)===sha256(first)){console.error(`REPEAT-SAME ${key}`);return}
+    const dp=await page.context().newPage();
+    const out=await dp.evaluate(async ({a,b})=>{const load=async src=>{const i=new Image();i.src='data:image/png;base64,'+src;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0);return {c,d:g.getImageData(0,0,i.width,i.height).data,w:i.width,h:i.height}};
+      const A=await load(a),B=await load(b);if(A.w!==B.w||A.h!==B.h)return {size:`${A.w}x${A.h} vs ${B.w}x${B.h}`};
+      let x0=1e9,y0=1e9,x1=-1,y1=-1,n=0,max=0;for(let y=0;y<A.h;y++)for(let x=0;x<A.w;x++){const o=(y*A.w+x)*4;const dd=Math.max(Math.abs(A.d[o]-B.d[o]),Math.abs(A.d[o+1]-B.d[o+1]),Math.abs(A.d[o+2]-B.d[o+2]));if(dd){n++;if(dd>max)max=dd;if(x<x0)x0=x;if(y<y0)y0=y;if(x>x1)x1=x;if(y>y1)y1=y}}
+      if(!n)return {n};const pad=24,cx=Math.max(0,x0-pad),cy=Math.max(0,y0-pad),cw=Math.min(A.w-cx,x1-x0+1+pad*2,480),ch=Math.min(A.h-cy,y1-y0+1+pad*2,240);
+      const crop=src=>{const c=document.createElement('canvas');c.width=cw;c.height=ch;c.getContext('2d').drawImage(src.c,cx,cy,cw,ch,0,0,cw,ch);return c.toDataURL('image/png').split(',')[1]};
+      return {n,max,box:`${x0},${y0}-${x1},${y1}`,crop:`${cx},${cy} ${cw}x${ch}`,a:crop(A),b:crop(B)}},{a:first.toString('base64'),b:second.toString('base64')});
+    await dp.close();
+    if(out.size){console.error(`REPEAT-DIFF ${key} size ${out.size}`);return}
+    const names=out.n?await page.evaluate(({box})=>{const [p,q]=box.split('-').map(v=>v.split(',').map(Number));const pts=[[p[0],p[1]],[q[0],q[1]],[(p[0]+q[0])>>1,(p[1]+q[1])>>1]];return pts.map(([x,y])=>{window.scrollTo(0,Math.max(0,y-200));const e=document.elementFromPoint(x,y-scrollY);return e?`${e.tagName.toLowerCase()}.${String(e.className||'').split(' ')[0]}`:'none'}).join(' ')},{box:out.box}):'';
+    await page.evaluate(()=>window.scrollTo(0,0));
+    console.error(`REPEAT-DIFF ${key} pixels=${out.n} maxdelta=${out.max} box=${out.box} at=${names}`);
+    if(out.n){console.error(`REPEAT-CROP ${key} first ${out.crop} ${out.a}`);console.error(`REPEAT-CROP ${key} second ${out.crop} ${out.b}`)}
+  }catch(error){console.error(`REPEAT-ERROR ${key} ${String(error&&error.message||error).slice(0,160)}`)}
+}
 async function capture(page,viewport,id,label,stateClasses,extra={}){
   await normalizeForCapture(page);
   const buffer=await page.screenshot({fullPage:true,type:'png',animations:'disabled',caret:'hide'});
@@ -150,6 +169,9 @@ async function capture(page,viewport,id,label,stateClasses,extra={}){
   // Recurring company-early flake: log a text and layout fingerprint for every capture of it, so matching and
   // mismatching runs can be compared, and keep a small JPEG of any mismatch for a human look. Evidence only.
   if(id==='company-early'||status==='mismatch')await logCaptureEvidence(page,key,status,buffer);
+  // company-early still flips after the campus blurs were removed. Shoot it a second time on the same page: if the two
+  // shots differ, the drift is inside one run, and the box and crops below show exactly which pixels move. Evidence only.
+  if(id==='company-early')await logRepeatCapture(page,key,buffer);
   const row={key,viewport:viewport.id,id,label,status,...dims,bytes:buffer.length,sha256:digest,acceptedHashCount:acceptedHashes(expected).length,...extra};report.captures.push(row);
   // Preserve both matching and mismatching samples for this recurring
   // host-raster investigation. Comparison and failure status are unchanged.
