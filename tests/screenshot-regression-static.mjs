@@ -105,6 +105,11 @@ assert(!/\.campaign-progress\{[^}]*backdrop-filter/.test(fs.readFileSync('game-f
   assert(pulse,'the Model Race card rule is missing from v3-extra.css');
   assert(!/backdrop-filter/.test(pulse),'the Model Race card must not use backdrop-filter, whose output varies between runs');
   assert(!/box-shadow:\s*-?\d+(?:px)?\s+-?\d+(?:px)?\s+[1-9]\d*px/.test(pulse),'the Model Race card must not use a blurred box-shadow, whose output varies between runs')}
+// The Focus Thread card shares the campus with the Model Race card, so it gets the same crisp edge (PR #171).
+{const chip=(fs.readFileSync('workstation.css','utf8').match(/\.focus-thread-chip\{position:absolute[^}]*\}/)||[''])[0];
+  assert(chip,'the Focus Thread card rule is missing from workstation.css');
+  assert(!/backdrop-filter/.test(chip),'the Focus Thread card must not use backdrop-filter, whose output varies between runs');
+  assert(!/box-shadow:\s*-?\d+(?:px)?\s+-?\d+(?:px)?\s+[1-9]\d*px/.test(chip),'the Focus Thread card must not use a blurred box-shadow, whose output varies between runs')}
 // tablet/story-intro gave three exact images in three runs of PR #170, differing only in the band where the story
 // overlay's backdrop blur sits over the HUD's own backdrop blur. The story scrim now turns the blur off.
 {const story=(fs.readFileSync('overlay-system.css','utf8').match(/\.story-overlay\.fl-overlay-host\{[^}]*\}/g)||[]).pop()||'';

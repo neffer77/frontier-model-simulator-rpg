@@ -6,6 +6,13 @@ const url=process.env.TEST_URL||'http://127.0.0.1:4173/';
 const inventory=JSON.parse(fs.readFileSync('visual-qa/inventory.json','utf8'));
 const matrix=JSON.parse(fs.readFileSync('visual-qa/responsive-matrix.json','utf8'));
 const devices=matrix.viewports.map(v=>({name:v.name,mode:v.id,viewport:{width:v.width,height:v.height},isMobile:v.isMobile,hasTouch:v.hasTouch,expect:v.expect}));
+// The campus floats three cards over its art: the focus thread, the Model Race card and the ticker. On phones the
+// focus card once sat on top of the Model Race label, so none of the three may cover another at any size.
+async function assertCampusCardsApart(page,d,label){
+  const cards=await page.evaluate(()=>['.focus-thread-chip','.market-pulse','.campus .ticker'].map(sel=>{const e=document.querySelector(sel);if(!e)return null;const r=e.getBoundingClientRect();return r.width&&r.height?{sel,left:r.left,right:r.right,top:r.top,bottom:r.bottom}:null}).filter(Boolean));
+  for(let i=0;i<cards.length;i++)for(let j=i+1;j<cards.length;j++){const a=cards[i],b=cards[j];const ox=Math.min(a.right,b.right)-Math.max(a.left,b.left),oy=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);assert(!(ox>1&&oy>1),`${d.name}/${label}: ${a.sel} covers ${b.sel} on the campus (${Math.round(ox)}x${Math.round(oy)}px)`)}
+  return cards.length;
+}
 async function settle(page,ms=45){await page.waitForTimeout(ms);await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))}
 async function sync(page){await page.evaluate(()=>{window.frontierPageSweepSync?.();window.frontierResponsiveSync?.();window.frontierAccessibilitySync?.();window.frontierOverlaySync?.()});await settle(page,25)}
 async function dismissStory(page){for(let i=0;i<10;i++){const overlay=page.locator('.story-overlay');if(!(await overlay.count()))break;const button=overlay.locator('button').last();if(!(await button.count()))break;await button.click();await settle(page,25)}}
@@ -41,7 +48,8 @@ for(const d of devices){
 
   const founder=page.getByRole('button',{name:/found the lab/i});assert.equal(await founder.count(),1,`${d.name}: founder CTA missing`);await founder.click();await settle(page,100);await sync(page);
   await assertBounds(page,page.locator('[data-fl-overlay-panel="story"]'),d,'intro story');
-  await dismissStory(page);await graduate(page);await goHome(page);
+  await dismissStory(page);await sync(page);assert.equal(await assertCampusCardsApart(page,d,'early campus'),3,`${d.name}: early campus should show the focus card, the Model Race card and the ticker`);
+  await graduate(page);await goHome(page);await assertCampusCardsApart(page,d,'graduated campus');
 
   assert.equal(await columns(page,'.company-system-groups'),d.expect.companyGroups,`${d.name}: Company system group columns drifted`);
   assert.equal(await columns(page,'.resource-strip'),d.expect.resourceColumns,`${d.name}: resource strip columns drifted`);
