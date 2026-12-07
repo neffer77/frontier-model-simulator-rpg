@@ -13,6 +13,12 @@ async function assertCampusCardsApart(page,d,label){
   for(let i=0;i<cards.length;i++)for(let j=i+1;j<cards.length;j++){const a=cards[i],b=cards[j];const ox=Math.min(a.right,b.right)-Math.max(a.left,b.left),oy=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);assert(!(ox>1&&oy>1),`${d.name}/${label}: ${a.sel} covers ${b.sel} on the campus (${Math.round(ox)}x${Math.round(oy)}px)`)}
   return cards.length;
 }
+async function assertRoleTabsFit(page,d){
+  const tabs=await page.evaluate(()=>[...document.querySelectorAll('.game-shell .rolebar>button')].map(b=>{const r=b.getBoundingClientRect();return {text:b.textContent.trim(),left:r.left,right:r.right,fits:b.scrollWidth<=b.clientWidth+1}}));
+  assert(tabs.length>=2,`${d.name}: role tabs missing`);
+  for(const t of tabs)assert(t.fits,`${d.name}: role tab "${t.text}" is narrower than its label`);
+  for(let i=1;i<tabs.length;i++)assert(tabs[i].left>=tabs[i-1].right-1,`${d.name}: role tab "${tabs[i].text}" overlaps "${tabs[i-1].text}"`);
+}
 async function settle(page,ms=45){await page.waitForTimeout(ms);await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))}
 async function sync(page){await page.evaluate(()=>{window.frontierPageSweepSync?.();window.frontierResponsiveSync?.();window.frontierAccessibilitySync?.();window.frontierOverlaySync?.()});await settle(page,25)}
 async function dismissStory(page){for(let i=0;i<10;i++){const overlay=page.locator('.story-overlay');if(!(await overlay.count()))break;const button=overlay.locator('button').last();if(!(await button.count()))break;await button.click();await settle(page,25)}}
@@ -48,7 +54,7 @@ for(const d of devices){
 
   const founder=page.getByRole('button',{name:/found the lab/i});assert.equal(await founder.count(),1,`${d.name}: founder CTA missing`);await founder.click();await settle(page,100);await sync(page);
   await assertBounds(page,page.locator('[data-fl-overlay-panel="story"]'),d,'intro story');
-  await dismissStory(page);await sync(page);assert.equal(await assertCampusCardsApart(page,d,'early campus'),3,`${d.name}: early campus should show the focus card, the Model Race card and the ticker`);
+  await dismissStory(page);await sync(page);await assertRoleTabsFit(page,d);assert.equal(await assertCampusCardsApart(page,d,'early campus'),3,`${d.name}: early campus should show the focus card, the Model Race card and the ticker`);
   await graduate(page);await goHome(page);await assertCampusCardsApart(page,d,'graduated campus');
   // Phones put the lab (campus, training run, models) before the system hub; larger screens keep the hub above it.
   {const order=await page.evaluate(()=>{const h=document.querySelector('.game-shell > .company-system-hub'),w=document.querySelector('.game-shell > .world-grid');return h&&w?(h.compareDocumentPosition(w)&Node.DOCUMENT_POSITION_FOLLOWING?'hub-first':'world-first'):null});

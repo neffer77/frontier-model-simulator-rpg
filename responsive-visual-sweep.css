@@ -32,6 +32,12 @@ body{overflow-x:clip}
 .hud,.panel-title,.company-system-hub-head,.company-system-group-head,.incident-head{min-width:0}
 .resource-strip,.telemetry-grid,.company-system-groups,.company-system-launch-grid,.gameplay-system-grid{min-width:0}
 .rolebar,.fl-page-tabs,.inspect-tabs{scroll-padding-inline:8px}
+/* Role tabs keep their full label width and scroll sideways. Without this the nine role buttons
+   shrank to fit a phone and their labels spilled over each other. Each tab reads as its own pill. */
+.rolebar>button{flex:0 0 auto}
+.rolebar.fl-responsive-local-scroll{scrollbar-width:none}
+.rolebar::-webkit-scrollbar{display:none}
+.rolebar>button.fl-btn.fl-btn-nav:not(.active){--fl-btn-border:var(--fl-border-default);--fl-btn-bg:var(--fl-surface-2);--fl-btn-color:var(--fl-text-secondary)}
 
 /* PHONE PORTRAIT */
 html[data-fl-responsive-mode="phone-portrait"]{
