@@ -8,8 +8,33 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
+| 7 December 2026 | 2 | 2 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM); #169 merged, deploys with the next change |
 | 1 December 2026 | 17 | 25 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM), #150 and #151 at `39678cb` (2:14 AM), #152 at `f8c454c` (2:32 AM), #153 and #154 at `a5b7817` (3:09 AM), #155 at `ba36573` (3:25 AM), #156 and #157 at `76a490a` (8:22 AM), #158 at `a91674a` (9:00 AM), #161 at `d9bdc91` (9:59 AM), #159 at `bd6fa69` (10:12 AM), #162 at `747191a` (10:23 AM), #163 at `ecbcaa2` (10:38 AM), #160 and #164 at `480845f` (11:10 AM) |
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
+
+## 7 December 2026
+
+Connor asked on 2 December for researched UI fixes rather than more features. These are the first three slices, each checked on a phone-width screen before merge.
+
+### Live
+
+Upkeep: PR #167, squash-merged as `9db6a4a`. Pages `build-info.json` showed `gitSha` 9db6a4a (built 15:10 UTC) at 7:18 AM Pacific. The campus ticker on the Company screen is now fully opaque and the More sheet's backdrop has a darker scrim with no blur. These were the two spots where `wide/company-early` and `phone-landscape/more-unlocked` produced different pixels on runs that changed nothing near them; the static screenshot contract now requires both. Connor said go ahead with the reviewed screenshots at 6:58 AM.
+
+PR #168, squash-merged as `1c29a72`. Pages `build-info.json` showed `gitSha` 1c29a72 (built 15:41 UTC) at 7:48 AM Pacific. Checked on the live site in a 500px-wide browser.
+
+1. **Locked systems fold on Home** · S · 1 · PR #168
+   - Before: the "Run the lab" panel listed all 37 systems as full cards. More than half were locked, each a grey card with three lines of stats, mixed in among the systems you can open, so you scrolled past about two screens of grey to reach the training run. Ecosystem and People + Memory showed twice.
+   - After: a locked system is one 44px row with its name and unlock chapter, and locked rows sit at the bottom of each group, so the systems you can open come first. Tapping a locked row still opens the explainer. Each system shows once. Names stay whole words at every width.
+
+PR #166, squash-merged as `395a98c`. Pages `build-info.json` showed `gitSha` 395a98c (built 15:53 UTC) at 8:01 AM Pacific.
+
+2. **Readable incident workstation on a phone** · S · 1 · PR #166
+   - Before: the Ask Team buttons showed each teammate's specialty at 7px beside the name, and labels such as the diagnostic cost and the run-halted line were 8 to 10px.
+   - After: each Ask Team button shows the avatar, the name at 13px and the specialty under it at 11px. On a phone no workstation label is under 11px and no running text under 12px; a test checks the sizes.
+
+Upkeep: #166 and #169 each needed a merge of main after the PR before them landed; the reference screenshots on both sides were reviewed again before the merge commit's hashes were accepted. #169 changed 19 captures (the bottom bar on all five screen sizes); Claude reviewed the bar's crop on each. The known small repeat differences on `phone-portrait/company-early` and `tablet/company-early` remain. Still open from the review: locked names in the More sheet break mid-word on tablet and wider screens ("Communic ations").
+
+Upkeep: PR #169 (locked tabs in the bottom bar show their chapter under the name, S · 1) squash-merged as `bcdfdb4` at 8:03 AM, but its deploy stopped at the release screenshot gate on `wide/company-early` (same size as the baseline, different pixels across the campus scene), a screen #169 does not touch and the same tree passed on the PR. #167 did not settle that capture. No alternate hash was accepted, and the re-run API is not open to this bot. #169 goes live with the next change and is counted then.
 
 ## 1 December 2026
 
