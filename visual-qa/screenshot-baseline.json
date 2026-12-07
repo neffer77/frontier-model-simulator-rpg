@@ -151,10 +151,10 @@
       "screenId": "model-lab"
     },
     "phone-portrait/route-workstation": {
-      "sha256": "8b7667db2a8cbf035f1254e5f0a1e7f5d009eeb88848289b454c9bd524820ba5",
+      "sha256": "8a1808ca6873aec2ba9486e511c8e4c9bdab2b6fa2cfe24a8b57f476190c0c14",
       "width": 390,
       "height": 8096,
-      "bytes": 1043550,
+      "bytes": 1045058,
       "label": "Engineer Workstation",
       "stateClasses": [
         "unlocked",
@@ -593,10 +593,10 @@
       "screenId": "communications"
     },
     "phone-portrait/company-populated": {
-      "sha256": "87d56239efb154f247984d3c8d6a234bcfc8b4a9446979f6061ef71d05cf6092",
+      "sha256": "fccb2edce2a0c1f3951fd91891f4e92d17cb964142695e5685f2067b9b7de878",
       "width": 390,
       "height": 8061,
-      "bytes": 1040190,
+      "bytes": 1041354,
       "label": "Company / Home \u2014 representative model/run data",
       "stateClasses": [
         "populated",
@@ -606,10 +606,10 @@
       "screenId": null
     },
     "phone-portrait/training-incident": {
-      "sha256": "516fdbdab6132f074739adf7e6ac648efe0e109d2fc55080b70821a0193ec611",
+      "sha256": "433324c879f8fdb5b90fb55b9087e3c92fc43655e25f17590fbc7563791bd127",
       "width": 390,
       "height": 7668,
-      "bytes": 967762,
+      "bytes": 969138,
       "label": "Training incident investigation",
       "stateClasses": [
         "error",
@@ -2119,10 +2119,10 @@
       "screenId": "model-lab"
     },
     "desktop/route-workstation": {
-      "sha256": "18bf760e487eab78cb5924d5dca5f88ea5dbf3a1b3cf0572fa97c2f230b270a3",
+      "sha256": "b83c673a39fafd423f1c986c9133688d561b956b3072e4f72e9ecd00c1b8c8da",
       "width": 1440,
       "height": 3578,
-      "bytes": 1769974,
+      "bytes": 1774145,
       "label": "Engineer Workstation",
       "stateClasses": [
         "unlocked",
@@ -2561,10 +2561,10 @@
       "screenId": "communications"
     },
     "desktop/company-populated": {
-      "sha256": "edada55b397b011988d1920f55567a732d990e25abd5a2fb00889d6e0a3fa409",
+      "sha256": "b9b8b412a4fa1ac5ae314de88eb0d3fed694f6b890ab651ca31002900411ee4f",
       "width": 1440,
       "height": 3578,
-      "bytes": 1777512,
+      "bytes": 1781765,
       "label": "Company / Home \u2014 representative model/run data",
       "stateClasses": [
         "populated",
@@ -2574,10 +2574,10 @@
       "screenId": null
     },
     "desktop/training-incident": {
-      "sha256": "1b3c04c9f5b266ba8ddc05e874118c77c7309b01694fb5efd0012a852f7cf2c6",
+      "sha256": "a7daf7430bb71445c09bf1ee4bf5d33864386f405d26152a43a07df4ab4dacd8",
       "width": 1440,
       "height": 3452,
-      "bytes": 1695766,
+      "bytes": 1699944,
       "label": "Training incident investigation",
       "stateClasses": [
         "error",
@@ -2775,10 +2775,10 @@
       "screenId": "model-lab"
     },
     "wide/route-workstation": {
-      "sha256": "a1268841bcc2dfe643232866a451ca610b73b077c571fbc09e4d8dfb75a70138",
+      "sha256": "339df691b663cbca9745e36906e7e44fa307f4f57237517ca40d0c105eb16284",
       "width": 1920,
       "height": 3267,
-      "bytes": 1741420,
+      "bytes": 1746112,
       "label": "Engineer Workstation",
       "stateClasses": [
         "unlocked",
@@ -3217,10 +3217,10 @@
       "screenId": "communications"
     },
     "wide/company-populated": {
-      "sha256": "10ef3939526bc106aa5a92a7fc278f2086f76b8a6ab2a7c92cd99712a07e8184",
+      "sha256": "415da8dfed69ed9cae3dd5dbf7c50193def8da4e4ed15ac534f6c368e3670da1",
       "width": 1920,
       "height": 3267,
-      "bytes": 1748057,
+      "bytes": 1751771,
       "label": "Company / Home \u2014 representative model/run data",
       "stateClasses": [
         "populated",
@@ -3230,10 +3230,10 @@
       "screenId": null
     },
     "wide/training-incident": {
-      "sha256": "dea17f140b57cb779ba1a70badfef8ef81efe22783f94ca5d5e4228e9e60e393",
+      "sha256": "e5593b644366ff8ba9814e24ff3d565e29ef47a6aa09baa371819ebc6f001eec",
       "width": 1920,
       "height": 3164,
-      "bytes": 1663178,
+      "bytes": 1668287,
       "label": "Training incident investigation",
       "stateClasses": [
         "error",
