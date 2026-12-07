@@ -1,3 +1,1 @@
-{
-  "keys": ["phone-portrait/company-early", "phone-portrait/route-company-home", "phone-portrait/company-populated"]
-}
+{"keys": ["*"], "focus": [".company-system-hub"]}
