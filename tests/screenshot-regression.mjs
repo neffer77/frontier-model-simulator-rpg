@@ -180,7 +180,12 @@ async function capture(page,viewport,id,label,stateClasses,extra={}){
   if(id==='company-early'||key==='tablet/story-intro'||status==='mismatch')await logCaptureEvidence(page,key,status,buffer);
   // company-early still flips after the campus blurs were removed. Shoot it a second time on the same page: if the two
   // shots differ, the drift is inside one run, and the box and crops below show exactly which pixels move. Evidence only.
-  if(id==='company-early')await logRepeatCapture(page,key,buffer);
+  if(id==='company-early'){
+    // Evidence only: exact (unrounded) boxes around the flickering Expand campus corner, to see whether it sits off the pixel grid.
+    const rects=await page.evaluate(()=>['.campus','.campus .panel-title','.campus .panel-title>button','.campus-scene','header.hud'].map(sel=>{const e=document.querySelector(sel);if(!e)return `${sel}=none`;const r=e.getBoundingClientRect();return `${sel}=${(r.left+scrollX).toFixed(3)},${(r.top+scrollY).toFixed(3)},${r.width.toFixed(3)}x${r.height.toFixed(3)}`}).join(' ')).catch(error=>`error ${String(error?.message||error).slice(0,80)}`);
+    console.error(`RECTS ${key} ${rects}`);
+    await logRepeatCapture(page,key,buffer);
+  }
   const row={key,viewport:viewport.id,id,label,status,...dims,bytes:buffer.length,sha256:digest,acceptedHashCount:acceptedHashes(expected).length,...extra};report.captures.push(row);
   // Preserve both matching and mismatching samples for this recurring
   // host-raster investigation. Comparison and failure status are unchanged.
