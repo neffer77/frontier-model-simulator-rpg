@@ -1,3 +1,10 @@
 {
-  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early"]
+  "keys": [
+    "phone-portrait/company-early",
+    "phone-landscape/company-early",
+    "tablet/company-early"
+  ],
+  "focus": [
+    ".rolebar"
+  ]
 }
