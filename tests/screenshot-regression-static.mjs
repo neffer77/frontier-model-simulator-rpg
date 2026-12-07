@@ -106,10 +106,9 @@ assert(!/\.campaign-progress\{[^}]*backdrop-filter/.test(fs.readFileSync('game-f
   assert(!/backdrop-filter/.test(pulse),'the Model Race card must not use backdrop-filter, whose output varies between runs');
   assert(!/box-shadow:\s*-?\d+(?:px)?\s+-?\d+(?:px)?\s+[1-9]\d*px/.test(pulse),'the Model Race card must not use a blurred box-shadow, whose output varies between runs')}
 // tablet/story-intro gave three exact images in three runs of PR #170, differing only in the band where the story
-// overlay's backdrop blur sits over the HUD's own backdrop blur. The overlay is now a near-opaque scrim with no blur.
-{const story=(fs.readFileSync('app-experience.css','utf8').match(/\.story-overlay\{position:fixed[^}]*\}/)||[''])[0];
-  assert(story,'the story overlay rule is missing from app-experience.css');
-  assert(!/backdrop-filter/.test(story),'the story overlay must not use backdrop-filter, whose output over the HUD varies between runs')}
+// overlay's backdrop blur sits over the HUD's own backdrop blur. The story scrim now turns the blur off.
+{const story=(fs.readFileSync('overlay-system.css','utf8').match(/\.story-overlay\.fl-overlay-host\{[^}]*\}/g)||[]).pop()||'';
+  assert(/backdrop-filter:none!important/.test(story)&&/-webkit-backdrop-filter:none!important/.test(story),'the story overlay must turn backdrop-filter off, whose output over the HUD varies between runs')}
 assert(/class="gpu-hall-shadow"/.test(fs.readFileSync('frontier-lab.js','utf8')),'the GPU hall shadow element must render before the hall');
 
 console.log(`Screenshot regression static contract passed: ${inventory.screens.length} routes + ${autoSpecials.length} special captures × ${matrix.viewports.length} viewports = ${expected} screenshots; 45 obsolete overlay entries retired, 15 reviewed deltas remain`);
