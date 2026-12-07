@@ -54,6 +54,24 @@ html[data-fl-responsive-mode="phone-portrait"] .telemetry-grid{grid-template-col
 html[data-fl-responsive-mode="phone-portrait"] .company-system-launch-grid{grid-template-columns:minmax(0,1fr)!important}
 html[data-fl-responsive-mode="phone-portrait"] :is(.panel-title,.company-system-hub-head,.company-system-group-head,.incident-head){flex-wrap:wrap}
 html[data-fl-responsive-mode="phone-portrait"] .gameplay-guidance{position:relative;grid-template-columns:1fr;padding:8px max(10px,env(safe-area-inset-right)) 4px max(10px,env(safe-area-inset-left));background:transparent;border:0}
+/* Phone portrait home: the lab's name and campus reach the first screen. The generic help line goes (landscape already
+   drops it), the milestone puts its button beside the title, the tempo strip becomes one row of three figures, and the
+   install offer shrinks to one line with its button. */
+html[data-fl-responsive-mode="phone-portrait"] .gameplay-guide-copy{display:none}
+html[data-fl-responsive-mode="phone-portrait"] lab-objective-card{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 12px}
+html[data-fl-responsive-mode="phone-portrait"] lab-objective-card :is(small,strong){grid-column:1}
+html[data-fl-responsive-mode="phone-portrait"] lab-objective-card p{grid-column:1/-1;margin:2px 0 0}
+html[data-fl-responsive-mode="phone-portrait"] lab-objective-card button{grid-column:2;grid-row:1/3;width:auto;min-height:44px;margin:0;padding-inline:14px;white-space:nowrap}
+html[data-fl-responsive-mode="phone-portrait"] .balance-tempo{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 8px;padding:6px}
+html[data-fl-responsive-mode="phone-portrait"] .balance-tempo>div{padding:7px 8px}
+html[data-fl-responsive-mode="phone-portrait"] .balance-tempo>div:last-child{grid-column:auto}
+html[data-fl-responsive-mode="phone-portrait"] .balance-tempo span{font-size:10px;letter-spacing:.06em;overflow-wrap:normal}
+html[data-fl-responsive-mode="phone-portrait"] .balance-tempo b{font-size:13px;margin-top:3px}
+html[data-fl-responsive-mode="phone-portrait"] .balance-tempo small{display:none}
+html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt{flex-direction:row;align-items:center;gap:12px;margin:6px 12px;padding:8px 8px 8px 12px}
+html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt :is(span,p){display:none}
+html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt b{margin:0}
+html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt button{width:auto;flex:0 0 auto;min-height:44px}
 html[data-fl-responsive-mode="phone-portrait"] .gameplay-bottom-nav{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));transform:none;width:auto;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px}
 html[data-fl-responsive-mode="phone-portrait"] .gameplay-bottom-nav button{min-width:0;min-height:52px;padding-inline:2px}
 html[data-fl-responsive-mode="phone-portrait"] .gameplay-system-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
