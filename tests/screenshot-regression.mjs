@@ -110,6 +110,15 @@ async function logCaptureEvidence(page,key,status,buffer){
         const T=128,tiles=[];for(let y=0;y<img.height;y+=T){const row=[];for(let x=0;x<img.width;x+=T)row.push(h(x,y,T,T));tiles.push(row.join(','))}
         return {tiles,els:rects.map(r=>`${r.sel}#${r.i}@${r.x},${r.y},${r.w}x${r.h}=${h(r.x,r.y,r.w,r.h)}`)}},{b64:buffer.toString('base64'),rects});
       await tp.close();console.error(`ELEMHASH ${key} ${status} ${hashed.els.join(' ')}`);hashed.tiles.forEach((row,i)=>console.error(`TILES ${key} ${status} y=${i*128} ${row}`))}
+    // Two runs of the same tree have differed only at the right end of the campus ticker on wide. Print the ticker's own
+    // state and a lossless crop of it on every company-early capture, matching or not, so the two images can be compared.
+    if(!previewAll&&key.endsWith('/company-early')){
+      const tk=await page.evaluate(()=>{const e=document.querySelector('.campus .ticker');if(!e)return null;const r=e.getBoundingClientRect(),cs=getComputedStyle(e);
+        return {x:Math.max(0,Math.floor(r.left+scrollX)),y:Math.max(0,Math.floor(r.top+scrollY)),w:Math.ceil(r.width),h:Math.ceil(r.height),sw:e.scrollWidth,cw:e.clientWidth,text:e.innerText.replace(/\s+/g,' ').slice(0,200),font:cs.fontFamily.slice(0,80),fonts:document.fonts?document.fonts.status:'n/a',loaded:document.fonts?[...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family+':'+f.weight).slice(0,8).join('|'):'',anim:(e.getAnimations?e.getAnimations({subtree:true}):[]).map(a=>(a.animationName||a.transitionProperty||'?')+':'+a.playState+':'+Math.round(Number(a.currentTime)||0)).join('|')}});
+      if(tk){console.error(`TICKER ${key} ${status} ${tk.x},${tk.y},${tk.w}x${tk.h} sw=${tk.sw} cw=${tk.cw} fonts=${tk.fonts} loaded=${tk.loaded} anim=${tk.anim||'none'} font=${JSON.stringify(tk.font)} text=${JSON.stringify(tk.text)}`);
+        const cp=await page.context().newPage();
+        const png=await cp.evaluate(async ([b64,t])=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();const w=Math.min(t.w+16,img.width-t.x),h=Math.min(t.h+16,img.height-t.y);if(w<=0||h<=0)return null;const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,t.x,t.y,w,h,0,0,w,h);return c.toDataURL('image/png').split(',')[1]},[buffer.toString('base64'),tk]);
+        await cp.close();if(png)console.error(`TICKER-PNG ${key} ${status} ${png}`)}}
     // On a mismatch, name what sits in each band and any animation still running, so a band that
     // differs from a matching run points at an element, not only a y-range.
     if(status==='mismatch'&&!previewAll){
