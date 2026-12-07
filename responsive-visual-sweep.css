@@ -134,7 +134,7 @@ html[data-fl-responsive-mode="wide"]{--fl-responsive-gutter:24px;--fl-responsive
 html[data-fl-responsive-mode="wide"] :is(.game-shell,.gameplay-guidance,.campaign-progress,#app>.fl-page-shell){width:min(100%,1680px);max-width:1680px}
 html[data-fl-responsive-mode="wide"] .company-system-groups{grid-template-columns:repeat(3,minmax(0,1fr))}
 html[data-fl-responsive-mode="wide"] .company-system-launch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-html[data-fl-responsive-mode="wide"] .gameplay-system-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+html[data-fl-responsive-mode="wide"] .gameplay-system-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 html[data-fl-responsive-mode="wide"] .fl-responsive-table-wrap>table{min-width:100%}
 
 /* First-paint fallbacks before the JS mode registry decorates <html>. */
@@ -167,3 +167,15 @@ html[data-fl-responsive-mode="phone-portrait"] .campus .market-pulse i{font-size
 html:not([data-fl-responsive-mode="phone-portrait"]) .campus .market-pulse span{font-size:11px;letter-spacing:.14em}
 html:not([data-fl-responsive-mode="phone-portrait"]) .campus .market-pulse b{font-size:13px}
 html:not([data-fl-responsive-mode="phone-portrait"]) .campus .market-pulse i{font-size:12px}
+
+/* More sheet system names: a name wraps between words, never inside one ("Communic ations"),
+   and a locked system shows its name over one readable chapter line instead of two padlocks
+   squeezing the name. Names are 14px and the wide sheet uses three columns, so the
+   longest name ("Communications") fits beside its arrow without running into it. */
+.gameplay-system-grid button{overflow-wrap:normal;word-break:normal;hyphens:none}
+.gameplay-system-grid button{gap:8px;padding-inline:12px}
+.gameplay-system-grid .gameplay-system-name{min-width:0;flex:1 1 auto;color:inherit;font-size:14px;line-height:1.25}
+.gameplay-system-grid .gameplay-system-go{flex:0 0 auto}
+.gameplay-system-grid button.fl-campaign-locked{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:start;gap:3px}
+.gameplay-system-grid button.fl-campaign-locked>.gameplay-system-go{display:none}
+.gameplay-system-grid .fl-campaign-locked .fl-lock-meta{margin:0;font-size:11px;line-height:1.2;letter-spacing:.04em}
