@@ -167,3 +167,6 @@ html[data-fl-responsive-mode="phone-portrait"] .campus .market-pulse i{font-size
 html:not([data-fl-responsive-mode="phone-portrait"]) .campus .market-pulse span{font-size:11px;letter-spacing:.14em}
 html:not([data-fl-responsive-mode="phone-portrait"]) .campus .market-pulse b{font-size:13px}
 html:not([data-fl-responsive-mode="phone-portrait"]) .campus .market-pulse i{font-size:12px}
+
+/* experiment: keep the campus title row on its own layer */
+.campus .panel-title{will-change:transform}
