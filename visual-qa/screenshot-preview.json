@@ -1,4 +1,3 @@
 {
-  "keys": ["phone-portrait/company-early", "phone-portrait/company-populated", "phone-landscape/company-early", "tablet/company-early"],
-  "focus": [".world-grid", ".company-system-hub"]
+  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early"]
 }
