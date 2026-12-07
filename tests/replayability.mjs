@@ -69,12 +69,20 @@ assert(!funding.feed.some(x=>/Seed round closed: \+\$3M/.test(x)),'funding log m
 
 const wrong=await page.evaluate(()=>{
   state.activeRun={name:'PENALTY-TEST',tier:'350m',progress:35,phase:'pretraining',physics:trainingPhysics(MODEL_TIERS[0]),startedDay:state.day,loss:2.5,incident:'nan'};state.selectedIncident='nan';
-  const before={day:state.day,cash:state.cashM};solveIncident('lr');const result={days:state.day-before.day,cashLoss:Number((before.cash-state.cashM).toFixed(3)),wrong:state.balancePacing?.stats?.wrongIncidentChoices||0,feed:(state.feed||[]).slice(0,6)};
+  const before={day:state.day,cash:state.cashM};solveIncident('lr');const result={days:state.day-before.day,cashLoss:Number((before.cash-state.cashM).toFixed(3)),wrong:state.balancePacing?.stats?.wrongIncidentChoices||0,feed:(state.feed||[]).slice(0,6),outcome:{kicker:document.querySelector('.feel-outcome b')?.textContent||null,why:document.querySelector('.feel-outcome p')?.textContent||'',chips:[...document.querySelectorAll('.feel-outcome li')].map(x=>x.textContent),button:document.querySelector('.feel-outcome button')?.offsetHeight||0}};
+  document.querySelector('.feel-outcome button')?.click();result.outcomeGone=!document.querySelector('.feel-outcome');
   state.activeRun=null;state.selectedIncident=null;if(state.balancePacing)state.balancePacing.lastEconomicDay=state.day;save();render();return result;
 });
 assert.equal(wrong.days,3,'Redline wrong diagnosis should add two difficulty days on top of the base one-day consequence');
 assert(wrong.cashLoss>=.18,'Redline wrong diagnosis should cost at least the explicit $0.18M difficulty penalty');
 assert.equal(wrong.wrong,1,'wrong diagnosis should still feed canonical balance telemetry');
+assert.equal(wrong.outcome.kicker,'NOT QUITE','a wrong incident call should show an outcome card');
+assert(wrong.outcome.why.length>20,'the outcome card should explain why the call was wrong');
+assert(wrong.outcome.chips.includes('\u22123 days'),`outcome card should show the full day cost, got ${wrong.outcome.chips}`);
+assert(wrong.outcome.chips.some(x=>/^\u2212\$0\.\d\dM$/.test(x)),`outcome card should show the cash cost, got ${wrong.outcome.chips}`);
+assert(wrong.outcome.chips.includes('+1 GRAD insight'),`outcome card should show the insight gained, got ${wrong.outcome.chips}`);
+assert(wrong.outcome.button>=44,`the outcome card dismiss button needs a 44px touch target, got ${wrong.outcome.button}px`);
+assert(wrong.outcomeGone,'Got it should dismiss the outcome card');
 assert(wrong.feed.some(x=>/Difficulty consequence: wrong diagnosis cost 2d and \$0\.18M/.test(x)),'difficulty consequence should be visible in company history');
 
 await clearTransientOverlays(page);
