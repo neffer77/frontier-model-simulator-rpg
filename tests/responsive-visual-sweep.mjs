@@ -62,7 +62,7 @@ for(const d of devices){
 
   const founder=page.getByRole('button',{name:/found the lab/i});assert.equal(await founder.count(),1,`${d.name}: founder CTA missing`);await founder.click();await settle(page,100);await sync(page);
   await assertBounds(page,page.locator('[data-fl-overlay-panel="story"]'),d,'intro story');
-  await dismissStory(page);await sync(page);await assertRoleTabsFit(page,d);assert.equal(await assertCampusCardsApart(page,d,'early campus'),3,`${d.name}: early campus should show the focus card, the Model Race card and the ticker`);await assertCampusSignsClear(page,d,'early campus');
+  await dismissStory(page);await sync(page);await assertRoleTabsFit(page,d);assert.equal(await assertCampusCardsApart(page,d,'early campus'),3,`${d.name}: early campus should show the focus card, the Model Race card and the ticker`);await assertCampusSignsClear(page,d,'early campus');const expandW=await page.evaluate(()=>{const b=document.querySelector('.campus .panel-title>button.ghost');return b?b.getBoundingClientRect().width:null});assert(expandW!==null,`${d.name}: Expand campus button missing`);assert(Math.abs(expandW-Math.round(expandW))<0.01,`${d.name}: Expand campus is ${expandW}px wide, off the pixel grid`);
   await graduate(page);await goHome(page);await assertCampusCardsApart(page,d,'graduated campus');await assertCampusSignsClear(page,d,'graduated campus');
   // Phones put the lab (campus, training run, models) before the system hub; larger screens keep the hub above it.
   {const order=await page.evaluate(()=>{const h=document.querySelector('.game-shell > .company-system-hub'),w=document.querySelector('.game-shell > .world-grid');return h&&w?(h.compareDocumentPosition(w)&Node.DOCUMENT_POSITION_FOLLOWING?'hub-first':'world-first'):null});
