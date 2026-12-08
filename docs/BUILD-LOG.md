@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 8 December 2026 | 3 | 5 | #193 live at `7475c42` (12:54 AM), #195 at `3959a10` (5:09 AM), #197 at `abcc49c` (5:46 AM) |
+| 8 December 2026 | 4 | 6 | #193 live at `7475c42` (12:54 AM), #195 at `3959a10` (5:09 AM), #197 at `abcc49c` (5:46 AM), #199 at `028db31` (10:13 AM) |
 | 7 December 2026 | 14 | 17 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM), #169 and #170 (upkeep) at `d6a1625` (9:19 AM), #171 at `2077122` (9:45 AM), #172 at `9630152` (10:09 AM), #173 at `873386e` (10:21 AM), #174 at `ccbcaed` (10:47 AM), #176 at `ef487cc` (11:09 AM), #178 and #179 (upkeep) at `1bf10a6` (2:38 PM), #181 and #183 with #185 (upkeep) at `32ff9a3` (4:57 PM), #187 at `0985a64` (5:48 PM), #189 at `205c338` (6:43 PM), #191 at `bb00a9b` (11:53 PM) |
 | 1 December 2026 | 17 | 25 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM), #150 and #151 at `39678cb` (2:14 AM), #152 at `f8c454c` (2:32 AM), #153 and #154 at `a5b7817` (3:09 AM), #155 at `ba36573` (3:25 AM), #156 and #157 at `76a490a` (8:22 AM), #158 at `a91674a` (9:00 AM), #161 at `d9bdc91` (9:59 AM), #159 at `bd6fa69` (10:12 AM), #162 at `747191a` (10:23 AM), #163 at `ecbcaa2` (10:38 AM), #160 and #164 at `480845f` (11:10 AM) |
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
@@ -36,6 +36,12 @@ PR #197, squash-merged as `abcc49c`. Pages `build-info.json` showed `gitSha` abc
 3. **Tablet help line scrolls with the page** · S · 1 · PR #197
    - Before: on tablet, the Lab Command help line and the milestone card stayed pinned to the top while scrolling and covered about a fifth of the screen.
    - After: as on phones, they scroll away with the page and only the bottom bar stays docked; desktop keeps the pinned objective. The responsive sweep now fails if any sticky header stays pinned over the top of the scrolled home page on phones or tablet. 48 tablet captures changed hashes with the same sizes and layout; Claude reviewed each before accepting them.
+
+PR #199, squash-merged as `028db31`. Pages `build-info.json` showed `gitSha` 028db31 (built 18:05 UTC) at 10:13 AM Pacific. Checked on the live site in an 820x992 tablet browser: Run the lab groups span the width with systems two across.
+
+4. **Run the lab groups span the width** · S · 1 · PR #199
+   - Before: on tablet and sideways phones, Run the lab laid its six system groups in two narrow columns with one system per row, so short groups of locked systems sat beside long ones and left holes of about 225px and 360px on an 820px tablet.
+   - After: each group spans the full width and shows its systems two across, as desktop already does, so no group sits beside empty space. The responsive sweep now fails on phones and tablet if any group card leaves more than 24px of empty space below it. 24 tablet and landscape captures changed; Claude reviewed each before accepting them.
 
 ## 7 December 2026
 
