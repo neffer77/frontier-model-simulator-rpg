@@ -7,14 +7,14 @@
   "responsiveMatrixVersion": 1,
   "playwrightVersion": "1.54.2",
   "expectedCaptureCount": 255,
-  "generatedAt": "2026-12-08T18:30:00Z",
-  "promotedAt": "2026-12-08T18:31:00.000Z",
+  "generatedAt": "2026-12-08T22:58:00Z",
+  "promotedAt": "2026-12-08T22:59:00.000Z",
   "promotion": {
     "item": "13.17",
     "reviewed": true,
-    "reviewedBy": "Claude (24 changed desktop and wide captures reviewed; Run the lab groups now span the width with systems four across on desktop and five on wide, no empty holes; same widths, pages 87 to 323px taller)",
+    "reviewedBy": "Claude (144 changed tablet, desktop and wide captures reviewed; Lab tempo strip now inset 18px to line up with the Lab Command cards; same widths and heights)",
     "candidateSha256": "bc70e1cb42764caaffcce946621c1c1cdb60d8ab5bc4c00f65149b617a14dd8f",
-    "candidateFile": "CI run for b47feb5, same hashes on 1078b95 and 2b3061a (screenshot regression)"
+    "candidateFile": "CI run for f86fa9c, same hashes on 05ff7f9 (screenshot regression)"
   },
   "capturePolicy": {
     "routes": "Every visual-qa/inventory.json screen in graduated empty state",
@@ -1349,10 +1349,10 @@
       "screenId": null
     },
     "tablet/story-intro": {
-      "sha256": "47eea851713e69c95b0f256bdd08e6b56883251f4265d58429048421dab00d8d",
+      "sha256": "aa59da35e345c047203240485f2ed28844ce17b2cf552e8a4878c5bb13a4e8b6",
       "width": 834,
       "height": 7402,
-      "bytes": 1851867,
+      "bytes": 1852182,
       "label": "Intro story overlay",
       "stateClasses": [
         "populated"
@@ -1361,10 +1361,10 @@
       "screenId": null
     },
     "tablet/company-early": {
-      "sha256": "1ff983ddb0a01a8cab8ad697c00bd678b81fb7ba2cb2a129d21c8a6fa9e034ad",
+      "sha256": "f4f7b344091d4bf08bd6f2e6c1f1abac426da50c5b682aa052d92a4caff7a1f5",
       "width": 834,
       "height": 5080,
-      "bytes": 1372551,
+      "bytes": 1374330,
       "label": "Company / Home \u2014 early campaign",
       "stateClasses": [
         "locked",
@@ -1374,10 +1374,10 @@
       "screenId": null
     },
     "tablet/more-locked": {
-      "sha256": "0e97a11a406b1725787a600c0bb79cda7ce28bf3500336abb18d2a01146a7a0d",
+      "sha256": "2efc0d3f9359b099d1152b3b2a4c00ad5746b86a02d5e84157d8f027cabb57b7",
       "width": 834,
       "height": 5080,
-      "bytes": 1343814,
+      "bytes": 1343830,
       "label": "More sheet \u2014 early campaign locks",
       "stateClasses": [
         "locked"
@@ -1386,10 +1386,10 @@
       "screenId": null
     },
     "tablet/training-empty": {
-      "sha256": "1ff983ddb0a01a8cab8ad697c00bd678b81fb7ba2cb2a129d21c8a6fa9e034ad",
+      "sha256": "f4f7b344091d4bf08bd6f2e6c1f1abac426da50c5b682aa052d92a4caff7a1f5",
       "width": 834,
       "height": 5080,
-      "bytes": 1372551,
+      "bytes": 1374330,
       "label": "Training Operations \u2014 no active run",
       "stateClasses": [
         "empty",
@@ -1399,10 +1399,10 @@
       "screenId": null
     },
     "tablet/more-unlocked": {
-      "sha256": "55d99bcf0fa2623456e63ff29876d77233a96272ffc02108aa90e96a22f0a219",
+      "sha256": "28fc09f460bed5cb1c16c5ac6fbac37b729b19e88a9108e4d0402e3e1102a354",
       "width": 834,
       "height": 5380,
-      "bytes": 1553160,
+      "bytes": 1553200,
       "label": "More sheet \u2014 graduated campaign",
       "stateClasses": [
         "unlocked"
@@ -1411,10 +1411,10 @@
       "screenId": null
     },
     "tablet/route-company-home": {
-      "sha256": "86d05f3658034c30792863b21e7aecd0f0a91aecb78d2409486a22dabfdf8ebe",
+      "sha256": "29e5f89703039655052ba4f312721f6e433d068c21b6138047739523a208e901",
       "width": 834,
       "height": 5380,
-      "bytes": 1666898,
+      "bytes": 1669743,
       "label": "Company / Home",
       "stateClasses": [
         "unlocked",
@@ -1424,10 +1424,10 @@
       "screenId": "company-home"
     },
     "tablet/route-training": {
-      "sha256": "5df069f514379f3d8b261db0e34ccd1d013a730ce0df91d7ebe691f4bc3681ff",
+      "sha256": "4c4e163b6149648b3e5a67893456f97194534bd8cf2e791e0654fe2e0f5b92c0",
       "width": 834,
       "height": 5380,
-      "bytes": 1666845,
+      "bytes": 1669676,
       "label": "Training Operations",
       "stateClasses": [
         "unlocked",
@@ -1437,10 +1437,10 @@
       "screenId": "training"
     },
     "tablet/route-hiring": {
-      "sha256": "8d8f201dcc3b1bc32e7e45a716190e800dddc1267c38ab5b7a872364373b9143",
+      "sha256": "0e1d05dd27c1b3f78c71bb816ed3cebebaf86d01b75a92aa0c3898d9e4dd311d",
       "width": 834,
       "height": 3684,
-      "bytes": 513222,
+      "bytes": 515673,
       "label": "Hiring + Org",
       "stateClasses": [
         "unlocked",
@@ -1450,10 +1450,10 @@
       "screenId": "hiring"
     },
     "tablet/route-model-lab": {
-      "sha256": "198fb6612eb9852d81fdc5bdf72f910a037bd1b840252015ab875fb082b2cb3e",
+      "sha256": "c50ba266bc7fc462e37f6feefe447d63b0db0180f4fc9392d93452e8cdc082a5",
       "width": 834,
       "height": 1580,
-      "bytes": 289332,
+      "bytes": 291460,
       "label": "Model Lab",
       "stateClasses": [
         "unlocked",
@@ -1463,10 +1463,10 @@
       "screenId": "model-lab"
     },
     "tablet/route-workstation": {
-      "sha256": "f8a2f598e51360864fb66c3a335afa49494041506b1052e56bdd3e7ec52e92f4",
+      "sha256": "130eb584929e7cf8a8cb7842e76520c79e2d25be595155cd8438ed238885549d",
       "width": 834,
       "height": 5380,
-      "bytes": 1628169,
+      "bytes": 1627668,
       "label": "Engineer Workstation",
       "stateClasses": [
         "unlocked",
@@ -1476,10 +1476,10 @@
       "screenId": "workstation"
     },
     "tablet/route-code-lab": {
-      "sha256": "f2c279c5cd3fa3032115dd3a248743dbc88c9987f7deb5cd6428b736efa1d01d",
+      "sha256": "3d7a16948eaa57be28ffad4761ae39094a4ab49479344b656a11d2d921c117ad",
       "width": 834,
       "height": 1914,
-      "bytes": 306444,
+      "bytes": 308686,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -1489,10 +1489,10 @@
       "screenId": "code-lab"
     },
     "tablet/route-knowledge": {
-      "sha256": "6aef5294af54cf1fff0922740fd566adcfb74946d3526d525380213d4fbaf27c",
+      "sha256": "820cd61d9828ff49045d9cbc134f6146e7169963b71a7b6d57d76d511cbc4308",
       "width": 834,
       "height": 1580,
-      "bytes": 211991,
+      "bytes": 214013,
       "label": "Knowledge / Mastery",
       "stateClasses": [
         "unlocked",
@@ -1502,10 +1502,10 @@
       "screenId": "knowledge"
     },
     "tablet/route-career": {
-      "sha256": "1f8cada1d0b2e2fd1103622427769bd30936ce11f710fd7b3c6963151e005aa7",
+      "sha256": "2c25f1a4092ffa62e0817952b43601f7d7ab7646afbc7c6a8c3046d028f228e9",
       "width": 834,
       "height": 1886,
-      "bytes": 353683,
+      "bytes": 355899,
       "label": "Career",
       "stateClasses": [
         "unlocked",
@@ -1515,10 +1515,10 @@
       "screenId": "career"
     },
     "tablet/route-postmortems": {
-      "sha256": "219e65543307df1c11eb48ba24bde6d2347b05a65cd54070c09804b13f296d76",
+      "sha256": "7e7b56814235075714aedac5a3f32f9427030145e9b45a51644f7d3006748d7d",
       "width": 834,
       "height": 1580,
-      "bytes": 275866,
+      "bytes": 277848,
       "label": "Postmortems",
       "stateClasses": [
         "unlocked",
@@ -1528,10 +1528,10 @@
       "screenId": "postmortems"
     },
     "tablet/route-engineering-artifacts": {
-      "sha256": "7fbe1b596f8e28bb32020130563d2d98aca3fa4610d682706efb8ce8c8d30097",
+      "sha256": "2c190a77b42799bde8d3adaa4973c50afc447e42b1b9beb2b87d6ff3912d285d",
       "width": 834,
       "height": 1878,
-      "bytes": 357089,
+      "bytes": 359349,
       "label": "Engineering Artifacts",
       "stateClasses": [
         "unlocked",
@@ -1541,10 +1541,10 @@
       "screenId": "engineering-artifacts"
     },
     "tablet/route-incident-artifacts": {
-      "sha256": "7fbe1b596f8e28bb32020130563d2d98aca3fa4610d682706efb8ce8c8d30097",
+      "sha256": "2c190a77b42799bde8d3adaa4973c50afc447e42b1b9beb2b87d6ff3912d285d",
       "width": 834,
       "height": 1878,
-      "bytes": 357089,
+      "bytes": 359349,
       "label": "Incident Artifacts",
       "stateClasses": [
         "unlocked",
@@ -1554,10 +1554,10 @@
       "screenId": "incident-artifacts"
     },
     "tablet/route-data-evals": {
-      "sha256": "29a45f07850412a0b3aeafe2a9be1fb5fedabfc7e7805cd74ede1a546ff27c7e",
+      "sha256": "49909c2fc5f464a1e21d6b41499bb16df4581be9bdbeff280d796bde2db2329e",
       "width": 834,
       "height": 1580,
-      "bytes": 252967,
+      "bytes": 254750,
       "label": "Data + Evals",
       "stateClasses": [
         "unlocked",
@@ -1567,10 +1567,10 @@
       "screenId": "data-evals"
     },
     "tablet/route-tech-debt": {
-      "sha256": "88c23c811d450c50e9187d3a56aa8b6aa7702f5f7f1fdd7b85fbfa73c671e536",
+      "sha256": "fb194fdf3939b33b02f0c1d1b47f0e3b61892c57d8898c7b1f3d9a6edf2a10cd",
       "width": 834,
       "height": 1580,
-      "bytes": 345783,
+      "bytes": 346868,
       "label": "Technical Debt",
       "stateClasses": [
         "unlocked",
@@ -1580,10 +1580,10 @@
       "screenId": "tech-debt"
     },
     "tablet/route-architecture": {
-      "sha256": "7a24ef9d8bc06595e4a3b90c678541f02f729d7c69d28ed4959e5b3127b15e98",
+      "sha256": "e5b9480fa64062550dca9f6f94eec87d0c37f7b202d10701b3313a002362057b",
       "width": 834,
       "height": 1580,
-      "bytes": 246727,
+      "bytes": 248603,
       "label": "Architecture Portfolio",
       "stateClasses": [
         "unlocked",
@@ -1593,10 +1593,10 @@
       "screenId": "architecture"
     },
     "tablet/route-model-families": {
-      "sha256": "2c4d6ddc7ba6ece653cd36f677d6a3a066ca4a30bdd66eb2d1b26d95e6628418",
+      "sha256": "e43fc815380dbab40fe0f9b650cc236304775e024389f976ac427f8f34eea5d3",
       "width": 834,
       "height": 1580,
-      "bytes": 152950,
+      "bytes": 154849,
       "label": "Model Families / Forks",
       "stateClasses": [
         "unlocked",
@@ -1606,10 +1606,10 @@
       "screenId": "model-families"
     },
     "tablet/route-maintenance": {
-      "sha256": "75af208f5f9e404e356e39e111b76be1162826d1c339eba5fc0c56a1a4878ec3",
+      "sha256": "76082103439511fc7280484c72e7837b3aad10c586f58ad6a2b11318bf3e4386",
       "width": 834,
       "height": 1683,
-      "bytes": 243192,
+      "bytes": 245669,
       "label": "Maintenance Economics",
       "stateClasses": [
         "unlocked",
@@ -1619,10 +1619,10 @@
       "screenId": "maintenance"
     },
     "tablet/route-operations": {
-      "sha256": "0b7d7f721372a5f4e3a4763eacd8c81c81640a7c305d2d9293739a1462321b75",
+      "sha256": "71e95f33d7f59312ed763bdf03920ca0b3ab5b57e462fe32b96918a7adeed7f7",
       "width": 834,
       "height": 2988,
-      "bytes": 353334,
+      "bytes": 355856,
       "label": "Operations",
       "stateClasses": [
         "unlocked",
@@ -1632,10 +1632,10 @@
       "screenId": "operations"
     },
     "tablet/route-reliability": {
-      "sha256": "238d35bbc134eaa9e4e731c7dfeeeb564a7ab8b9250193d9e2125e4a2d65e761",
+      "sha256": "4aef8d824f26fd9c249299650e5bacbcec37e91f1efc33cbdcc7a59897c4754a",
       "width": 834,
       "height": 3672,
-      "bytes": 482899,
+      "bytes": 485849,
       "label": "Reliability / SLOs",
       "stateClasses": [
         "unlocked",
@@ -1645,10 +1645,10 @@
       "screenId": "reliability"
     },
     "tablet/route-release-governance": {
-      "sha256": "14d9387c2f38c888d4fa580cee9f7706c36eaf2d9f39a00920c54aefda598fbf",
+      "sha256": "b4f92cc302e71600f7ad47c12f499cdca3e6bcc9bf41025eb58d0294eaecf82b",
       "width": 834,
       "height": 2792,
-      "bytes": 338851,
+      "bytes": 341705,
       "label": "Release Governance",
       "stateClasses": [
         "unlocked",
@@ -1658,10 +1658,10 @@
       "screenId": "release-governance"
     },
     "tablet/route-roadmap": {
-      "sha256": "bfda1b64296d50ccd440042a458de62756fbc96dd319cb0f01ff4abd52ee3b57",
+      "sha256": "23c7dccca4c6f41154d483dbd9912b5a45a4a8926efda10c2801cf68c259270e",
       "width": 834,
       "height": 1952,
-      "bytes": 327656,
+      "bytes": 330081,
       "label": "Executive Roadmap / Enterprise Pressure",
       "stateClasses": [
         "unlocked",
@@ -1671,10 +1671,10 @@
       "screenId": "roadmap"
     },
     "tablet/route-quarterly-board": {
-      "sha256": "4033876fd0c68fb1e0ce0512e625c0a01e81d20ea148d1c89ace2ba988e7e980",
+      "sha256": "d7c2b5f2f8b508f38d66eb9761bd55b007f36ad75be33f57ccf19aa591a0108d",
       "width": 834,
       "height": 2229,
-      "bytes": 319527,
+      "bytes": 322171,
       "label": "Quarterly Board",
       "stateClasses": [
         "unlocked",
@@ -1684,10 +1684,10 @@
       "screenId": "quarterly-board"
     },
     "tablet/route-capital": {
-      "sha256": "82b8ea740e367931c7cffbbf9931eea023c505a1d842b94b51e690544efba3ff",
+      "sha256": "b2be76277e7c0398528cac4b0ad1ebc8e81af796fc36f15a95aeef68a8100adb",
       "width": 834,
       "height": 1866,
-      "bytes": 268385,
+      "bytes": 270990,
       "label": "Financing / Capital Strategy",
       "stateClasses": [
         "unlocked",
@@ -1697,10 +1697,10 @@
       "screenId": "capital"
     },
     "tablet/route-macro-restructuring": {
-      "sha256": "72bf01c9fc9ecd6979a4279014ebf6d0223ac76a2b31acb7eeff5847782be93e",
+      "sha256": "0e6c0313947b0e164ee19d4fbb808073862f22581afbc8997f9d4b3d748d0b2f",
       "width": 834,
       "height": 1651,
-      "bytes": 272526,
+      "bytes": 274565,
       "label": "Macro / Restructuring",
       "stateClasses": [
         "unlocked",
@@ -1710,10 +1710,10 @@
       "screenId": "macro-restructuring"
     },
     "tablet/route-governance": {
-      "sha256": "56ae6a2490e37647b140acc75d2d70a7aa8304086f28a314b9fa94092388ef98",
+      "sha256": "05bff8c988e8240aa36cf7e4b1358786a87f3413ba7c094c59c607ea76f079f2",
       "width": 834,
       "height": 1867,
-      "bytes": 337251,
+      "bytes": 339768,
       "label": "Governance / Board",
       "stateClasses": [
         "unlocked",
@@ -1723,10 +1723,10 @@
       "screenId": "governance"
     },
     "tablet/route-executive-politics": {
-      "sha256": "16cb122da38993fbcb79c8db929badc21496c63f65daef57cb4c7409423d6cb3",
+      "sha256": "415935f012b796965c019ab427514cd302a3ac9b9d16a612c2aa4ec17ec22754",
       "width": 834,
       "height": 1712,
-      "bytes": 303106,
+      "bytes": 305527,
       "label": "Executive Politics",
       "stateClasses": [
         "unlocked",
@@ -1736,10 +1736,10 @@
       "screenId": "executive-politics"
     },
     "tablet/route-talent-memory": {
-      "sha256": "79d1a932277c171038dc595a587c8da3f2cefccd88b185ed9521cf9ea7de0280",
+      "sha256": "91cc3d040d4300de2951b72ca16b4ce1ba379cacfc85654964bbc898e6864490",
       "width": 834,
       "height": 1598,
-      "bytes": 269979,
+      "bytes": 271964,
       "label": "People + Talent Memory",
       "stateClasses": [
         "unlocked",
@@ -1749,10 +1749,10 @@
       "screenId": "talent-memory"
     },
     "tablet/route-org-management": {
-      "sha256": "87688ecad346cb01248ccd3e0c232d49775f660fdb98e699576560916fb9e7b1",
+      "sha256": "89baec2ffe87f1fc6d8300508336d2a3f1ca651c650fd2aab2b347a89b99c103",
       "width": 834,
       "height": 2624,
-      "bytes": 457728,
+      "bytes": 460173,
       "label": "Organization Management",
       "stateClasses": [
         "unlocked",
@@ -1762,10 +1762,10 @@
       "screenId": "org-management"
     },
     "tablet/route-workforce": {
-      "sha256": "bff09103918aa6331589887c83f2cb89bfc797e946df7fd1384431ea4b2c3e83",
+      "sha256": "6b989fda4182150751047ac50ba76c24382de26742f181cb8eaa461de0361b2a",
       "width": 834,
       "height": 2648,
-      "bytes": 444098,
+      "bytes": 446835,
       "label": "Workforce Planning",
       "stateClasses": [
         "unlocked",
@@ -1775,10 +1775,10 @@
       "screenId": "workforce"
     },
     "tablet/route-portfolio": {
-      "sha256": "effcc9bc2f3a30a8ee8a3d01789f21dd8674403eed1c9cde614e96a66acf0960",
+      "sha256": "1c139bacb248b65f9cb3af9df41158b9b69cfee8c7249afddd9b61453ab0fef3",
       "width": 834,
       "height": 1390,
-      "bytes": 266459,
+      "bytes": 268586,
       "label": "Project Portfolio",
       "stateClasses": [
         "unlocked",
@@ -1788,10 +1788,10 @@
       "screenId": "portfolio"
     },
     "tablet/route-critical-path": {
-      "sha256": "faf352c6230894a7fe6d05e022f77d4b07f827d0106b4aae93aea1968e633ff8",
+      "sha256": "7d934a6d1a7d98b312f14ba9c15a1d12ec4e5db62dd291d632c85267ca43b54c",
       "width": 834,
       "height": 1170,
-      "bytes": 264092,
+      "bytes": 265811,
       "label": "Critical Path",
       "stateClasses": [
         "unlocked",
@@ -1801,10 +1801,10 @@
       "screenId": "critical-path"
     },
     "tablet/route-programs": {
-      "sha256": "cae8de33c99d601a77fdbc74158f6e0763d6667c699802c1084bca919c2a34e2",
+      "sha256": "0e79905a63b88f806217fddb054cb9c7e6c275fb25faa5fa584d77dd783775aa",
       "width": 834,
       "height": 1580,
-      "bytes": 280410,
+      "bytes": 282500,
       "label": "Program Management",
       "stateClasses": [
         "unlocked",
@@ -1814,10 +1814,10 @@
       "screenId": "programs"
     },
     "tablet/route-program-learning": {
-      "sha256": "451361b195dc2610488e25fa8cea1ca4ad9d9c831f25aa1f09f671d7a5bc5d5f",
+      "sha256": "4a2f80f298ae557c9010446e706d8c2156f552e1540adbc9e46d6b6cfbfe12d5",
       "width": 834,
       "height": 1128,
-      "bytes": 207629,
+      "bytes": 209419,
       "label": "Program Learning",
       "stateClasses": [
         "unlocked",
@@ -1827,10 +1827,10 @@
       "screenId": "program-learning"
     },
     "tablet/route-strategy": {
-      "sha256": "e86bfa564ce36f6014c2c8009639dea491413a78602adc745f78650cdb9b0e15",
+      "sha256": "d01f7b4e15b91bab6d3356f1e89351754ede51c6873ea47f1a29af7c68eaaa63",
       "width": 834,
       "height": 1454,
-      "bytes": 256921,
+      "bytes": 259060,
       "label": "Portfolio Strategy",
       "stateClasses": [
         "unlocked",
@@ -1840,10 +1840,10 @@
       "screenId": "strategy"
     },
     "tablet/route-investment": {
-      "sha256": "1c985b75486abe7515eef3bfdf9aa2fbd013a1545aafc026c33999250fe1e7df",
+      "sha256": "083c7eeeef19d4b2250569db17c7f23d1cfd4232478fc3f3c5c70c462ecf92c1",
       "width": 834,
       "height": 1353,
-      "bytes": 224964,
+      "bytes": 226716,
       "label": "Investment Committee",
       "stateClasses": [
         "unlocked",
@@ -1853,10 +1853,10 @@
       "screenId": "investment"
     },
     "tablet/route-competition": {
-      "sha256": "bd584663ad0823e27aa0975205857e7cd86fe7bf988ba3aa5bc4bb57f1df1f6b",
+      "sha256": "75da0dcb277a62c66c7b64a527786a08e64d7ad50b9f03fd89e16689b2b7eb35",
       "width": 834,
       "height": 1569,
-      "bytes": 285700,
+      "bytes": 287572,
       "label": "Competitive Intelligence",
       "stateClasses": [
         "unlocked",
@@ -1866,10 +1866,10 @@
       "screenId": "competition"
     },
     "tablet/route-ecosystem": {
-      "sha256": "803d732f07d4842bcc001ee482aaa876502a48933b1a361c5fcda12ac24b32bc",
+      "sha256": "a83c83b8cc07f0e5ee07af857899fab58c73d0c41cb49572427e9948ace74651",
       "width": 834,
       "height": 1596,
-      "bytes": 280707,
+      "bytes": 283004,
       "label": "Ecosystem Strategy",
       "stateClasses": [
         "unlocked",
@@ -1879,10 +1879,10 @@
       "screenId": "ecosystem"
     },
     "tablet/route-policy": {
-      "sha256": "bbec3b41b41dc526da5722ae342517de3daccb5bcba975011c063b3de5fb0004",
+      "sha256": "fa3b813a3872fe1dbdbc9b199e9eb8efa5f0dbb4905cc5186d6ab41cabdb3505",
       "width": 834,
       "height": 1625,
-      "bytes": 287745,
+      "bytes": 289760,
       "label": "Policy + Regulation",
       "stateClasses": [
         "unlocked",
@@ -1892,10 +1892,10 @@
       "screenId": "policy"
     },
     "tablet/route-communications": {
-      "sha256": "e6d2b846c76d89872c2a1c1cf1436b9e6ac967500326ea9b225ad87400d75642",
+      "sha256": "b8830f778aa18d15db7cd7e5ac4d9f2517af57e53c08d242024cb6281123b86f",
       "width": 834,
       "height": 1427,
-      "bytes": 249338,
+      "bytes": 251277,
       "label": "Public Communications",
       "stateClasses": [
         "unlocked",
@@ -1905,10 +1905,10 @@
       "screenId": "communications"
     },
     "tablet/company-populated": {
-      "sha256": "945116a20226a580b8226828f6314bc58fd027e8c53c44c14e9e0f3bcbc5fed0",
+      "sha256": "bc27ee76837306bc61c173da9b5dec4f6611af0e7ec73ad140323be70c22b167",
       "width": 834,
       "height": 5352,
-      "bytes": 1622936,
+      "bytes": 1622442,
       "label": "Company / Home \u2014 representative model/run data",
       "stateClasses": [
         "populated",
@@ -1918,10 +1918,10 @@
       "screenId": null
     },
     "tablet/training-incident": {
-      "sha256": "a87c484432f8cd2808e98215db867e74f7f205498fbbf677f308c73b7d29e1c2",
+      "sha256": "680ceb614040027527ff290361797f7e5e828d43185a8ce97e527f422a96d04a",
       "width": 834,
       "height": 5244,
-      "bytes": 1563756,
+      "bytes": 1563325,
       "label": "Training incident investigation",
       "stateClasses": [
         "error",
@@ -1931,10 +1931,10 @@
       "screenId": null
     },
     "tablet/technical-explainer": {
-      "sha256": "cbe7fcf5e1e4e582e0a59c9c00bb5f1be0369fa7533b1fa0235aedb99c938cef",
+      "sha256": "d4a5c9bc9e82985b9f8559c0158ba315c73086d52ad26f4049deb9a010f27fdd",
       "width": 834,
       "height": 5328,
-      "bytes": 1574961,
+      "bytes": 1575218,
       "label": "Technical explainer modal",
       "stateClasses": [
         "populated"
@@ -1943,10 +1943,10 @@
       "screenId": null
     },
     "tablet/milestone": {
-      "sha256": "e94189ecdef925888b2b9d14594d5a3660aef28464658f6311cba6df9735d268",
+      "sha256": "cb39baf140edbf12703309b1d62a09eab181d10222880bf953e2977aa2711a90",
       "width": 834,
       "height": 5328,
-      "bytes": 1544775,
+      "bytes": 1544871,
       "label": "Milestone celebration overlay",
       "stateClasses": [
         "populated"
@@ -1955,10 +1955,10 @@
       "screenId": null
     },
     "tablet/company-priority": {
-      "sha256": "9ca0725b435853241e8c3f899ba6e7558b023cf17a6b0544fd93f6ea9fb1def4",
+      "sha256": "f91a6d4b344defb116fa0f51a6a70f7b222084309601f272e3741d1cd6778bb6",
       "width": 834,
       "height": 5328,
-      "bytes": 1564889,
+      "bytes": 1565270,
       "label": "Company priority decision",
       "stateClasses": [
         "populated",
@@ -2005,10 +2005,10 @@
       "screenId": null
     },
     "desktop/story-intro": {
-      "sha256": "c69c4f15898ef2518278aa8f1bbb1f9a3d99b92013778652ba510e4c69be074b",
+      "sha256": "fd6c25250e9f2bd21b227f96868280fb46bffe24251c06de7c4c1d95357b6c2a",
       "width": 1440,
       "height": 6249,
-      "bytes": 2189988,
+      "bytes": 2190199,
       "label": "Intro story overlay",
       "stateClasses": [
         "populated"
@@ -2017,10 +2017,10 @@
       "screenId": null
     },
     "desktop/company-early": {
-      "sha256": "937de3eae6e7f73dacb3f624ba30345b44ec2e6b99e7b7a1fa817f241ddeba72",
+      "sha256": "fbbc2ae20d4b57d986cece64c079e6fcf0ffcbb52109ce8597c9918730b568c9",
       "width": 1440,
       "height": 3462,
-      "bytes": 1535020,
+      "bytes": 1536342,
       "label": "Company / Home \u2014 early campaign",
       "stateClasses": [
         "locked",
@@ -2030,10 +2030,10 @@
       "screenId": null
     },
     "desktop/more-locked": {
-      "sha256": "30d9d87f516c779167679dbde29ae8f22b123de0c0ac90fe15df1eab43b91f30",
+      "sha256": "bfde5cd47164a7294deb53b0b0d0bd19c58ef50b6e0ad295e5682d53fceb9c5f",
       "width": 1440,
       "height": 3462,
-      "bytes": 1429552,
+      "bytes": 1429337,
       "label": "More sheet \u2014 early campaign locks",
       "stateClasses": [
         "locked"
@@ -2042,10 +2042,10 @@
       "screenId": null
     },
     "desktop/training-empty": {
-      "sha256": "937de3eae6e7f73dacb3f624ba30345b44ec2e6b99e7b7a1fa817f241ddeba72",
+      "sha256": "fbbc2ae20d4b57d986cece64c079e6fcf0ffcbb52109ce8597c9918730b568c9",
       "width": 1440,
       "height": 3462,
-      "bytes": 1535020,
+      "bytes": 1536342,
       "label": "Training Operations \u2014 no active run",
       "stateClasses": [
         "empty",
@@ -2055,10 +2055,10 @@
       "screenId": null
     },
     "desktop/more-unlocked": {
-      "sha256": "b35ab79aa85a15b6d1f686d0a67c703f50e7821221ffb4079d7fc46eec84bc67",
+      "sha256": "9177eb734e3fd00428564c22cc377583314011658b802430298ad24a85a2457c",
       "width": 1440,
       "height": 3600,
-      "bytes": 1608412,
+      "bytes": 1608504,
       "label": "More sheet \u2014 graduated campaign",
       "stateClasses": [
         "unlocked"
@@ -2067,10 +2067,10 @@
       "screenId": null
     },
     "desktop/route-company-home": {
-      "sha256": "e11fd122b8ccc17e9f2040efadf62dfe721a9ef17872cf61067c0a518d41801c",
+      "sha256": "b7256be3d73db23ea95ec8fc9f7146819133c7acb1d0f37ecd80497e1fe873c4",
       "width": 1440,
       "height": 3600,
-      "bytes": 1807860,
+      "bytes": 1810873,
       "label": "Company / Home",
       "stateClasses": [
         "unlocked",
@@ -2080,10 +2080,10 @@
       "screenId": "company-home"
     },
     "desktop/route-training": {
-      "sha256": "603263d292e502e59c641679ca86e0a7810334df58b674d0ff403fded3efa32d",
+      "sha256": "14f9572cc8f28cc0e8972ad53979bd21248ca9e3a385d6fc3953a9613a4b304c",
       "width": 1440,
       "height": 3600,
-      "bytes": 1807836,
+      "bytes": 1810849,
       "label": "Training Operations",
       "stateClasses": [
         "unlocked",
@@ -2093,10 +2093,10 @@
       "screenId": "training"
     },
     "desktop/route-hiring": {
-      "sha256": "83ef74fd62d82b30e1c2351e21ceaeb5feda606d0edef80c13a3bef7901108e3",
+      "sha256": "6756b62c342327d065ea7d8f10abda5381dac2b3c22554a68e04ceefbc1e1aa1",
       "width": 1440,
       "height": 2445,
-      "bytes": 523280,
+      "bytes": 525629,
       "label": "Hiring + Org",
       "stateClasses": [
         "unlocked",
@@ -2106,10 +2106,10 @@
       "screenId": "hiring"
     },
     "desktop/route-model-lab": {
-      "sha256": "84c4875b9b65f869637a144f2274b723aecf3668d524e7e2d7c257f6be1f7687",
+      "sha256": "bd59947c7f12c5187527c362293f5b71090abb9403ef4f22f4695045be721e9f",
       "width": 1440,
       "height": 1417,
-      "bytes": 350971,
+      "bytes": 353113,
       "label": "Model Lab",
       "stateClasses": [
         "unlocked",
@@ -2119,10 +2119,10 @@
       "screenId": "model-lab"
     },
     "desktop/route-workstation": {
-      "sha256": "52b3aa343cfd1e34e389d38c28765f9577fe6168e71a3dc2605fa9b3f9293d00",
+      "sha256": "66740999f70740242df63e2848d2185e23c8c3bd58d893bb3854f8e7c0a2f3a4",
       "width": 1440,
       "height": 3600,
-      "bytes": 1770916,
+      "bytes": 1770844,
       "label": "Engineer Workstation",
       "stateClasses": [
         "unlocked",
@@ -2132,10 +2132,10 @@
       "screenId": "workstation"
     },
     "desktop/route-code-lab": {
-      "sha256": "1460eae82982995a67a1e58bf866a16ea8a7544327601a934aae931243850bd3",
+      "sha256": "47a1ec38ec60efd4aff00bd98e82398143f82e4fd69c3f5db5b3fefeb4f7903c",
       "width": 1440,
       "height": 1504,
-      "bytes": 351845,
+      "bytes": 353950,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -2145,10 +2145,10 @@
       "screenId": "code-lab"
     },
     "desktop/route-knowledge": {
-      "sha256": "0c41c1f203866bb97828142d860672f23d4ee13d3bf5d58b0626c374e7e4c94d",
+      "sha256": "7b133ef468ef406989b5003ad6f1da83592a1bef40801724a6bbebe4baacf2ee",
       "width": 1440,
       "height": 1417,
-      "bytes": 291643,
+      "bytes": 293858,
       "label": "Knowledge / Mastery",
       "stateClasses": [
         "unlocked",
@@ -2158,10 +2158,10 @@
       "screenId": "knowledge"
     },
     "desktop/route-career": {
-      "sha256": "37c599df1657ab6dbdf4331084b13def26f8bf764aee376146ce6b8a68360dc5",
+      "sha256": "5d1c31256448eb3d3761478cf2e7cff2498c27df3d17fc06eeecb4053f889e9b",
       "width": 1440,
       "height": 1653,
-      "bytes": 380707,
+      "bytes": 382802,
       "label": "Career",
       "stateClasses": [
         "unlocked",
@@ -2171,10 +2171,10 @@
       "screenId": "career"
     },
     "desktop/route-postmortems": {
-      "sha256": "979fe2584564955f831905f462cf8e088c2c9742a3440f680691095c7a8e9b6d",
+      "sha256": "30c5bbcd26169e9d2af836cb8b8c03587590aac42dd2ea01668d2053758d6026",
       "width": 1440,
       "height": 1417,
-      "bytes": 330642,
+      "bytes": 332479,
       "label": "Postmortems",
       "stateClasses": [
         "unlocked",
@@ -2184,10 +2184,10 @@
       "screenId": "postmortems"
     },
     "desktop/route-engineering-artifacts": {
-      "sha256": "7cf99bce6c884554a2b4275369c69b8b3b298da1894cfac6edf89902576e1089",
+      "sha256": "8b9c05d78b831f4b1af4ae6b6c1e36febfcef3a11181a0ed1e6de187f1b7df4c",
       "width": 1440,
       "height": 1850,
-      "bytes": 472081,
+      "bytes": 474076,
       "label": "Engineering Artifacts",
       "stateClasses": [
         "unlocked",
@@ -2197,10 +2197,10 @@
       "screenId": "engineering-artifacts"
     },
     "desktop/route-incident-artifacts": {
-      "sha256": "7cf99bce6c884554a2b4275369c69b8b3b298da1894cfac6edf89902576e1089",
+      "sha256": "8b9c05d78b831f4b1af4ae6b6c1e36febfcef3a11181a0ed1e6de187f1b7df4c",
       "width": 1440,
       "height": 1850,
-      "bytes": 472081,
+      "bytes": 474076,
       "label": "Incident Artifacts",
       "stateClasses": [
         "unlocked",
@@ -2210,10 +2210,10 @@
       "screenId": "incident-artifacts"
     },
     "desktop/route-data-evals": {
-      "sha256": "df60d52e405b3b66c1afd97fd8144de428b9479dc95b0176a263d3d001d14a52",
+      "sha256": "4d4e436c193d7b3d916bcaf5ab7564cbaa63d973768ef86994319f39900db641",
       "width": 1440,
       "height": 1417,
-      "bytes": 313263,
+      "bytes": 315290,
       "label": "Data + Evals",
       "stateClasses": [
         "unlocked",
@@ -2223,10 +2223,10 @@
       "screenId": "data-evals"
     },
     "desktop/route-tech-debt": {
-      "sha256": "d5c042800b835e7ac33855e29bdd5091661a20b83bc3eb05b4317cfe22006a77",
+      "sha256": "e6feb20fe1158f440ac4d19a27c5d5f50980ce00a56134a5fc7ef7966dc07e1d",
       "width": 1440,
       "height": 1417,
-      "bytes": 380127,
+      "bytes": 382085,
       "label": "Technical Debt",
       "stateClasses": [
         "unlocked",
@@ -2236,10 +2236,10 @@
       "screenId": "tech-debt"
     },
     "desktop/route-architecture": {
-      "sha256": "e3fb30e4b895111361090ff478a932e55a43c4fbeaf921ed7ce9f18b90086e37",
+      "sha256": "35d05ba19f1248fe93589819c550c6f296d948dd1372f90d5b6ab78ec52f1541",
       "width": 1440,
       "height": 1417,
-      "bytes": 312733,
+      "bytes": 314668,
       "label": "Architecture Portfolio",
       "stateClasses": [
         "unlocked",
@@ -2249,10 +2249,10 @@
       "screenId": "architecture"
     },
     "desktop/route-model-families": {
-      "sha256": "c777eb6232ae60e579665282bd24379d947302d3f69ed9a5bde3061d14f14d6b",
+      "sha256": "beaa4655f40b6cfa5967547168e9a2fa3aa50d646c87802842f64c91aab04e77",
       "width": 1440,
       "height": 1417,
-      "bytes": 175258,
+      "bytes": 177414,
       "label": "Model Families / Forks",
       "stateClasses": [
         "unlocked",
@@ -2262,10 +2262,10 @@
       "screenId": "model-families"
     },
     "desktop/route-maintenance": {
-      "sha256": "d0ba84ea5343c451366ec979ebf78bd161e6ed42bc591722ff2171c026ad67e0",
+      "sha256": "d917f06576173ddbe808a9639f01c3fb931d2406d1c218360d8411420a174e22",
       "width": 1440,
       "height": 1361,
-      "bytes": 284069,
+      "bytes": 286925,
       "label": "Maintenance Economics",
       "stateClasses": [
         "unlocked",
@@ -2275,10 +2275,10 @@
       "screenId": "maintenance"
     },
     "desktop/route-operations": {
-      "sha256": "8af185df5ec2856b1899891333bd02a242994324b699b1c4eea563579c8d3e05",
+      "sha256": "c8d96b98b67de25243983bb7e3f5e150dbcc02d0eceb1db40d0ff7368152fe2c",
       "width": 1440,
       "height": 1785,
-      "bytes": 339603,
+      "bytes": 341765,
       "label": "Operations",
       "stateClasses": [
         "unlocked",
@@ -2288,10 +2288,10 @@
       "screenId": "operations"
     },
     "desktop/route-reliability": {
-      "sha256": "bfc99ac23ba74c2beaf5a7e2e42496fff505569d05265d6e6c5956b4027601aa",
+      "sha256": "117e59fbfb6d90a840d6a59d6c2aab7db6e401d5e1c67601f2c8c22f5ede449e",
       "width": 1440,
       "height": 2389,
-      "bytes": 545122,
+      "bytes": 547410,
       "label": "Reliability / SLOs",
       "stateClasses": [
         "unlocked",
@@ -2301,10 +2301,10 @@
       "screenId": "reliability"
     },
     "desktop/route-release-governance": {
-      "sha256": "b1479a5f31a9196c823cd9dd8c34fe932a5193ceef15209d2591f55a4afbc519",
+      "sha256": "63a5d4e0a0cdff4648445219883699cee53105f3fe05f7b56a45a6e20e377c5c",
       "width": 1440,
       "height": 1865,
-      "bytes": 347626,
+      "bytes": 349658,
       "label": "Release Governance",
       "stateClasses": [
         "unlocked",
@@ -2314,10 +2314,10 @@
       "screenId": "release-governance"
     },
     "desktop/route-roadmap": {
-      "sha256": "dc579a12a313c6674bf0744acdcd89cb3c4956f1901bfba687b6d5ee46ce673a",
+      "sha256": "4530ac935d8ceae14c2614f2f76d833fd90ae14842bb1c39ce8084a83051b05c",
       "width": 1440,
       "height": 1762,
-      "bytes": 377688,
+      "bytes": 379886,
       "label": "Executive Roadmap / Enterprise Pressure",
       "stateClasses": [
         "unlocked",
@@ -2327,10 +2327,10 @@
       "screenId": "roadmap"
     },
     "desktop/route-quarterly-board": {
-      "sha256": "80c1286635886217bf50a064107951f507d775f759a16369c1065a193aed4321",
+      "sha256": "6b906fcc64e8766f099df205ce8f008146c47af35081c6fb2409b023c86b1af1",
       "width": 1440,
       "height": 1710,
-      "bytes": 348330,
+      "bytes": 350284,
       "label": "Quarterly Board",
       "stateClasses": [
         "unlocked",
@@ -2340,10 +2340,10 @@
       "screenId": "quarterly-board"
     },
     "desktop/route-capital": {
-      "sha256": "4303964d8e297a167d00b39b82c967abd85ec9b3071d77b489d71c2d6c95d7f0",
+      "sha256": "abac3fc4419e8683c1bb24483669daf10df398742f073dfb032dfe306f9a81bd",
       "width": 1440,
       "height": 1768,
-      "bytes": 335168,
+      "bytes": 337146,
       "label": "Financing / Capital Strategy",
       "stateClasses": [
         "unlocked",
@@ -2353,10 +2353,10 @@
       "screenId": "capital"
     },
     "desktop/route-macro-restructuring": {
-      "sha256": "b7f71c23a6a865ce373e6f1a0282d6443116f4f55f16b7ec7acb4b8bb2704c9a",
+      "sha256": "b77bc4d1e98a5c56d25f0a154c9370cc6180eb2beb9b7d7cec74d0411f59c48c",
       "width": 1440,
       "height": 1484,
-      "bytes": 327700,
+      "bytes": 329840,
       "label": "Macro / Restructuring",
       "stateClasses": [
         "unlocked",
@@ -2366,10 +2366,10 @@
       "screenId": "macro-restructuring"
     },
     "desktop/route-governance": {
-      "sha256": "a67d8a2b0792f79816f9ec05e6a54e74c4dee36bd2fc0b9f2da69ad570732c83",
+      "sha256": "016de2d6afac7a1c3efc2990989530c59083009e94537a9a2699d317fdbb7c77",
       "width": 1440,
       "height": 1644,
-      "bytes": 398315,
+      "bytes": 400517,
       "label": "Governance / Board",
       "stateClasses": [
         "unlocked",
@@ -2379,10 +2379,10 @@
       "screenId": "governance"
     },
     "desktop/route-executive-politics": {
-      "sha256": "135833ec3006c412318c60b5ea36fed952ff9230e18eebeb18f996c106ee45b1",
+      "sha256": "624b2991794640a70be66d3945951a906d8b741e7b2362cb72a08c70a301fc9f",
       "width": 1440,
       "height": 1545,
-      "bytes": 357254,
+      "bytes": 358816,
       "label": "Executive Politics",
       "stateClasses": [
         "unlocked",
@@ -2392,10 +2392,10 @@
       "screenId": "executive-politics"
     },
     "desktop/route-talent-memory": {
-      "sha256": "0a737cd16f81945d3aee462a326ed2f741803c8e842f5305f258b9fe1c926a90",
+      "sha256": "81248529a7751d502fb97405c8ebdfbaa4e9f16c44635bbe08daf63231c04d02",
       "width": 1440,
       "height": 1478,
-      "bytes": 329370,
+      "bytes": 331817,
       "label": "People + Talent Memory",
       "stateClasses": [
         "unlocked",
@@ -2405,10 +2405,10 @@
       "screenId": "talent-memory"
     },
     "desktop/route-org-management": {
-      "sha256": "6234a39968f80cbd23af2618e0c7ac0289053d552d07dce754c4a76189ac1799",
+      "sha256": "75061ed09d62b45fbb6a8d23724b9d3ac330cdb9f23a8097198cf931e678180e",
       "width": 1440,
       "height": 2264,
-      "bytes": 486419,
+      "bytes": 488290,
       "label": "Organization Management",
       "stateClasses": [
         "unlocked",
@@ -2418,10 +2418,10 @@
       "screenId": "org-management"
     },
     "desktop/route-workforce": {
-      "sha256": "18ba56f46700e6ffc2a9145d8383451604fb700b02226620e8507b6909331fbf",
+      "sha256": "00949bdd34ec5314e80008fd400322525f8992812bea0025f3b3f8b4b0775dff",
       "width": 1440,
       "height": 2459,
-      "bytes": 501296,
+      "bytes": 503763,
       "label": "Workforce Planning",
       "stateClasses": [
         "unlocked",
@@ -2431,10 +2431,10 @@
       "screenId": "workforce"
     },
     "desktop/route-portfolio": {
-      "sha256": "40a369298f25e570689c3abf0604795e5c4cdc68ae3877c6338fd00041780f25",
+      "sha256": "211a0549f0fd3bb2acddd67e36492d7249691cf1d3dee16041cc7b4af96e9163",
       "width": 1440,
       "height": 1297,
-      "bytes": 347633,
+      "bytes": 350559,
       "label": "Project Portfolio",
       "stateClasses": [
         "unlocked",
@@ -2444,10 +2444,10 @@
       "screenId": "portfolio"
     },
     "desktop/route-critical-path": {
-      "sha256": "7c2454eb2b277eaf676fa6161c1d4bf4b57734db872f8026381723e0f746340b",
+      "sha256": "4d5fcf262847fac16cac9973883a8886d5f8987639fa488898c953604d5fde72",
       "width": 1440,
       "height": 1036,
-      "bytes": 324460,
+      "bytes": 326659,
       "label": "Critical Path",
       "stateClasses": [
         "unlocked",
@@ -2457,10 +2457,10 @@
       "screenId": "critical-path"
     },
     "desktop/route-programs": {
-      "sha256": "e6a2fce32d5d32c2633e4e7ae4e3cd0fb7394b816064fcb66ea317bb5862a4f4",
+      "sha256": "fb6f3a2163f6666abdc002e7ad60fbec439d0139d0179b7f894a77985ff4097a",
       "width": 1440,
       "height": 1417,
-      "bytes": 353535,
+      "bytes": 355565,
       "label": "Program Management",
       "stateClasses": [
         "unlocked",
@@ -2470,10 +2470,10 @@
       "screenId": "programs"
     },
     "desktop/route-program-learning": {
-      "sha256": "be39663e3a4ba7f0322941c0af432d7e2b25f5f567a7609be90417bcae398588",
+      "sha256": "9dc6b4504f685b62721725b6cfaeafd1d19616fde9b73faead67edb643dfe4bc",
       "width": 1440,
       "height": 1031,
-      "bytes": 266841,
+      "bytes": 268643,
       "label": "Program Learning",
       "stateClasses": [
         "unlocked",
@@ -2483,10 +2483,10 @@
       "screenId": "program-learning"
     },
     "desktop/route-strategy": {
-      "sha256": "3fae6dd651293a29e655308f92e37377110fea7551387efc021b7ff7a5a4fb51",
+      "sha256": "5c5662a9ca6f5917edaca2908ee2bd7fc2226ccf7ceab059b0c058e7ab480024",
       "width": 1440,
       "height": 1310,
-      "bytes": 316321,
+      "bytes": 318859,
       "label": "Portfolio Strategy",
       "stateClasses": [
         "unlocked",
@@ -2496,10 +2496,10 @@
       "screenId": "strategy"
     },
     "desktop/route-investment": {
-      "sha256": "a55c66641731242286c65e95f11c12b43590e8aba2ba32ecce2850fa0bd33d59",
+      "sha256": "460216e1e0f7f1dcaac862c9d67cbcbe9757577f9326154258307c299f506e41",
       "width": 1440,
       "height": 1233,
-      "bytes": 278998,
+      "bytes": 281450,
       "label": "Investment Committee",
       "stateClasses": [
         "unlocked",
@@ -2509,10 +2509,10 @@
       "screenId": "investment"
     },
     "desktop/route-competition": {
-      "sha256": "ae8c72206b7fc37c99afc35734b2bcadc8cb199c2981b88c162736a04ed4bf59",
+      "sha256": "ca8061209d825a379ec155e091c896edd8ae5458a6b307a674f9abc3a9de6155",
       "width": 1440,
       "height": 1414,
-      "bytes": 342113,
+      "bytes": 344410,
       "label": "Competitive Intelligence",
       "stateClasses": [
         "unlocked",
@@ -2522,10 +2522,10 @@
       "screenId": "competition"
     },
     "desktop/route-ecosystem": {
-      "sha256": "9f8fd969561247bd3d8b8d72c393fc14079bdb9e04f1a10e25cf74a7abc9335c",
+      "sha256": "9a27bc500070be3ca6d223a7f19bf5615d7f1a718607765a20a541280d82aa9a",
       "width": 1440,
       "height": 1483,
-      "bytes": 343810,
+      "bytes": 346375,
       "label": "Ecosystem Strategy",
       "stateClasses": [
         "unlocked",
@@ -2535,10 +2535,10 @@
       "screenId": "ecosystem"
     },
     "desktop/route-policy": {
-      "sha256": "312baea596ea7b5028d84baf1dc37ce86d5f0e34c1c81a2ec079bc5e6e6ef54e",
+      "sha256": "d4822f9c5a6e0528b4173a152c8aaebc58282fb342eac660ac9f83c0caabd438",
       "width": 1440,
       "height": 1487,
-      "bytes": 346590,
+      "bytes": 348535,
       "label": "Policy + Regulation",
       "stateClasses": [
         "unlocked",
@@ -2548,10 +2548,10 @@
       "screenId": "policy"
     },
     "desktop/route-communications": {
-      "sha256": "d2029e4b05d0a2aff9c3a80e4d79f73deca08a404c71899d4d37b2402c747780",
+      "sha256": "5e2b20bb7914047f9fa1c3daa0e6e6988636155423c72b05a19f799dfb8fbbed",
       "width": 1440,
       "height": 1284,
-      "bytes": 306268,
+      "bytes": 308818,
       "label": "Public Communications",
       "stateClasses": [
         "unlocked",
@@ -2561,10 +2561,10 @@
       "screenId": "communications"
     },
     "desktop/company-populated": {
-      "sha256": "2633e411cdc82077238ac0b607ba84e8156a69946d4db44e11dc5fe59073a032",
+      "sha256": "5537ecd08021c49202638a49527828d2db9552eb5630681a34864248454aa9f6",
       "width": 1440,
       "height": 3600,
-      "bytes": 1776586,
+      "bytes": 1776416,
       "label": "Company / Home \u2014 representative model/run data",
       "stateClasses": [
         "populated",
@@ -2574,10 +2574,10 @@
       "screenId": null
     },
     "desktop/training-incident": {
-      "sha256": "13a3e1b35ec85050b53de83727c4dee37cc0bff9b79000eafc8d93ecac57a22e",
+      "sha256": "da1d49b7b4b790041bacd011132bbf688ba94431831d1b47bd0038727d539b9b",
       "width": 1440,
       "height": 3474,
-      "bytes": 1687024,
+      "bytes": 1687068,
       "label": "Training incident investigation",
       "stateClasses": [
         "error",
@@ -2587,10 +2587,10 @@
       "screenId": null
     },
     "desktop/technical-explainer": {
-      "sha256": "062f3f555ddcc35ca4299b71401f85a42bc2c67c024e1e59f2b433e202b42b34",
+      "sha256": "8d6a7a1907763831f92dfaaa703cca61f442edaea2b1e495280bc3ba5b2a93ae",
       "width": 1440,
       "height": 3600,
-      "bytes": 1634796,
+      "bytes": 1634278,
       "label": "Technical explainer modal",
       "stateClasses": [
         "populated"
@@ -2599,10 +2599,10 @@
       "screenId": null
     },
     "desktop/milestone": {
-      "sha256": "02ec8b137337c91a6017af84553c56c62f20eb600a187f9d782f85a24f2386b6",
+      "sha256": "6f4ab7b4ffdd17133027da6891fd71952d0c889b7154e9a33d65cca222bca3b8",
       "width": 1440,
       "height": 3600,
-      "bytes": 1602251,
+      "bytes": 1602034,
       "label": "Milestone celebration overlay",
       "stateClasses": [
         "populated"
@@ -2611,10 +2611,10 @@
       "screenId": null
     },
     "desktop/company-priority": {
-      "sha256": "8edbf503685531603abdfa5c2548a778225b77ee7b1687f731966e6b7b2b4685",
+      "sha256": "efbdd06d6335f9d30806b9ba171a8fd2c4da3be30566879b533525d9d527f65b",
       "width": 1440,
       "height": 3600,
-      "bytes": 1632718,
+      "bytes": 1632218,
       "label": "Company priority decision",
       "stateClasses": [
         "populated",
@@ -2661,10 +2661,10 @@
       "screenId": null
     },
     "wide/story-intro": {
-      "sha256": "b79fdc4b87a87401e2a3333584b6e2082439e95e0d24afcc621d789c5a38eac4",
+      "sha256": "7204df2e5d5e7369bde56c3c5134d538d791f493b5526dbba6b8ca98cb9b4ea4",
       "width": 1920,
       "height": 6226,
-      "bytes": 2410687,
+      "bytes": 2412494,
       "label": "Intro story overlay",
       "stateClasses": [
         "populated"
@@ -2673,10 +2673,10 @@
       "screenId": null
     },
     "wide/company-early": {
-      "sha256": "d71ccbb6f19698344c55cb956e34d34f2fdeb23280d96095196067182b5dab9a",
+      "sha256": "e0dd47dec8a0e1204634f4a29df83c632c41c558b4ebf71b8e506f0169960380",
       "width": 1920,
       "height": 3399,
-      "bytes": 1739771,
+      "bytes": 1750244,
       "label": "Company / Home \u2014 early campaign",
       "stateClasses": [
         "locked",
@@ -2686,10 +2686,10 @@
       "screenId": null
     },
     "wide/more-locked": {
-      "sha256": "d08848631528025cf3155c914b5319b4b6c3e5f6f5eab28ec86da02d3c39fb18",
+      "sha256": "e6a4737442065c2df91d9beb3dd1bfde6ba7ee64c8360aa892972bfb6ccfa18a",
       "width": 1920,
       "height": 3399,
-      "bytes": 1503735,
+      "bytes": 1503382,
       "label": "More sheet \u2014 early campaign locks",
       "stateClasses": [
         "locked"
@@ -2698,10 +2698,10 @@
       "screenId": null
     },
     "wide/training-empty": {
-      "sha256": "d71ccbb6f19698344c55cb956e34d34f2fdeb23280d96095196067182b5dab9a",
+      "sha256": "e0dd47dec8a0e1204634f4a29df83c632c41c558b4ebf71b8e506f0169960380",
       "width": 1920,
       "height": 3399,
-      "bytes": 1739771,
+      "bytes": 1750244,
       "label": "Training Operations \u2014 no active run",
       "stateClasses": [
         "empty",
@@ -2711,10 +2711,10 @@
       "screenId": null
     },
     "wide/more-unlocked": {
-      "sha256": "d2dd8be8562c6d0ae64da12323da5746fcfceedca25fa90f7904754e4239ea80",
+      "sha256": "367c5443193cabef45d04f1728f6651a24be37fdbda98cbb414efa7e2678fc0e",
       "width": 1920,
       "height": 3512,
-      "bytes": 1693300,
+      "bytes": 1692608,
       "label": "More sheet \u2014 graduated campaign",
       "stateClasses": [
         "unlocked"
@@ -2723,10 +2723,10 @@
       "screenId": null
     },
     "wide/route-company-home": {
-      "sha256": "b0b3f74b25d45e5ff067b62ba054eacb5b1be739315e7d4530e139fb7e69ee00",
+      "sha256": "730530141f35f21be845748dc982cd84034a6ee403dbe6b9505ecee953d6fe57",
       "width": 1920,
       "height": 3512,
-      "bytes": 2037309,
+      "bytes": 2047114,
       "label": "Company / Home",
       "stateClasses": [
         "unlocked",
@@ -2736,10 +2736,10 @@
       "screenId": "company-home"
     },
     "wide/route-training": {
-      "sha256": "6ba6db816815b9efbad26118dc5dc8ae79d44efab861f8c7e805aca17041c412",
+      "sha256": "7a388c33a2d28bc2ecfef122011d268177e3374ed21e3a82708f4b466cc278cd",
       "width": 1920,
       "height": 3512,
-      "bytes": 2037311,
+      "bytes": 2047118,
       "label": "Training Operations",
       "stateClasses": [
         "unlocked",
@@ -2749,10 +2749,10 @@
       "screenId": "training"
     },
     "wide/route-hiring": {
-      "sha256": "92fc155de3045434cfa645553b04f49ca72bc5416a9182698bf0dce47046354a",
+      "sha256": "935c7d8476d85539ea5f15702f4729a8aa9c9e043f8cea0c02fd64bec0a0f8ed",
       "width": 1920,
       "height": 2445,
-      "bytes": 673644,
+      "bytes": 681566,
       "label": "Hiring + Org",
       "stateClasses": [
         "unlocked",
@@ -2762,10 +2762,10 @@
       "screenId": "hiring"
     },
     "wide/route-model-lab": {
-      "sha256": "c2410aca298a11ca4fdf8a9f6a686dbe9ee672202d133e7ed8ecbf18b99357fb",
+      "sha256": "295895a8d0fc17c74c2b5f36f7edbdc488845be9224306005c808de48ea07b0c",
       "width": 1920,
       "height": 1497,
-      "bytes": 442659,
+      "bytes": 454805,
       "label": "Model Lab",
       "stateClasses": [
         "unlocked",
@@ -2775,10 +2775,10 @@
       "screenId": "model-lab"
     },
     "wide/route-workstation": {
-      "sha256": "5c9fa6a065f38c12702fbfc1bff4e47cf5f871a065553b51c181a3fa01dcef5d",
+      "sha256": "b30f13ae74638e2060824b33603309793a38eb3662905979cb44cf7010a4676f",
       "width": 1920,
       "height": 3512,
-      "bytes": 1857588,
+      "bytes": 1856892,
       "label": "Engineer Workstation",
       "stateClasses": [
         "unlocked",
@@ -2788,10 +2788,10 @@
       "screenId": "workstation"
     },
     "wide/route-code-lab": {
-      "sha256": "9c4e185972904f3408724234a9466a39293f0e5da85f06f83214a5e07f4cc0c6",
+      "sha256": "238ed19de5635c5f6b7be8722252dda4ade8c75074684ba28cb4e6741f66eaa7",
       "width": 1920,
       "height": 1504,
-      "bytes": 454994,
+      "bytes": 466980,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -2801,10 +2801,10 @@
       "screenId": "code-lab"
     },
     "wide/route-knowledge": {
-      "sha256": "21663cbe96385fb7c5a9e1cf0c640049fada39c1cdf1b097f4ba3c6d1a4f54d0",
+      "sha256": "566ebccc5f088619308eda1bbaf29f37bb54db95d5b51ca2d74fadd837e9c232",
       "width": 1920,
       "height": 1497,
-      "bytes": 394883,
+      "bytes": 406455,
       "label": "Knowledge / Mastery",
       "stateClasses": [
         "unlocked",
@@ -2814,10 +2814,10 @@
       "screenId": "knowledge"
     },
     "wide/route-career": {
-      "sha256": "0d3bccd174f673179ead974df71c1a896ff3709e34aa19e630594bf01ca3933c",
+      "sha256": "8a21ab4197c49a042f4024b95cf9f33d6ffea2c57a05a3abe4c0ccff942ae180",
       "width": 1920,
       "height": 1653,
-      "bytes": 486340,
+      "bytes": 495659,
       "label": "Career",
       "stateClasses": [
         "unlocked",
@@ -2827,10 +2827,10 @@
       "screenId": "career"
     },
     "wide/route-postmortems": {
-      "sha256": "8b611051c1e685dbaa946ead6a09ee197012b833f9cbaab017756f8a70c7a5fd",
+      "sha256": "e76e51c15946aec32d0c5b423fc3d9136c0dff0e838b61668be2acfa1589a2eb",
       "width": 1920,
       "height": 1497,
-      "bytes": 432047,
+      "bytes": 444473,
       "label": "Postmortems",
       "stateClasses": [
         "unlocked",
@@ -2840,10 +2840,10 @@
       "screenId": "postmortems"
     },
     "wide/route-engineering-artifacts": {
-      "sha256": "ec70016115916ec149d3f53938e11864463f6ae459d08008507b2297d8829bdd",
+      "sha256": "706a67957eeaab7670ca0b6b2e2be3419fb3d6904932670bcfe2f4205ea71d36",
       "width": 1920,
       "height": 1850,
-      "bytes": 588049,
+      "bytes": 595529,
       "label": "Engineering Artifacts",
       "stateClasses": [
         "unlocked",
@@ -2853,10 +2853,10 @@
       "screenId": "engineering-artifacts"
     },
     "wide/route-incident-artifacts": {
-      "sha256": "ec70016115916ec149d3f53938e11864463f6ae459d08008507b2297d8829bdd",
+      "sha256": "706a67957eeaab7670ca0b6b2e2be3419fb3d6904932670bcfe2f4205ea71d36",
       "width": 1920,
       "height": 1850,
-      "bytes": 588049,
+      "bytes": 595529,
       "label": "Incident Artifacts",
       "stateClasses": [
         "unlocked",
@@ -2866,10 +2866,10 @@
       "screenId": "incident-artifacts"
     },
     "wide/route-data-evals": {
-      "sha256": "a01655090bb18c9ac19aa10b760c616dba22890dc03e07cf0d80a7f063bbe99a",
+      "sha256": "fbadd4130992e47390d69e0c2a07e23d4eea687a78d554cff1a760b89e9b13d7",
       "width": 1920,
       "height": 1497,
-      "bytes": 408028,
+      "bytes": 421412,
       "label": "Data + Evals",
       "stateClasses": [
         "unlocked",
@@ -2879,10 +2879,10 @@
       "screenId": "data-evals"
     },
     "wide/route-tech-debt": {
-      "sha256": "c3b2b26012eb36e5622c7f38e8d2ab1d1d1f96e13387b6925c88a913931a0ede",
+      "sha256": "9acb3e5c44c345d8eb333fb93bf4207646c38da21e3f1cd69a61d712d77f5f38",
       "width": 1920,
       "height": 1497,
-      "bytes": 472220,
+      "bytes": 482378,
       "label": "Technical Debt",
       "stateClasses": [
         "unlocked",
@@ -2892,10 +2892,10 @@
       "screenId": "tech-debt"
     },
     "wide/route-architecture": {
-      "sha256": "0ee0e6d04ef223bbb6d73c2d59ac11635356fca093a80065542a8d166de41041",
+      "sha256": "7e8a2d5abb16e92a051afe967944d5ff2e3ca6211bce9d576802f4c731be3cf8",
       "width": 1920,
       "height": 1497,
-      "bytes": 412522,
+      "bytes": 423283,
       "label": "Architecture Portfolio",
       "stateClasses": [
         "unlocked",
@@ -2905,10 +2905,10 @@
       "screenId": "architecture"
     },
     "wide/route-model-families": {
-      "sha256": "38476da0e63b345b6217655b6990d090c35edc49f7da5dc7aa3f13700c06afc9",
+      "sha256": "dfca25f5e758df138ff310202b2bfed7f3b144996e0dac3c1691b6fa89fe6492",
       "width": 1920,
       "height": 1497,
-      "bytes": 246959,
+      "bytes": 257204,
       "label": "Model Families / Forks",
       "stateClasses": [
         "unlocked",
@@ -2918,10 +2918,10 @@
       "screenId": "model-families"
     },
     "wide/route-maintenance": {
-      "sha256": "574fa0660ca3a2a0a18fd06fcd1fc5c62e3fcb484276e2909ba4358df2c1a4c1",
+      "sha256": "35d50e671a3c75d1272a4186c8d799b60f41fd03551f4412ec684ca8b4533838",
       "width": 1920,
       "height": 1361,
-      "bytes": 357398,
+      "bytes": 370597,
       "label": "Maintenance Economics",
       "stateClasses": [
         "unlocked",
@@ -2931,10 +2931,10 @@
       "screenId": "maintenance"
     },
     "wide/route-operations": {
-      "sha256": "417254e34a5f0aa144bfea4aa2397b736e00f8279d0816846237825ebb5f59ac",
+      "sha256": "f1308c5787e82a1baf9740d17ce6fed857c3ed69d26618d283c86d55f2f166a5",
       "width": 1920,
       "height": 1497,
-      "bytes": 391203,
+      "bytes": 402401,
       "label": "Operations",
       "stateClasses": [
         "unlocked",
@@ -2944,10 +2944,10 @@
       "screenId": "operations"
     },
     "wide/route-reliability": {
-      "sha256": "4de3cb1ca9b3f3b01099ffcea1096fe83b0d2eabd6807d04b10bc6d02f9be40a",
+      "sha256": "772ea5a158d32f566f6bbb3e5e20d7c8f597cd646db067ddd9a7ef730e3a7789",
       "width": 1920,
       "height": 2412,
-      "bytes": 720929,
+      "bytes": 728904,
       "label": "Reliability / SLOs",
       "stateClasses": [
         "unlocked",
@@ -2957,10 +2957,10 @@
       "screenId": "reliability"
     },
     "wide/route-release-governance": {
-      "sha256": "0f2277757783a61057a53914fed256afb686dd18c9f508991cb03c00b7a853d5",
+      "sha256": "614eb1cc9a402c965815466c25877e71fdf037160e05b9dc03a79ac7ab4e359e",
       "width": 1920,
       "height": 1865,
-      "bytes": 460437,
+      "bytes": 467312,
       "label": "Release Governance",
       "stateClasses": [
         "unlocked",
@@ -2970,10 +2970,10 @@
       "screenId": "release-governance"
     },
     "wide/route-roadmap": {
-      "sha256": "c1cf4a1744e65476a4fcdea21f646ac029b57120845b8f641be527e5ba8e708d",
+      "sha256": "e4877b80c6befdbac83999f451fe7e8e5861867777519cd8c101549e4ce69f03",
       "width": 1920,
       "height": 1739,
-      "bytes": 487415,
+      "bytes": 495349,
       "label": "Executive Roadmap / Enterprise Pressure",
       "stateClasses": [
         "unlocked",
@@ -2983,10 +2983,10 @@
       "screenId": "roadmap"
     },
     "wide/route-quarterly-board": {
-      "sha256": "00b16312a6ad84d918a2eee806a5661cf5a9cc20c27a614fed95c8cea1532c44",
+      "sha256": "e8e5bdd6574f3a6552747ed0960588054e73ac0d050266b0c0f1f994042db74a",
       "width": 1920,
       "height": 1710,
-      "bytes": 447725,
+      "bytes": 456218,
       "label": "Quarterly Board",
       "stateClasses": [
         "unlocked",
@@ -2996,10 +2996,10 @@
       "screenId": "quarterly-board"
     },
     "wide/route-capital": {
-      "sha256": "4d818da613ca8323b9f40a6131d2c0ed3a9ed23671b696ecc673c7d93e82ea2a",
+      "sha256": "8098234c1e9208f3537b234dfbf9029254411c5b03f58207ada313794f9c6b57",
       "width": 1920,
       "height": 1768,
-      "bytes": 437403,
+      "bytes": 445250,
       "label": "Financing / Capital Strategy",
       "stateClasses": [
         "unlocked",
@@ -3009,10 +3009,10 @@
       "screenId": "capital"
     },
     "wide/route-macro-restructuring": {
-      "sha256": "4622604796792736bbf9a3ef029483a50a01614804b2acb0246db8e35590ddda",
+      "sha256": "06b2eba07886818a24f866ec223b90a2af8763f213eb35d7c9dfaae095a0868d",
       "width": 1920,
       "height": 1484,
-      "bytes": 422956,
+      "bytes": 435311,
       "label": "Macro / Restructuring",
       "stateClasses": [
         "unlocked",
@@ -3022,10 +3022,10 @@
       "screenId": "macro-restructuring"
     },
     "wide/route-governance": {
-      "sha256": "fac5207dbe94c620c507997096625b7ab31807190ddf62b15c8f014a5c57e6e6",
+      "sha256": "70efa2e2a5ec7e9a8e07fde87d9b875a74d244f130ae7b2bd40dd1ee2759ceeb",
       "width": 1920,
       "height": 1644,
-      "bytes": 508247,
+      "bytes": 516386,
       "label": "Governance / Board",
       "stateClasses": [
         "unlocked",
@@ -3035,10 +3035,10 @@
       "screenId": "governance"
     },
     "wide/route-executive-politics": {
-      "sha256": "6460bddf17fdd4ef58ae55c0dd89f8b7375386b6a6c58efa1956f5ddcc842ba2",
+      "sha256": "e84d3ca6cca0d10cdfed8f4d2c6376a99062d8fa11fb2e78c82c7a9234daa289",
       "width": 1920,
       "height": 1545,
-      "bytes": 445374,
+      "bytes": 456632,
       "label": "Executive Politics",
       "stateClasses": [
         "unlocked",
@@ -3048,10 +3048,10 @@
       "screenId": "executive-politics"
     },
     "wide/route-talent-memory": {
-      "sha256": "e5b583df42639a167e0c9b3443032936ff3dac762cc5ea1a41d7de6aacce001c",
+      "sha256": "ed10fbb3952a2a50e40cb95d094fc226cae4760300f850993a98f578f2df9bb5",
       "width": 1920,
       "height": 1478,
-      "bytes": 410434,
+      "bytes": 422959,
       "label": "People + Talent Memory",
       "stateClasses": [
         "unlocked",
@@ -3061,10 +3061,10 @@
       "screenId": "talent-memory"
     },
     "wide/route-org-management": {
-      "sha256": "99f12c409382ceac07b86f0159d396827da01e4f7f1861ffb337040c49547fba",
+      "sha256": "814775d279fb243174cc707158b59267490ccbda87578eec306d5a5d7ecd58b4",
       "width": 1920,
       "height": 2264,
-      "bytes": 604524,
+      "bytes": 611998,
       "label": "Organization Management",
       "stateClasses": [
         "unlocked",
@@ -3074,10 +3074,10 @@
       "screenId": "org-management"
     },
     "wide/route-workforce": {
-      "sha256": "1fcd952687618fca39a9462c00029b24e44a2534e2a1e33aaa981af938ac23ad",
+      "sha256": "8096c694410f6e025dcfcb6167650fd9d5e65862e31c773635c62c38f499797d",
       "width": 1920,
       "height": 2459,
-      "bytes": 628559,
+      "bytes": 636931,
       "label": "Workforce Planning",
       "stateClasses": [
         "unlocked",
@@ -3087,10 +3087,10 @@
       "screenId": "workforce"
     },
     "wide/route-portfolio": {
-      "sha256": "a0c3f03807898cd86e6e46d35c8259d33d09acb2171b6a8fd80d0fb8a6d3c816",
+      "sha256": "f18aaf081b5469800d79642a6e2314a675bff1ef565c8729d01b1526a1acca51",
       "width": 1920,
       "height": 1297,
-      "bytes": 418522,
+      "bytes": 430795,
       "label": "Project Portfolio",
       "stateClasses": [
         "unlocked",
@@ -3100,10 +3100,10 @@
       "screenId": "portfolio"
     },
     "wide/route-critical-path": {
-      "sha256": "08cdbd60e4bcc0284d415603f6112bd3a1e77916009c659ae40c76f25387c7e6",
+      "sha256": "6bb271b6581b8c4961ad7206b3e4e54f9592c89dfd3c6bd73440225b5bb5bad5",
       "width": 1920,
       "height": 1080,
-      "bytes": 388200,
+      "bytes": 402114,
       "label": "Critical Path",
       "stateClasses": [
         "unlocked",
@@ -3113,10 +3113,10 @@
       "screenId": "critical-path"
     },
     "wide/route-programs": {
-      "sha256": "ec27510745f7b4f6db9301022edcb2ef012c6789ae8cb998b05eb2083bb88b60",
+      "sha256": "22e26b4af5222ab01df25dbbfe9d541dee20bae2d8506302248cb24002aa3247",
       "width": 1920,
       "height": 1497,
-      "bytes": 437369,
+      "bytes": 448509,
       "label": "Program Management",
       "stateClasses": [
         "unlocked",
@@ -3126,10 +3126,10 @@
       "screenId": "programs"
     },
     "wide/route-program-learning": {
-      "sha256": "de0fa6ff1d8585e6a7f5fcc34742ee34497fd7052df6bc4d5d7bc3aa5c84ffa4",
+      "sha256": "e3245c2da6ea705b9192b5c17557195058aa6e76c39bdc9035a5ad9d0e309486",
       "width": 1920,
       "height": 1080,
-      "bytes": 328123,
+      "bytes": 342311,
       "label": "Program Learning",
       "stateClasses": [
         "unlocked",
@@ -3139,10 +3139,10 @@
       "screenId": "program-learning"
     },
     "wide/route-strategy": {
-      "sha256": "e139d3ee3c9c9f5c37efbf9f754986f967f1368f5c914bdc211136629ef883bb",
+      "sha256": "4547061b6b21db6d6eaad443897eb37ac7329a5a94fb200455560091a8411427",
       "width": 1920,
       "height": 1310,
-      "bytes": 388317,
+      "bytes": 401003,
       "label": "Portfolio Strategy",
       "stateClasses": [
         "unlocked",
@@ -3152,10 +3152,10 @@
       "screenId": "strategy"
     },
     "wide/route-investment": {
-      "sha256": "69d6937e4e031396fe8940c04cf5af9ed90cb6549c8c99102ab134409f1dd109",
+      "sha256": "51715d8c88c21296835e388bdd5f86677d4e91b22ef7c5abf1c5705e5d1789dd",
       "width": 1920,
       "height": 1233,
-      "bytes": 354885,
+      "bytes": 366038,
       "label": "Investment Committee",
       "stateClasses": [
         "unlocked",
@@ -3165,10 +3165,10 @@
       "screenId": "investment"
     },
     "wide/route-competition": {
-      "sha256": "5981b1580ca17aeb1dc4bc60987eb9587a002e1e4328369b6a6699372f04f9ab",
+      "sha256": "faf4cc0cb1026bc942f0ff828a0184e2cfa7788898b47c8c81882639427347fe",
       "width": 1920,
       "height": 1414,
-      "bytes": 424106,
+      "bytes": 436318,
       "label": "Competitive Intelligence",
       "stateClasses": [
         "unlocked",
@@ -3178,10 +3178,10 @@
       "screenId": "competition"
     },
     "wide/route-ecosystem": {
-      "sha256": "3335a4a1252d77b02f81254f62cfd5493a15df050f5ced8232e91ce8fa587cd7",
+      "sha256": "638a3e36bf034b847bf4f2ad2743175ae9ee9584d7555754b68fdb4ba18ad474",
       "width": 1920,
       "height": 1483,
-      "bytes": 434831,
+      "bytes": 447103,
       "label": "Ecosystem Strategy",
       "stateClasses": [
         "unlocked",
@@ -3191,10 +3191,10 @@
       "screenId": "ecosystem"
     },
     "wide/route-policy": {
-      "sha256": "ae01984656094c13424b02bd623027945e602b5696015b99858aa30e102d97db",
+      "sha256": "8d231f597a0ac2be6cd617e12c585f932129b376d0e71b541e1f95282d6d66fd",
       "width": 1920,
       "height": 1487,
-      "bytes": 433332,
+      "bytes": 445951,
       "label": "Policy + Regulation",
       "stateClasses": [
         "unlocked",
@@ -3204,10 +3204,10 @@
       "screenId": "policy"
     },
     "wide/route-communications": {
-      "sha256": "e02c3f3be16ec31ea4913b9bc915d26153e54b96914f1220273b876513ca8a2b",
+      "sha256": "af972f26fef7be4efd01f9b66c477d7c969ad98ec0c7d4588b08d304a310632b",
       "width": 1920,
       "height": 1284,
-      "bytes": 382891,
+      "bytes": 395340,
       "label": "Public Communications",
       "stateClasses": [
         "unlocked",
@@ -3217,10 +3217,10 @@
       "screenId": "communications"
     },
     "wide/company-populated": {
-      "sha256": "273d432daee7b70a30cecadb187372038a62ad5a30930b59fb5dde2d01591679",
+      "sha256": "49c618d200bba182c10a60b758cf090f811a8a75c57f2cfc8915f6d00a8bdbcf",
       "width": 1920,
       "height": 3512,
-      "bytes": 1864252,
+      "bytes": 1863670,
       "label": "Company / Home \u2014 representative model/run data",
       "stateClasses": [
         "populated",
@@ -3230,10 +3230,10 @@
       "screenId": null
     },
     "wide/training-incident": {
-      "sha256": "1113f4b44a08a9409b04dd12d597b101cb6e7b68cf24e456d92bdfaee7eb2671",
+      "sha256": "de25f71cea7aadf36319d49d1d672db89bd4e3639a0867d2ba9d5e4f58c81642",
       "width": 1920,
       "height": 3410,
-      "bytes": 1786995,
+      "bytes": 1785747,
       "label": "Training incident investigation",
       "stateClasses": [
         "error",
@@ -3243,10 +3243,10 @@
       "screenId": null
     },
     "wide/technical-explainer": {
-      "sha256": "a1269b19a04430a94cbbe065ea6beb26578e8df6a3b895088f3eefd93f7c789c",
+      "sha256": "3ffaa2c5e2f2e99053db4814b3349422f5ac246c0eb7cb266e096a8003bde3bb",
       "width": 1920,
       "height": 3512,
-      "bytes": 1719389,
+      "bytes": 1718854,
       "label": "Technical explainer modal",
       "stateClasses": [
         "populated"
@@ -3255,10 +3255,10 @@
       "screenId": null
     },
     "wide/milestone": {
-      "sha256": "c9060514ed123966d3a29605c555d7894d7a7cc60defe77dd9948a941d208fe8",
+      "sha256": "91f85f31a92cb5a18266eff70ef3a915b0d80fd9c37c770fbd2991d0d4082bb6",
       "width": 1920,
       "height": 3512,
-      "bytes": 1684451,
+      "bytes": 1683822,
       "label": "Milestone celebration overlay",
       "stateClasses": [
         "populated"
@@ -3267,10 +3267,10 @@
       "screenId": null
     },
     "wide/company-priority": {
-      "sha256": "509e1da15a1f76521d6a9b13ba7286d878063c2f1ba9567aa6266aa71276585f",
+      "sha256": "e59d90308049d72cf97532edb341aa7e954e8e4c18de16e2d9ac8ae369d963dd",
       "width": 1920,
       "height": 3512,
-      "bytes": 1720819,
+      "bytes": 1720311,
       "label": "Company priority decision",
       "stateClasses": [
         "populated",

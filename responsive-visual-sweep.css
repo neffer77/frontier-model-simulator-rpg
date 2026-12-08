@@ -135,9 +135,13 @@ html[data-fl-responsive-mode="tablet"] .fl-responsive-table-wrap>table{min-width
 html[data-fl-responsive-mode="desktop"] :is(.world-grid,.company-system-groups,.company-system-launch-grid,.telemetry-grid){min-width:0}
 html[data-fl-responsive-mode="desktop"] .fl-responsive-table-wrap>table{min-width:max(100%,820px)}
 /* desktop: two group columns put short groups of locked systems (Operations) beside long ones and left large holes below them.
-   Each group now spans the width with its systems four across, which is also shorter overall. */
+   Each group now spans the width with its systems four across; the page is a little taller. */
 html[data-fl-responsive-mode="desktop"] .company-system-groups{grid-template-columns:minmax(0,1fr)!important}
 html[data-fl-responsive-mode="desktop"] .company-system-launch-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+
+/* Tablet and desktop: the Lab tempo strip and the Install banner ran to the screen edges while the Lab Command cards above them sit 18px in.
+   They now share that inset, so the top of Home lines up as one column. */
+html:is([data-fl-responsive-mode="tablet"],[data-fl-responsive-mode="desktop"]) :is(.balance-tempo,lab-install-prompt){box-sizing:border-box;width:calc(min(100%,1500px) - 36px);max-width:none;margin-inline:auto}
 
 /* WIDE: use available space instead of leaving a narrow island in a large monitor. */
 html[data-fl-responsive-mode="wide"]{--fl-responsive-gutter:24px;--fl-responsive-gap:14px}
@@ -147,6 +151,8 @@ html[data-fl-responsive-mode="wide"] .company-system-groups{grid-template-column
 html[data-fl-responsive-mode="wide"] .company-system-launch-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 html[data-fl-responsive-mode="wide"] .gameplay-system-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 html[data-fl-responsive-mode="wide"] .fl-responsive-table-wrap>table{min-width:100%}
+/* wide: the same inset for the Lab tempo strip and the Install banner, inside the wider 1680px column. */
+html[data-fl-responsive-mode="wide"] :is(.balance-tempo,lab-install-prompt){box-sizing:border-box;width:calc(min(100%,1680px) - 36px);max-width:none;margin-inline:auto}
 
 /* First-paint fallbacks before the JS mode registry decorates <html>. */
 @media(max-width:600px) and (orientation:portrait){
