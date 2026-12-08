@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "32ff9a38b844522e5d89ff7cdf4df451357fb675",
-  "active_pr": 186,
+  "main_sha": "0985a64b3b8c05a05fc3aace4a60759abf6301f5",
+  "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "32ff9a38b844522e5d89ff7cdf4df451357fb675",
+  "latest_deployed_sha": "0985a64b3b8c05a05fc3aace4a60759abf6301f5",
   "items": [
     {
       "id": "P5.0",
@@ -49,7 +49,7 @@
       "id": "P5.3",
       "status": "partial",
       "evidence": [
-        "PR #118–130 report Mail continuity; legacy fallback audit open"
+        "PR #118\u2013130 report Mail continuity; legacy fallback audit open"
       ],
       "owner_paths": [],
       "acceptance_tests": [],
@@ -451,6 +451,18 @@
       ],
       "verified_sha": "7e1dde092a52282eba6ccd5bcd3eca94f918a76b",
       "blockers": []
+    },
+    {
+      "id": "UI.home-hub-dedupe",
+      "status": "verified",
+      "verified_sha": "0985a64b3b8c05a05fc3aace4a60759abf6301f5",
+      "blockers": [],
+      "evidence": [
+        "PR #187: campaign gate tags each gated launcher with its target; locked-state matching uses that tag, then a whole-word handler name, then the longest label or class hint",
+        "Locked-state browser test requires exactly one Home hub launcher per campaign system and no placeholder twin",
+        "65 screenshot captures got shorter; Claude reviewed the operations, leadership and other-group crops on phone portrait and desktop",
+        "Live on Pages at 0985a64 (8 Dec 2026 01:48 UTC); a Chapter 5 lab at 500px wide shows 35 systems, each once, with correct chapter locks"
+      ]
     }
   ]
 }
