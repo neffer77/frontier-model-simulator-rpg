@@ -10,7 +10,7 @@
     {target:'financeStrategyOpen',hints:['financing / capital','financing','capital strategy','capital']},
     {target:'governanceOpen',hints:['board governance','governance']},
     {target:'execPoliticsOpen',hints:['executive politics','executives']},
-    {target:'talentMemoryOpen',hints:['people + memory','talent memory','people memory']},
+    {target:'talentMemoryOpen',hints:['people + memory','people & memory','talent memory','people memory']},
     {target:'workforceOpen',hints:['workforce planning','workforce']},
     {target:'portfolioOpen',hints:['project portfolio','projects']},
     {target:'programOpen',hints:['program management','programs']},
@@ -28,10 +28,13 @@
   const planFor=target=>typeof window.campaignUnlockPlan==='function'?window.campaignUnlockPlan(target):null;
 
   function targetFor(el){
-    const explicit=el.dataset?.campaignTarget||el.dataset?.flLockTarget;if(explicit)return explicit;
+    const explicit=el.dataset?.campaignTarget||el.dataset?.flLockTarget||el.onclick?.flCampaignTarget;if(explicit)return explicit;
     const signal=normalize([el.className,el.getAttribute?.('aria-label'),el.getAttribute?.('title'),el.getAttribute?.('onclick'),String(el.onclick||''),el.textContent].filter(Boolean).join(' '));
-    const hit=TARGET_HINTS.find(row=>signal.includes(row.target.toLowerCase())||row.hints.some(h=>signal.includes(h)));
-    return hit?.target||null;
+    const named=TARGET_HINTS.find(row=>row.target.endsWith('Open')&&signal.includes(row.target.toLowerCase()));if(named)return named.target;
+    // Several hints overlap ("ecosystem strategy" contains "strategy"); the longest matching hint names the system.
+    let best=null,bestLength=0;
+    for(const row of TARGET_HINTS)for(const hint of row.hints)if(hint.length>bestLength&&signal.includes(hint)){best=row.target;bestLength=hint.length}
+    return best;
   }
   function metaLabel(plan){return plan.unlockStageId==='graduated'?'After Ch 7':`Ch ${plan.unlockChapter}`}
   function ensureLockMeta(el,plan){

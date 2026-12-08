@@ -22,7 +22,7 @@
   const isPlaceholder=el=>!!el?.classList?.contains('fl-launch-placeholder');
   // Resize and observer syncs re-run often; skip no-op text writes so they do not churn the DOM.
   function setText(el,text){if(el&&el.textContent!==text)el.textContent=text}
-  function signal(button){return [button.className,button.getAttribute('onclick')||'',String(button.onclick||''),button.textContent||''].join(' ').toLowerCase().replace(/\s+/g,' ')}
+  function signal(button){return [button.getAttribute('data-campaign-target')||button.onclick?.flCampaignTarget||'',button.className,button.getAttribute('onclick')||'',String(button.onclick||''),button.textContent||''].join(' ').toLowerCase().replace(/\s+/g,' ')}
   function groupFor(button){const s=signal(button);return GROUPS.find(g=>g.id!=='other'&&g.tokens.some(t=>s.includes(t)))||GROUPS.at(-1)}
   function orderFor(button){const s=signal(button),i=ORDER.findIndex(t=>s.includes(t));return i<0?999:i}
   function labelId(button){return (button.querySelector('span')?.textContent||button.querySelector('b')?.textContent||button.textContent||'system').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,72)||'system'}
