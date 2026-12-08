@@ -207,3 +207,6 @@ html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-
 #app .prov-graph{scroll-snap-type:x proximity;padding-bottom:4px}
 #app .prov-graph>:is(.prov-source,.prov-final){flex:1 0 150px;min-width:150px;scroll-snap-align:start}
 #app .prov-graph>:is(.prov-source,.prov-final) :is(span,small,i){font-size:12px;line-height:1.35}
+
+/* Mastery rows: the concept code (CONTAM, FLASH) keeps its own width instead of a fixed 50-54px column that splits it. */
+#app .knowledge>div{grid-template-columns:max-content minmax(0,1fr) max-content}

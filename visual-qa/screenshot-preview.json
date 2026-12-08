@@ -1,3 +1,1 @@
-{
-  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early"]
-}
+{"keys": ["phone-landscape/route-workstation", "tablet/route-workstation", "phone-landscape/route-data-evals", "tablet/route-data-evals", "phone-portrait/route-training"], "focus": [".ws-tools", ".prov-graph", ".knowledge"]}
