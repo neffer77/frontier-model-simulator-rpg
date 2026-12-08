@@ -197,3 +197,7 @@ html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-
 html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.campaign-progress b{margin-top:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* Routes whose page is a bordered panel (operations, maintenance, releases) carried ~20px of extra top padding. */
 html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.fl-page-shell{margin-top:0!important;padding-top:12px!important}
+html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.gameplay-guidance{padding-block:2px 0}
+html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.gameplay-guidance lab-objective-card{padding-block:2px}
+html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.campaign-progress{margin-block:4px}
+html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"]) .ops-head{padding:12px 14px}
