@@ -13,13 +13,14 @@ async function assertCampusCardsApart(page,d,label){
   for(let i=0;i<cards.length;i++)for(let j=i+1;j<cards.length;j++){const a=cards[i],b=cards[j];const ox=Math.min(a.right,b.right)-Math.max(a.left,b.left),oy=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);assert(!(ox>1&&oy>1),`${d.name}/${label}: ${a.sel} covers ${b.sel} on the campus (${Math.round(ox)}x${Math.round(oy)}px)`)}
   return cards.length;
 }
-// On phones the focus and Model Race cards once covered the DATA and GPU HALL signs of the campus art (PR #178), so no
-// campus card may cover a building sign at any size.
+// On phones the focus and Model Race cards once covered the DATA and GPU HALL signs of the campus art (PR #178), and on
+// tablet and landscape phones they sat on the GPU racks, so no campus card may cover a building sign or a rack at any size.
 async function assertCampusSignsClear(page,d,label){
   const found=await page.evaluate(()=>{const box=sel=>[...document.querySelectorAll(sel)].map(e=>{const r=e.getBoundingClientRect();return r.width&&r.height?{sel,text:e.textContent.trim(),left:r.left,right:r.right,top:r.top,bottom:r.bottom}:null}).filter(Boolean);
-    return {signs:box('.campus .building>span').concat(box('.campus .gpu-hall>span')),cards:['.focus-thread-chip','.market-pulse','.campus .ticker'].flatMap(box)}});
+    return {signs:box('.campus .building>span').concat(box('.campus .gpu-hall>span')).map(x=>({...x,what:`the ${x.text} sign`})),racks:box('.campus .rack').map((x,i)=>({...x,what:`GPU rack ${i+1}`})),cards:['.focus-thread-chip','.market-pulse','.campus .ticker'].flatMap(box)}});
   assert(found.signs.length>=3,`${d.name}/${label}: campus building signs missing`);
-  for(const s of found.signs)for(const c of found.cards){const ox=Math.min(s.right,c.right)-Math.max(s.left,c.left),oy=Math.min(s.bottom,c.bottom)-Math.max(s.top,c.top);assert(!(ox>1&&oy>1),`${d.name}/${label}: ${c.sel} covers the ${s.text} sign on the campus (${Math.round(ox)}x${Math.round(oy)}px)`)}
+  assert(found.racks.length>=1,`${d.name}/${label}: campus GPU racks missing`);
+  for(const s of found.signs.concat(found.racks))for(const c of found.cards){const ox=Math.min(s.right,c.right)-Math.max(s.left,c.left),oy=Math.min(s.bottom,c.bottom)-Math.max(s.top,c.top);assert(!(ox>1&&oy>1),`${d.name}/${label}: ${c.sel} covers ${s.what} on the campus (${Math.round(ox)}x${Math.round(oy)}px)`)}
 }
 async function assertRoleTabsFit(page,d){
   const tabs=await page.evaluate(()=>[...document.querySelectorAll('.game-shell .rolebar>button')].map(b=>{const r=b.getBoundingClientRect();return {text:b.textContent.trim(),left:r.left,right:r.right,fits:b.scrollWidth<=b.clientWidth+1}}));

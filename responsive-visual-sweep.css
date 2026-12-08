@@ -167,6 +167,10 @@ html[data-fl-responsive-mode="phone-portrait"] .campus .market-pulse i{font-size
 html:not([data-fl-responsive-mode="phone-portrait"]) .campus .market-pulse span{font-size:11px;letter-spacing:.14em}
 html:not([data-fl-responsive-mode="phone-portrait"]) .campus .market-pulse b{font-size:13px}
 html:not([data-fl-responsive-mode="phone-portrait"]) .campus .market-pulse i{font-size:12px}
+/* Tablet and landscape phone campus: the Focus Thread and Model Race cards sat on the GPU racks. As on phone portrait,
+   the art now ends above the row that holds the two cards, so every rack stays in view. */
+html[data-fl-responsive-mode="tablet"] .campus.panel{min-height:470px}
+html:is([data-fl-responsive-mode="tablet"],[data-fl-responsive-mode="phone-landscape"]) .campus .campus-scene{bottom:112px}
 
 /* More sheet system names: a name wraps between words, never inside one ("Communic ations"),
    and a locked system shows its name over one readable chapter line instead of two padlocks
