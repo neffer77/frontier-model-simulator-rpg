@@ -1,4 +1,4 @@
 {
   "keys": ["phone-portrait/company-early", "desktop/company-early"],
-  "focus": ["[data-dashboard-group=\"operations\"]", "[data-dashboard-group=\"leadership\"]", ".fl-launch-placeholder"]
+  "focus": ["[data-dashboard-group=\"operations\"]", "[data-dashboard-group=\"leadership\"]", "[data-dashboard-group=\"other\"]", ".fl-launch-placeholder"]
 }
