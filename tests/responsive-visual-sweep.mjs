@@ -69,6 +69,11 @@ for(const d of devices){
   {const order=await page.evaluate(()=>{const h=document.querySelector('.game-shell > .company-system-hub'),w=document.querySelector('.game-shell > .world-grid');return h&&w?(h.compareDocumentPosition(w)&Node.DOCUMENT_POSITION_FOLLOWING?'hub-first':'world-first'):null});
    assert.equal(order,/^phone/.test(d.mode)?'world-first':'hub-first',`${d.name}: system hub placement relative to the lab`)}
 
+  // Phones and tablets: once the page scrolls, no sticky header stays pinned over the top of the screen; only the bottom bar stays docked.
+  if(/^phone|^tablet$/.test(d.mode)){const pinned=await page.evaluate(()=>{scrollTo(0,Math.min(1200,document.documentElement.scrollHeight-innerHeight));const vw=document.documentElement.clientWidth,out=[];
+     for(const x of [vw*0.2,vw*0.5,vw*0.8])for(const y of [4,innerHeight*0.12]){const el=document.elementFromPoint(x,y);let n=el;while(n&&n!==document.body){const p=getComputedStyle(n).position;if(p==='sticky'){out.push(`${(typeof n.className==='string'?n.className:'').split(' ')[0]||n.tagName.toLowerCase()}@${Math.round(n.getBoundingClientRect().height)}px`);break}n=n.parentElement}}
+     const sy=scrollY;scrollTo(0,0);return{scrolled:sy,pinned:[...new Set(out)]}});
+   assert(pinned.scrolled>0,`${d.name}: home page did not scroll`);assert.deepEqual(pinned.pinned,[],`${d.name}: chrome stays pinned over the top of the scrolled page`)}
   // Phone portrait: the help line, milestone, tempo strip and install offer stay compact, so the lab's name sits in the top half of the first screen.
   if(d.mode==='phone-portrait'){const top=await page.evaluate(()=>{scrollTo(0,0);const h=document.querySelector('.game-shell .hud h1');return h?{y:Math.round(h.getBoundingClientRect().top+scrollY),vh:innerHeight}:null});
    assert(top&&top.y<=top.vh/2,`${d.name}: the lab's name should start in the top half of the first screen: ${JSON.stringify(top)}`)}
