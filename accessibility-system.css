@@ -116,6 +116,8 @@ body{line-height:1.45}
   .balance-tempo div>span,.campaign-progress>div:first-child>span,
   .market-pulse>span,.focus-thread-chip>span,
   .building>span,.gpu-hall>span{font-size:max(12px,.75rem)!important}
+  .founder-card label,.founder-card .truth,.replay-founder-head span,.replay-founder-head em,
+  .replay-choice span,.replay-choice small,.gameplay-more-sheet header span{font-size:max(12px,.75rem)!important}
   /* The campus ticker keeps its height at the larger size so the chips above it stay clear. */
   .campus .ticker{padding-block:8px}
   /* DATA sits mostly behind the GPU hall; tighter tracking keeps the whole word clear of it. */
