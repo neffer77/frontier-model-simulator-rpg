@@ -73,9 +73,11 @@ for(const device of devices){
     assert.match(tray.text,/Commit a hypothesis/,`${device.name}: the next-step bar should point to the hypothesis`);
     await page.locator('.ws-next').click();
     await settle(page,900);
-    const jump=await page.evaluate(()=>{const ws=document.querySelector('.workstation'),d=document.querySelector('.ws-decision'),t=document.querySelector('.ws-tools'),wr=ws.getBoundingClientRect(),dr=d.getBoundingClientRect(),tr=t.getBoundingClientRect();const out={top:Math.round(dr.top-wr.top),below:Math.round(dr.top-tr.bottom),h:Math.round(wr.height)};ws.scrollTop=0;return out});
+    const jump=await page.evaluate(()=>{const ws=document.querySelector('.workstation'),d=document.querySelector('.ws-decision'),t=document.querySelector('.ws-tools'),wr=ws.getBoundingClientRect(),dr=d.getBoundingClientRect(),tr=t.getBoundingClientRect();const out={top:Math.round(dr.top-wr.top),bottom:Math.round(dr.bottom-wr.top),below:Math.round(dr.top-tr.bottom),h:Math.round(wr.height),moved:ws.scrollTop,atEnd:ws.scrollTop+ws.clientHeight>=ws.scrollHeight-2};ws.scrollTop=0;return out});
     assert.ok(jump.below>=0,`${device.name}: the jump left the decision under the pinned tool row (${jump.below}px)`);
-    assert.ok(jump.top<jump.h/2,`${device.name}: the next-step bar did not bring the decision into view (${jump.top}px down a ${jump.h}px screen)`);
+    assert.ok(jump.moved>0,`${device.name}: the next-step bar did not scroll the workstation`);
+    // The decision ends the workstation, so the jump may stop at the end of the scroll; then the whole decision must be on screen.
+    assert.ok(jump.top<jump.h/2||(jump.atEnd&&jump.bottom<=jump.h+1),`${device.name}: the next-step bar did not bring the decision into view (${jump.top}px to ${jump.bottom}px down a ${jump.h}px screen)`);
   } else {
     assert.equal(await page.locator('.ws-next:visible').count(),0,`${device.name}: the next-step bar should stay off wide screens`);
   }
