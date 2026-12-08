@@ -8,9 +8,22 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
+| 8 December 2026 | 1 | 2 | #193 live at `7475c42` (12:54 AM) |
 | 7 December 2026 | 14 | 17 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM), #169 and #170 (upkeep) at `d6a1625` (9:19 AM), #171 at `2077122` (9:45 AM), #172 at `9630152` (10:09 AM), #173 at `873386e` (10:21 AM), #174 at `ccbcaed` (10:47 AM), #176 at `ef487cc` (11:09 AM), #178 and #179 (upkeep) at `1bf10a6` (2:38 PM), #181 and #183 with #185 (upkeep) at `32ff9a3` (4:57 PM), #187 at `0985a64` (5:48 PM), #189 at `205c338` (6:43 PM), #191 at `bb00a9b` (11:53 PM) |
 | 1 December 2026 | 17 | 25 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM), #150 and #151 at `39678cb` (2:14 AM), #152 at `f8c454c` (2:32 AM), #153 and #154 at `a5b7817` (3:09 AM), #155 at `ba36573` (3:25 AM), #156 and #157 at `76a490a` (8:22 AM), #158 at `a91674a` (9:00 AM), #161 at `d9bdc91` (9:59 AM), #159 at `bd6fa69` (10:12 AM), #162 at `747191a` (10:23 AM), #163 at `ecbcaa2` (10:38 AM), #160 and #164 at `480845f` (11:10 AM) |
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
+
+## 8 December 2026
+
+More of the researched UI pass Connor asked for on 2 December, checked on phone-width screens before merge.
+
+### Live
+
+PR #193, squash-merged as `7475c42`. Pages `build-info.json` showed `gitSha` 7475c42 (built 08:47 UTC) at 12:54 AM Pacific. Checked on the live site in a 500px-wide browser: the Data & Evals tabs sit on two rows with every label whole.
+
+1. **Whole words on every screen** · M · 2 · PR #193
+   - Before: words split mid-word or ran out of their buttons in a dozen places: Data & Evals source cards ("Permi / ssive Code"), the Chapter 7 company bet ("Reliabilit / y first"), the Data & Evals tabs ("provenanmixturededup"), mastery codes ("CON / TAM"), the Workstation tool row, Knowledge summary labels, mentoring buttons, reliability tiles, and the Model Lab and engineering artifact tabs.
+   - After: source cards keep a readable width and the strip scrolls; tab strips keep each tab's width and wrap onto two rows on phones; the company bet stacks each choice's name above its description; tiles and buttons move to a new row instead of splitting a word. The responsive sweep now fails the build if any word on a page lands on two lines, or any button label is wider than its button, on all five screen sizes. 79 captures changed; Claude reviewed every preview before accepting them.
 
 ## 7 December 2026
 
