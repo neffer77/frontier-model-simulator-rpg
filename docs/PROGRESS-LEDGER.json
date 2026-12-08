@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "028db315b0f5c52129811ee36f082bcea41747ea",
+  "main_sha": "46da6de19caae04ef9672ad7acc83afd93acc11b",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "028db315b0f5c52129811ee36f082bcea41747ea",
+  "latest_deployed_sha": "46da6de19caae04ef9672ad7acc83afd93acc11b",
   "items": [
     {
       "id": "P5.0",
@@ -534,6 +534,18 @@
         "Responsive matrix expects one group column for tablet and phone landscape; the sweep fails if a group card leaves more than 24px of empty space below it on phones or tablet",
         "24 tablet and phone-landscape screenshot captures changed (same widths, heights within 56px); Claude reviewed each before accepting them",
         "Live on Pages at 028db31 (8 Dec 2026 18:05 UTC); checked Run the lab in an 820x992 browser"
+      ]
+    },
+    {
+      "id": "UI.run-the-lab-full-width-desktop",
+      "status": "verified",
+      "verified_sha": "46da6de19caae04ef9672ad7acc83afd93acc11b",
+      "blockers": [],
+      "evidence": [
+        "PR #201: on desktop and wide, .company-system-groups is one column and .company-system-launch-grid four (desktop) or five (wide) across",
+        "Responsive matrix expects one group column for desktop and wide; the sweep fails on every screen size if a group card leaves more than 24px of empty space below it",
+        "24 desktop and wide screenshot captures changed (same widths, pages 87 to 323px taller); Claude reviewed each before accepting them",
+        "Live on Pages at 46da6de (8 Dec 2026 18:42 UTC); checked Run the lab in a 1440x992 browser"
       ]
     }
   ]
