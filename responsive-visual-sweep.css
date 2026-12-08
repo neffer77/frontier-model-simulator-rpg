@@ -122,7 +122,9 @@ html[data-fl-responsive-mode="tablet"] .fl-page-shell>main>:where(.fl-page-grid)
 html[data-fl-responsive-mode="tablet"] .company-system-groups{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 html[data-fl-responsive-mode="tablet"] .company-system-launch-grid{grid-template-columns:minmax(0,1fr)!important}
 html[data-fl-responsive-mode="tablet"] .gameplay-system-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-html[data-fl-responsive-mode="tablet"] .gameplay-guidance{grid-template-columns:minmax(0,1fr) minmax(300px,.8fr)}
+/* Tablet: the help line and milestone card stayed pinned to the top while scrolling and covered about a fifth of the screen.
+   As on phones, they now scroll away with the page; the bottom bar stays docked. */
+html[data-fl-responsive-mode="tablet"] .gameplay-guidance{position:relative;grid-template-columns:minmax(0,1fr) minmax(300px,.8fr)}
 html[data-fl-responsive-mode="tablet"] .fl-responsive-table-wrap>table{min-width:max(100%,760px)}
 
 /* DESKTOP: preserve the dense simulator layout but make all children shrinkable. */
