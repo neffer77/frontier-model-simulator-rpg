@@ -1,3 +1,31 @@
 {
-  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early"]
+  "keys": [
+    "phone-landscape/company-early",
+    "phone-landscape/more-locked",
+    "phone-landscape/training-empty",
+    "phone-landscape/more-unlocked",
+    "phone-landscape/route-company-home",
+    "phone-landscape/route-training",
+    "phone-landscape/route-workstation",
+    "phone-landscape/company-populated",
+    "phone-landscape/training-incident",
+    "phone-landscape/technical-explainer",
+    "phone-landscape/milestone",
+    "phone-landscape/company-priority",
+    "tablet/company-early",
+    "tablet/more-locked",
+    "tablet/training-empty",
+    "tablet/more-unlocked",
+    "tablet/route-company-home",
+    "tablet/route-training",
+    "tablet/route-workstation",
+    "tablet/company-populated",
+    "tablet/training-incident",
+    "tablet/technical-explainer",
+    "tablet/milestone",
+    "tablet/company-priority"
+  ],
+  "focus": [
+    ".company-system-groups"
+  ]
 }
