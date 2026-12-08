@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "7475c42d3faa545ab370918f7a846ffca93e20bc",
+  "main_sha": "3959a10ff7272bdb45fdc1ecdca55268a930cee1",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "7475c42d3faa545ab370918f7a846ffca93e20bc",
+  "latest_deployed_sha": "3959a10ff7272bdb45fdc1ecdca55268a930cee1",
   "items": [
     {
       "id": "P5.0",
@@ -498,6 +498,18 @@
         "Responsive sweep asserts no word on any page spans two lines and no button label is wider than its button, on all five viewports",
         "79 screenshot captures changed; Claude reviewed every preview (screenshot-preview \"*\") before accepting them",
         "Live on Pages at 7475c42 (8 Dec 2026 08:47 UTC); checked Data & Evals at 500px wide"
+      ]
+    },
+    {
+      "id": "UI.campus-racks-clear",
+      "status": "verified",
+      "verified_sha": "3959a10ff7272bdb45fdc1ecdca55268a930cee1",
+      "blockers": [],
+      "evidence": [
+        "PR #195: on tablet and phone-landscape the campus scene ends 112px above the panel bottom (tablet panel min-height 470px), so the Focus Thread chip and Model Race card sit below the art",
+        "Responsive sweep (assertCampusSignsClear) now also fails if either card overlaps any .campus .rack, on all five viewports",
+        "26 tablet and landscape screenshot captures changed; Claude reviewed each before accepting them",
+        "Live on Pages at 3959a10 (8 Dec 2026 13:02 UTC); checked the campus in an 820x992 browser"
       ]
     }
   ]
