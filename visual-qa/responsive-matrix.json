@@ -37,7 +37,7 @@
       "height": 1000,
       "isMobile": false,
       "hasTouch": false,
-      "expect": {"companyGroups": 2, "resourceColumns": 4, "worldColumns": 2, "bottomNavColumns": 5}
+      "expect": {"companyGroups": 1, "resourceColumns": 4, "worldColumns": 2, "bottomNavColumns": 5}
     },
     {
       "id": "wide",
@@ -46,7 +46,7 @@
       "height": 1080,
       "isMobile": false,
       "hasTouch": false,
-      "expect": {"companyGroups": 3, "resourceColumns": 4, "worldColumns": 2, "bottomNavColumns": 5}
+      "expect": {"companyGroups": 1, "resourceColumns": 4, "worldColumns": 2, "bottomNavColumns": 5}
     }
   ],
   "contracts": [

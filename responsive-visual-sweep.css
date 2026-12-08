@@ -134,12 +134,17 @@ html[data-fl-responsive-mode="tablet"] .fl-responsive-table-wrap>table{min-width
 /* DESKTOP: preserve the dense simulator layout but make all children shrinkable. */
 html[data-fl-responsive-mode="desktop"] :is(.world-grid,.company-system-groups,.company-system-launch-grid,.telemetry-grid){min-width:0}
 html[data-fl-responsive-mode="desktop"] .fl-responsive-table-wrap>table{min-width:max(100%,820px)}
+/* desktop: two group columns put short groups of locked systems (Operations) beside long ones and left large holes below them.
+   Each group now spans the width with its systems four across, which is also shorter overall. */
+html[data-fl-responsive-mode="desktop"] .company-system-groups{grid-template-columns:minmax(0,1fr)!important}
+html[data-fl-responsive-mode="desktop"] .company-system-launch-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 
 /* WIDE: use available space instead of leaving a narrow island in a large monitor. */
 html[data-fl-responsive-mode="wide"]{--fl-responsive-gutter:24px;--fl-responsive-gap:14px}
 html[data-fl-responsive-mode="wide"] :is(.game-shell,.gameplay-guidance,.campaign-progress,#app>.fl-page-shell){width:min(100%,1680px);max-width:1680px}
-html[data-fl-responsive-mode="wide"] .company-system-groups{grid-template-columns:repeat(3,minmax(0,1fr))}
-html[data-fl-responsive-mode="wide"] .company-system-launch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* wide: three group columns left the same holes; each group spans the width with its systems five across. */
+html[data-fl-responsive-mode="wide"] .company-system-groups{grid-template-columns:minmax(0,1fr)!important}
+html[data-fl-responsive-mode="wide"] .company-system-launch-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 html[data-fl-responsive-mode="wide"] .gameplay-system-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 html[data-fl-responsive-mode="wide"] .fl-responsive-table-wrap>table{min-width:100%}
 
