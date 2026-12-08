@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "bb00a9b41b0316c68b6112c04c5071bf91e4c7a9",
+  "main_sha": "7475c42d3faa545ab370918f7a846ffca93e20bc",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "bb00a9b41b0316c68b6112c04c5071bf91e4c7a9",
+  "latest_deployed_sha": "7475c42d3faa545ab370918f7a846ffca93e20bc",
   "items": [
     {
       "id": "P5.0",
@@ -486,6 +486,18 @@
         "Responsive sweep asserts every phone-landscape route title starts within the top 40% of the viewport (156px at 844x390)",
         "38 phone-landscape screenshot captures changed; Claude reviewed every preview (screenshot-preview \"*\") before accepting them",
         "Live on Pages at bb00a9b (8 Dec 2026 07:47 UTC); checked Data & Evals at 844x600"
+      ]
+    },
+    {
+      "id": "UI.whole-words",
+      "status": "verified",
+      "verified_sha": "7475c42d3faa545ab370918f7a846ffca93e20bc",
+      "blockers": [],
+      "evidence": [
+        "PR #193: targeted rules in responsive-visual-sweep.css keep words whole in provenance cards, tab strips (data, lab, artifact), the Chapter 7 company bet, mastery codes, KPI tiles and mentoring buttons; Workstation tool-row breakpoint moved from 620px to 900px",
+        "Responsive sweep asserts no word on any page spans two lines and no button label is wider than its button, on all five viewports",
+        "79 screenshot captures changed; Claude reviewed every preview (screenshot-preview \"*\") before accepting them",
+        "Live on Pages at 7475c42 (8 Dec 2026 08:47 UTC); checked Data & Evals at 500px wide"
       ]
     }
   ]
