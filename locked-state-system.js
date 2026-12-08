@@ -38,15 +38,16 @@
     if(!(el instanceof HTMLButtonElement))return;
     let meta=[...el.children].find(x=>x.classList?.contains('fl-lock-meta'));
     if(!meta){meta=document.createElement('span');meta.className='fl-lock-meta'}
-    meta.textContent=`🔒 ${metaLabel(plan)}`;
+    const label=`🔒 ${metaLabel(plan)}`;
+    if(meta.textContent!==label)meta.textContent=label;
     // Re-anchor only when needed. Once the badge is already the final child,
     // leave it in place so our own MutationObserver can converge and go idle.
     if(el.lastElementChild!==meta)el.appendChild(meta);
   }
   function removeLockMeta(el){for(const meta of el.querySelectorAll?.(':scope > .fl-lock-meta')||[])meta.remove()}
   function cleanupCampaign(el){
-    el.classList.remove('fl-campaign-locked');removeLockMeta(el);
-    delete el.dataset.flLockCopy;delete el.dataset.flLockTarget;
+    if(el.classList.contains('fl-campaign-locked'))el.classList.remove('fl-campaign-locked');removeLockMeta(el);
+    if('flLockCopy' in el.dataset)delete el.dataset.flLockCopy;if('flLockTarget' in el.dataset)delete el.dataset.flLockTarget;
     if(el.dataset.flLockAriaOwned==='1'){el.removeAttribute('aria-disabled');delete el.dataset.flLockAriaOwned}
     if(el.dataset.flLockTitleOwned==='1'){el.removeAttribute('title');delete el.dataset.flLockTitleOwned}
   }
@@ -63,10 +64,10 @@
     const target=targetFor(el);if(!target)return false;
     const plan=planFor(target);if(!plan){cleanupCampaign(el);return false}
     if(!el.dataset.campaignTarget)el.dataset.campaignTarget=target;
-    el.dataset.flLockTarget=target;
     if(plan.unlocked){cleanupCampaign(el);return false}
-    el.classList.add('fl-campaign-locked');
-    el.dataset.flLockCopy=metaLabel(plan);
+    if(el.dataset.flLockTarget!==target)el.dataset.flLockTarget=target;
+    if(!el.classList.contains('fl-campaign-locked'))el.classList.add('fl-campaign-locked');
+    const copy=metaLabel(plan);if(el.dataset.flLockCopy!==copy)el.dataset.flLockCopy=copy;
     if(!el.hasAttribute('aria-disabled')){el.setAttribute('aria-disabled','true');el.dataset.flLockAriaOwned='1'}
     if(!el.hasAttribute('title')){el.title=`${plan.label} unlocks at ${plan.unlockKicker}: ${plan.unlockTitle}.`;el.dataset.flLockTitleOwned='1'}
     ensureLockMeta(el,plan);bindLockHandler(el);return true;

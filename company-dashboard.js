@@ -20,6 +20,8 @@
   const classes=el=>el?.classList?[...el.classList]:[];
   const isLauncher=el=>el instanceof HTMLButtonElement&&(el.classList.contains('fl-launch')||classes(el).some(c=>c!=='fl-launch'&&c.endsWith('-launch')));
   const isPlaceholder=el=>!!el?.classList?.contains('fl-launch-placeholder');
+  // Resize and observer syncs re-run often; skip no-op text writes so they do not churn the DOM.
+  function setText(el,text){if(el&&el.textContent!==text)el.textContent=text}
   function signal(button){return [button.className,button.getAttribute('onclick')||'',String(button.onclick||''),button.textContent||''].join(' ').toLowerCase().replace(/\s+/g,' ')}
   function groupFor(button){const s=signal(button);return GROUPS.find(g=>g.id!=='other'&&g.tokens.some(t=>s.includes(t)))||GROUPS.at(-1)}
   function orderFor(button){const s=signal(button),i=ORDER.findIndex(t=>s.includes(t));return i<0?999:i}
@@ -104,7 +106,7 @@
     const actualMounted=mountedLaunchers(shell,existing).length;
     if(existing?.querySelector('.company-system-groups')&&existing.dataset.dashboardSignature===sig&&!stray.length&&!ungrouped.length&&actualMounted===buttons.length){
       existing.dataset.companyDashboard='1';
-      const count=existing.querySelector('.company-system-count');if(count)count.textContent=`${buttons.length} system${buttons.length===1?'':'s'}`;
+      const count=existing.querySelector('.company-system-count');setText(count,`${buttons.length} system${buttons.length===1?'':'s'}`);
       placeHub(shell,existing);
       return;
     }
@@ -114,7 +116,7 @@
     for(const group of GROUPS){const items=buttons.filter(b=>groupFor(b).id===group.id);if(items.length)groups.appendChild(groupNode(group,items))}
     pruneEmptyPlaceholderGroups(hub);
     hub.dataset.dashboardSignature=sig;
-    const count=hub.querySelector('.company-system-count');if(count)count.textContent=`${buttons.length} system${buttons.length===1?'':'s'}`;
+    const count=hub.querySelector('.company-system-count');setText(count,`${buttons.length} system${buttons.length===1?'':'s'}`);
     placeHub(shell,hub);
   }
   // On a phone the lab itself (campus, training run, models) comes first and the system hub follows it, so the next
