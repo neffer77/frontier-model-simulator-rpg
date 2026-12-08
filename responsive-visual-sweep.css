@@ -201,3 +201,9 @@ html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-
 html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.gameplay-guidance lab-objective-card{padding-block:2px}
 html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.campaign-progress{margin-block:4px}
 html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"]) .ops-head{padding:12px 14px}
+
+/* Data & Evals provenance strip: each source card keeps a readable width, so words are never split mid-word;
+   when the cards don't fit, the strip scrolls sideways on its own. */
+#app .prov-graph{scroll-snap-type:x proximity;padding-bottom:4px}
+#app .prov-graph>:is(.prov-source,.prov-final){flex:1 0 150px;min-width:150px;scroll-snap-align:start}
+#app .prov-graph>:is(.prov-source,.prov-final) :is(span,small,i){font-size:12px;line-height:1.35}
