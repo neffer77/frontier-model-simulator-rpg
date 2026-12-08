@@ -201,3 +201,39 @@ html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-
 html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.gameplay-guidance lab-objective-card{padding-block:2px}
 html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.campaign-progress{margin-block:4px}
 html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"]) .ops-head{padding:12px 14px}
+
+/* Data & Evals provenance strip: each source card keeps a readable width, so words are never split mid-word;
+   when the cards don't fit, the strip scrolls sideways on its own. */
+#app .prov-graph{scroll-snap-type:x proximity;padding-bottom:4px}
+#app .prov-graph>:is(.prov-source,.prov-final){flex:1 0 150px;min-width:150px;scroll-snap-align:start}
+#app .prov-graph>:is(.prov-source,.prov-final) :is(span,small,i){font-size:12px;line-height:1.35}
+
+/* Mastery rows: the concept code (CONTAM, FLASH) keeps its own width instead of a fixed 50-54px column that splits it. */
+#app .knowledge>div{grid-template-columns:max-content minmax(0,1fr) max-content}
+
+/* Knowledge summary labels: on phones the small capitals are too wide for a third of the screen ("IMPROVEMENTS"),
+   so they switch to sentence case and keep whole words. */
+@media(max-width:620px){#app .kb-summary span{text-transform:none;letter-spacing:.01em}}
+
+/* Mentoring rows: the button keeps its words on one line and drops under the mentee's name when the row is narrow. */
+#app .mentee{flex-wrap:wrap}
+#app .mentee>div{flex:1 1 160px}
+#app .mentee>button{flex:0 0 auto;white-space:nowrap}
+
+/* Reliability KPIs: each tile is wide enough for its label; tiles wrap to fewer columns rather than split "Coverage". */
+#app .slo-kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr))}
+
+/* Data & Evals tabs: each tab keeps its own width (they were squeezed until the labels ran into each other);
+   on phones the six tabs wrap onto two rows so all of them stay in view. */
+#app .data-tabs>button{flex:0 0 auto;white-space:nowrap}
+@media(max-width:620px){#app .data-tabs{flex-wrap:wrap;overflow:visible}#app .data-tabs>button{flex:1 0 auto}}
+
+/* Chapter 7 company bet: the choice name sits above its description instead of beside it,
+   so "Reliability first" is never squeezed into a column that splits it.
+   The dialog lives outside #app, on the page body. */
+.campaign-priority .campaign-choice-grid>button.fl-btn,.campaign-priority .campaign-choice-grid>button{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:4px;text-align:left}
+.campaign-priority .campaign-choice-grid>button>:is(b,small){text-align:left;overflow-wrap:normal}
+
+/* Model Lab and engineering artifact tabs: same fix as Data & Evals, so labels never spill out of their tabs. */
+#app :is(.lab-tabs,.artifact-tabs)>button{flex:0 0 auto;white-space:nowrap}
+@media(max-width:620px){#app :is(.lab-tabs,.artifact-tabs){flex-wrap:wrap;overflow:visible}#app :is(.lab-tabs,.artifact-tabs)>button{flex:1 0 auto}#app .lab-tabs{margin-top:10px}}

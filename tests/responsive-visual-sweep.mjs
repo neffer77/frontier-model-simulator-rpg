@@ -85,7 +85,7 @@ for(const d of devices){
   await page.evaluate(()=>{const fixture=document.createElement('section');fixture.id='responsive-table-fixture';fixture.innerHTML='<table style="min-width:2200px"><caption>Capacity comparison</caption><thead><tr><th>System</th><th>Capacity</th></tr></thead><tbody><tr><td>Training</td><td>2200</td></tr></tbody></table>';document.getElementById('app').appendChild(fixture)});await settle(page,55);await sync(page);
   const tableWrap=page.locator('#responsive-table-fixture .fl-responsive-table-wrap');assert.equal(await tableWrap.count(),1,`${d.name}: wide table was not contained`);assert.equal(await tableWrap.getAttribute('data-fl-responsive-scrollable'),'true',`${d.name}: wide table not detected as scrollable`);assert.equal(await tableWrap.getAttribute('role'),'region',`${d.name}: scrollable table region semantics missing`);assert(/horizontally scrollable/i.test(await tableWrap.getAttribute('aria-label')||''),`${d.name}: scrollable table label missing`);await assertContainment(page,d,'wide table fixture');await page.evaluate(()=>document.getElementById('responsive-table-fixture')?.remove());await settle(page,35);
 
-  let tested=0;const landscapeLate=[];
+  let tested=0;const landscapeLate=[],brokenWords=[],spilled=[];
   for(const screen of inventory.screens){
     await goHome(page);const entry=await availableEntrypoint(page,screen.entrypoints||[]);assert(entry,`${d.name}/${screen.id}: no zero-argument entrypoint`);
     const before=errors.length,result=await invoke(page,entry);assert(result.ok,`${d.name}/${screen.id}: ${entry} threw ${result.error||''}`);await settle(page,50);await dismissStory(page);await sync(page);
@@ -93,9 +93,20 @@ for(const d of devices){
     await assertContainment(page,d,screen.id);
     // Phone landscape: a route's own title starts in the top 40% of the screen, not under the lab chrome.
     if(d.mode==='phone-landscape'&&screen.id!=='company-home'){const top=await page.evaluate(()=>{const s=document.querySelector('#app .fl-page-shell');if(!s)return null;const h=s.querySelector('.fl-page-head :is(h1,h2)')||s;return Math.round(h.getBoundingClientRect().top+scrollY)});if(top===null||top>d.viewport.height*0.4)landscapeLate.push(`${screen.id}@${top}`)}
+    // A word split across two lines ("Permi / ssive") reads as broken. Find words on this page whose letters land on more than one line.
+    {const split=await page.evaluate(()=>{const out=[];const app=document.getElementById('app');if(!app)return out;const w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT);let n;
+      while((n=w.nextNode())&&out.length<12){const el=n.parentElement;if(!el||!el.getClientRects().length)continue;const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none')continue;
+        for(const m of n.data.matchAll(/[A-Za-z][A-Za-z']{3,}/g)){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const rs=[...r.getClientRects()].filter(x=>x.width>0);
+          if(rs.length>1&&Math.abs(rs[rs.length-1].top-rs[0].top)>2){out.push(`${m[0]}<${el.tagName.toLowerCase()}.${(typeof el.className==='string'?el.className:'').split(' ')[0]}@${Math.round(el.getBoundingClientRect().width)}<${(el.parentElement?.className||'').toString().split(' ')[0]}>`);if(out.length>=12)break}}}return out});
+      if(split.length)brokenWords.push(`${screen.id}: ${split.join(' ')}`)}
+    // Buttons whose label is wider than the button, so it spills over its neighbours.
+    {const over=await page.evaluate(()=>[...document.querySelectorAll('#app button')].filter(b=>{if(!b.getClientRects().length)return false;const cs=getComputedStyle(b);return cs.overflowX==='visible'&&b.scrollWidth>b.clientWidth+2}).slice(0,8).map(b=>`${(b.textContent||'').trim().slice(0,24)}@${b.clientWidth}/${b.scrollWidth}<${(b.parentElement?.className||'').toString().split(' ')[0]}>`));
+      if(over.length)spilled.push(`${screen.id}: ${over.join(' ')}`)}
     const newErrors=errors.slice(before);assert.equal(newErrors.length,0,`${d.name}/${screen.id}: runtime errors ${newErrors.join(' | ')}`);tested++;
   }
   assert.equal(tested,inventory.screens.length,`${d.name}: incomplete responsive page sweep`);
+  assert.deepEqual(spilled,[],`${d.name}: button labels wider than their button (label@width/needed<parent>): ${spilled.join(' | ')}`);
+  assert.deepEqual(brokenWords,[],`${d.name}: words split mid-word across two lines (word<tag.class@width<parent>): ${brokenWords.join(' | ')}`);
   assert.deepEqual(landscapeLate,[],`${d.name}: route titles start below the top 40% of the first screen (id@px from the top)`);
   assert.equal(errors.length,0,`${d.name}: runtime errors: ${errors.join(' | ')}`);await ctx.close();
 }
