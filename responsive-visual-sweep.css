@@ -91,8 +91,10 @@ html[data-fl-responsive-mode="phone-landscape"] .resource-strip{min-width:0;widt
 html[data-fl-responsive-mode="phone-landscape"] :is(.world-grid,.hiring-layout,.lab-grid){grid-template-columns:minmax(0,1fr)!important}
 html[data-fl-responsive-mode="phone-landscape"] .fl-page-shell>:where(.fl-page-grid),
 html[data-fl-responsive-mode="phone-landscape"] .fl-page-shell>main>:where(.fl-page-grid){grid-template-columns:minmax(0,1fr)!important}
-html[data-fl-responsive-mode="phone-landscape"] .company-system-groups{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-html[data-fl-responsive-mode="phone-landscape"] .company-system-launch-grid{grid-template-columns:minmax(0,1fr)!important}
+/* phone-landscape: two narrow group columns left big empty holes beside short groups (locked systems) while long groups ran on.
+   Each group now spans the width with its systems two across, as on desktop, so nothing sits beside empty space. */
+html[data-fl-responsive-mode="phone-landscape"] .company-system-groups{grid-template-columns:minmax(0,1fr)!important}
+html[data-fl-responsive-mode="phone-landscape"] .company-system-launch-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 html[data-fl-responsive-mode="phone-landscape"] .telemetry-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 html[data-fl-responsive-mode="phone-landscape"] .gameplay-guidance{position:relative;display:block;padding:5px max(10px,env(safe-area-inset-right)) 3px max(10px,env(safe-area-inset-left));background:transparent;border:0}
 html[data-fl-responsive-mode="phone-landscape"] .gameplay-guide-copy{display:none}
@@ -119,8 +121,10 @@ html[data-fl-responsive-mode="tablet"] .game-shell{padding-inline:max(14px,env(s
 html[data-fl-responsive-mode="tablet"] :is(.world-grid,.hiring-layout,.lab-grid){grid-template-columns:minmax(0,1fr)!important}
 html[data-fl-responsive-mode="tablet"] .fl-page-shell>:where(.fl-page-grid),
 html[data-fl-responsive-mode="tablet"] .fl-page-shell>main>:where(.fl-page-grid){grid-template-columns:minmax(0,1fr)!important}
-html[data-fl-responsive-mode="tablet"] .company-system-groups{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-html[data-fl-responsive-mode="tablet"] .company-system-launch-grid{grid-template-columns:minmax(0,1fr)!important}
+/* tablet: two narrow group columns left big empty holes beside short groups (locked systems) while long groups ran on.
+   Each group now spans the width with its systems two across, as on desktop, so nothing sits beside empty space. */
+html[data-fl-responsive-mode="tablet"] .company-system-groups{grid-template-columns:minmax(0,1fr)!important}
+html[data-fl-responsive-mode="tablet"] .company-system-launch-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 html[data-fl-responsive-mode="tablet"] .gameplay-system-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 /* Tablet: the help line and milestone card stayed pinned to the top while scrolling and covered about a fifth of the screen.
    As on phones, they now scroll away with the page; the bottom bar stays docked. */

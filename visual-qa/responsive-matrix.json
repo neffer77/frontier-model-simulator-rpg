@@ -19,7 +19,7 @@
       "height": 390,
       "isMobile": true,
       "hasTouch": true,
-      "expect": {"companyGroups": 2, "resourceColumns": 4, "worldColumns": 1, "bottomNavColumns": 5}
+      "expect": {"companyGroups": 1, "resourceColumns": 4, "worldColumns": 1, "bottomNavColumns": 5}
     },
     {
       "id": "tablet",
@@ -28,7 +28,7 @@
       "height": 1112,
       "isMobile": true,
       "hasTouch": true,
-      "expect": {"companyGroups": 2, "resourceColumns": 4, "worldColumns": 1, "bottomNavColumns": 5}
+      "expect": {"companyGroups": 1, "resourceColumns": 4, "worldColumns": 1, "bottomNavColumns": 5}
     },
     {
       "id": "desktop",
