@@ -1,3 +1,4 @@
 {
-  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early"]
+  "keys": ["phone-portrait/founder", "phone-portrait/more-locked", "phone-portrait/more-unlocked", "phone-portrait/company-populated", "phone-portrait/route-training", "phone-portrait/route-knowledge", "phone-portrait/route-model-lab", "phone-portrait/training-incident", "phone-landscape/founder", "tablet/founder"],
+  "focus": [".campus-scene", ".tech-node", ".tier", ".fl-launch-grid"]
 }
