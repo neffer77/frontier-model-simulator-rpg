@@ -210,3 +210,15 @@ html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-
 
 /* Mastery rows: the concept code (CONTAM, FLASH) keeps its own width instead of a fixed 50-54px column that splits it. */
 #app .knowledge>div{grid-template-columns:max-content minmax(0,1fr) max-content}
+
+/* Knowledge summary labels: on phones the small capitals are too wide for a third of the screen ("IMPROVEMENTS"),
+   so they switch to sentence case and keep whole words. */
+@media(max-width:620px){#app .kb-summary span{text-transform:none;letter-spacing:.01em}}
+
+/* Mentoring rows: the button keeps its words on one line and drops under the mentee's name when the row is narrow. */
+#app .mentee{flex-wrap:wrap}
+#app .mentee>div{flex:1 1 160px}
+#app .mentee>button{flex:0 0 auto;white-space:nowrap}
+
+/* Reliability KPIs: each tile is wide enough for its label; tiles wrap to fewer columns rather than split "Coverage". */
+#app .slo-kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr))}

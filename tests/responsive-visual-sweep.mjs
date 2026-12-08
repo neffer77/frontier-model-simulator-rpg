@@ -102,7 +102,7 @@ for(const d of devices){
     const newErrors=errors.slice(before);assert.equal(newErrors.length,0,`${d.name}/${screen.id}: runtime errors ${newErrors.join(' | ')}`);tested++;
   }
   assert.equal(tested,inventory.screens.length,`${d.name}: incomplete responsive page sweep`);
-  if(brokenWords.length)console.error(`BROKEN-WORDS ${d.name} ${brokenWords.length} | ${brokenWords.join(' | ')}`);
+  assert.deepEqual(brokenWords,[],`${d.name}: words split mid-word across two lines (word<tag.class@width<parent>): ${brokenWords.join(' | ')}`);
   assert.deepEqual(landscapeLate,[],`${d.name}: route titles start below the top 40% of the first screen (id@px from the top)`);
   assert.equal(errors.length,0,`${d.name}: runtime errors: ${errors.join(' | ')}`);await ctx.close();
 }
