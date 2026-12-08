@@ -179,3 +179,25 @@ html:not([data-fl-responsive-mode="phone-portrait"]) .campus .market-pulse i{fon
 .gameplay-system-grid button.fl-campaign-locked{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:start;gap:3px}
 .gameplay-system-grid button.fl-campaign-locked>.gameplay-system-go{display:none}
 .gameplay-system-grid .fl-campaign-locked .fl-lock-meta{margin:0;font-size:11px;line-height:1.2;letter-spacing:.04em}
+
+/* Phone landscape routes: the page's own content starts on the first screen (about 330px above the bar).
+   Home keeps the full lab chrome; on a route the install card and the tempo strip move out, and the
+   objective and chapter strips shrink to one row each. */
+html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>:is(lab-install-prompt,.balance-tempo){display:none!important}
+html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.gameplay-guidance{padding-block:4px 2px}
+html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.gameplay-guidance lab-objective-card{grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:4px 10px}
+html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.gameplay-guidance lab-objective-card :is(small,strong){grid-column:1}
+html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.gameplay-guidance lab-objective-card p{display:none}
+html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.gameplay-guidance lab-objective-card button{grid-column:2;grid-row:1/3;width:auto;min-height:44px;margin:0;padding-inline:14px;white-space:nowrap}
+html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.campaign-progress{margin-block:0 6px;padding-block:5px}
+html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"]) .fl-page-head>button{align-self:flex-start;height:auto;min-height:44px}
+html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"]) .fl-page-head h1{font-size:clamp(24px,3.8vw,32px)!important;line-height:1.1!important;margin-block:2px 4px!important}
+html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.campaign-progress>div:first-child{display:flex;align-items:baseline;gap:10px;overflow:hidden}
+html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.campaign-progress>div:first-child>span{flex:0 0 auto}
+html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.campaign-progress b{margin-top:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Routes whose page is a bordered panel (operations, maintenance, releases) carried ~20px of extra top padding. */
+html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.fl-page-shell{margin-top:0!important;padding-top:12px!important}
+html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.gameplay-guidance{padding-block:2px 0}
+html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.gameplay-guidance lab-objective-card{padding-block:2px}
+html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.campaign-progress{margin-block:4px}
+html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"]) .ops-head{padding:12px 14px}

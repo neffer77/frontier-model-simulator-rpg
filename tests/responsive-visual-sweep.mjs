@@ -85,15 +85,18 @@ for(const d of devices){
   await page.evaluate(()=>{const fixture=document.createElement('section');fixture.id='responsive-table-fixture';fixture.innerHTML='<table style="min-width:2200px"><caption>Capacity comparison</caption><thead><tr><th>System</th><th>Capacity</th></tr></thead><tbody><tr><td>Training</td><td>2200</td></tr></tbody></table>';document.getElementById('app').appendChild(fixture)});await settle(page,55);await sync(page);
   const tableWrap=page.locator('#responsive-table-fixture .fl-responsive-table-wrap');assert.equal(await tableWrap.count(),1,`${d.name}: wide table was not contained`);assert.equal(await tableWrap.getAttribute('data-fl-responsive-scrollable'),'true',`${d.name}: wide table not detected as scrollable`);assert.equal(await tableWrap.getAttribute('role'),'region',`${d.name}: scrollable table region semantics missing`);assert(/horizontally scrollable/i.test(await tableWrap.getAttribute('aria-label')||''),`${d.name}: scrollable table label missing`);await assertContainment(page,d,'wide table fixture');await page.evaluate(()=>document.getElementById('responsive-table-fixture')?.remove());await settle(page,35);
 
-  let tested=0;
+  let tested=0;const landscapeLate=[];
   for(const screen of inventory.screens){
     await goHome(page);const entry=await availableEntrypoint(page,screen.entrypoints||[]);assert(entry,`${d.name}/${screen.id}: no zero-argument entrypoint`);
     const before=errors.length,result=await invoke(page,entry);assert(result.ok,`${d.name}/${screen.id}: ${entry} threw ${result.error||''}`);await settle(page,50);await dismissStory(page);await sync(page);
     const pageId=await page.evaluate(()=>document.getElementById('app')?.dataset.flPageId||null);assert.equal(pageId,screen.id,`${d.name}/${screen.id}: page sweep tagged ${pageId}`);
     await assertContainment(page,d,screen.id);
+    // Phone landscape: a route's own title starts in the top 40% of the screen, not under the lab chrome.
+    if(d.mode==='phone-landscape'&&screen.id!=='company-home'){const top=await page.evaluate(()=>{const s=document.querySelector('#app .fl-page-shell');if(!s)return null;const h=s.querySelector('.fl-page-head :is(h1,h2)')||s;return Math.round(h.getBoundingClientRect().top+scrollY)});if(top===null||top>d.viewport.height*0.4)landscapeLate.push(`${screen.id}@${top}`)}
     const newErrors=errors.slice(before);assert.equal(newErrors.length,0,`${d.name}/${screen.id}: runtime errors ${newErrors.join(' | ')}`);tested++;
   }
   assert.equal(tested,inventory.screens.length,`${d.name}: incomplete responsive page sweep`);
+  assert.deepEqual(landscapeLate,[],`${d.name}: route titles start below the top 40% of the first screen (id@px from the top)`);
   assert.equal(errors.length,0,`${d.name}: runtime errors: ${errors.join(' | ')}`);await ctx.close();
 }
 
