@@ -63,6 +63,23 @@ for(const device of devices){
     assert.equal(room.clipped,false,`${device.name}: the tool view is cut off inside its own scroll box`);
     assert.ok(room.moved>room.start,`${device.name}: the workstation did not scroll past the tool row (${room.moved}px)`);
     assert.ok(Math.abs(room.pinned)<=1,`${device.name}: the tool row does not stay at the top while scrolling (${room.pinned}px)`);
+    // A next-step bar sits at the bottom while the decision is out of sight, and takes you to it.
+    const tray=await page.evaluate(()=>{const ws=document.querySelector('.workstation'),t=document.querySelector('.ws-next'),d=document.querySelector('.ws-decision');if(!t)return null;ws.scrollTop=0;const wr=ws.getBoundingClientRect(),tr=t.getBoundingClientRect(),dr=d.getBoundingClientRect();return {gap:Math.round(wr.bottom-tr.bottom),h:Math.round(tr.height),decisionBelow:dr.top>=wr.bottom-1,text:t.textContent.trim(),small:[...t.querySelectorAll('span,b')].some(el=>parseFloat(getComputedStyle(el).fontSize)<12)}});
+    assert.ok(tray,`${device.name}: the next-step bar is missing`);
+    assert.ok(tray.decisionBelow,`${device.name}: the decision should start out of sight on a phone`);
+    assert.ok(Math.abs(tray.gap)<=1,`${device.name}: the next-step bar is not pinned to the bottom (${tray.gap}px off)`);
+    assert.ok(tray.h>=44,`${device.name}: the next-step bar is under 44px tall (${tray.h})`);
+    assert.equal(tray.small,false,`${device.name}: next-step bar text is under 12px`);
+    assert.match(tray.text,/Commit a hypothesis/,`${device.name}: the next-step bar should point to the hypothesis`);
+    await page.locator('.ws-next').click();
+    await settle(page,900);
+    const jump=await page.evaluate(()=>{const ws=document.querySelector('.workstation'),d=document.querySelector('.ws-decision'),t=document.querySelector('.ws-tools'),wr=ws.getBoundingClientRect(),dr=d.getBoundingClientRect(),tr=t.getBoundingClientRect();const out={top:Math.round(dr.top-wr.top),bottom:Math.round(dr.bottom-wr.top),below:Math.round(dr.top-tr.bottom),h:Math.round(wr.height),moved:ws.scrollTop,atEnd:ws.scrollTop+ws.clientHeight>=ws.scrollHeight-2};ws.scrollTop=0;return out});
+    assert.ok(jump.below>=0,`${device.name}: the jump left the decision under the pinned tool row (${jump.below}px)`);
+    assert.ok(jump.moved>0,`${device.name}: the next-step bar did not scroll the workstation`);
+    // The decision ends the workstation, so the jump may stop at the end of the scroll; then the whole decision must be on screen.
+    assert.ok(jump.top<jump.h/2||(jump.atEnd&&jump.bottom<=jump.h+1),`${device.name}: the next-step bar did not bring the decision into view (${jump.top}px to ${jump.bottom}px down a ${jump.h}px screen)`);
+  } else {
+    assert.equal(await page.locator('.ws-next:visible').count(),0,`${device.name}: the next-step bar should stay off wide screens`);
   }
 
   const maya=page.locator('.ask-team-panel button').filter({hasText:'Maya'}).first();

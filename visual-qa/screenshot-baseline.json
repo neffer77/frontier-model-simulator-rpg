@@ -7,14 +7,14 @@
   "responsiveMatrixVersion": 1,
   "playwrightVersion": "1.54.2",
   "expectedCaptureCount": 255,
-  "generatedAt": "2026-12-08T22:58:00Z",
-  "promotedAt": "2026-12-08T22:59:00.000Z",
+  "generatedAt": "2026-12-08T23:34:00Z",
+  "promotedAt": "2026-12-08T23:34:30.000Z",
   "promotion": {
     "item": "13.17",
     "reviewed": true,
-    "reviewedBy": "Claude (144 changed tablet, desktop and wide captures reviewed; Lab tempo strip now inset 18px to line up with the Lab Command cards; same widths and heights)",
+    "reviewedBy": "Claude (6 changed phone-portrait and tablet incident workstation captures reviewed, full view and a close crop of the new next-step bar for each; same widths and heights)",
     "candidateSha256": "bc70e1cb42764caaffcce946621c1c1cdb60d8ab5bc4c00f65149b617a14dd8f",
-    "candidateFile": "CI run for f86fa9c, same hashes on 05ff7f9 (screenshot regression)"
+    "candidateFile": "CI run for a897d29 (screenshot regression)"
   },
   "capturePolicy": {
     "routes": "Every visual-qa/inventory.json screen in graduated empty state",
@@ -151,10 +151,10 @@
       "screenId": "model-lab"
     },
     "phone-portrait/route-workstation": {
-      "sha256": "53cddedeeac62c722b52607aa0ec60aaff3898124d8660c0e6c8ed74723bfb30",
+      "sha256": "62c65e2d4a5a826a7472bc44f895d4cac544cec8c1163d69eba8901620a2c68d",
       "width": 390,
       "height": 7974,
-      "bytes": 1083067,
+      "bytes": 1083906,
       "label": "Engineer Workstation",
       "stateClasses": [
         "unlocked",
@@ -593,10 +593,10 @@
       "screenId": "communications"
     },
     "phone-portrait/company-populated": {
-      "sha256": "d9b8ea04804ac0c33460d50d65228c19d290f8e922b15c59e2b4e8d46908a80b",
+      "sha256": "209e21b60ada710ced62700a278abd6988877ac535d4a0d83da009cab56fee28",
       "width": 390,
       "height": 7958,
-      "bytes": 1085735,
+      "bytes": 1086490,
       "label": "Company / Home \u2014 representative model/run data",
       "stateClasses": [
         "populated",
@@ -606,10 +606,10 @@
       "screenId": null
     },
     "phone-portrait/training-incident": {
-      "sha256": "b6eeb3843fbdc81c426133bc2d396181ad8f8245773f32e006442923872a3701",
+      "sha256": "449d8b9b6de9d9a9f87d39578467095df9cf90db8671c0ba8ede948c3ca5a48b",
       "width": 390,
       "height": 7484,
-      "bytes": 997958,
+      "bytes": 998808,
       "label": "Training incident investigation",
       "stateClasses": [
         "error",
@@ -1463,10 +1463,10 @@
       "screenId": "model-lab"
     },
     "tablet/route-workstation": {
-      "sha256": "130eb584929e7cf8a8cb7842e76520c79e2d25be595155cd8438ed238885549d",
+      "sha256": "5f3c1d50329e7f7b859ee6144c9ab921922f12fc18f30144f6b63f4f01ea099f",
       "width": 834,
       "height": 5380,
-      "bytes": 1627668,
+      "bytes": 1630421,
       "label": "Engineer Workstation",
       "stateClasses": [
         "unlocked",
@@ -1905,10 +1905,10 @@
       "screenId": "communications"
     },
     "tablet/company-populated": {
-      "sha256": "bc27ee76837306bc61c173da9b5dec4f6611af0e7ec73ad140323be70c22b167",
+      "sha256": "d40f02ac973985b1492141170e37e78bb424e2872e80721627a6397cc280e383",
       "width": 834,
       "height": 5352,
-      "bytes": 1622442,
+      "bytes": 1625520,
       "label": "Company / Home \u2014 representative model/run data",
       "stateClasses": [
         "populated",
@@ -1918,10 +1918,10 @@
       "screenId": null
     },
     "tablet/training-incident": {
-      "sha256": "680ceb614040027527ff290361797f7e5e828d43185a8ce97e527f422a96d04a",
+      "sha256": "5b89652d32b4592ad8b717b4859e230e60f95de50e49d9e66d1d74535e1e5eb7",
       "width": 834,
       "height": 5244,
-      "bytes": 1563325,
+      "bytes": 1566462,
       "label": "Training incident investigation",
       "stateClasses": [
         "error",
