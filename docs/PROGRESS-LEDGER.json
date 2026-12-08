@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "46da6de19caae04ef9672ad7acc83afd93acc11b",
+  "main_sha": "790ef9a8df41e5e9e4e5b8db58669d191c62b6f7",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "46da6de19caae04ef9672ad7acc83afd93acc11b",
+  "latest_deployed_sha": "790ef9a8df41e5e9e4e5b8db58669d191c62b6f7",
   "items": [
     {
       "id": "P5.0",
@@ -546,6 +546,18 @@
         "Responsive matrix expects one group column for desktop and wide; the sweep fails on every screen size if a group card leaves more than 24px of empty space below it",
         "24 desktop and wide screenshot captures changed (same widths, pages 87 to 323px taller); Claude reviewed each before accepting them",
         "Live on Pages at 46da6de (8 Dec 2026 18:42 UTC); checked Run the lab in a 1440x992 browser"
+      ]
+    },
+    {
+      "id": "UI.home-band-gutters",
+      "status": "verified",
+      "verified_sha": "790ef9a8df41e5e9e4e5b8db58669d191c62b6f7",
+      "blockers": [],
+      "evidence": [
+        "PR #203: on tablet, desktop and wide, .balance-tempo and lab-install-prompt take the Lab Command column width less 36px, centred, matching the 18px card inset",
+        "The responsive sweep checks on every non-phone mode that the tempo strip and Install banner edges match the Lab Command cards within 2px",
+        "144 tablet, desktop and wide screenshot captures changed (same widths and heights); Claude reviewed each, with a close crop of the tempo strip, before accepting them",
+        "Live on Pages at 790ef9a (8 Dec 2026 23:05 UTC); checked the top of Home in a 1440x992 browser"
       ]
     }
   ]
