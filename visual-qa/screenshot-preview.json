@@ -1,4 +1,3 @@
 {
-  "keys": ["phone-portrait/founder", "phone-portrait/route-training", "phone-portrait/company-populated", "tablet/founder"],
-  "focus": [".campus-scene", ".founder-card", "input"]
+  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early"]
 }
