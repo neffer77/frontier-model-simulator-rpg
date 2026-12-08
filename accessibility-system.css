@@ -118,6 +118,10 @@ body{line-height:1.45}
   .building>span,.gpu-hall>span{font-size:max(12px,.75rem)!important}
   /* The campus ticker keeps its height at the larger size so the chips above it stay clear. */
   .campus .ticker{padding-block:8px}
+  /* DATA sits mostly behind the GPU hall; tighter tracking keeps the whole word clear of it. */
+  .campus .data-b>span{letter-spacing:.04em!important}
+  /* Phones zoom the page when a field under 16px takes focus. */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:max(16px,1rem)}
 }
 
 /* Text zoom / narrow layout: avoid fixed-size chrome clipping content at 200% zoom. */
