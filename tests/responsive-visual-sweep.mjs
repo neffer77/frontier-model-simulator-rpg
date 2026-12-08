@@ -78,8 +78,8 @@ for(const d of devices){
   if(d.mode==='phone-portrait'){const top=await page.evaluate(()=>{scrollTo(0,0);const h=document.querySelector('.game-shell .hud h1');return h?{y:Math.round(h.getBoundingClientRect().top+scrollY),vh:innerHeight}:null});
    assert(top&&top.y<=top.vh/2,`${d.name}: the lab's name should start in the top half of the first screen: ${JSON.stringify(top)}`)}
   assert.equal(await columns(page,'.company-system-groups'),d.expect.companyGroups,`${d.name}: Company system group columns drifted`);
-  // Phones and tablets: no system group card leaves an empty hole below it in Run the lab (it ends within the normal gap of the next card or the list's end).
-  if(/^phone|^tablet$/.test(d.mode)){const holes=await page.evaluate(()=>{const box=document.querySelector('.game-shell .company-system-groups');if(!box)return null;const end=box.getBoundingClientRect().bottom,rs=[...box.querySelectorAll(':scope>.company-system-group')].map(g=>({id:g.dataset.dashboardGroup,r:g.getBoundingClientRect()}));
+  // Every screen size: no system group card leaves an empty hole below it in Run the lab (it ends within the normal gap of the next card or the list's end).
+  {const holes=await page.evaluate(()=>{const box=document.querySelector('.game-shell .company-system-groups');if(!box)return null;const end=box.getBoundingClientRect().bottom,rs=[...box.querySelectorAll(':scope>.company-system-group')].map(g=>({id:g.dataset.dashboardGroup,r:g.getBoundingClientRect()}));
      return rs.map(a=>{const below=rs.filter(b=>b!==a&&b.r.top>=a.r.bottom-1&&b.r.left<a.r.right-1&&b.r.right>a.r.left+1).map(b=>b.r.top);return{id:a.id,gap:Math.round((below.length?Math.min(...below):end)-a.r.bottom)}}).filter(x=>x.gap>24)});
    assert(holes,`${d.name}: Run the lab groups missing`);assert.deepEqual(holes,[],`${d.name}: Run the lab leaves empty space below a system group`)}
   assert.equal(await columns(page,'.resource-strip'),d.expect.resourceColumns,`${d.name}: resource strip columns drifted`);
