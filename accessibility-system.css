@@ -104,6 +104,28 @@ body{line-height:1.45}
   button.fl-btn{min-height:44px}
 }
 
+/* Phone text floor: no readable text under 12px on a phone. Scales with the root size so text zoom still works. */
+@media(max-width:720px),(pointer:coarse){
+  .eyebrow,.ticker,.feed>div,
+  .fl-lock-meta,.fl-unavailable-meta,.counter.fl-badge,
+  .knowledge button,.knowledge em,.tech-help,
+  .fl-kpi>span,.fl-btn-nav>span,.fl-launch>span,.replay-hud>span,
+  .tier>span,.tier>em,.tier>small,
+  .tech-node>b,.tech-node>span,.tech-node>small,
+  .lab-objective-card>small,.lab-objective-card>p,
+  .balance-tempo div>span,.campaign-progress>div:first-child>span,
+  .market-pulse>span,.focus-thread-chip>span,
+  .building>span,.gpu-hall>span{font-size:max(12px,.75rem)!important}
+  .founder-card label,.founder-card .truth,.replay-founder-head span,.replay-founder-head em,
+  .replay-choice span,.replay-choice small,.gameplay-more-sheet header span{font-size:max(12px,.75rem)!important}
+  /* The campus ticker keeps its height at the larger size so the chips above it stay clear. */
+  .campus .ticker{padding-block:8px}
+  /* DATA sits mostly behind the GPU hall; tighter tracking keeps the whole word clear of it. */
+  .campus .data-b>span{letter-spacing:.04em!important}
+  /* Phones zoom the page when a field under 16px takes focus. */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:max(16px,1rem)}
+}
+
 /* Text zoom / narrow layout: avoid fixed-size chrome clipping content at 200% zoom. */
 @media(max-width:520px){
   .resource-strip,.telemetry-grid,.campaign-choice-grid,.company-system-launch-grid{grid-template-columns:1fr!important}
