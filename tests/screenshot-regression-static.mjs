@@ -123,5 +123,9 @@ assert(!/\.campaign-progress\{[^}]*backdrop-filter/.test(fs.readFileSync('game-f
 {const story=(fs.readFileSync('overlay-system.css','utf8').match(/\.story-overlay\.fl-overlay-host\{[^}]*\}/g)||[]).pop()||'';
   assert(/backdrop-filter:none!important/.test(story)&&/-webkit-backdrop-filter:none!important/.test(story),'the story overlay must turn backdrop-filter off, whose output over the HUD varies between runs')}
 assert(/class="gpu-hall-shadow"/.test(fs.readFileSync('frontier-lab.js','utf8')),'the GPU hall shadow element must render before the hall');
+// Exact hashes need a steady raster: a full-page shot resizes the viewport, and with partial raster old and new
+// tiles mix; Skia's runtime CPU paths also round differently per runner CPU. Both stay off for every capture.
+assert(/chromium\.launch\(\{[^}]*'--disable-partial-raster'/.test(harness),'screenshot Chromium must launch with --disable-partial-raster');
+assert(/chromium\.launch\(\{[^}]*'--disable-skia-runtime-opts'/.test(harness),'screenshot Chromium must launch with --disable-skia-runtime-opts');
 
 console.log(`Screenshot regression static contract passed: ${inventory.screens.length} routes + ${autoSpecials.length} special captures × ${matrix.viewports.length} viewports = ${expected} screenshots; 45 obsolete overlay entries retired, 15 reviewed deltas remain`);

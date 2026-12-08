@@ -189,7 +189,10 @@ async function capture(page,viewport,id,label,stateClasses,extra={}){
   return row;
 }
 
-const browser=await chromium.launch({headless:true});
+// Deterministic raster for exact-hash captures. A full-page shot resizes the viewport; with partial raster, tiles
+// painted before the resize are reused beside freshly painted ones, so the image depends on what was cached.
+// Skia's runtime CPU paths (AVX2, AVX-512) also round blur and gradient pixels differently per runner CPU.
+const browser=await chromium.launch({headless:true,args:['--disable-partial-raster','--disable-skia-runtime-opts']});
 // company-early flips between exactly two hashes, with identical text and layout. Log the runner's CPU so a
 // cross-host raster difference (CPU features change software rasterizer rounding) can be told apart from in-run drift.
 {const info=(()=>{try{return fs.readFileSync('/proc/cpuinfo','utf8')}catch{return''}})();const model=(info.match(/model name\s*:\s*(.+)/)||[])[1]||'unknown';const flags=((info.match(/^flags\s*:\s*(.+)$/m)||[])[1]||'').split(' ');
