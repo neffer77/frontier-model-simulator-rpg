@@ -104,6 +104,20 @@ body{line-height:1.45}
   button.fl-btn{min-height:44px}
 }
 
+/* Phone text floor: no readable text under 12px on a phone. Scales with the root size so text zoom still works. */
+@media(max-width:720px),(pointer:coarse){
+  .eyebrow,.ticker,.feed>div,
+  .fl-lock-meta,.fl-unavailable-meta,.counter.fl-badge,
+  .knowledge button,.knowledge em,.tech-help,
+  .fl-kpi>span,.fl-btn-nav>span,.fl-launch>span,.replay-hud>span,
+  .tier>span,.tier>em,.tier>small,
+  .tech-node>b,.tech-node>span,.tech-node>small,
+  .lab-objective-card>small,.lab-objective-card>p,
+  .balance-tempo div>span,.campaign-progress>div:first-child>span,
+  .market-pulse>span,.focus-thread-chip>span,
+  .building>span,.gpu-hall>span{font-size:max(12px,.75rem)!important}
+}
+
 /* Text zoom / narrow layout: avoid fixed-size chrome clipping content at 200% zoom. */
 @media(max-width:520px){
   .resource-strip,.telemetry-grid,.campaign-choice-grid,.company-system-launch-grid{grid-template-columns:1fr!important}
