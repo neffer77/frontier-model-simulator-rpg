@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "205c3389c2550db45345b5d5bc36e0879655ae2a",
+  "main_sha": "bb00a9b41b0316c68b6112c04c5071bf91e4c7a9",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "205c3389c2550db45345b5d5bc36e0879655ae2a",
+  "latest_deployed_sha": "bb00a9b41b0316c68b6112c04c5071bf91e4c7a9",
   "items": [
     {
       "id": "P5.0",
@@ -474,6 +474,18 @@
         "Accessibility test asserts no visible text under 12px and no text field under 16px on the phone founder screen, More sheet and workspace; existing 43px tap-target check already passed",
         "53 screenshot captures changed; Claude reviewed founder, More sheet, campus, research tree, model tiers, launcher grid, Code Lab and incident crops on phone portrait, landscape and tablet",
         "Live on Pages at 205c338 (8 Dec 2026 02:36 UTC); checked at 500px wide"
+      ]
+    },
+    {
+      "id": "UI.phone-landscape-routes",
+      "status": "verified",
+      "verified_sha": "bb00a9b41b0316c68b6112c04c5071bf91e4c7a9",
+      "blockers": [],
+      "evidence": [
+        "PR #191: in phone-landscape mode, route pages hide lab-install-prompt and .balance-tempo, compact the objective card, chapter strip and page head",
+        "Responsive sweep asserts every phone-landscape route title starts within the top 40% of the viewport (156px at 844x390)",
+        "38 phone-landscape screenshot captures changed; Claude reviewed every preview (screenshot-preview \"*\") before accepting them",
+        "Live on Pages at bb00a9b (8 Dec 2026 07:47 UTC); checked Data & Evals at 844x600"
       ]
     }
   ]
