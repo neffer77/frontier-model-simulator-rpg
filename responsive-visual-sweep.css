@@ -222,3 +222,13 @@ html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-
 
 /* Reliability KPIs: each tile is wide enough for its label; tiles wrap to fewer columns rather than split "Coverage". */
 #app .slo-kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr))}
+
+/* Data & Evals tabs: each tab keeps its own width (they were squeezed until the labels ran into each other);
+   on phones the six tabs wrap onto two rows so all of them stay in view. */
+#app .data-tabs>button{flex:0 0 auto;white-space:nowrap}
+@media(max-width:620px){#app .data-tabs{flex-wrap:wrap;overflow:visible}#app .data-tabs>button{flex:1 0 auto}}
+
+/* Chapter 7 company bet: the choice name sits above its description instead of beside it,
+   so "Reliability first" is never squeezed into a column that splits it. */
+#app .campaign-choice-grid>button{display:flex;flex-direction:column;align-items:stretch;justify-content:center;text-align:left}
+#app .campaign-choice-grid>button>:is(b,small){text-align:left}
