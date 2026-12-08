@@ -178,7 +178,7 @@ async function capture(page,viewport,id,label,stateClasses,extra={}){
   await normalizeForCapture(page);
   // Evidence only: record any DOM change that happens while company-early is being shot (a full-page shot resizes the
   // viewport, and resize handlers may change the page mid-capture).
-  const watchMutations=id==='company-early';
+  const watchMutations=id==='company-early'||id==='more-locked';
   if(watchMutations)await startMutationLog(page);
   const buffer=await page.screenshot({fullPage:true,type:'png',animations:'disabled',caret:'hide'});
   if(watchMutations)console.error(`MUTATIONS ${expectedKey(viewport.id,id)} first ${await readMutationLog(page)}`);
@@ -198,6 +198,8 @@ async function capture(page,viewport,id,label,stateClasses,extra={}){
     console.error(`RECTS ${key} ${rects}`);
     await logRepeatCapture(page,key,buffer);
   }
+  // Evidence only: the More sheet captures changed after the no-op write fix; shoot them twice to see whether they hold still.
+  if(id==='more-locked'&&!previewAll)await logRepeatCapture(page,key,buffer);
   const row={key,viewport:viewport.id,id,label,status,...dims,bytes:buffer.length,sha256:digest,acceptedHashCount:acceptedHashes(expected).length,...extra};report.captures.push(row);
   // Preserve both matching and mismatching samples for this recurring
   // host-raster investigation. Comparison and failure status are unchanged.
