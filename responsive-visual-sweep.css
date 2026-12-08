@@ -236,4 +236,4 @@ html[data-fl-responsive-mode="phone-landscape"] #app[data-fl-page-id]:not([data-
 
 /* Model Lab and engineering artifact tabs: same fix as Data & Evals, so labels never spill out of their tabs. */
 #app :is(.lab-tabs,.artifact-tabs)>button{flex:0 0 auto;white-space:nowrap}
-@media(max-width:620px){#app :is(.lab-tabs,.artifact-tabs){flex-wrap:wrap;overflow:visible}#app :is(.lab-tabs,.artifact-tabs)>button{flex:1 0 auto}}
+@media(max-width:620px){#app :is(.lab-tabs,.artifact-tabs){flex-wrap:wrap;overflow:visible}#app :is(.lab-tabs,.artifact-tabs)>button{flex:1 0 auto}#app .lab-tabs{margin-top:10px}}
