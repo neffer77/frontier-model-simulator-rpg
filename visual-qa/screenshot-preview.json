@@ -1,33 +1,3 @@
 {
-  "keys": [
-    "phone-landscape/company-early",
-    "phone-landscape/company-populated",
-    "phone-landscape/company-priority",
-    "phone-landscape/milestone",
-    "phone-landscape/more-locked",
-    "phone-landscape/more-unlocked",
-    "phone-landscape/route-company-home",
-    "phone-landscape/route-training",
-    "phone-landscape/route-workstation",
-    "phone-landscape/story-intro",
-    "phone-landscape/technical-explainer",
-    "phone-landscape/training-empty",
-    "phone-landscape/training-incident",
-    "tablet/company-early",
-    "tablet/company-populated",
-    "tablet/company-priority",
-    "tablet/milestone",
-    "tablet/more-locked",
-    "tablet/more-unlocked",
-    "tablet/route-company-home",
-    "tablet/route-training",
-    "tablet/route-workstation",
-    "tablet/story-intro",
-    "tablet/technical-explainer",
-    "tablet/training-empty",
-    "tablet/training-incident"
-  ],
-  "focus": [
-    ".campus"
-  ]
+  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early"]
 }
