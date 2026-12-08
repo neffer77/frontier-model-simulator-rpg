@@ -5,7 +5,7 @@
   "sourceRun": 32593998097,
   "sourceArtifact": 9481270326,
   "sourceHeadSha": "a40a00746620df7823f8a00eae0b98ef907f598e",
-  "rationale": "Reviewed exact screenshot deltas after physically reconciling duplicate Company campaign launchers. A later reviewed workload baseline promotion supersedes 45 of the original 60 overlay entries, including the two former cross-host raster-variant captures; those entries are removed so accepted deltas cannot shadow newer canonical baseline hashes. The remaining 15 entries still represent the earlier Company reconciliation. On Dec 1 2026 Claude reviewed the solid campus ticker in these 15 captures and moved each entry to its new exact hash, matching the canonical baseline. Dimensions remain exact and there is no pixel tolerance. Later on Dec 1 2026 Claude reviewed the fully opaque campus ticker and the blur-free More sheet scrim (PR #167), then the GPU hall shadow drawn as a gradient, and moved the affected entries to their new exact hashes, matching the canonical baseline. PR #167 also drops the backdrop blur from the guidance bar, campaign strip, bottom nav and focus chip after back-to-back captures in one run differed at their edges; every changed capture was reviewed by Claude on all five viewports. On Dec 7 2026 Claude reviewed the Home fold (PR #168): locked systems in the hub become one row each, a long name keeps whole words with its chapter chip wrapping below, and duplicate placeholder tiles are gone. The three more-locked entries moved to their new exact hashes and heights, matching the canonical baseline. On Dec 7 2026 Claude reviewed the readable incident workstation text (PR #166) again after merging main, on phone portrait, desktop and wide, and moved the affected entries to their new exact hashes, matching the canonical baseline. 2026-12-07 (PR 169): locked bottom-bar tabs (Team, Models) now dim in place with a small static \"CH n\" chapter label under the name instead of a floating lock badge and lock glyph; Claude reviewed the bottom-nav focus crops on phone portrait, phone landscape, tablet, desktop and wide. 2026-12-07 (PR 170): two run-to-run flakes traced to blurs. The Model Race card on the campus lost its backdrop blur and soft drop shadow (now near-opaque with a crisp edge), which flipped wide/company-early, and the story scene's scrim turned its backdrop blur off (now near-opaque), which flipped tablet/story-intro. 65 captures that show either changed; Claude reviewed the Model Race card crops on every company capture and the story intro first screens on all five viewports. 2026-12-07 (PR 171): on phones the Focus Thread card moved up off the Model Race card, its text went from 7/9px to 10/12px and its blurred shadow became a crisp edge. 65 captures that show the campus changed; Claude reviewed the campus crops on phone portrait (early and populated), phone landscape, tablet, desktop and wide, and the phone story intro. 2026-12-07 (PR 172): on phones the Company Systems hub now sits after the lab (campus, training, lineage, research, mastery, log) instead of between the role bar and the campus; tablet and wider keep it first. 24 phone captures changed; Claude reviewed the .world-grid and .company-system-hub crops on phone portrait (early and populated) and phone landscape, and the phone first screens. 2026-12-07 (PR 173): the engineering role tabs keep their label width and scroll sideways instead of shrinking into each other on phones, with no visible scrollbar, and inactive tabs gained a pill edge. 65 captures that show the role row changed; Claude reviewed the .rolebar crops on phone portrait, phone landscape and tablet and the first screens. 2026-12-07 (PR 174): phone-portrait captures change because the Home header block is compacted on phones (help line hidden, milestone button beside its title, tempo strip one row of three figures, install offer one line). Claude reviewed the first screens of company-early, company-populated, route-hiring, route-code-lab, milestone and story-intro; all 48 hashes repeated across two runs. 2026-12-07 (PR 181): More sheet system names wrap between words instead of breaking inside one, names are 14px, the wide sheet uses three columns so Communications fits beside its arrow, and a locked system shows its name over one readable 11px chapter chip. Claude reviewed the More sheet crops of all 10 changed captures (locked and unlocked on phone portrait, phone landscape, tablet, desktop and wide); dimensions unchanged.",
+  "rationale": "Reviewed exact screenshot deltas after physically reconciling duplicate Company campaign launchers. A later reviewed workload baseline promotion supersedes 45 of the original 60 overlay entries, including the two former cross-host raster-variant captures; those entries are removed so accepted deltas cannot shadow newer canonical baseline hashes. The remaining 15 entries still represent the earlier Company reconciliation. On Dec 1 2026 Claude reviewed the solid campus ticker in these 15 captures and moved each entry to its new exact hash, matching the canonical baseline. Dimensions remain exact and there is no pixel tolerance. Later on Dec 1 2026 Claude reviewed the fully opaque campus ticker and the blur-free More sheet scrim (PR #167), then the GPU hall shadow drawn as a gradient, and moved the affected entries to their new exact hashes, matching the canonical baseline. PR #167 also drops the backdrop blur from the guidance bar, campaign strip, bottom nav and focus chip after back-to-back captures in one run differed at their edges; every changed capture was reviewed by Claude on all five viewports. On Dec 7 2026 Claude reviewed the Home fold (PR #168): locked systems in the hub become one row each, a long name keeps whole words with its chapter chip wrapping below, and duplicate placeholder tiles are gone. The three more-locked entries moved to their new exact hashes and heights, matching the canonical baseline. On Dec 7 2026 Claude reviewed the readable incident workstation text (PR #166) again after merging main, on phone portrait, desktop and wide, and moved the affected entries to their new exact hashes, matching the canonical baseline. 2026-12-07 (PR 169): locked bottom-bar tabs (Team, Models) now dim in place with a small static \"CH n\" chapter label under the name instead of a floating lock badge and lock glyph; Claude reviewed the bottom-nav focus crops on phone portrait, phone landscape, tablet, desktop and wide. 2026-12-07 (PR 170): two run-to-run flakes traced to blurs. The Model Race card on the campus lost its backdrop blur and soft drop shadow (now near-opaque with a crisp edge), which flipped wide/company-early, and the story scene's scrim turned its backdrop blur off (now near-opaque), which flipped tablet/story-intro. 65 captures that show either changed; Claude reviewed the Model Race card crops on every company capture and the story intro first screens on all five viewports. 2026-12-07 (PR 171): on phones the Focus Thread card moved up off the Model Race card, its text went from 7/9px to 10/12px and its blurred shadow became a crisp edge. 65 captures that show the campus changed; Claude reviewed the campus crops on phone portrait (early and populated), phone landscape, tablet, desktop and wide, and the phone story intro. 2026-12-07 (PR 172): on phones the Company Systems hub now sits after the lab (campus, training, lineage, research, mastery, log) instead of between the role bar and the campus; tablet and wider keep it first. 24 phone captures changed; Claude reviewed the .world-grid and .company-system-hub crops on phone portrait (early and populated) and phone landscape, and the phone first screens. 2026-12-07 (PR 173): the engineering role tabs keep their label width and scroll sideways instead of shrinking into each other on phones, with no visible scrollbar, and inactive tabs gained a pill edge. 65 captures that show the role row changed; Claude reviewed the .rolebar crops on phone portrait, phone landscape and tablet and the first screens. 2026-12-07 (PR 174): phone-portrait captures change because the Home header block is compacted on phones (help line hidden, milestone button beside its title, tempo strip one row of three figures, install offer one line). Claude reviewed the first screens of company-early, company-populated, route-hiring, route-code-lab, milestone and story-intro; all 48 hashes repeated across two runs. 2026-12-07 (PR 181): More sheet system names wrap between words instead of breaking inside one, names are 14px, the wide sheet uses three columns so Communications fits beside its arrow, and a locked system shows its name over one readable 11px chapter chip. Claude reviewed the More sheet crops of all 10 changed captures (locked and unlocked on phone portrait, phone landscape, tablet, desktop and wide); dimensions unchanged. 2026-12-08 (steady raster): screenshots now launch Chromium with partial raster and Skia runtime CPU paths off, and resize syncs skip no-op DOM writes, so a full-page capture no longer mixes stale and fresh tiles. 92 captures changed by sub-pixel rounding only; Claude reviewed them and every hash repeated on two different runner CPUs. 9 entries here moved to their new exact hashes, matching the canonical baseline.",
   "captures": {
     "tablet/more-locked": {
       "sha256": "84cdc8d768aae448bb7e9cd7cee22a2027900ea4805ce68493e25bfc4b41fa2d",
@@ -13,7 +13,7 @@
       "height": 5131
     },
     "tablet/more-unlocked": {
-      "sha256": "cfc961f398cbdb4c81f943b89ee042beb91939d4f2b46029ac44609727b65554",
+      "sha256": "1a6e3028dc040fa174844790d16dc1fec7509d134e80cf1de423b6f74c697dc8",
       "width": 834,
       "height": 5337
     },
@@ -23,7 +23,7 @@
       "height": 5337
     },
     "tablet/company-populated": {
-      "sha256": "42e8a3731eb0ec4c4199a2d089c3e5cdf01c65fc55b9eaf0937f4b9db46fb814",
+      "sha256": "5a6816a4a629c5d9975fe786566b1486b9dce5ea2c4c831ec141771c73ff2ae3",
       "width": 834,
       "height": 5309
     },
@@ -33,22 +33,22 @@
       "height": 5202
     },
     "desktop/more-locked": {
-      "sha256": "b0ad2ed4e17660ae7108b90a3e7bb97dd157f1e77919fe3dff8b5170d57fe214",
+      "sha256": "cc4536d19c179b1ee5a0ef480f84143574f0f4d314d0b3ada251b110f0d6ad67",
       "width": 1440,
       "height": 3489
     },
     "desktop/more-unlocked": {
-      "sha256": "46ace3f243a92e3f8ef51bc39f2dc82349a0765a7e89fdfbdc85ae0927592af9",
+      "sha256": "dea4179ce891afa31c7c2a5a2db50d958448d36a1b641968238fcd78f400c55a",
       "width": 1440,
       "height": 3578
     },
     "desktop/route-workstation": {
-      "sha256": "9c9625f2c4214db85757787f97a4ffc10c1e2924cdd9e4b2e24cf53f978b5c00",
+      "sha256": "94f3f87ca5e849b495cdc188b73d335a3ac0ff4c21292af50f69a56e582f78a9",
       "width": 1440,
       "height": 3578
     },
     "desktop/company-populated": {
-      "sha256": "bbbb482b5c09c6cb37d8f9f3f91933c25eecaef7b91c385c89310c0e08b81d98",
+      "sha256": "21a461fa06ca416a377ae25e87ddd90cca880cb0f047347e917c64e770bbc83b",
       "width": 1440,
       "height": 3578
     },
@@ -63,12 +63,12 @@
       "height": 3213
     },
     "wide/more-unlocked": {
-      "sha256": "baee530936083c9bb75898c736f4b0b2ac34301d679bdf1395ec2a9465ad9826",
+      "sha256": "66d09fddfd946e88622b0ca51ad12bdc4b779913222a90d174b8ad1cf87005c9",
       "width": 1920,
       "height": 3267
     },
     "wide/route-workstation": {
-      "sha256": "fc5b68d1c49e5707cdf85a207c6d1f261cd85c2e352518d3220c02beee01a07c",
+      "sha256": "e24f84b6fbb8346ac229c6ae323ddb28592b1e20cc1f882efcea37f81570b811",
       "width": 1920,
       "height": 3267
     },
@@ -78,7 +78,7 @@
       "height": 3267
     },
     "wide/training-incident": {
-      "sha256": "c7ddd57eaf3f9e0ed600cae8e61c69ebc64eccabc4086c5b75d12aba06d67cb2",
+      "sha256": "1e9b65b76617976d7271c7950eea6fbf5a3806741f724b40ad8d1835035e91d9",
       "width": 1920,
       "height": 3164
     }
