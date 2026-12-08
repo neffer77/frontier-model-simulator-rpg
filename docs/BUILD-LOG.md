@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 8 December 2026 | 6 | 8 | #193 live at `7475c42` (12:54 AM), #195 at `3959a10` (5:09 AM), #197 at `abcc49c` (5:46 AM), #199 at `028db31` (10:13 AM), #201 at `46da6de` (2:40 PM), #203 at `790ef9a` (3:12 PM) |
+| 8 December 2026 | 7 | 10 | #193 live at `7475c42` (12:54 AM), #195 at `3959a10` (5:09 AM), #197 at `abcc49c` (5:46 AM), #199 at `028db31` (10:13 AM), #201 at `46da6de` (2:40 PM), #203 at `790ef9a` (3:12 PM), #205 at `9b6b4e4` (3:48 PM) |
 | 7 December 2026 | 14 | 17 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM), #169 and #170 (upkeep) at `d6a1625` (9:19 AM), #171 at `2077122` (9:45 AM), #172 at `9630152` (10:09 AM), #173 at `873386e` (10:21 AM), #174 at `ccbcaed` (10:47 AM), #176 at `ef487cc` (11:09 AM), #178 and #179 (upkeep) at `1bf10a6` (2:38 PM), #181 and #183 with #185 (upkeep) at `32ff9a3` (4:57 PM), #187 at `0985a64` (5:48 PM), #189 at `205c338` (6:43 PM), #191 at `bb00a9b` (11:53 PM) |
 | 1 December 2026 | 17 | 25 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM), #150 and #151 at `39678cb` (2:14 AM), #152 at `f8c454c` (2:32 AM), #153 and #154 at `a5b7817` (3:09 AM), #155 at `ba36573` (3:25 AM), #156 and #157 at `76a490a` (8:22 AM), #158 at `a91674a` (9:00 AM), #161 at `d9bdc91` (9:59 AM), #159 at `bd6fa69` (10:12 AM), #162 at `747191a` (10:23 AM), #163 at `ecbcaa2` (10:38 AM), #160 and #164 at `480845f` (11:10 AM) |
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
@@ -54,6 +54,12 @@ PR #203, squash-merged as `790ef9a`. Pages `build-info.json` showed `gitSha` 790
 6. **Home tempo strip lines up with the cards** · S · 1 · PR #203
    - Before: on tablet, desktop and wide screens, the Lab tempo strip and the Install banner ran to the screen edges while the Lab Command cards above them sat 18px in, so the top of Home looked ragged.
    - After: both share the cards' 18px inset, so the top of Home reads as one column. Page sizes are unchanged. The responsive sweep now fails if a Home band does not line up with the Lab Command cards. 144 tablet, desktop and wide captures changed; Claude reviewed each before accepting them.
+
+PR #205, squash-merged as `9b6b4e4`. Pages `build-info.json` showed `gitSha` 9b6b4e4 (built 23:41 UTC) at 3:48 PM Pacific. The bar shows only inside an incident, so the check is the CI phone and tablet captures rather than a live browser.
+
+7. **Incident next-step bar on phones and tablets** · M · 2 · PR #205
+   - Before: on a phone the engineering workstation stacked tools, evidence and advice above the decision, so the "Commit a hypothesis" step sat below the fold with nothing pointing to it.
+   - After: a bar docked at the bottom of the workstation says how much evidence is pinned and names the next step ("Commit a hypothesis", then "Choose a production action"); a tap scrolls to the decision, without animation for people who ask for reduced motion. It stays off wide screens. The NPC advice flow test checks the bar is docked, at least 44px tall, has no text under 12px, brings the whole decision into view on a phone, and is absent on desktop. 6 phone and tablet incident captures changed; Claude reviewed each before accepting them.
 
 ## 7 December 2026
 
