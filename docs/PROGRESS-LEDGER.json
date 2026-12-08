@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "0985a64b3b8c05a05fc3aace4a60759abf6301f5",
+  "main_sha": "205c3389c2550db45345b5d5bc36e0879655ae2a",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "0985a64b3b8c05a05fc3aace4a60759abf6301f5",
+  "latest_deployed_sha": "205c3389c2550db45345b5d5bc36e0879655ae2a",
   "items": [
     {
       "id": "P5.0",
@@ -462,6 +462,18 @@
         "Locked-state browser test requires exactly one Home hub launcher per campaign system and no placeholder twin",
         "65 screenshot captures got shorter; Claude reviewed the operations, leadership and other-group crops on phone portrait and desktop",
         "Live on Pages at 0985a64 (8 Dec 2026 01:48 UTC); a Chapter 5 lab at 500px wide shows 35 systems, each once, with correct chapter locks"
+      ]
+    },
+    {
+      "id": "UI.phone-text-floor",
+      "status": "verified",
+      "verified_sha": "205c3389c2550db45345b5d5bc36e0879655ae2a",
+      "blockers": [],
+      "evidence": [
+        "PR #189: on phones (max-width 720px or coarse pointer) every label is max(12px, .75rem) and text fields are 16px",
+        "Accessibility test asserts no visible text under 12px and no text field under 16px on the phone founder screen, More sheet and workspace; existing 43px tap-target check already passed",
+        "53 screenshot captures changed; Claude reviewed founder, More sheet, campus, research tree, model tiers, launcher grid, Code Lab and incident crops on phone portrait, landscape and tablet",
+        "Live on Pages at 205c338 (8 Dec 2026 02:36 UTC); checked at 500px wide"
       ]
     }
   ]
