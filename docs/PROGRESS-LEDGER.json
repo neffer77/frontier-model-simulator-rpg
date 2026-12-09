@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "790ef9a8df41e5e9e4e5b8db58669d191c62b6f7",
+  "main_sha": "9b6b4e425ecbf3303b176b516285ecf0c56aa787",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "790ef9a8df41e5e9e4e5b8db58669d191c62b6f7",
+  "latest_deployed_sha": "9b6b4e425ecbf3303b176b516285ecf0c56aa787",
   "items": [
     {
       "id": "P5.0",
@@ -558,6 +558,19 @@
         "The responsive sweep checks on every non-phone mode that the tempo strip and Install banner edges match the Lab Command cards within 2px",
         "144 tablet, desktop and wide screenshot captures changed (same widths and heights); Claude reviewed each, with a close crop of the tempo strip, before accepting them",
         "Live on Pages at 790ef9a (8 Dec 2026 23:05 UTC); checked the top of Home in a 1440x992 browser"
+      ]
+    },
+    {
+      "id": "UI.workstation-next-step-bar",
+      "status": "verified",
+      "verified_sha": "9b6b4e425ecbf3303b176b516285ecf0c56aa787",
+      "blockers": [],
+      "evidence": [
+        "PR #205: incidentOverlay renders a .ws-next button between the workstation body and the decision footer; wsJumpToDecision scrolls the decision into view, smooth unless prefers-reduced-motion",
+        "Shown only at max-width 900px and min-height 521px, sticky at the workstation bottom with the safe-area inset; scoped to .workstation so the shared fl-btn rule cannot show it on desktop",
+        "tests/npc-advice-workstation-flow.mjs: phone checks the bar is docked, at least 44px tall, no text under 12px, and that a tap brings the whole decision into view; desktop checks the bar is absent",
+        "6 phone-portrait and tablet incident captures changed (same widths and heights); Claude reviewed each, with a close crop of the bar, before accepting them",
+        "Live on Pages at 9b6b4e4 (8 Dec 2026 23:41 UTC)"
       ]
     }
   ]
