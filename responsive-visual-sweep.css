@@ -88,7 +88,7 @@ html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-f
 html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"]) .fl-page-head:has(>.fl-page-return)>div>:first-child:not(h1,h2,p){grid-column:1;grid-row:1;margin:0;min-width:0}
 html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"]) .fl-page-head:has(>.fl-page-return)>.fl-page-return{grid-column:2;grid-row:1;justify-self:end;align-self:center;margin:0;min-height:44px;padding:0 14px;font-size:0!important;line-height:0;white-space:nowrap}
 html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"]) .fl-page-head:has(>.fl-page-return)>.fl-page-return::before{content:"\2190  Company"/"";font-size:14px;line-height:1.2;font-weight:650;white-space:nowrap}
-html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"]) .fl-page-head h1{font-size:clamp(26px,7.4vw,30px)!important;line-height:1.12!important}
+html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"]) .fl-page-head:has(>.fl-page-return) h1{font-size:clamp(26px,7.4vw,30px)!important;line-height:1.12!important}
 html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt{flex-direction:row;align-items:center;gap:12px;margin:6px 12px;padding:8px 8px 8px 12px}
 html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt :is(span,p){display:none}
 html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt b{margin:0}
