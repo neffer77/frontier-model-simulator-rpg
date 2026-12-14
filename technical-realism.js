@@ -15,7 +15,10 @@
     megatron:{title:'Megatron Core parallelism strategies',url:'https://docs.nvidia.com/megatron-core/developer-guide/latest/user-guide/parallelism-guide.html'},
     dpo:{title:'Direct Preference Optimization',url:'https://arxiv.org/abs/2305.18290'},
     contam:{title:'Evaluation data contamination in LLMs',url:'https://arxiv.org/abs/2411.03923'},
-    sre:{title:'Google SRE error-budget policy',url:'https://sre.google/workbook/error-budget-policy/'}
+    sre:{title:'Google SRE error-budget policy',url:'https://sre.google/workbook/error-budget-policy/'},
+    dedup:{title:'Deduplicating Training Data Makes Language Models Better',url:'https://arxiv.org/abs/2107.06499'},
+    xstest:{title:'XSTest: exaggerated safety behaviours in LLMs',url:'https://arxiv.org/abs/2308.01263'},
+    lost:{title:'Lost in the Middle: How Language Models Use Long Contexts',url:'https://arxiv.org/abs/2307.03172'}
   };
   const AUDIT=[
     {domain:'Training compute',status:'approx',claim:'Dense pretraining uses a 6 × parameters × tokens teaching estimate.',note:'Useful for order-of-magnitude reasoning, not a kernel-level accounting. Architecture, sequence length, recomputation, optimizer work and implementation details matter.',sources:['chinchilla']},
@@ -30,6 +33,11 @@
     {domain:'Paged KV cache',status:'grounded',claim:'PagedAttention addresses KV-cache fragmentation and enables more efficient memory sharing/serving throughput.',note:'Serving performance still depends on batching, scheduling, prefill/decode mix and hardware.',sources:['vllm']},
     {domain:'DPO',status:'grounded',claim:'DPO optimizes preference data without an explicit reward-model + RL training loop.',note:'Beta/reference-policy behavior follows the standard objective, but exact behavior is implementation and dataset dependent.',sources:['dpo']},
     {domain:'Eval contamination',status:'grounded',claim:'Train/eval overlap can inflate benchmark performance and should be measured rather than ignored.',note:'The simulator’s overlap percentages and 5% quarantine threshold are synthetic lab policy, not an industry standard.',sources:['contam']},
+    {domain:'MoE routing',status:'grounded',claim:'Sparse experts need an auxiliary load-balancing loss, or the router can collapse onto a few experts.',note:'The router-entropy values and token shares in the MoE incident are synthetic; the failure mode and the fix follow the cited work.',sources:['switch']},
+    {domain:'Deduplication',status:'grounded',claim:'Removing near-duplicate training text reduces memorization, and MinHash with banding finds near duplicates at scale.',note:'The duplicate rates and loss values in the dedup incident are synthetic. The banding probabilities are computed exactly from 1 − (1 − sʳ)ᵇ.',sources:['dedup']},
+    {domain:'Over-refusal',status:'grounded',claim:'Safety tuning can make models refuse safe prompts that look like unsafe ones; this is measured on borderline-benign test sets.',note:'The refusal rates in the safety incident are synthetic; the two-sided evaluation follows the cited test suite.',sources:['xstest']},
+    {domain:'Compute-optimal scaling',status:'approx',claim:'For a fixed training budget, loss is lowest near 20 tokens per parameter for dense transformers.',note:'The ratio is an empirical fit for one model family and data setup, not a law; inference-heavy models are often trained well past it.',sources:['chinchilla']},
+    {domain:'Long-context position',status:'grounded',claim:'Language models use information at the start and end of long prompts more reliably than in the middle.',note:'The accuracy-by-position numbers in the doc Q&A incident are synthetic; the U-shaped effect is from the cited study.',sources:['lost']},
     {domain:'SLOs / error budgets',status:'grounded',claim:'Error budgets are used to balance reliability and release velocity.',note:'The simulator’s concrete SLO targets and budget burn are game values, not prescribed production targets.',sources:['sre']},
     {domain:'Incidents',status:'synthetic',claim:'Incident telemetry and answer choices are constructed scenarios.',note:'They are designed to teach evidence-based diagnosis; the exact metric values are not claims about a specific real incident.',sources:[]},
     {domain:'Capability / eval scores',status:'synthetic',claim:'Capability index, migrated model scores, data-mixture projections and experiment deltas are simulated.',note:'They should be read as gameplay feedback, not empirical benchmark predictions.',sources:[]},
