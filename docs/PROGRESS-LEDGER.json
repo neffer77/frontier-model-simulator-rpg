@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "ff94ddae993f0fdb31f2a66a7dce38e671f6f596",
+  "main_sha": "8aebbc0c6f41cb2cc2f37a7f81c4b5cf626ce768",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "ff94ddae993f0fdb31f2a66a7dce38e671f6f596",
+  "latest_deployed_sha": "8aebbc0c6f41cb2cc2f37a7f81c4b5cf626ce768",
   "items": [
     {
       "id": "P5.0",
@@ -683,6 +683,18 @@
         "1 capture changed (tablet Quarterly Board, +15px); Claude reviewed it before accepting it",
         "PR #223 (upkeep): npc-mail test waits for frontierOsNavigate after reload; the 5d844b0 deploy had failed on that race",
         "Live on Pages at ff94dda (14 Dec 2026 20:27 UTC); live quarterly-board.css has the 600px head rule"
+      ]
+    },
+    {
+      "id": "UI.phone-system-gutter",
+      "status": "verified",
+      "verified_sha": "8aebbc0c6f41cb2cc2f37a7f81c4b5cf626ce768",
+      "blockers": [],
+      "evidence": [
+        "PR #225: phone-portrait system pages (all but company home) use a 12px side gutter, max with the safe-area inset",
+        "tests/responsive-visual-sweep.mjs: every phone system page has 12px left and right gutters",
+        "27 phone-portrait captures changed (text reflow); Claude reviewed every first screen and focus crops before accepting them",
+        "Live on Pages at 8aebbc0 (14 Dec 2026 21:06 UTC)"
       ]
     }
   ]
