@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "84df907b839d538a79e3b2a07efeaa06dcd7c8e8",
+  "main_sha": "fabd4272f3698fbfc2e6a7fcea4423dc93eeab5a",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "84df907b839d538a79e3b2a07efeaa06dcd7c8e8",
+  "latest_deployed_sha": "fabd4272f3698fbfc2e6a7fcea4423dc93eeab5a",
   "items": [
     {
       "id": "P5.0",
@@ -646,6 +646,18 @@
         "Existing VIS-002 check kept the return control visible; Code Lab and Training unchanged after scoping",
         "34 phone-portrait captures changed; Claude reviewed each before accepting them",
         "Live on Pages at 84df907 (14 Dec 2026 18:29 UTC); the live responsive-visual-sweep.css carries the rules"
+      ]
+    },
+    {
+      "id": "UI.page-kicker-no-build-labels",
+      "status": "verified",
+      "verified_sha": "fabd4272f3698fbfc2e6a7fcea4423dc93eeab5a",
+      "blockers": [],
+      "evidence": [
+        "PR #218: the \"PHASE 4x · \" prefix removed from 34 page kickers; kickers name the system only",
+        "tests/responsive-visual-sweep.mjs: no visible page kicker matches a phase label, on all five screen sizes",
+        "170 captures changed (34 pages x 5 sizes), identical hashes across two runs; Claude reviewed each page head before accepting them",
+        "Live on Pages at fabd427 (14 Dec 2026 19:11 UTC); live critical-path.js kicker reads CRITICAL PATH"
       ]
     }
   ]
