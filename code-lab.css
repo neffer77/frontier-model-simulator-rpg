@@ -27,3 +27,5 @@ button.cb-line:focus-visible,button.cb-fix:focus-visible{outline:2px solid #7fe7
 .cb .fl-evidence{margin-top:10px}@media(max-width:600px){.code-shell{padding:10px 12px 20px}.code-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}.code-head .eyebrow{display:none}.code-head h1{font-size:22px;line-height:1.08;margin:0}.code-head .code-back{min-height:44px;padding:0 12px;white-space:nowrap}.code-levels{margin:10px auto 8px}.code-levels-head{margin-bottom:6px}.code-shell .code-level{min-height:0;padding:8px;gap:6px}.code-level-row{grid-template-columns:repeat(3,minmax(0,1fr))}.code-level-n{width:22px;height:22px;font-size:11px}.code-level small{display:none}.code-mission{margin-top:10px}}
 .code-reward{margin:6px 0 0;font-size:13px;font-weight:600;color:#78e7bb}
 @media(max-width:1199px) and (min-width:601px){.code-level-row{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.code-level.clean .code-level-n{background:#3a2a0c;color:#ffc36f}.code-level.clean small{color:#ffc36f}
+.cb-clean{margin:6px 0 0;font-size:13px;font-weight:600;color:#ffc36f}
