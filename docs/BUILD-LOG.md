@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 14 December 2026 | 1 | 1 | #207 live at `175fb7c` (7:24 AM) |
+| 14 December 2026 | 2 | 2 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM) |
 | 9 to 13 December 2026 | 0 | 0 | No builds; the build restarted on 14 December |
 | 8 December 2026 | 7 | 10 | #193 live at `7475c42` (12:54 AM), #195 at `3959a10` (5:09 AM), #197 at `abcc49c` (5:46 AM), #199 at `028db31` (10:13 AM), #201 at `46da6de` (2:40 PM), #203 at `790ef9a` (3:12 PM), #205 at `9b6b4e4` (3:48 PM) |
 | 7 December 2026 | 14 | 17 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM), #169 and #170 (upkeep) at `d6a1625` (9:19 AM), #171 at `2077122` (9:45 AM), #172 at `9630152` (10:09 AM), #173 at `873386e` (10:21 AM), #174 at `ccbcaed` (10:47 AM), #176 at `ef487cc` (11:09 AM), #178 and #179 (upkeep) at `1bf10a6` (2:38 PM), #181 and #183 with #185 (upkeep) at `32ff9a3` (4:57 PM), #187 at `0985a64` (5:48 PM), #189 at `205c338` (6:43 PM), #191 at `bb00a9b` (11:53 PM) |
@@ -26,6 +26,12 @@ PR #207, squash-merged as `175fb7c`. Pages `build-info.json` showed `gitSha` 175
 1. **Founder run choices read as one stack** · S · 1 · PR #207
    - Before: on a phone the 13 run choices (difficulty, lab archetype, challenge) were squeezed, centred cards with no visible picked state, because the shared button style and a generic phone button rule both outranked the founder card styles.
    - After: each choice is a left-aligned card with its name, tag and description stacked, at least 44px tall, and the picked one has a brighter edge, its own fill and a check mark; screen readers hear it as pressed. The replayability test checks every card's alignment, stacking, height, pressed state and picked styling at phone width. 5 founder captures changed, one per viewport; Claude reviewed each before accepting them.
+
+PR #209, squash-merged as `6f68091`. Pages `build-info.json` showed `gitSha` 6f68091 (built 16:07 UTC) at 8:13 AM Pacific. Checked on the live site in a 500px-wide browser: the "Found the lab" bar stays at the bottom of the screen while scrolling the run choices, and its summary changed to "Standard · Balanced Lab · Scale Race" when Scale Race was picked.
+
+2. **"Found the lab" docks on phones with a run summary** · S · 1 · PR #209
+   - Before: on a phone the launch button sat under all 13 run choices, so a new player scrolled past everything to start and could not see what they had picked.
+   - After: at 720px and narrower the button docks at the bottom of the screen with a one-line summary of the picked difficulty, lab and challenge that updates on every pick; wider screens lay out as before. The replayability test checks the bar is pinned to the bottom with the button on screen, the summary text, and no sideways overflow, and that it stays in the flow at 1280px. The screenshot run now returns the pointer to its start after the founder click, so later captures no longer carry a hover from wherever that button sat. 13 captures changed (the phone founder screen and 12 that lost a stray hover); Claude reviewed each before accepting them.
 
 ## 8 December 2026
 
