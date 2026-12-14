@@ -1,1 +1,3 @@
-{"keys":["phone-portrait/route-release-governance","phone-portrait/route-postmortems","phone-portrait/route-ecosystem","phone-portrait/route-competition","phone-portrait/route-career","phone-portrait/route-critical-path"],"focus":[".rg-grid>.rg-card:nth-child(1)",".rg-grid>.rg-card:nth-child(2)",".rg-grid>.rg-card:nth-child(3)",".pm-grid",".eco-grid",".eco-card:last-child"]}
+{
+  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early"]
+}
