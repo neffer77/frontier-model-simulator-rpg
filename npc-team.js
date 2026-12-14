@@ -35,6 +35,10 @@ function incidentDomain(inc){
   if(inc.id==="refusal")return"safety";
   if(inc.id==="scaling")return"training";
   if(inc.id==="lost")return"inference";
+  if(inc.id==="spike")return"training";
+  if(inc.id==="reward")return"post";
+  if(inc.id==="template")return"inference";
+  if(inc.id==="noise")return"evals";
   return"training";
 }
 
@@ -58,6 +62,10 @@ function npcAdviceText(e,inc){
     dedup:{data:"A loss that falls faster while held-out gets worse smells like repeated text. I want a dedup audit across shards.",research:"The model is memorizing something. Find what it sees many times before changing regularization.",systems:"Throughput is fine, so this is about what we feed it, not how fast.",evals:"Held-out moved the wrong way the same day the data changed. I would trust that signal over the training loss."},
     refusal:{safety:"The refusals cluster on words, not intent. The model learned a shortcut because every example with those words was a refusal.",evals:"I want two numbers on every safety release: harmful compliance and benign refusal. One without the other hides a regression.",post:"Mix in borderline prompts with good answers. The model needs to see the boundary from both sides.",data:"Count how many training prompts share trigger words with benign requests. I bet the answer is all of them refuse."},
     scaling:{research:"The sweep never varied tokens, so the fit cannot see that big models were starved. I want iso-FLOP curves before we commit.",training:"The 13B run was still dropping fast at the end. That is a model that wanted more data.",data:"We have 1.2T clean tokens sitting unused. The plan only touches a quarter of them.",systems:"The cluster is happy either way. A smaller model on more tokens also costs less to serve."},
+    spike:{training:"Replay with different batches did not spike. That says a few batches tipped an unstable state over, so rewind and skip them.",research:"Attention logits have been climbing for thousands of steps. That is the warning to alert on before the next spike.",systems:"No hardware or network fault anywhere near the spike.",data:"The batch itself looks ordinary. It is the state it met, not the data alone."},
+    reward:{post:"Reward is up and people like it less. The policy found something the reward model likes that people do not.",evals:"The human win rate peaked after epoch 1. That is the checkpoint to keep.",research:"Answers more than doubled in length, and the reward data prefers long answers. Length is the exploit.",data:"Rebuild part of the reward data with length-matched pairs so length stops being a free win."},
+    template:{inference:"Same weights, different tokens in. The prompt builder dropped the role headers.",evals:"Offline we call the chat template and score 91%. Production does not and scores 60%.",post:"The model only ever saw roles in its fine-tuning format. Without those tokens it cannot tell system from user.",systems:"Add a test that compares token ids for one fixed conversation on both stacks."},
+    noise:{evals:"One run on 500 questions has an error bar near four points. A 1.2 point gain cannot be told from noise.",research:"Compare question by question: 33 to 28 is close to a coin flip.",data:"Both runs used the same questions, so a paired test is the right tool.",post:"Several seeds with error bars before we call this a win."},
     lost:{inference:"Accuracy drops exactly where the gold chunk sits mid-prompt. This is position, not capacity.",evals:"Break accuracy down by where the answer sits in the context. The middle bucket tells the story.",research:"Long-context models are known to underuse the middle. Fewer, better-ordered chunks should beat more chunks.",data:"The chunks are in document order. A reranker would put the answer near the top."},
     dpo:{post:"The aggregate preference win is hiding slice regressions. Rebalance tool trajectories and run beta/data ablations.",evals:"Gate the release on tool exactness and refusal slices, not the aggregate preference score.",safety:"The benign-refusal movement matters even if adversarial safety barely changes. Treat this as a multi-objective regression.",data:"Preference composition looks skewed. Fix the dataset before concluding the objective itself is broken."}
   };

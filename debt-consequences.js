@@ -12,16 +12,20 @@ const DEBT_INCIDENT_KEYS={
   dedup:['weak_provenance','eval_blind_spots'],
   refusal:['posttrain_coupling','eval_blind_spots'],
   scaling:['no_pipeline_guardrails','eval_blind_spots'],
-  lost:['serving_cache_debt','eval_blind_spots']
+  lost:['serving_cache_debt','eval_blind_spots'],
+  spike:['fragile_precision','scheduler_sprawl'],
+  reward:['posttrain_coupling','eval_blind_spots'],
+  template:['serving_cache_debt','posttrain_coupling'],
+  noise:['eval_blind_spots','weak_provenance']
 };
 const DEBT_ACTION_MATCHERS=[
   {key:'no_pipeline_guardrails',match:/pipeline idle|PP × microbatch|scale-review|iso-FLOP|tokens-per-parameter/i},
   {key:'weak_provenance',match:/provenance|decontamination|near-duplicate|shard anomaly|cross-shard/i},
-  {key:'fragile_precision',match:/finite-activation|bad-batch replay|precision/i},
-  {key:'eval_blind_spots',match:/release gates|eval|benchmark/i},
-  {key:'serving_cache_debt',match:/prefill|long-prompt|serving capacity|reranker/i},
-  {key:'posttrain_coupling',match:/tool exactness|preference|structured tool|contrast set|benign refusal/i},
-  {key:'scheduler_sprawl',match:/scheduler|checkpoint recovery|launch checklist|router entropy/i},
+  {key:'fragile_precision',match:/finite-activation|bad-batch replay|precision|attention logit/i},
+  {key:'eval_blind_spots',match:/release gates|eval|benchmark|confidence interval/i},
+  {key:'serving_cache_debt',match:/prefill|long-prompt|serving capacity|reranker|token-id parity/i},
+  {key:'posttrain_coupling',match:/tool exactness|preference|structured tool|contrast set|benign refusal|chat template|human win rate/i},
+  {key:'scheduler_sprawl',match:/scheduler|checkpoint recovery|launch checklist|router entropy|rewind-and-skip/i},
   {key:'legacy_checkpoints',match:/checkpoint/i}
 ];
 const TIER_DEBT_POLICY={
