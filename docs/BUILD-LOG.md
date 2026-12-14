@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 14 December 2026 | 4 | 4 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM), #211 live at `69c582d` (8:39 AM), #213 live at `15050f1` (9:11 AM) |
+| 14 December 2026 | 5 | 5 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM), #211 live at `69c582d` (8:39 AM), #213 live at `15050f1` (9:11 AM), #214 live at `519569d` (9:44 AM) |
 | 9 to 13 December 2026 | 0 | 0 | No builds; the build restarted on 14 December |
 | 8 December 2026 | 7 | 10 | #193 live at `7475c42` (12:54 AM), #195 at `3959a10` (5:09 AM), #197 at `abcc49c` (5:46 AM), #199 at `028db31` (10:13 AM), #201 at `46da6de` (2:40 PM), #203 at `790ef9a` (3:12 PM), #205 at `9b6b4e4` (3:48 PM) |
 | 7 December 2026 | 14 | 17 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM), #169 and #170 (upkeep) at `d6a1625` (9:19 AM), #171 at `2077122` (9:45 AM), #172 at `9630152` (10:09 AM), #173 at `873386e` (10:21 AM), #174 at `ccbcaed` (10:47 AM), #176 at `ef487cc` (11:09 AM), #178 and #179 (upkeep) at `1bf10a6` (2:38 PM), #181 and #183 with #185 (upkeep) at `32ff9a3` (4:57 PM), #187 at `0985a64` (5:48 PM), #189 at `205c338` (6:43 PM), #191 at `bb00a9b` (11:53 PM) |
@@ -44,6 +44,12 @@ PR #213, squash-merged as `15050f1`. Pages `build-info.json` showed `gitSha` 150
 4. **Phone system pages get a slim Lab tempo row** · S · 1 · PR #213
    - Before: on a phone, every system page opened with the full three-card Lab tempo strip (LAB TEMPO, COMPUTE, TECHNICAL PRESSURE), about 100px of chrome between the objective card and the page title.
    - After: on phone portrait, system pages show one slim row of values ("1.8 mo runway  18,000 H100h  2 open · 0 accepted debt"), so the page starts 68 to 69px higher. The labels stay in the page for screen readers, and Home keeps the full three-card strip. The responsive sweep now checks that Home keeps the strip and that, wherever the slim row shows, it is one row no taller than 40px with every value inside it. 38 phone-portrait captures changed (37 system pages and the empty Training page); Claude reviewed each before accepting them.
+
+PR #214, squash-merged as `519569d`. Pages `build-info.json` showed `gitSha` 519569d (built 17:44 UTC) at 9:51 AM Pacific, and the live `responsive-visual-sweep.css` carries the new phone rule.
+
+5. **Phone system pages: the milestone card drops its repeated help line** · S · 1 · PR #214
+   - Before: on a phone, every system page opened with the milestone card's full help sentence, such as "Use evidence and specialist context before choosing an incident response.", the same two lines above every page title.
+   - After: on phone portrait, system pages show the card's kicker, title and button only, so each page starts 42 to 43px higher. The sentence stays in the page for screen readers and still shows on Home; phone landscape already did this. The responsive sweep now checks that the sentence is present, shown only on Home, and that the card ends right under its title and button elsewhere. The first CI run caught a fixed 76px cap that was wrong for Training's two-line milestone title; the check was rewritten before merge. A mail journey test also hit a script load race on that run and passed on the next. 38 phone-portrait captures changed; Claude reviewed each before accepting them.
 
 ## 8 December 2026
 
