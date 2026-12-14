@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "69c582d90b5dea60ce7a228dda71d9d812253a26",
+  "main_sha": "15050f1e8ba47a75e2b83536377e79cb038ae77c",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "69c582d90b5dea60ce7a228dda71d9d812253a26",
+  "latest_deployed_sha": "15050f1e8ba47a75e2b83536377e79cb038ae77c",
   "items": [
     {
       "id": "P5.0",
@@ -609,6 +609,18 @@
         "tests/responsive-visual-sweep.mjs: on phone portrait, every inventory screen has the band marked graduated, shown on company-home and hidden elsewhere",
         "37 phone-portrait system-page captures changed, each 67-68px shorter with nothing else moved; Claude reviewed each before accepting them",
         "Live on Pages at 69c582d (14 Dec 2026 16:39 UTC); the live early-game-progression.css carries the rule"
+      ]
+    },
+    {
+      "id": "UI.phone-tempo-row",
+      "status": "verified",
+      "verified_sha": "15050f1e8ba47a75e2b83536377e79cb038ae77c",
+      "blockers": [],
+      "evidence": [
+        "PR #213: on phone portrait, pages other than company-home show the Lab tempo strip as one slim row of values; labels are visually hidden but stay for screen readers",
+        "tests/responsive-visual-sweep.mjs: company-home keeps the strip taller than 60px; elsewhere a shown strip keeps its three labels, stays one row no taller than 40px, and keeps its values inside",
+        "38 phone-portrait captures changed (37 system pages and training-empty), each 68-69px shorter with nothing else moved; Claude reviewed each before accepting them",
+        "Live on Pages at 15050f1 (14 Dec 2026 17:11 UTC); the live responsive-visual-sweep.css carries the rule"
       ]
     }
   ]
