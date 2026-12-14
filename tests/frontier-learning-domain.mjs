@@ -282,7 +282,7 @@ function fixture(overrides={}){
   assert(m.concepts.filter(c=>!codeTerms.includes(c.term)).every(c=>c.focusable),'incident concepts can be chosen as a focus');
   assert(m.concepts.filter(c=>codeTerms.includes(c.term)).every(c=>!c.focusable),'Code Lab concepts have no incident to focus on');
   let html=context.frontierMasteryMapHtml();
-  assert.match(html,/0 of 15<\/b><span>applied on your own/);
+  assert.match(html,/0 of 16<\/b><span>applied on your own/);
   assert.match(html,/Joins your reviews once you fix it in Code Lab/);for(const t of codeTerms)assert.match(html,new RegExp(`data-fl-map-practice="${t}"`),`${t} links to Code Lab`);
   assert.doesNotMatch(html,/data-fl-map-practice="GRAD"/,'incident concepts do not link to Code Lab');assert.doesNotMatch(html,/data-fl-map-cal/,'no calibration until a confidence has been said');assert.doesNotMatch(html,/data-fl-map-review/,'no review button with nothing due');
   assert.match(html,/Joins your reviews once you apply it/);assert.match(html,/Recommended next/);
@@ -408,6 +408,6 @@ console.log('track line ok');
   const {context}=fixture({day:4});
   const c=context.frontierConcept('MASK');assert.equal(c.domain,'Pretraining');assert.equal(c.practice,'code-lab');assert.equal(c.scenario,'mask');
   assert.match(c.math,/e⁰ = 1/);assert.match(c.misconception,/leak/);
-  const by=Object.fromEntries(context.frontierMasteryMap().concepts.map(x=>[x.term,x]));assert.equal(by.MASK.level,'none');assert.equal(Object.keys(by).length,15);
+  const by=Object.fromEntries(context.frontierMasteryMap().concepts.map(x=>[x.term,x]));assert.equal(by.MASK.level,'none');assert.equal(Object.keys(by).length,16);
 }
 console.log('causal mask ok');

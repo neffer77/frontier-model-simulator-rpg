@@ -6,7 +6,7 @@ const _previousSeen=Number(state.lastSeenAt||0);
 let _briefingPending=!!(state.started&&_previousSeen&&Date.now()-_previousSeen>RETURN_BRIEF_GAP_MS);
 
 function masteryTarget(){
-  const keys=["GRAD","PP","ROUTE","DEDUP","ORR","CHIN","CONTAM","TTFT","DPO","FSDP","FP8","FLASH"];
+  const keys=["GRAD","PP","ROUTE","DEDUP","ORR","CHIN","LOST","CONTAM","TTFT","DPO","FSDP","FP8","FLASH"];
   return keys.sort((a,b)=>(state.knowledge[a]||0)-(state.knowledge[b]||0))[0];
 }
 function nextFocusThread(){
