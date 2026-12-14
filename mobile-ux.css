@@ -6,8 +6,10 @@
   }
   /* Many Phase 4D views use unclassed buttons. iOS was applying a pale native-looking
      treatment that made white labels nearly disappear. Give generic simulator controls
-     the same dark visual language as the core UI. */
-  main button:not(.primary):not(.danger-btn):not(.term):not(.x):not(.rolebar button):not(.tier):not(.tech-node){
+     the same dark visual language as the core UI.
+     Founder run choices (.replay-choice) are classed cards with their own stack layout and
+     selected state in replayability.css, so they stay out of this generic rule. */
+  main button:not(.primary):not(.danger-btn):not(.term):not(.x):not(.rolebar button):not(.tier):not(.tech-node):not(.replay-choice){
     background:var(--fl-surface-4);
     color:var(--fl-text-primary);
     border:1px solid var(--fl-border-strong);
@@ -15,7 +17,7 @@
     box-shadow:inset 0 1px 0 #ffffff0d,var(--fl-shadow-soft);
     padding:10px 14px;
   }
-  main button:not(.primary):not(.danger-btn):not(.term):not(.x):not(.rolebar button):not(.tier):not(.tech-node):active{
+  main button:not(.primary):not(.danger-btn):not(.term):not(.x):not(.rolebar button):not(.tier):not(.tech-node):not(.replay-choice):active{
     background:var(--fl-surface-hover);
     border-color:var(--fl-border-focus);
     transform:translateY(1px);

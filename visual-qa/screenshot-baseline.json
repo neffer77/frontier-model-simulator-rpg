@@ -7,14 +7,14 @@
   "responsiveMatrixVersion": 1,
   "playwrightVersion": "1.54.2",
   "expectedCaptureCount": 255,
-  "generatedAt": "2026-12-08T23:34:00Z",
-  "promotedAt": "2026-12-08T23:34:30.000Z",
+  "generatedAt": "2026-12-14T15:17:26Z",
+  "promotedAt": "2026-12-14T15:17:26.000Z",
   "promotion": {
     "item": "13.17",
     "reviewed": true,
-    "reviewedBy": "Claude (6 changed phone-portrait and tablet incident workstation captures reviewed, full view and a close crop of the new next-step bar for each; same widths and heights)",
+    "reviewedBy": "Claude (5 changed founder captures reviewed on every viewport, full view and a close crop of the run choices for each: left-aligned stacked cards with a check on the picked one; same widths, new heights)",
     "candidateSha256": "bc70e1cb42764caaffcce946621c1c1cdb60d8ab5bc4c00f65149b617a14dd8f",
-    "candidateFile": "CI run for a897d29 (screenshot regression)"
+    "candidateFile": "CI run for ffd66e2 (screenshot regression)"
   },
   "capturePolicy": {
     "routes": "Every visual-qa/inventory.json screen in graduated empty state",
@@ -25,10 +25,10 @@
   },
   "captures": {
     "phone-portrait/founder": {
-      "sha256": "13a166509948d03cdf39d484a51572184cf69c5c0afdb8cbeffe52251d840f41",
+      "sha256": "d117fe7780aa24046528de7151ebe1306d9b76209f248c3a75037d806e6ca30e",
       "width": 390,
-      "height": 2491,
-      "bytes": 322116,
+      "height": 2577,
+      "bytes": 297086,
       "label": "Founder setup",
       "stateClasses": [
         "empty"
@@ -681,10 +681,10 @@
       "screenId": null
     },
     "phone-landscape/founder": {
-      "sha256": "0fb9730f24e3b177f41259cb6378178e4f690b4c1dfc10d5768b9fbcf5aca3ff",
+      "sha256": "370a95514fc33901b18a383c2ad7c794bb6f377a77cf4705edaa3f2816845d8b",
       "width": 844,
-      "height": 1968,
-      "bytes": 453830,
+      "height": 1918,
+      "bytes": 477974,
       "label": "Founder setup",
       "stateClasses": [
         "empty"
@@ -1337,10 +1337,10 @@
       "screenId": null
     },
     "tablet/founder": {
-      "sha256": "2b1a7ad04fd20c14217b807fb41197be32c470d483797e429913454233c1d432",
+      "sha256": "db4ddb44cd8a5f7cb156aae48689a45ac5647d516044c91c14fc8a0389c84366",
       "width": 834,
-      "height": 1908,
-      "bytes": 443949,
+      "height": 1858,
+      "bytes": 460024,
       "label": "Founder setup",
       "stateClasses": [
         "empty"
@@ -1993,10 +1993,10 @@
       "screenId": null
     },
     "desktop/founder": {
-      "sha256": "69527fcaba50a881dc2b719f2fcb4848248e81fb6b6a465e50b71111de41f044",
+      "sha256": "3df572a5fb4c2cd0116cf4a3d0968056d2147e89bcd5af63838e7b001b1b5420",
       "width": 1440,
-      "height": 1726,
-      "bytes": 823069,
+      "height": 1893,
+      "bytes": 889519,
       "label": "Founder setup",
       "stateClasses": [
         "empty"
@@ -2649,10 +2649,10 @@
       "screenId": null
     },
     "wide/founder": {
-      "sha256": "0d3129b56605c03dca4329bfc1c46af43d4891f47b780bf1465394c22b38f2a2",
+      "sha256": "dfe13ac5a32573acbdac36782441a5d20cf45f5fa1c2ae2db681cf94e840d2d4",
       "width": 1920,
-      "height": 1726,
-      "bytes": 1126167,
+      "height": 1893,
+      "bytes": 1204182,
       "label": "Founder setup",
       "stateClasses": [
         "empty"

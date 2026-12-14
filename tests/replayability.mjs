@@ -39,6 +39,23 @@ assert.deepEqual(defaults.setup,defaults.canonical,'persisted first-run defaults
 assert.equal(defaults.balanced.cash,1);assert.equal(defaults.balanced.compute,1);assert.equal(defaults.balanced.research,0);assert.equal(defaults.balanced.reputation,0);
 assert.equal(defaults.archetypes,5,'Item 11 should expose canonical plus four specialized lab archetypes');
 assert((await page.getByRole('button',{name:/Balanced Lab/}).getAttribute('class')||'').includes('selected'),'Balanced Lab should be visibly selected for a fresh player');
+await page.setViewportSize({width:390,height:844});await settle(page,120);
+const cards=await page.evaluate(()=>[...document.querySelectorAll('.replay-founder .replay-choice')].map(c=>{const cs=getComputedStyle(c),ck=getComputedStyle(c,'::after'),b=c.querySelector('b').getBoundingClientRect(),t=c.querySelector('span')?.getBoundingClientRect(),d=c.querySelector('small').getBoundingClientRect(),r=c.getBoundingClientRect();
+  return {name:c.querySelector('b').textContent,sel:c.classList.contains('selected'),pressed:c.getAttribute('aria-pressed'),align:cs.textAlign,border:cs.borderTopColor,bg:cs.backgroundColor,check:ck.content,lefts:[b.left,t?t.left:b.left,d.left].map(Math.round),stacked:(!t||t.top>=b.bottom-1)&&d.top>=(t?t.bottom:b.bottom)-1,descW:Math.round(d.width),cardW:Math.round(r.width),h:Math.round(r.height)}}));
+assert(cards.length>=13,`expected every founder choice, got ${cards.length}`);
+for(const c of cards){
+  assert.equal(c.align,'left',`${c.name}: founder choices should read left-aligned on a phone`);
+  assert(Math.max(...c.lefts)-Math.min(...c.lefts)<=2,`${c.name}: name, tag and description should share one left edge (${c.lefts})`);
+  assert(c.stacked,`${c.name}: name, tag and description should stack, not sit in side-by-side columns`);
+  assert(c.descW>=c.cardW*0.6,`${c.name}: the description should use most of the card width (${c.descW}px of ${c.cardW}px)`);
+  assert(c.h>=44,`${c.name}: each choice should be at least 44px tall`);
+  assert.equal(c.pressed,String(c.sel),`${c.name}: aria-pressed should match the selection`);
+}
+const picked=cards.filter(c=>c.sel),unpicked=cards.filter(c=>!c.sel);
+assert.deepEqual(picked.map(c=>c.name).sort(),['Balanced Lab','Frontier Generalist','Standard'],'the three defaults should be the picked cards');
+for(const c of picked){assert.notEqual(c.border,unpicked[0].border,`${c.name}: the picked card needs its own edge colour`);assert.notEqual(c.bg,unpicked[0].bg,`${c.name}: the picked card needs its own fill`);assert(c.check.includes('\u2713'),`${c.name}: the picked card should show a check mark`)}
+for(const c of unpicked)assert(!c.check.includes('\u2713'),`${c.name}: only picked cards show a check mark`);
+await page.setViewportSize({width:1280,height:1000});await settle(page,120);
 
 await page.getByRole('button',{name:/Redline/}).click();
 await page.getByRole('button',{name:/Systems Lab/}).click();
