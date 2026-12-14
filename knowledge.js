@@ -10,12 +10,13 @@ function ensureKnowledgeState(){
   state.organization.nextStandardId ||= 1;
   state.organization.reliability ||= {detection:{},recurrence:{}};
 }
-function knowledgeDomain(type){return ({nan:'training',bubble:'distributed',contam:'evals',ttft:'inference',dpo:'post',dedup:'data'})[type]||'training'}
+function knowledgeDomain(type){return ({nan:'training',bubble:'distributed',contam:'evals',ttft:'inference',dpo:'post',dedup:'data',refusal:'safety'})[type]||'training'}
 function lessonTemplate(type){const m={
   nan:{title:'Shard-local failures should be replayed before global optimizer changes',lesson:'When a training failure begins exactly at a shard boundary and reproduces on a small replay, isolate the data path before changing global optimization settings.'},
   bubble:{title:'Pipeline degree must scale with useful in-flight microbatches',lesson:'Increasing pipeline parallelism can reduce MFU when fill/drain bubbles grow faster than useful in-flight work.'},
   contam:{title:'Large isolated eval jumps require provenance and overlap checks',lesson:'When one benchmark jumps far beyond controls after a data refresh, treat train/eval overlap as a live hypothesis until provenance and decontaminated holdouts are verified.'},
   dedup:{title:'Deduplicate across the whole corpus, not per shard',lesson:'When training loss improves while held-out loss worsens after a data refresh, check for duplicates that per-shard dedup cannot see.'},
+  refusal:{title:'Safety gates are two-sided',lesson:'A safety tune that only shows refusals teaches trigger words. Train on borderline prompts that should be answered and track benign refusal next to harmful compliance.'},
   moe:{title:'Mixture-of-experts routers need a balancing pressure',lesson:'When a few experts take most tokens and token drops climb, check that the load-balancing loss is on before raising capacity or adding experts.'},
   ttft:{title:'TTFT and decode latency must be diagnosed separately',lesson:'When TTFT degrades while inter-token latency stays healthy, queued prefill and routing pressure are more informative than generic decode optimization.'},
   dpo:{title:'Post-training releases need slice-level gates',lesson:'Aggregate preference gains can hide regressions in tool exactness, refusals, and other product-critical slices; release decisions must remain multi-objective.'}
