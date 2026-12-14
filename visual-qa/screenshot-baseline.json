@@ -7,14 +7,14 @@
   "responsiveMatrixVersion": 1,
   "playwrightVersion": "1.54.2",
   "expectedCaptureCount": 255,
-  "generatedAt": "2026-12-14T20:59:53Z",
-  "promotedAt": "2026-12-14T20:59:53.000Z",
+  "generatedAt": "2026-12-14T21:27:25Z",
+  "promotedAt": "2026-12-14T21:27:25.000Z",
   "promotion": {
     "item": "13.17",
     "reviewed": true,
-    "reviewedBy": "Claude (27 changed phone-portrait captures reviewed: every system page now has the same 12px side gutter, so cards, tiles and buttons sit 4-8px wider; text reflows onto fewer lines, 16 pages keep their height and 11 get 14-312px shorter, Release Board the most as its queue rows and action buttons wrap less; no overlap or clipping)",
+    "reviewedBy": "Claude (5 changed Code Lab captures reviewed: the bug picker now holds six cards, three per row on phones and tablets (87-94px taller) and one row of six on desktop and wide (2px shorter); every card is on screen with its label on at most two lines; no overlap or clipping)",
     "candidateSha256": "bc70e1cb42764caaffcce946621c1c1cdb60d8ab5bc4c00f65149b617a14dd8f",
-    "candidateFile": "CI run for c721ec1 (screenshot regression)"
+    "candidateFile": "CI run for 62dff2e (screenshot regression)"
   },
   "capturePolicy": {
     "routes": "Every visual-qa/inventory.json screen in graduated empty state",
@@ -164,10 +164,10 @@
       "screenId": "workstation"
     },
     "phone-portrait/route-code-lab": {
-      "sha256": "cba3aa0f8a96227c4ee0c07c288502f336b80bd72f13f4bb183ee8d425413a26",
+      "sha256": "8be5a450ee44f71a06c7ef2de6ea700ea86fc3f00d6a402f2876404109a67e9a",
       "width": 390,
-      "height": 1932,
-      "bytes": 191169,
+      "height": 2019,
+      "bytes": 201763,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -820,10 +820,10 @@
       "screenId": "workstation"
     },
     "phone-landscape/route-code-lab": {
-      "sha256": "1024c599c7c76fabe0f6937ab43ae52911e30652b4b79ba3d7e66a0723cbeb75",
+      "sha256": "c920658ba067ca186425ebc189906152ef1d29a326e8232a0cc7b9b5792c0cd2",
       "width": 844,
-      "height": 1588,
-      "bytes": 241943,
+      "height": 1682,
+      "bytes": 253095,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -1476,10 +1476,10 @@
       "screenId": "workstation"
     },
     "tablet/route-code-lab": {
-      "sha256": "3d7a16948eaa57be28ffad4761ae39094a4ab49479344b656a11d2d921c117ad",
+      "sha256": "3057aaeb9f9512b0d5497b1357a3bf96c5f60fa0a5c1851c4082cbfcc5960bc8",
       "width": 834,
-      "height": 1914,
-      "bytes": 308686,
+      "height": 2008,
+      "bytes": 314691,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -2132,10 +2132,10 @@
       "screenId": "workstation"
     },
     "desktop/route-code-lab": {
-      "sha256": "47a1ec38ec60efd4aff00bd98e82398143f82e4fd69c3f5db5b3fefeb4f7903c",
+      "sha256": "5c51bed18e40c474c510bad40e2a313f090f6f65a821f2f6baea5893538f5ad2",
       "width": 1440,
-      "height": 1504,
-      "bytes": 353950,
+      "height": 1502,
+      "bytes": 353665,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -2788,10 +2788,10 @@
       "screenId": "workstation"
     },
     "wide/route-code-lab": {
-      "sha256": "238ed19de5635c5f6b7be8722252dda4ade8c75074684ba28cb4e6741f66eaa7",
+      "sha256": "c4cf187e015dd4ef092a4b163fb1f7600b9c9c5c3ae19b8af718fcc3605f21c8",
       "width": 1920,
-      "height": 1504,
-      "bytes": 466980,
+      "height": 1502,
+      "bytes": 467048,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
