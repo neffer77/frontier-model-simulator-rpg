@@ -107,6 +107,9 @@ for(const d of devices){
     await assertContainment(page,d,screen.id);
     // Phone landscape: a route's own title starts in the top 40% of the screen, not under the lab chrome.
     if(d.mode==='phone-landscape'&&screen.id!=='company-home'){const top=await page.evaluate(()=>{const s=document.querySelector('#app .fl-page-shell');if(!s)return null;const h=s.querySelector('.fl-page-head :is(h1,h2)')||s;return Math.round(h.getBoundingClientRect().top+scrollY)});if(top===null||top>d.viewport.height*0.4)landscapeLate.push(`${screen.id}@${top}`)}
+    // Phone portrait: the finished early-game band stays on Home and is dropped from every other page, so system pages start higher.
+    if(d.mode==='phone-portrait'){const band=await page.evaluate(()=>{const el=document.querySelector('#app>.campaign-progress');return el?{graduated:el.classList.contains('graduated'),shown:el.getClientRects().length>0}:null});
+      assert(band,`${d.name}/${screen.id}: campaign band missing`);assert(band.graduated,`${d.name}/${screen.id}: graduated campaign band not marked`);assert.equal(band.shown,screen.id==='company-home',`${d.name}/${screen.id}: finished early-game band ${band.shown?'still shown':'hidden on Home'}`)}
     // A word split across two lines ("Permi / ssive") reads as broken. Find words on this page whose letters land on more than one line.
     {const split=await page.evaluate(()=>{const out=[];const app=document.getElementById('app');if(!app)return out;const w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT);let n;
       while((n=w.nextNode())&&out.length<12){const el=n.parentElement;if(!el||!el.getClientRects().length)continue;const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none')continue;
