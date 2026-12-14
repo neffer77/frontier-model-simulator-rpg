@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "71aaa1319929d23d988066a8da6ce71dbf30e283",
+  "main_sha": "6804de9fa954a4f9f0ece713ed96bc9d5912a6de",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "71aaa1319929d23d988066a8da6ce71dbf30e283",
+  "latest_deployed_sha": "6804de9fa954a4f9f0ece713ed96bc9d5912a6de",
   "items": [
     {
       "id": "P5.0",
@@ -707,6 +707,17 @@
         "tests/knowledge-engineering-frontieros.mjs: only the correct fix passes each new bug; reward pays once; picker has two rows of three on phones",
         "5 route-code-lab captures changed; Claude reviewed each before accepting them",
         "Live on Pages at 71aaa13 (14 Dec 2026 21:44 UTC)"
+      ]
+    },
+    {
+      "id": "INCIDENTS.batch-227",
+      "status": "verified",
+      "verified_sha": "6804de9fa954a4f9f0ece713ed96bc9d5912a6de",
+      "blockers": [],
+      "evidence": [
+        "PR #227: incidents ROUTE (MoE), DEDUP, ORR, CHIN, LOST with concepts, review cases, workstation cases, postmortems; MoE artifact challenge; tech tree MoE links to ROUTE",
+        "65 company-page captures grew with the knowledge panel; Claude reviewed panel crops at every viewport before accepting them",
+        "Live on Pages at 6804de9 (14 Dec 2026 22:19 UTC)"
       ]
     }
   ]
