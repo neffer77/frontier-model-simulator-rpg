@@ -7,14 +7,14 @@
   "responsiveMatrixVersion": 1,
   "playwrightVersion": "1.54.2",
   "expectedCaptureCount": 255,
-  "generatedAt": "2026-12-14T19:04:24Z",
-  "promotedAt": "2026-12-14T19:04:24.000Z",
+  "generatedAt": "2026-12-14T19:37:28Z",
+  "promotedAt": "2026-12-14T19:37:28.000Z",
   "promotion": {
     "item": "13.17",
     "reviewed": true,
-    "reviewedBy": "Claude (170 changed captures reviewed, the 34 system pages with a phase label on all five screen sizes: each page kicker drops its internal \"PHASE 4x\" prefix and names the system only; sizes unchanged except 4 phone-portrait pages 8-9px shorter where the kicker now wraps to fewer lines)",
+    "reviewedBy": "Claude (10 changed captures reviewed: Data & Evals, Hiring and Operations on tablet, desktop and wide, where the Return to company button now sits at the top of the page head at its own height instead of stretching to the title block; and phone-portrait Code Lab, where the Company chip is top-aligned instead of stretched; sizes unchanged)",
     "candidateSha256": "bc70e1cb42764caaffcce946621c1c1cdb60d8ab5bc4c00f65149b617a14dd8f",
-    "candidateFile": "CI runs for d6449ac and d36bb36 (screenshot regression, identical hashes)"
+    "candidateFile": "CI run for 4f37564 (screenshot regression)"
   },
   "capturePolicy": {
     "routes": "Every visual-qa/inventory.json screen in graduated empty state",
@@ -164,10 +164,10 @@
       "screenId": "workstation"
     },
     "phone-portrait/route-code-lab": {
-      "sha256": "4e4830e72207518dde9f7d3e58c2b5c4f3ff26243f2fe83d81219ff91d01991b",
+      "sha256": "cba3aa0f8a96227c4ee0c07c288502f336b80bd72f13f4bb183ee8d425413a26",
       "width": 390,
       "height": 1932,
-      "bytes": 191062,
+      "bytes": 191169,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -1437,10 +1437,10 @@
       "screenId": "training"
     },
     "tablet/route-hiring": {
-      "sha256": "ba9f40650a0ea6ce546d57458b8ace29103e6394c7fbab1df91856884f1d11a3",
+      "sha256": "e1af5ee7843a56c64949b61e5e67e620ead50c89cf6e96e5fb3fecfee953b87d",
       "width": 834,
       "height": 3684,
-      "bytes": 515000,
+      "bytes": 511858,
       "label": "Hiring + Org",
       "stateClasses": [
         "unlocked",
@@ -1554,10 +1554,10 @@
       "screenId": "incident-artifacts"
     },
     "tablet/route-data-evals": {
-      "sha256": "f0dc075fba40e707dc9c2c25c8e0346cf3cd9373c62e41d0994e9b54210aed38",
+      "sha256": "b5338fb5d34105ec41ed1ad2ce6ac674fe63aa43b53aefc6303568892b495a81",
       "width": 834,
       "height": 1580,
-      "bytes": 253822,
+      "bytes": 249735,
       "label": "Data + Evals",
       "stateClasses": [
         "unlocked",
@@ -1619,10 +1619,10 @@
       "screenId": "maintenance"
     },
     "tablet/route-operations": {
-      "sha256": "16d4cf3e889d90ed6162d0e8bf0bc784933e960ff9a6b9aa7ace0b12bfc66db4",
+      "sha256": "b2c972e9ddb661d9900e6bd6aecf6e1fbe116e9eb8d2f8e9667ddf6c23aac1b6",
       "width": 834,
       "height": 2988,
-      "bytes": 355185,
+      "bytes": 355142,
       "label": "Operations",
       "stateClasses": [
         "unlocked",
@@ -2093,10 +2093,10 @@
       "screenId": "training"
     },
     "desktop/route-hiring": {
-      "sha256": "e8ddc70dfb72c135d6819227ac1dd275a2566504eaad77d847507a17ae2c4c43",
+      "sha256": "595e5b836c591998b4fcea79db695b64c6a1864e18f32517b7cb55e3ef46b2bc",
       "width": 1440,
       "height": 2445,
-      "bytes": 525080,
+      "bytes": 524915,
       "label": "Hiring + Org",
       "stateClasses": [
         "unlocked",
@@ -2210,10 +2210,10 @@
       "screenId": "incident-artifacts"
     },
     "desktop/route-data-evals": {
-      "sha256": "21ed3fd7980d630b146f542c41275be6dbf924ffd20bb1879aa5ba4a81cf0409",
+      "sha256": "be2ba0511b1e3365e1a3512e8c034a5eb6083043d164595849c564c5c79616cf",
       "width": 1440,
       "height": 1417,
-      "bytes": 314963,
+      "bytes": 312134,
       "label": "Data + Evals",
       "stateClasses": [
         "unlocked",
@@ -2275,10 +2275,10 @@
       "screenId": "maintenance"
     },
     "desktop/route-operations": {
-      "sha256": "6c30d0a917795406b5602045fbcdbe7b11d2ef51d564d00c184fd3d43dfee7ff",
+      "sha256": "ea2c3c7bbf42ca77e92f4614ee0c2a2324d29d9768edb684e165d6e6c1dcde54",
       "width": 1440,
       "height": 1785,
-      "bytes": 341064,
+      "bytes": 340992,
       "label": "Operations",
       "stateClasses": [
         "unlocked",
@@ -2749,10 +2749,10 @@
       "screenId": "training"
     },
     "wide/route-hiring": {
-      "sha256": "d1a88e1003a51993eafccb913708b91a6839fe016835a4b3e84f26fa5467bc48",
+      "sha256": "1dc0c705a2ff3b4aba627bd5bae619c95abe3b63195a19c04233cf44b19af492",
       "width": 1920,
       "height": 2445,
-      "bytes": 680919,
+      "bytes": 679269,
       "label": "Hiring + Org",
       "stateClasses": [
         "unlocked",
@@ -2866,10 +2866,10 @@
       "screenId": "incident-artifacts"
     },
     "wide/route-data-evals": {
-      "sha256": "cb6d213d96119377a4b3bf16c716db3232f2fa73c91cdf6863ca56e411e1552f",
+      "sha256": "6fcc243cc0f234957ad13de6dcbfb24355e3d617cc424a2eb9a4187b79094c88",
       "width": 1920,
       "height": 1497,
-      "bytes": 420872,
+      "bytes": 419372,
       "label": "Data + Evals",
       "stateClasses": [
         "unlocked",
@@ -2931,10 +2931,10 @@
       "screenId": "maintenance"
     },
     "wide/route-operations": {
-      "sha256": "51c5d21bb3bf6cbe16474db06034d4c2afaf99afb58c788d74de8c518733ef10",
+      "sha256": "1cd07079a7bb33a70952b91b63205648741b85426865185380059dc83f5b896c",
       "width": 1920,
       "height": 1497,
-      "bytes": 401677,
+      "bytes": 401769,
       "label": "Operations",
       "stateClasses": [
         "unlocked",
