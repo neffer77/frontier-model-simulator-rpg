@@ -213,7 +213,10 @@ for(const viewport of matrix.viewports){
   await settle(page,100);await sync(page);
 
   const founder=special('founder');await capture(page,viewport,'founder',founder.label,founder.requiredStates);
-  const founderButton=page.getByRole('button',{name:/found the lab/i});if(!(await founderButton.count()))throw new Error(`${viewport.id}: founder CTA missing`);await founderButton.click();await settle(page,100);await sync(page);
+  const founderButton=page.getByRole('button',{name:/found the lab/i});if(!(await founderButton.count()))throw new Error(`${viewport.id}: founder CTA missing`);await founderButton.click();
+  // Put the pointer back where it started. Otherwise later captures show :hover on whatever sits under the spot
+  // where the founder button happened to be, so moving that button would repaint unrelated screens.
+  await page.mouse.move(0,0);await settle(page,100);await sync(page);
   const story=special('story-intro');if(await page.locator('.story-overlay').count())await capture(page,viewport,'story-intro',story.label,story.requiredStates);else recordProblem('missingCaptures',{key:expectedKey(viewport.id,'story-intro'),reason:'story overlay not present'});
   await clearTransientOverlays(page);await goHome(page);
   const companyEarly=special('company-early');await capture(page,viewport,'company-early',companyEarly.label,companyEarly.requiredStates);
