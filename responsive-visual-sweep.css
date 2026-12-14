@@ -75,6 +75,10 @@ html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-f
 html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.balance-tempo span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.balance-tempo b{margin:0;white-space:nowrap}
 html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.balance-tempo>div:last-child b::after{content:" debt"}
+/* Phone portrait, system pages: the milestone card keeps its kicker, title and button on two rows. Its help sentence repeats on
+   every page, so it is read on Home and stays in the page for screen readers elsewhere, as on landscape phones. */
+html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.gameplay-guidance lab-objective-card{padding-block:8px}
+html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.gameplay-guidance lab-objective-card p{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt{flex-direction:row;align-items:center;gap:12px;margin:6px 12px;padding:8px 8px 8px 12px}
 html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt :is(span,p){display:none}
 html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt b{margin:0}
