@@ -68,6 +68,13 @@ html[data-fl-responsive-mode="phone-portrait"] .balance-tempo>div:last-child{gri
 html[data-fl-responsive-mode="phone-portrait"] .balance-tempo span{font-size:10px;letter-spacing:.06em;overflow-wrap:normal}
 html[data-fl-responsive-mode="phone-portrait"] .balance-tempo b{font-size:13px;margin-top:3px}
 html[data-fl-responsive-mode="phone-portrait"] .balance-tempo small{display:none}
+/* Phone portrait, system pages: the Lab tempo strip becomes one slim row of values (runway, compute, technical debt) so the page itself
+   starts higher. The labels stay in the page for screen readers; Home keeps the full three-card strip. */
+html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.balance-tempo{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:8px 12px}
+html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.balance-tempo>div{padding:0;background:none;border:0;border-radius:0}
+html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.balance-tempo span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.balance-tempo b{margin:0;white-space:nowrap}
+html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.balance-tempo>div:last-child b::after{content:" debt"}
 html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt{flex-direction:row;align-items:center;gap:12px;margin:6px 12px;padding:8px 8px 8px 12px}
 html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt :is(span,p){display:none}
 html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt b{margin:0}
