@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "8aebbc0c6f41cb2cc2f37a7f81c4b5cf626ce768",
+  "main_sha": "71aaa1319929d23d988066a8da6ce71dbf30e283",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "8aebbc0c6f41cb2cc2f37a7f81c4b5cf626ce768",
+  "latest_deployed_sha": "71aaa1319929d23d988066a8da6ce71dbf30e283",
   "items": [
     {
       "id": "P5.0",
@@ -695,6 +695,18 @@
         "tests/responsive-visual-sweep.mjs: every phone system page has 12px left and right gutters",
         "27 phone-portrait captures changed (text reflow); Claude reviewed every first screen and focus crops before accepting them",
         "Live on Pages at 8aebbc0 (14 Dec 2026 21:06 UTC)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-226",
+      "status": "verified",
+      "verified_sha": "71aaa1319929d23d988066a8da6ce71dbf30e283",
+      "blockers": [],
+      "evidence": [
+        "PR #226: Code Lab bugs accum and evalmode, concepts ACCUM and EVAL, review cases, first-fix insight reward, 3x2 picker, Delete line N label",
+        "tests/knowledge-engineering-frontieros.mjs: only the correct fix passes each new bug; reward pays once; picker has two rows of three on phones",
+        "5 route-code-lab captures changed; Claude reviewed each before accepting them",
+        "Live on Pages at 71aaa13 (14 Dec 2026 21:44 UTC)"
       ]
     }
   ]
