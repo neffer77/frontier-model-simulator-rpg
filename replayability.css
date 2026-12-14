@@ -16,7 +16,9 @@
 
 /* Founder launch bar. On a phone the run choices are a long stack, so the
    "Found the lab" button docks at the bottom of the screen with a one-line
-   summary of the picked run. Wider screens keep the button in the flow. */
+   summary of the picked run. Wider screens keep the button in the flow: the
+   wrapper uses display:contents there, so the layout is unchanged. */
+.founder-card .founder-launch{display:contents}
 .founder-card .founder-launch-summary{display:none}
 @media(max-width:720px){
   .founder-card .founder-launch{position:sticky;bottom:0;z-index:6;display:grid;gap:8px;margin:12px -24px 0;padding:12px 24px calc(12px + env(safe-area-inset-bottom,0px));background:#080e19f5;border-top:1px solid #2d4364;box-shadow:0 -14px 30px #0009}

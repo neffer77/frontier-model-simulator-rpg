@@ -33,3 +33,7 @@ body:has(.gameplay-bottom-nav){padding-bottom:calc(var(--gameplay-nav-h) + 28px)
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.gameplay-bottom-nav button,.gameplay-objective button{transition:none!important}}
 /* Session restoration can leave an earlier legacy navigation frame mounted. */
 body:has(#app [data-frontieros-native-app]) > .gameplay-bottom-nav,body:has(#app [data-frontieros-native-app]) > .gameplay-more-sheet{display:none!important}
+
+/* On touch screens a tapped spot keeps :hover, so a bottom tab under the last tap stayed lit after the
+   screen changed underneath it. The tabs keep their resting look there; the active tab still shows. */
+@media(hover:none){.gameplay-bottom-nav button.fl-btn.fl-btn-nav{--fl-btn-hover-bg:var(--fl-btn-bg);--fl-btn-hover-border:var(--fl-btn-border)}}
