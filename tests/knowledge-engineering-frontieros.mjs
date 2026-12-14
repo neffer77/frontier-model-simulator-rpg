@@ -59,6 +59,8 @@ async function run(viewport,label){const phone=viewport.width<600,context=await 
   // A fixed bug offers the next unfixed one in picker order, and one tap opens it.
   const nextBtn=page.locator('[data-c-bug="amp"] [data-c-bug-next]');assert.equal(await nextBtn.getAttribute('data-c-scenario'),'oom',`${label}: the next unfixed bug after amp is oom`);assert.match(await nextBtn.innerText(),/Next bug: Rank OOM/);
   await nextBtn.click();assert.equal((await page.evaluate(()=>frontierCodeLabSnapshot())).scenarioId,'oom',`${label}: Next bug opens it`);
+  // Back to the fixed mixed-precision bug, with its fix applied, for the checks below.
+  await page.evaluate(()=>{state.codeLab.scenarioId='amp';state.codeLab.code=frontierCodeBugApply('amp','bf16');state.codeLab.tests=[];window.frontierCodeLabRender?.()});
   const applied=await page.evaluate(()=>({all:frontierCodeBugApply('sync','all'),drop:frontierCodeBugApply('sync','drop'),barrier:frontierCodeBugApply('sync','barrier')}));
   assert(!/if rank/.test(applied.all)&&/loss\.backward\(\)/.test(applied.all),'the sync fix calls backward on every rank');assert(!/loss\.backward/.test(applied.drop),'deleting the lines removes backward');assert(/barrier\(\)/.test(applied.barrier)&&/if rank != 7/.test(applied.barrier),'the barrier choice keeps the skip');
   // The causal-mask bug: only minus infinity passes the tests and the validation job.
