@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "fabd4272f3698fbfc2e6a7fcea4423dc93eeab5a",
+  "main_sha": "a25019d236d3975202a3cc207651cfc407b9780a",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "fabd4272f3698fbfc2e6a7fcea4423dc93eeab5a",
+  "latest_deployed_sha": "a25019d236d3975202a3cc207651cfc407b9780a",
   "items": [
     {
       "id": "P5.0",
@@ -658,6 +658,18 @@
         "tests/responsive-visual-sweep.mjs: no visible page kicker matches a phase label, on all five screen sizes",
         "170 captures changed (34 pages x 5 sizes), identical hashes across two runs; Claude reviewed each page head before accepting them",
         "Live on Pages at fabd427 (14 Dec 2026 19:11 UTC); live critical-path.js kicker reads CRITICAL PATH"
+      ]
+    },
+    {
+      "id": "UI.page-head-button-height",
+      "status": "verified",
+      "verified_sha": "a25019d236d3975202a3cc207651cfc407b9780a",
+      "blockers": [],
+      "evidence": [
+        "PR #220: .fl-page-head>button aligns to the top of the head with an auto height instead of stretching",
+        "tests/responsive-visual-sweep.mjs: no visible page-head button taller than 64px, on all five screen sizes",
+        "10 captures changed, sizes unchanged; Claude reviewed each before accepting them",
+        "Live on Pages at a25019d (14 Dec 2026 19:44 UTC)"
       ]
     }
   ]

@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 14 December 2026 | 7 | 7 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM), #211 live at `69c582d` (8:39 AM), #213 live at `15050f1` (9:11 AM), #214 live at `519569d` (9:44 AM), #216 live at `84df907` (10:29 AM), #218 live at `fabd427` (11:11 AM) |
+| 14 December 2026 | 8 | 8 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM), #211 live at `69c582d` (8:39 AM), #213 live at `15050f1` (9:11 AM), #214 live at `519569d` (9:44 AM), #216 live at `84df907` (10:29 AM), #218 live at `fabd427` (11:11 AM), #220 live at `a25019d` (11:44 AM) |
 | 9 to 13 December 2026 | 0 | 0 | No builds; the build restarted on 14 December |
 | 8 December 2026 | 7 | 10 | #193 live at `7475c42` (12:54 AM), #195 at `3959a10` (5:09 AM), #197 at `abcc49c` (5:46 AM), #199 at `028db31` (10:13 AM), #201 at `46da6de` (2:40 PM), #203 at `790ef9a` (3:12 PM), #205 at `9b6b4e4` (3:48 PM) |
 | 7 December 2026 | 14 | 17 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM), #169 and #170 (upkeep) at `d6a1625` (9:19 AM), #171 at `2077122` (9:45 AM), #172 at `9630152` (10:09 AM), #173 at `873386e` (10:21 AM), #174 at `ccbcaed` (10:47 AM), #176 at `ef487cc` (11:09 AM), #178 and #179 (upkeep) at `1bf10a6` (2:38 PM), #181 and #183 with #185 (upkeep) at `32ff9a3` (4:57 PM), #187 at `0985a64` (5:48 PM), #189 at `205c338` (6:43 PM), #191 at `bb00a9b` (11:53 PM) |
@@ -62,6 +62,12 @@ PR #218, squash-merged as `fabd427`. Pages `build-info.json` showed `gitSha` fab
 7. **Page kickers drop internal build labels** · S · 1 · PR #218
    - Before: every system page's kicker opened with an internal build label, such as "PHASE 4D.19 · CRITICAL PATH", on every screen size.
    - After: the kicker names the system only ("CRITICAL PATH"), as Learn and Code Lab already did. 34 page kickers changed; code comments naming phases are unchanged. The responsive sweep fails if any visible page kicker shows a phase label, on all five screen sizes. 170 captures changed (34 pages on five screen sizes), all the same size except four phone-portrait pages 8 to 9px shorter where the kicker now wraps to fewer lines; the hashes matched across two runs, and Claude reviewed each page head before accepting them.
+
+PR #220, squash-merged as `a25019d`. Pages `build-info.json` showed `gitSha` a25019d (built 19:44 UTC) at about 11:52 AM Pacific, and the live `page-visual-sweep.css` carries the new head-button rule.
+
+8. **Page-head buttons keep their own height** · S · 1 · PR #220
+   - Before: on tablet, desktop and wide screens the "Return to company" button on Data & Evals, Hiring and Operations stretched to the full height of the title block, reading as an empty box beside the heading.
+   - After: page-head buttons sit at the top of the head at their own height. The responsive sweep fails if any visible page-head button is taller than 64px, on all five screen sizes. 10 captures changed (those three pages on tablet, desktop and wide, plus phone-portrait Code Lab, whose Company chip is now top-aligned), all the same size; Claude reviewed each before accepting them.
 
 ## 8 December 2026
 
