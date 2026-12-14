@@ -7,14 +7,14 @@
   "responsiveMatrixVersion": 1,
   "playwrightVersion": "1.54.2",
   "expectedCaptureCount": 255,
-  "generatedAt": "2026-12-14T15:17:26Z",
-  "promotedAt": "2026-12-14T15:17:26.000Z",
+  "generatedAt": "2026-12-14T15:58:47Z",
+  "promotedAt": "2026-12-14T15:58:47.000Z",
   "promotion": {
     "item": "13.17",
     "reviewed": true,
-    "reviewedBy": "Claude (5 changed founder captures reviewed on every viewport, full view and a close crop of the run choices for each: left-aligned stacked cards with a check on the picked one; same widths, new heights)",
+    "reviewedBy": "Claude (13 changed captures reviewed: phone-portrait founder with the docked Found the lab bar and run summary, full view and close crops, taller by 44px; 12 later screens on the same size whose only change is that the pointer no longer rests where the founder button used to be, so no stray hover state)",
     "candidateSha256": "bc70e1cb42764caaffcce946621c1c1cdb60d8ab5bc4c00f65149b617a14dd8f",
-    "candidateFile": "CI run for ffd66e2 (screenshot regression)"
+    "candidateFile": "CI run for 574e4f2 (screenshot regression)"
   },
   "capturePolicy": {
     "routes": "Every visual-qa/inventory.json screen in graduated empty state",
@@ -25,10 +25,10 @@
   },
   "captures": {
     "phone-portrait/founder": {
-      "sha256": "d117fe7780aa24046528de7151ebe1306d9b76209f248c3a75037d806e6ca30e",
+      "sha256": "27315d4907b12e3cf3672cd344cef9ca3e1cab59b03a388a51b7a16d7221b4e4",
       "width": 390,
-      "height": 2577,
-      "bytes": 297086,
+      "height": 2621,
+      "bytes": 299621,
       "label": "Founder setup",
       "stateClasses": [
         "empty"
@@ -643,10 +643,10 @@
       "screenId": null
     },
     "phone-portrait/company-priority": {
-      "sha256": "f93a81eebf4e3bb8673fd6171528f101f01f43dffcdd902e3a76d0d5e11f25d8",
+      "sha256": "9c58da803a7cdf0a6f73b1e2d195df04eaca01570a8de7a9d27835042f980e70",
       "width": 390,
       "height": 7936,
-      "bytes": 1071886,
+      "bytes": 1072113,
       "label": "Company priority decision",
       "stateClasses": [
         "populated",
@@ -820,10 +820,10 @@
       "screenId": "workstation"
     },
     "phone-landscape/route-code-lab": {
-      "sha256": "a47dd9f7d800836016d987ac2b51408356443a814fbe3e9f47eb0159b7b718ca",
+      "sha256": "1024c599c7c76fabe0f6937ab43ae52911e30652b4b79ba3d7e66a0723cbeb75",
       "width": 844,
       "height": 1588,
-      "bytes": 237554,
+      "bytes": 241943,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -1299,10 +1299,10 @@
       "screenId": null
     },
     "phone-landscape/company-priority": {
-      "sha256": "e8d6ea6964b8146881227eaae2241d00b5fd90311814f2e3039357b886118c28",
+      "sha256": "ea9fd592457eb7417ced4576636e91854ebc9c736bf67eacd91da0d6282bad94",
       "width": 844,
       "height": 5139,
-      "bytes": 1699757,
+      "bytes": 1697208,
       "label": "Company priority decision",
       "stateClasses": [
         "populated",
@@ -1853,10 +1853,10 @@
       "screenId": "investment"
     },
     "tablet/route-competition": {
-      "sha256": "75da0dcb277a62c66c7b64a527786a08e64d7ad50b9f03fd89e16689b2b7eb35",
+      "sha256": "1bbf0fc6f38997d961aa4d31db87c5bd2d79591f3566ff42b4a0cd19ec4238d1",
       "width": 834,
       "height": 1569,
-      "bytes": 287572,
+      "bytes": 286852,
       "label": "Competitive Intelligence",
       "stateClasses": [
         "unlocked",
@@ -2314,10 +2314,10 @@
       "screenId": "release-governance"
     },
     "desktop/route-roadmap": {
-      "sha256": "4530ac935d8ceae14c2614f2f76d833fd90ae14842bb1c39ce8084a83051b05c",
+      "sha256": "b23ae1624073842a208f3fafb6c95694f8fba7a7342253da8d92c3696aed72f9",
       "width": 1440,
       "height": 1762,
-      "bytes": 379886,
+      "bytes": 379296,
       "label": "Executive Roadmap / Enterprise Pressure",
       "stateClasses": [
         "unlocked",
@@ -2723,10 +2723,10 @@
       "screenId": null
     },
     "wide/route-company-home": {
-      "sha256": "730530141f35f21be845748dc982cd84034a6ee403dbe6b9505ecee953d6fe57",
+      "sha256": "e0d0aa17d1f36f28fe99b68b616548ebab28d8b5827a7fb2af46ce7dcb42c4bc",
       "width": 1920,
       "height": 3512,
-      "bytes": 2047114,
+      "bytes": 2044537,
       "label": "Company / Home",
       "stateClasses": [
         "unlocked",
@@ -2736,10 +2736,10 @@
       "screenId": "company-home"
     },
     "wide/route-training": {
-      "sha256": "7a388c33a2d28bc2ecfef122011d268177e3374ed21e3a82708f4b466cc278cd",
+      "sha256": "c0ee10df73906f697e324c8263a6d8d2e47f775f78fbbde0b9bbb2bb053e3c9b",
       "width": 1920,
       "height": 3512,
-      "bytes": 2047118,
+      "bytes": 2044235,
       "label": "Training Operations",
       "stateClasses": [
         "unlocked",
@@ -2944,10 +2944,10 @@
       "screenId": "operations"
     },
     "wide/route-reliability": {
-      "sha256": "772ea5a158d32f566f6bbb3e5e20d7c8f597cd646db067ddd9a7ef730e3a7789",
+      "sha256": "93191c6188d071f2c4a161fe33c598b21336bc8befdeff68623df41f24ed954b",
       "width": 1920,
       "height": 2412,
-      "bytes": 728904,
+      "bytes": 726626,
       "label": "Reliability / SLOs",
       "stateClasses": [
         "unlocked",
@@ -3022,10 +3022,10 @@
       "screenId": "macro-restructuring"
     },
     "wide/route-governance": {
-      "sha256": "70efa2e2a5ec7e9a8e07fde87d9b875a74d244f130ae7b2bd40dd1ee2759ceeb",
+      "sha256": "43138c2e2349471d4020c6d73512e49fbbb32b48d3fc87fb1d428b3eb31f316b",
       "width": 1920,
       "height": 1644,
-      "bytes": 516386,
+      "bytes": 516033,
       "label": "Governance / Board",
       "stateClasses": [
         "unlocked",
