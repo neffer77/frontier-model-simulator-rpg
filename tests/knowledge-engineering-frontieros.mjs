@@ -56,6 +56,9 @@ async function run(viewport,label){const phone=viewport.width<600,context=await 
   await page.evaluate(()=>frontierCodeLabUiAction('scenario','amp'));await page.locator('[data-c-bug="amp"] [data-c-action="bug-line"][data-value="2"]').click();
   await page.locator('[data-c-bug="amp"] [data-c-action="bug-fix"][data-value="bf16"]').click();await page.locator('[data-c-bug-once]').waitFor({state:'visible'});
   assert.match(await page.locator('[data-c-bug-once]').innerText(),/practice and does not change your level/);assert.match(await page.locator('[data-c-bug="amp"] [data-c-bug-clean]').innerText(),/Clean fix: no wrong line and no wrong fix/,`${label}: a clean replay is called out`);assert.equal((await amp()).length,1,`${label}: a repeat fix is not new evidence`);
+  // A fixed bug offers the next unfixed one in picker order, and one tap opens it.
+  const nextBtn=page.locator('[data-c-bug="amp"] [data-c-bug-next]');assert.equal(await nextBtn.getAttribute('data-c-scenario'),'oom',`${label}: the next unfixed bug after amp is oom`);assert.match(await nextBtn.innerText(),/Next bug: Rank OOM/);
+  await nextBtn.click();assert.equal((await page.evaluate(()=>frontierCodeLabSnapshot())).scenarioId,'oom',`${label}: Next bug opens it`);
   const applied=await page.evaluate(()=>({all:frontierCodeBugApply('sync','all'),drop:frontierCodeBugApply('sync','drop'),barrier:frontierCodeBugApply('sync','barrier')}));
   assert(!/if rank/.test(applied.all)&&/loss\.backward\(\)/.test(applied.all),'the sync fix calls backward on every rank');assert(!/loss\.backward/.test(applied.drop),'deleting the lines removes backward');assert(/barrier\(\)/.test(applied.barrier)&&/if rank != 7/.test(applied.barrier),'the barrier choice keeps the skip');
   // The causal-mask bug: only minus infinity passes the tests and the validation job.

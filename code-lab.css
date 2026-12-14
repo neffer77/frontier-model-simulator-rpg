@@ -28,4 +28,6 @@ button.cb-line:focus-visible,button.cb-fix:focus-visible{outline:2px solid #7fe7
 .code-reward{margin:6px 0 0;font-size:13px;font-weight:600;color:#78e7bb}
 @media(max-width:1199px) and (min-width:601px){.code-level-row{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .code-level.clean .code-level-n{background:#3a2a0c;color:#ffc36f}.code-level.clean small{color:#ffc36f}
+.cb-next{display:inline-flex;align-items:center;min-height:44px;margin:10px 0 0;padding:0 14px;border-radius:10px;border:1px solid #7fd6ff;background:transparent;color:#7fd6ff;font:inherit;font-weight:600;cursor:pointer}
+.cb-next:focus-visible{outline:2px solid #7fd6ff;outline-offset:2px}
 .cb-clean{margin:6px 0 0;font-size:13px;font-weight:600;color:#ffc36f}
