@@ -7,16 +7,21 @@ const DEBT_INCIDENT_KEYS={
   bubble:['no_pipeline_guardrails','scheduler_sprawl'],
   contam:['weak_provenance','eval_blind_spots'],
   ttft:['serving_cache_debt','scheduler_sprawl'],
-  dpo:['posttrain_coupling','eval_blind_spots']
+  dpo:['posttrain_coupling','eval_blind_spots'],
+  moe:['scheduler_sprawl','eval_blind_spots'],
+  dedup:['weak_provenance','eval_blind_spots'],
+  refusal:['posttrain_coupling','eval_blind_spots'],
+  scaling:['no_pipeline_guardrails','eval_blind_spots'],
+  lost:['serving_cache_debt','eval_blind_spots']
 };
 const DEBT_ACTION_MATCHERS=[
-  {key:'no_pipeline_guardrails',match:/pipeline idle|PP × microbatch|scale-review/i},
-  {key:'weak_provenance',match:/provenance|decontamination|near-duplicate|shard anomaly/i},
+  {key:'no_pipeline_guardrails',match:/pipeline idle|PP × microbatch|scale-review|iso-FLOP|tokens-per-parameter/i},
+  {key:'weak_provenance',match:/provenance|decontamination|near-duplicate|shard anomaly|cross-shard/i},
   {key:'fragile_precision',match:/finite-activation|bad-batch replay|precision/i},
   {key:'eval_blind_spots',match:/release gates|eval|benchmark/i},
-  {key:'serving_cache_debt',match:/prefill|long-prompt|serving capacity/i},
-  {key:'posttrain_coupling',match:/tool exactness|preference|structured tool/i},
-  {key:'scheduler_sprawl',match:/scheduler|checkpoint recovery|launch checklist/i},
+  {key:'serving_cache_debt',match:/prefill|long-prompt|serving capacity|reranker/i},
+  {key:'posttrain_coupling',match:/tool exactness|preference|structured tool|contrast set|benign refusal/i},
+  {key:'scheduler_sprawl',match:/scheduler|checkpoint recovery|launch checklist|router entropy/i},
   {key:'legacy_checkpoints',match:/checkpoint/i}
 ];
 const TIER_DEBT_POLICY={
