@@ -79,6 +79,16 @@ html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-f
    every page, so it is read on Home and stays in the page for screen readers elsewhere, as on landscape phones. */
 html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.gameplay-guidance lab-objective-card{padding-block:8px}
 html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.gameplay-guidance lab-objective-card p{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Phone portrait, system pages: "Return to company" stops taking a full row under the intro. It becomes a compact
+   "← Company" control on the kicker row, as on the Code Lab (its spoken name stays "Return to company"), and the page
+   title is set at a phone headline size so long titles take two lines instead of three. */
+html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"]) .fl-page-head:has(>.fl-page-return){display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:0;align-items:center}
+html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"]) .fl-page-head:has(>.fl-page-return)>div:not(.fl-page-return){display:contents}
+html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"]) .fl-page-head:has(>.fl-page-return)>div>*{grid-column:1/-1}
+html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"]) .fl-page-head:has(>.fl-page-return)>div>:first-child:not(h1,h2,p){grid-column:1;grid-row:1;margin:0;min-width:0}
+html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"]) .fl-page-head:has(>.fl-page-return)>.fl-page-return{grid-column:2;grid-row:1;justify-self:end;align-self:center;margin:0;min-height:44px;padding:0 14px;font-size:0!important;line-height:0;white-space:nowrap}
+html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"]) .fl-page-head:has(>.fl-page-return)>.fl-page-return::before{content:"\2190  Company"/"";font-size:14px;line-height:1.2;font-weight:650;white-space:nowrap}
+html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"]) .fl-page-head:has(>.fl-page-return) h1{font-size:clamp(26px,7.4vw,30px)!important;line-height:1.12!important}
 html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt{flex-direction:row;align-items:center;gap:12px;margin:6px 12px;padding:8px 8px 8px 12px}
 html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt :is(span,p){display:none}
 html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt b{margin:0}
