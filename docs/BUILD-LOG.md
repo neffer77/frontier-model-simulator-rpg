@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 14 December 2026 | 2 | 2 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM) |
+| 14 December 2026 | 4 | 4 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM), #211 live at `69c582d` (8:39 AM), #213 live at `15050f1` (9:11 AM) |
 | 9 to 13 December 2026 | 0 | 0 | No builds; the build restarted on 14 December |
 | 8 December 2026 | 7 | 10 | #193 live at `7475c42` (12:54 AM), #195 at `3959a10` (5:09 AM), #197 at `abcc49c` (5:46 AM), #199 at `028db31` (10:13 AM), #201 at `46da6de` (2:40 PM), #203 at `790ef9a` (3:12 PM), #205 at `9b6b4e4` (3:48 PM) |
 | 7 December 2026 | 14 | 17 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM), #169 and #170 (upkeep) at `d6a1625` (9:19 AM), #171 at `2077122` (9:45 AM), #172 at `9630152` (10:09 AM), #173 at `873386e` (10:21 AM), #174 at `ccbcaed` (10:47 AM), #176 at `ef487cc` (11:09 AM), #178 and #179 (upkeep) at `1bf10a6` (2:38 PM), #181 and #183 with #185 (upkeep) at `32ff9a3` (4:57 PM), #187 at `0985a64` (5:48 PM), #189 at `205c338` (6:43 PM), #191 at `bb00a9b` (11:53 PM) |
@@ -32,6 +32,18 @@ PR #209, squash-merged as `6f68091`. Pages `build-info.json` showed `gitSha` 6f6
 2. **"Found the lab" docks on phones with a run summary** · S · 1 · PR #209
    - Before: on a phone the launch button sat under all 13 run choices, so a new player scrolled past everything to start and could not see what they had picked.
    - After: at 720px and narrower the button docks at the bottom of the screen with a one-line summary of the picked difficulty, lab and challenge that updates on every pick; wider screens lay out as before. The replayability test checks the bar is pinned to the bottom with the button on screen, the summary text, and no sideways overflow, and that it stays in the flow at 1280px. The screenshot run now returns the pointer to its start after the founder click, so later captures no longer carry a hover from wherever that button sat. 13 captures changed (the phone founder screen and 12 that lost a stray hover); Claude reviewed each before accepting them.
+
+PR #211, squash-merged as `69c582d`. Pages `build-info.json` showed `gitSha` 69c582d (built 16:39 UTC) at 8:46 AM Pacific, and the live `early-game-progression.css` carries the new phone rule. The before and after picture comes from the CI screenshot run, because reaching the finished early game on the live site takes a full playthrough.
+
+3. **Phone system pages drop the finished early-game band** · S · 1 · PR #211
+   - Before: on a phone, every system page (Reliability, Policy, Hiring and the rest) still opened with "EARLY GAME COMPLETE · The full company is now yours · 7/7" long after the early game was over, about 68px of old news above the page title.
+   - After: at 720px and narrower that finished band stays on Home and is hidden on every other page, so system pages start 67 to 68px higher. Tablet, desktop, wide and phone landscape are unchanged, and the band still shows during chapters 1 to 7. The responsive sweep now checks on phone portrait that the band is marked finished and shows only on Home. 37 phone-portrait captures changed, all system pages; Claude reviewed each before accepting them.
+
+PR #213, squash-merged as `15050f1`. Pages `build-info.json` showed `gitSha` 15050f1 (built 17:11 UTC) at 9:19 AM Pacific, and the live `responsive-visual-sweep.css` carries the new phone rule.
+
+4. **Phone system pages get a slim Lab tempo row** · S · 1 · PR #213
+   - Before: on a phone, every system page opened with the full three-card Lab tempo strip (LAB TEMPO, COMPUTE, TECHNICAL PRESSURE), about 100px of chrome between the objective card and the page title.
+   - After: on phone portrait, system pages show one slim row of values ("1.8 mo runway  18,000 H100h  2 open · 0 accepted debt"), so the page starts 68 to 69px higher. The labels stay in the page for screen readers, and Home keeps the full three-card strip. The responsive sweep now checks that Home keeps the strip and that, wherever the slim row shows, it is one row no taller than 40px with every value inside it. 38 phone-portrait captures changed (37 system pages and the empty Training page); Claude reviewed each before accepting them.
 
 ## 8 December 2026
 
