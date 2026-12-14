@@ -99,7 +99,7 @@ for(const d of devices){
   await page.evaluate(()=>{const fixture=document.createElement('section');fixture.id='responsive-table-fixture';fixture.innerHTML='<table style="min-width:2200px"><caption>Capacity comparison</caption><thead><tr><th>System</th><th>Capacity</th></tr></thead><tbody><tr><td>Training</td><td>2200</td></tr></tbody></table>';document.getElementById('app').appendChild(fixture)});await settle(page,55);await sync(page);
   const tableWrap=page.locator('#responsive-table-fixture .fl-responsive-table-wrap');assert.equal(await tableWrap.count(),1,`${d.name}: wide table was not contained`);assert.equal(await tableWrap.getAttribute('data-fl-responsive-scrollable'),'true',`${d.name}: wide table not detected as scrollable`);assert.equal(await tableWrap.getAttribute('role'),'region',`${d.name}: scrollable table region semantics missing`);assert(/horizontally scrollable/i.test(await tableWrap.getAttribute('aria-label')||''),`${d.name}: scrollable table label missing`);await assertContainment(page,d,'wide table fixture');await page.evaluate(()=>document.getElementById('responsive-table-fixture')?.remove());await settle(page,35);
 
-  let tested=0,returns=0;const buildLabels=[],tallHeadButtons=[],droppedReturns=[],landscapeLate=[],brokenWords=[],spilled=[];
+  let tested=0,returns=0;const buildLabels=[],tallHeadButtons=[],droppedReturns=[],gutters=[],landscapeLate=[],brokenWords=[],spilled=[];
   for(const screen of inventory.screens){
     await goHome(page);const entry=await availableEntrypoint(page,screen.entrypoints||[]);assert(entry,`${d.name}/${screen.id}: no zero-argument entrypoint`);
     const before=errors.length,result=await invoke(page,entry);assert(result.ok,`${d.name}/${screen.id}: ${entry} threw ${result.error||''}`);await settle(page,50);await dismissStory(page);await sync(page);
@@ -125,6 +125,8 @@ for(const d of devices){
     {const tall=await page.evaluate(()=>[...document.querySelectorAll('#app .fl-page-head>button')].filter(b=>b.getClientRects().length).map(b=>({t:b.textContent.trim().slice(0,30),h:Math.round(b.getBoundingClientRect().height)})).filter(b=>b.h>64));if(tall.length)tallHeadButtons.push(`${screen.id}: ${tall.map(b=>`${b.t} ${b.h}px`).join(' | ')}`)}
     // On tablets and bigger screens the way back sits beside the title, never dropped below the intro.
     if(!d.mode.startsWith('phone')){const dropped=await page.evaluate(()=>{const h=document.querySelector('#app .fl-page-head'),b=h?.querySelector(':scope>.fl-page-return'),t=h?.querySelector('h1');if(!b||!t||!b.getClientRects().length)return false;return b.getBoundingClientRect().top>=t.getBoundingClientRect().bottom});if(dropped)droppedReturns.push(screen.id)}
+    // Phone system pages share one side gutter, so content does not shift sideways from page to page.
+    if(d.mode==='phone-portrait'&&screen.id!=='company-home'){const g=await page.evaluate(()=>{const sh=document.querySelector('#app>.fl-page-shell');if(!sh)return null;const cs=getComputedStyle(sh),t=document.querySelector('#app .balance-tempo');return {l:parseFloat(cs.paddingLeft),r:parseFloat(cs.paddingRight),tempo:t?Math.round(t.getBoundingClientRect().left):null}});if(g){console.log(`GUTTER ${screen.id} ${g.l}/${g.r} tempo@${g.tempo}`);if(g.l!==12||g.r!==12)gutters.push(`${screen.id} ${g.l}/${g.r}px`)}}
     // Page kickers name the system, never an internal build label ("PHASE 4D.19 · CRITICAL PATH" reads as a dev note).
     {const labels=await page.evaluate(()=>[...document.querySelectorAll('#app .eyebrow')].filter(e=>e.getClientRects().length).map(e=>e.textContent.trim()).filter(t=>/\bphase\s+\d/i.test(t)));if(labels.length)buildLabels.push(`${screen.id}: ${labels.join(' | ')}`)}
     // A word split across two lines ("Permi / ssive") reads as broken. Find words on this page whose letters land on more than one line.
@@ -142,6 +144,7 @@ for(const d of devices){
   assert.deepEqual(spilled,[],`${d.name}: button labels wider than their button (label@width/needed<parent>): ${spilled.join(' | ')}`);
   assert.deepEqual(brokenWords,[],`${d.name}: words split mid-word across two lines (word<tag.class@width<parent>): ${brokenWords.join(' | ')}`);
   assert.deepEqual(tallHeadButtons,[],`${d.name}: page-head buttons stretch tall: ${tallHeadButtons.join(" | ")}`);
+  assert.deepEqual(gutters,[],`${d.name}: system pages with a side gutter other than 12px: ${gutters.join(", ")}`);
   assert.deepEqual(droppedReturns,[],`${d.name}: Return to company sits below the title on: ${droppedReturns.join(", ")}`);
   assert.deepEqual(buildLabels,[],`${d.name}: page kickers show build labels: ${buildLabels.join(" | ")}`);
   if(d.mode.startsWith('phone'))assert(returns>=20,`${d.name}: only ${returns} system pages had their Return to company button tagged`);

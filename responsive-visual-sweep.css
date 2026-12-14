@@ -77,6 +77,8 @@ html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-f
 html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.balance-tempo>div:last-child b::after{content:" debt"}
 /* Phone portrait, system pages: the milestone card keeps its kicker, title and button on two rows. Its help sentence repeats on
    every page, so it is read on Home and stays in the page for screen readers elsewhere, as on landscape phones. */
+/* Every system page on a phone uses the same 12px side gutter, so titles and cards line up with the tempo row above them instead of jumping between 12, 14, 16, 18 and 24px from page to page. */
+html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.fl-page-shell{padding-left:max(12px,env(safe-area-inset-left))!important;padding-right:max(12px,env(safe-area-inset-right))!important}
 html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.gameplay-guidance lab-objective-card{padding-block:8px}
 html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.gameplay-guidance lab-objective-card p{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* Phone portrait, system pages: "Return to company" stops taking a full row under the intro. It becomes a compact
