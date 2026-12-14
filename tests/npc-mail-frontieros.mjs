@@ -240,6 +240,8 @@ async function checkResponsive(name,viewport,surface){
   const context=await browser.newContext({viewport,isMobile:surface==='phone',hasTouch:surface==='phone'}),page=await context.newPage();
   page.on('pageerror',error=>pageErrors.push(`${name}: ${String(error?.stack||error)}`));
   await page.goto(`${base}${surface==='phone'?'?frontieros=1':'?frontieros=desktop'}`,{waitUntil:'networkidle'});await page.evaluate(()=>{localStorage.clear();sessionStorage.clear()});await page.reload({waitUntil:'networkidle'});
+  // Wait for the FrontierOS shell script to define its navigator after the reload; networkidle can resolve before it runs.
+  await page.waitForFunction(()=>typeof window.frontierOsNavigate==='function');
   await page.evaluate(()=>{state.started=true;state.activeRun={name:'NOVA-RESPONSIVE',tier:'7b',progress:38,phase:'pretraining',physics:{steps:1000,batch:1048576,tokens:1048576000,flops:1.2e20,gpuHours:240},startedDay:5,loss:2.03,incident:'nan'};state.selectedIncident='nan';state.workstation=newWorkstation('nan');ensureIncidentRecord('nan');save()});
   assert.equal((await page.evaluate(()=>frontierOsNavigate('training',{detail:'nan/data'}))).ok,true,`${name}: Run Monitor launch failed`);await page.locator('.rm-team').waitFor({state:'visible'});
   const teamCount=(await page.evaluate(()=>frontierRunMonitorSnapshot())).team.length;const layout=await page.locator('[data-frontieros-native-app="training"]').evaluate(root=>({viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,left:root.getBoundingClientRect().left,right:root.getBoundingClientRect().right,buttons:[...root.querySelectorAll('.rm-team-person')].map(button=>{const rect=button.getBoundingClientRect();return{left:rect.left,right:rect.right,height:rect.height}})}));
