@@ -31,6 +31,10 @@ function incidentDomain(inc){
   if(inc.id==="contam")return"evals";
   if(inc.id==="ttft")return"inference";
   if(inc.id==="dpo")return"post";
+  if(inc.id==="dedup")return"data";
+  if(inc.id==="refusal")return"safety";
+  if(inc.id==="scaling")return"training";
+  if(inc.id==="lost")return"inference";
   return"training";
 }
 
@@ -50,6 +54,11 @@ function npcAdviceText(e,inc){
     bubble:{systems:"The utilization oscillation looks like pipeline idle time. I want the distributed profiler before changing TP.",infra:"Hardware is healthy enough that I'd inspect scheduling and pipeline fill/drain behavior next.",data:"The dataloader appears fed, so I would deprioritize input starvation unless new evidence contradicts that.",research:"Scaling the cluster without scaling useful in-flight work is a plausible explanation. Measure the bubble directly."},
     contam:{evals:"A +14 jump against flat controls is not a victory lap. Check train/eval overlap and rebuild a clean temporal slice.",data:"I want provenance on the refreshed corpus. Near-duplicate solutions can manufacture capability gains.",post:"Do not optimize against this score until measurement validity is established.",research:"The effect size is suspiciously isolated. Treat contamination as a live hypothesis, not an edge case."},
     ttft:{inference:"Decode is almost unchanged, so I would focus on queued prefill and long-prompt scheduling pressure.",infra:"The fleet is saturated, but the symptom shape points to workload scheduling more than a generic capacity failure.",systems:"Separate queueing from kernel throughput. TTFT can explode while decode remains healthy.",research:"The asymmetry between TTFT and inter-token latency is the key observation."},
+    moe:{research:"Router entropy fell right after the refactor. I would diff the MoE config before touching capacity.",systems:"The all-to-all is slow because three ranks get most of the traffic, not because the links are bad.",data:"The data mix did not change at step 205k, so I would not start with the data.",infra:"Hardware is healthy. The hot ranks are overloaded by routing, not failing."},
+    dedup:{data:"A loss that falls faster while held-out gets worse smells like repeated text. I want a dedup audit across shards.",research:"The model is memorizing something. Find what it sees many times before changing regularization.",systems:"Throughput is fine, so this is about what we feed it, not how fast.",evals:"Held-out moved the wrong way the same day the data changed. I would trust that signal over the training loss."},
+    refusal:{safety:"The refusals cluster on words, not intent. The model learned a shortcut because every example with those words was a refusal.",evals:"I want two numbers on every safety release: harmful compliance and benign refusal. One without the other hides a regression.",post:"Mix in borderline prompts with good answers. The model needs to see the boundary from both sides.",data:"Count how many training prompts share trigger words with benign requests. I bet the answer is all of them refuse."},
+    scaling:{research:"The sweep never varied tokens, so the fit cannot see that big models were starved. I want iso-FLOP curves before we commit.",training:"The 13B run was still dropping fast at the end. That is a model that wanted more data.",data:"We have 1.2T clean tokens sitting unused. The plan only touches a quarter of them.",systems:"The cluster is happy either way. A smaller model on more tokens also costs less to serve."},
+    lost:{inference:"Accuracy drops exactly where the gold chunk sits mid-prompt. This is position, not capacity.",evals:"Break accuracy down by where the answer sits in the context. The middle bucket tells the story.",research:"Long-context models are known to underuse the middle. Fewer, better-ordered chunks should beat more chunks.",data:"The chunks are in document order. A reranker would put the answer near the top."},
     dpo:{post:"The aggregate preference win is hiding slice regressions. Rebalance tool trajectories and run beta/data ablations.",evals:"Gate the release on tool exactness and refusal slices, not the aggregate preference score.",safety:"The benign-refusal movement matters even if adversarial safety barely changes. Treat this as a multi-objective regression.",data:"Preference composition looks skewed. Fix the dataset before concluding the objective itself is broken."}
   };
   let key=e.bias;
