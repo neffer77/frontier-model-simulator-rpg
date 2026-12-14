@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "519569df73c3784f58144f2f66c363263d30eeac",
+  "main_sha": "84df907b839d538a79e3b2a07efeaa06dcd7c8e8",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "519569df73c3784f58144f2f66c363263d30eeac",
+  "latest_deployed_sha": "84df907b839d538a79e3b2a07efeaa06dcd7c8e8",
   "items": [
     {
       "id": "P5.0",
@@ -633,6 +633,19 @@
         "tests/responsive-visual-sweep.mjs: the sentence is present, shown only on company-home, and elsewhere the card ends within 14px of its kicker, title and button",
         "38 phone-portrait captures changed, each 42-43px shorter with nothing else moved; Claude reviewed each before accepting them",
         "Live on Pages at 519569d (14 Dec 2026 17:44 UTC); the live responsive-visual-sweep.css carries the rule"
+      ]
+    },
+    {
+      "id": "UI.phone-page-head-compact",
+      "status": "verified",
+      "verified_sha": "84df907b839d538a79e3b2a07efeaa06dcd7c8e8",
+      "blockers": [],
+      "evidence": [
+        "PR #216: page sweep tags a head \"Return to company\" button as fl-page-return; on phone portrait it shows as a compact \"← Company\" control on the kicker row and those page titles are 26-30px",
+        "tests/responsive-visual-sweep.mjs: control visible above the title, at most 130px wide and at least 44px tall, on screen; at least 20 pages tagged; titles at most 30px; landscape keeps the full button",
+        "Existing VIS-002 check kept the return control visible; Code Lab and Training unchanged after scoping",
+        "34 phone-portrait captures changed; Claude reviewed each before accepting them",
+        "Live on Pages at 84df907 (14 Dec 2026 18:29 UTC); the live responsive-visual-sweep.css carries the rules"
       ]
     }
   ]
