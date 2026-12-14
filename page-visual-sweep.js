@@ -75,7 +75,7 @@
     const direct=[...root.children];
     const head=direct.find(el=>el.tagName==='HEADER'||[...el.classList].some(c=>c.endsWith('-head')))||root.querySelector(':scope > header,:scope > [class$="-head"]');
     head?.classList.add('fl-page-head');
-    // The page's own way back to the company; phones in portrait use the Home tab for it instead.
+    // The page's own way back to the company; phones in portrait show it as a compact control on the kicker row.
     if(head)for(const b of head.querySelectorAll(':scope>button'))if(/^\s*return to company\s*$/i.test(b.textContent))b.classList.add('fl-page-return');
     for(const el of root.querySelectorAll('*')){
       const cs=[...el.classList];
