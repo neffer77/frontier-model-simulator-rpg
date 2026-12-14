@@ -18,7 +18,10 @@
     sre:{title:'Google SRE error-budget policy',url:'https://sre.google/workbook/error-budget-policy/'},
     dedup:{title:'Deduplicating Training Data Makes Language Models Better',url:'https://arxiv.org/abs/2107.06499'},
     xstest:{title:'XSTest: exaggerated safety behaviours in LLMs',url:'https://arxiv.org/abs/2308.01263'},
-    lost:{title:'Lost in the Middle: How Language Models Use Long Contexts',url:'https://arxiv.org/abs/2307.03172'}
+    lost:{title:'Lost in the Middle: How Language Models Use Long Contexts',url:'https://arxiv.org/abs/2307.03172'},
+    xent:{title:'PyTorch torch.nn.functional.cross_entropy',url:'https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.cross_entropy.html'},
+    lrsched:{title:'PyTorch: how to adjust the learning rate',url:'https://docs.pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate'},
+    goyal:{title:'Accurate, Large Minibatch SGD (linear scaling and warmup)',url:'https://arxiv.org/abs/1706.02677'}
   };
   const AUDIT=[
     {domain:'Training compute',status:'approx',claim:'Dense pretraining uses a 6 × parameters × tokens teaching estimate.',note:'Useful for order-of-magnitude reasoning, not a kernel-level accounting. Architecture, sequence length, recomputation, optimizer work and implementation details matter.',sources:['chinchilla']},
@@ -38,6 +41,9 @@
     {domain:'Over-refusal',status:'grounded',claim:'Safety tuning can make models refuse safe prompts that look like unsafe ones; this is measured on borderline-benign test sets.',note:'The refusal rates in the safety incident are synthetic; the two-sided evaluation follows the cited test suite.',sources:['xstest']},
     {domain:'Compute-optimal scaling',status:'approx',claim:'For a fixed training budget, loss is lowest near 20 tokens per parameter for dense transformers.',note:'The ratio is an empirical fit for one model family and data setup, not a law; inference-heavy models are often trained well past it.',sources:['chinchilla']},
     {domain:'Long-context position',status:'grounded',claim:'Language models use information at the start and end of long prompts more reliably than in the middle.',note:'The accuracy-by-position numbers in the doc Q&A incident are synthetic; the U-shaped effect is from the cited study.',sources:['lost']},
+    {domain:'Next-token targets',status:'grounded',claim:'A causal language model is trained to predict token t+1 from tokens 1 to t, so logits and targets are offset by one position.',note:'The Code Lab loss, sample text and step counts are synthetic; the shift itself is standard.',sources:['xent']},
+    {domain:'Learning-rate schedules',status:'grounded',claim:'Warmup and decay are counted in optimizer steps, and scheduler.step() is called once per update.',note:'The 3e-4 peak and 2,000-step warmup are typical teaching values, not a recommendation for any particular model.',sources:['lrsched','goyal']},
+    {domain:'Loss masking',status:'grounded',claim:'Padding positions are excluded from the cross-entropy loss with ignore_index, whose PyTorch default is -100.',note:'The 71% padding share in the Code Lab bug is synthetic; real shares depend on length spread and packing.',sources:['xent']},
     {domain:'SLOs / error budgets',status:'grounded',claim:'Error budgets are used to balance reliability and release velocity.',note:'The simulator’s concrete SLO targets and budget burn are game values, not prescribed production targets.',sources:['sre']},
     {domain:'Incidents',status:'synthetic',claim:'Incident telemetry and answer choices are constructed scenarios.',note:'They are designed to teach evidence-based diagnosis; the exact metric values are not claims about a specific real incident.',sources:[]},
     {domain:'Capability / eval scores',status:'synthetic',claim:'Capability index, migrated model scores, data-mixture projections and experiment deltas are simulated.',note:'They should be read as gameplay feedback, not empirical benchmark predictions.',sources:[]},
