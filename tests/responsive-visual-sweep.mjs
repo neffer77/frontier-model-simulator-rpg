@@ -99,7 +99,7 @@ for(const d of devices){
   await page.evaluate(()=>{const fixture=document.createElement('section');fixture.id='responsive-table-fixture';fixture.innerHTML='<table style="min-width:2200px"><caption>Capacity comparison</caption><thead><tr><th>System</th><th>Capacity</th></tr></thead><tbody><tr><td>Training</td><td>2200</td></tr></tbody></table>';document.getElementById('app').appendChild(fixture)});await settle(page,55);await sync(page);
   const tableWrap=page.locator('#responsive-table-fixture .fl-responsive-table-wrap');assert.equal(await tableWrap.count(),1,`${d.name}: wide table was not contained`);assert.equal(await tableWrap.getAttribute('data-fl-responsive-scrollable'),'true',`${d.name}: wide table not detected as scrollable`);assert.equal(await tableWrap.getAttribute('role'),'region',`${d.name}: scrollable table region semantics missing`);assert(/horizontally scrollable/i.test(await tableWrap.getAttribute('aria-label')||''),`${d.name}: scrollable table label missing`);await assertContainment(page,d,'wide table fixture');await page.evaluate(()=>document.getElementById('responsive-table-fixture')?.remove());await settle(page,35);
 
-  let tested=0,returns=0;const landscapeLate=[],brokenWords=[],spilled=[];
+  let tested=0,returns=0;const buildLabels=[],landscapeLate=[],brokenWords=[],spilled=[];
   for(const screen of inventory.screens){
     await goHome(page);const entry=await availableEntrypoint(page,screen.entrypoints||[]);assert(entry,`${d.name}/${screen.id}: no zero-argument entrypoint`);
     const before=errors.length,result=await invoke(page,entry);assert(result.ok,`${d.name}/${screen.id}: ${entry} threw ${result.error||''}`);await settle(page,50);await dismissStory(page);await sync(page);
@@ -121,6 +121,8 @@ for(const d of devices){
     if(d.mode.startsWith('phone')&&screen.id!=='company-home'){const head=await page.evaluate(()=>{const h=document.querySelector('#app .fl-page-head');if(!h)return null;const ret=h.querySelector(':scope>.fl-page-return'),t=h.querySelector('h1');const r=ret?.getBoundingClientRect(),tr=t?.getBoundingClientRect();return {ret:!!ret,seen:!!ret&&ret.getClientRects().length>0,w:r?Math.round(r.width):0,hgt:r?Math.round(r.height):0,above:!!(r&&tr)&&r.bottom<=tr.top+2,inside:!!r&&r.right<=innerWidth+1,h1:t?parseFloat(getComputedStyle(t).fontSize):null}});
       if(head?.ret){returns++;assert(head.seen,`${d.name}/${screen.id}: Return to company missing`);if(d.mode==='phone-portrait'){assert(head.above,`${d.name}/${screen.id}: Return to company is not on the kicker row above the title`);assert(head.w<=130&&head.hgt>=44,`${d.name}/${screen.id}: compact return control is ${head.w}x${head.hgt}px`);assert(head.inside,`${d.name}/${screen.id}: return control runs off the screen`)}}
       if(d.mode==='phone-portrait'&&head?.ret&&head.h1!=null)assert(head.h1<=30,`${d.name}/${screen.id}: page title is ${head.h1}px on a phone`)}
+    // Page kickers name the system, never an internal build label ("PHASE 4D.19 · CRITICAL PATH" reads as a dev note).
+    {const labels=await page.evaluate(()=>[...document.querySelectorAll('#app .eyebrow')].filter(e=>e.getClientRects().length).map(e=>e.textContent.trim()).filter(t=>/\bphase\s+\d/i.test(t)));if(labels.length)buildLabels.push(`${screen.id}: ${labels.join(' | ')}`)}
     // A word split across two lines ("Permi / ssive") reads as broken. Find words on this page whose letters land on more than one line.
     {const split=await page.evaluate(()=>{const out=[];const app=document.getElementById('app');if(!app)return out;const w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT);let n;
       while((n=w.nextNode())&&out.length<12){const el=n.parentElement;if(!el||!el.getClientRects().length)continue;const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none')continue;
@@ -135,6 +137,7 @@ for(const d of devices){
   assert.equal(tested,inventory.screens.length,`${d.name}: incomplete responsive page sweep`);
   assert.deepEqual(spilled,[],`${d.name}: button labels wider than their button (label@width/needed<parent>): ${spilled.join(' | ')}`);
   assert.deepEqual(brokenWords,[],`${d.name}: words split mid-word across two lines (word<tag.class@width<parent>): ${brokenWords.join(' | ')}`);
+  assert.deepEqual(buildLabels,[],`${d.name}: page kickers show build labels: ${buildLabels.join(" | ")}`);
   if(d.mode.startsWith('phone'))assert(returns>=20,`${d.name}: only ${returns} system pages had their Return to company button tagged`);
   assert.deepEqual(landscapeLate,[],`${d.name}: route titles start below the top 40% of the first screen (id@px from the top)`);
   assert.equal(errors.length,0,`${d.name}: runtime errors: ${errors.join(' | ')}`);await ctx.close();

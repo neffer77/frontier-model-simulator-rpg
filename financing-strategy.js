@@ -164,7 +164,7 @@ function renderFinanceStrategy(){
     `<div class="fs-row"><span>${esc(key)}</span><b>${Math.round(value*100)}%</b></div>`
   ).join('');
   return `<div class="fs-shell">
-    <header class="fs-head"><div><div class="eyebrow">PHASE 4D.11 · CAPITAL STRATEGY</div><h1>Financing, Strategic Deals & Runway</h1><p>Capital is no longer free: choose dilution, debt service, supply lock-in, or strategic leverage under changing runway pressure.</p></div><button onclick="financeStrategyClose()">Return to company</button></header>
+    <header class="fs-head"><div><div class="eyebrow">CAPITAL STRATEGY</div><h1>Financing, Strategic Deals & Runway</h1><p>Capital is no longer free: choose dilution, debt service, supply lock-in, or strategic leverage under changing runway pressure.</p></div><button onclick="financeStrategyClose()">Return to company</button></header>
     <section class="fs-summary ${runway<3?'crisis':''}"><div><span>Runway</span><b>${runway} mo</b></div><div><span>Valuation</span><b>$${valuation.toFixed(1)}M</b></div><div><span>Debt</span><b>$${finance.debtM.toFixed(1)}M</b><small>$${finance.monthlyDebtServiceM.toFixed(2)}M/mo service</small></div><div><span>Founder ownership</span><b>${Math.round(finance.ownership.founders*100)}%</b></div></section>
     <section class="fs-card"><h2>Financing options</h2><div class="fs-grid">${financingCards}</div></section>
     <section class="fs-card"><h2>Strategic transactions</h2><div class="fs-grid">${strategicCards}</div></section>
