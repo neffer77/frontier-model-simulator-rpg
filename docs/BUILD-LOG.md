@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 14 December 2026 | 16 | 18 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM), #211 live at `69c582d` (8:39 AM), #213 live at `15050f1` (9:11 AM), #214 live at `519569d` (9:44 AM), #216 live at `84df907` (10:29 AM), #218 live at `fabd427` (11:11 AM), #220 live at `a25019d` (11:44 AM), #222 live at `ff94dda` (12:27 PM), #225 live at `8aebbc0` (1:06 PM), #226 live at `71aaa13` (1:44 PM) |
+| 14 December 2026 | 22 | 29 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM), #211 live at `69c582d` (8:39 AM), #213 live at `15050f1` (9:11 AM), #214 live at `519569d` (9:44 AM), #216 live at `84df907` (10:29 AM), #218 live at `fabd427` (11:11 AM), #220 live at `a25019d` (11:44 AM), #222 live at `ff94dda` (12:27 PM), #225 live at `8aebbc0` (1:06 PM), #226 live at `71aaa13` (1:44 PM), #227 live at `6804de9` (2:19 PM) |
 | 9 to 13 December 2026 | 0 | 0 | No builds; the build restarted on 14 December |
 | 8 December 2026 | 7 | 10 | #193 live at `7475c42` (12:54 AM), #195 at `3959a10` (5:09 AM), #197 at `abcc49c` (5:46 AM), #199 at `028db31` (10:13 AM), #201 at `46da6de` (2:40 PM), #203 at `790ef9a` (3:12 PM), #205 at `9b6b4e4` (3:48 PM) |
 | 7 December 2026 | 14 | 17 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM), #169 and #170 (upkeep) at `d6a1625` (9:19 AM), #171 at `2077122` (9:45 AM), #172 at `9630152` (10:09 AM), #173 at `873386e` (10:21 AM), #174 at `ccbcaed` (10:47 AM), #176 at `ef487cc` (11:09 AM), #178 and #179 (upkeep) at `1bf10a6` (2:38 PM), #181 and #183 with #185 (upkeep) at `32ff9a3` (4:57 PM), #187 at `0985a64` (5:48 PM), #189 at `205c338` (6:43 PM), #191 at `bb00a9b` (11:53 PM) |
@@ -96,6 +96,23 @@ PR #226, squash-merged as `71aaa13`. Pages `build-info.json` showed `gitSha` 71a
 16. **One-line fixes read "Delete line N"** · S · 1 · PR #226
 
 Upkeep (not counted): Code Lab tests can now be functions as well as patterns. The first CI run caught the new reward test removing the Code Lab page while it ran; the test now keeps the page in place. 5 Code Lab captures changed, one per screen size; Claude reviewed each in full and as a close crop of the picker before accepting them.
+
+PR #227, squash-merged as `6804de9`. Pages `build-info.json` showed `gitSha` 6804de9 (built 22:19 UTC, 2:19 PM Pacific). Five new incidents, so every engineering role now has one of its own.
+
+17. **Incident: mixture-of-experts router collapse** · M · 2 · learning · PR #227
+   - Most tokens land on two experts and the rest sit idle. New concept (ROUTE), review cases, a workstation case, a postmortem and a MoE artifact challenge.
+18. **MoE research artifact challenge, and the tech tree names routing correctly** · S · 1 · learning · PR #227
+   - The tech tree's MoE entry had pointed at the tensor-parallel concept; it now points at ROUTE.
+19. **Incident: duplicated pretraining data** · M · 2 · learning · PR #227
+   - Near-duplicate web pages inflate memorisation and eval scores. New concept (DEDUP), review cases and a workstation case.
+20. **Incident: over-refusal after safety tuning** · M · 2 · learning · PR #227
+   - The model refuses harmless requests. New concept (ORR), review cases and a workstation case.
+21. **Incident: compute-optimal scaling** · M · 2 · learning · PR #227
+   - A large model trained on too few tokens. New concept (CHIN), review cases and a workstation case.
+22. **Incident: lost in the middle of a long context** · M · 2 · learning · PR #227
+   - Facts placed mid-context are missed. New concept (LOST), review cases and a workstation case.
+
+Upkeep (not counted): the first CI run flagged all 65 company-page captures because the knowledge panel on that page gained five rows; first screens were unchanged. Claude reviewed close crops of the panel at every screen size (one column on phones, two wider up, no overlap) before accepting them.
 
 ## 8 December 2026
 
