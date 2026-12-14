@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "a25019d236d3975202a3cc207651cfc407b9780a",
+  "main_sha": "ff94ddae993f0fdb31f2a66a7dce38e671f6f596",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "a25019d236d3975202a3cc207651cfc407b9780a",
+  "latest_deployed_sha": "ff94ddae993f0fdb31f2a66a7dce38e671f6f596",
   "items": [
     {
       "id": "P5.0",
@@ -670,6 +670,19 @@
         "tests/responsive-visual-sweep.mjs: no visible page-head button taller than 64px, on all five screen sizes",
         "10 captures changed, sizes unchanged; Claude reviewed each before accepting them",
         "Live on Pages at a25019d (14 Dec 2026 19:44 UTC)"
+      ]
+    },
+    {
+      "id": "UI.quarterly-board-head-tablet",
+      "status": "verified",
+      "verified_sha": "ff94ddae993f0fdb31f2a66a7dce38e671f6f596",
+      "blockers": [],
+      "evidence": [
+        "PR #222: .qb-head stacks only below 600px instead of 840px, so the tablet Return to company button sits beside the title",
+        "tests/responsive-visual-sweep.mjs: Return to company must not sit below the title on tablet, desktop or wide",
+        "1 capture changed (tablet Quarterly Board, +15px); Claude reviewed it before accepting it",
+        "PR #223 (upkeep): npc-mail test waits for frontierOsNavigate after reload; the 5d844b0 deploy had failed on that race",
+        "Live on Pages at ff94dda (14 Dec 2026 20:27 UTC); live quarterly-board.css has the 600px head rule"
       ]
     }
   ]
