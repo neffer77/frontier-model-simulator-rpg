@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "175fb7c9cf717c6d9d962a647ec5c78076e15d7f",
+  "main_sha": "6f680916578092bb5de98275e32e90dc45cf316d",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "175fb7c9cf717c6d9d962a647ec5c78076e15d7f",
+  "latest_deployed_sha": "6f680916578092bb5de98275e32e90dc45cf316d",
   "items": [
     {
       "id": "P5.0",
@@ -584,6 +584,19 @@
         "tests/replayability.mjs: at 390px every founder card is left-aligned, stacked, at least 44px tall, aria-pressed matches, and picked cards differ in edge, fill and check mark",
         "5 founder captures changed (same widths, new heights); Claude reviewed each, with a close crop of the run choices, before accepting them",
         "Live on Pages at 175fb7c (14 Dec 2026 15:24 UTC)"
+      ]
+    },
+    {
+      "id": "UI.founder-launch-bar",
+      "status": "verified",
+      "verified_sha": "6f680916578092bb5de98275e32e90dc45cf316d",
+      "blockers": [],
+      "evidence": [
+        "PR #209: at 720px and narrower the founder \"Found the lab\" button sits in a sticky bottom bar with a live summary of the picked difficulty, archetype and challenge; display:contents keeps wider layouts unchanged",
+        "tests/replayability.mjs: at 390px the bar is pinned to the viewport bottom, the button is on screen and at least 44px tall, the summary reads the default picks, no horizontal overflow; at 1280px the bar is static and the summary hidden but tracks picks",
+        "tests/screenshot-regression.mjs moves the pointer back to (0,0) after the founder click so later captures do not depend on where that button sits",
+        "13 captures changed (phone-portrait founder plus 12 same-size captures that lost an incidental hover); Claude reviewed each before accepting them",
+        "Live on Pages at 6f68091 (14 Dec 2026 16:07 UTC)"
       ]
     }
   ]
