@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 14 December 2026 | 34 | 47 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM), #211 live at `69c582d` (8:39 AM), #213 live at `15050f1` (9:11 AM), #214 live at `519569d` (9:44 AM), #216 live at `84df907` (10:29 AM), #218 live at `fabd427` (11:11 AM), #220 live at `a25019d` (11:44 AM), #222 live at `ff94dda` (12:27 PM), #225 live at `8aebbc0` (1:06 PM), #226 live at `71aaa13` (1:44 PM), #227 live at `6804de9` (2:19 PM), #228 live at `52e2061` (2:40 PM), #229 live at `3f62ae5` (3:01 PM) |
+| 14 December 2026 | 41 | 58 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM), #211 live at `69c582d` (8:39 AM), #213 live at `15050f1` (9:11 AM), #214 live at `519569d` (9:44 AM), #216 live at `84df907` (10:29 AM), #218 live at `fabd427` (11:11 AM), #220 live at `a25019d` (11:44 AM), #222 live at `ff94dda` (12:27 PM), #225 live at `8aebbc0` (1:06 PM), #226 live at `71aaa13` (1:44 PM), #227 live at `6804de9` (2:19 PM), #228 live at `52e2061` (2:40 PM), #229 live at `3f62ae5` (3:01 PM), #230 live at `3c64383` (3:39 PM) |
 | 9 to 13 December 2026 | 0 | 0 | No builds; the build restarted on 14 December |
 | 8 December 2026 | 7 | 10 | #193 live at `7475c42` (12:54 AM), #195 at `3959a10` (5:09 AM), #197 at `abcc49c` (5:46 AM), #199 at `028db31` (10:13 AM), #201 at `46da6de` (2:40 PM), #203 at `790ef9a` (3:12 PM), #205 at `9b6b4e4` (3:48 PM) |
 | 7 December 2026 | 14 | 17 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM), #169 and #170 (upkeep) at `d6a1625` (9:19 AM), #171 at `2077122` (9:45 AM), #172 at `9630152` (10:09 AM), #173 at `873386e` (10:21 AM), #174 at `ccbcaed` (10:47 AM), #176 at `ef487cc` (11:09 AM), #178 and #179 (upkeep) at `1bf10a6` (2:38 PM), #181 and #183 with #185 (upkeep) at `32ff9a3` (4:57 PM), #187 at `0985a64` (5:48 PM), #189 at `205c338` (6:43 PM), #191 at `bb00a9b` (11:53 PM) |
@@ -147,6 +147,25 @@ PR #229, squash-merged as `3f62ae5`. Pages `build-info.json` showed `gitSha` 3f6
    - +3 research insights, paid once.
 
 Upkeep (not counted): the first CI run caught the new clean-bonus test redrawing the classic view, which hid the phone picker from the checks after it; the test now keeps the native Code Lab in place. 10 captures changed, all expected (twelve-card picker, three new audit cards), and Claude reviewed the picker crops at every screen size before accepting them.
+
+PR #230, squash-merged as `3c64383`. Pages `build-info.json` showed `gitSha` 3c64383 (built 23:39 UTC, 3:39 PM Pacific). Four new incidents and a Next bug button in Code Lab.
+
+35. **Incident: loss spike mid-run** · M · 2 · learning · PR #230
+   - Role, workstation case, lesson, postmortem actions and concept SPIKE with two review cases.
+36. **Incident: reward hacking in RL** · M · 2 · learning · PR #230
+   - Same parts, concept RHACK.
+37. **Incident: chat template drift** · M · 2 · learning · PR #230
+   - Same parts, concept TMPL.
+38. **Incident: eval noise read as a real gain** · M · 2 · learning · PR #230
+   - Same parts, concept NOISE.
+39. **The four incidents carry technical debt links** · S · 1 · game · PR #230
+   - Skipping their postmortem actions leaves debt that comes back later.
+40. **Realism audit: four new grounded cards** · S · 1 · learning · PR #230
+   - One dated source per new incident.
+41. **"Next bug" button after a Code Lab fix** · S · 1 · game · PR #230
+   - Jumps straight to the next unfixed bug, wrapping around.
+
+Upkeep (not counted): the first CI run caught two test issues from the Next bug button (the test left Code Lab on the next bug, and the phone picker check counted the button as a card); both tests now check what they meant to. 70 captures changed, all expected (four more knowledge-panel rows on 65 company-page captures, new audit cards on 5), and Claude reviewed them at every screen size before accepting them.
 
 ## 8 December 2026
 

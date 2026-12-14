@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "3f62ae5db0a34104ce681889cc570c50d324955c",
+  "main_sha": "3c64383bc468c10902d355d328f961087388035b",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "3f62ae5db0a34104ce681889cc570c50d324955c",
+  "latest_deployed_sha": "3c64383bc468c10902d355d328f961087388035b",
   "items": [
     {
       "id": "P5.0",
@@ -740,6 +740,17 @@
         "PR #229: Code Lab bugs SCALE, KVPOS, SAMPLE with concepts and review cases; clean-fix stars; all-clean +3 bonus; three realism audit cards",
         "10 captures (route-code-lab, realism-audit) reviewed by Claude at every viewport before accepting them",
         "Live on Pages at 3f62ae5 (14 Dec 2026 23:01 UTC)"
+      ]
+    },
+    {
+      "id": "INCIDENTS.batch-230",
+      "status": "verified",
+      "verified_sha": "3c64383bc468c10902d355d328f961087388035b",
+      "blockers": [],
+      "evidence": [
+        "PR #230: incidents SPIKE, RHACK, TMPL, NOISE with roles, cases, lessons, postmortems, debt links, concepts and realism cards; Code Lab Next bug button",
+        "70 captures (13 company-page scenes and realism-audit) reviewed by Claude at every viewport before accepting them",
+        "Live on Pages at 3c64383 (14 Dec 2026 23:39 UTC)"
       ]
     }
   ]
