@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-14",
   "repo": "neffer77/frontier-model-simulator-rpg",
   "status_note": "Live ledger. Status changes only with evidence: a merged PR, green CI on its head, and the Pages build-info SHA. Pacific dates.",
   "status_values": [
@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "9b6b4e425ecbf3303b176b516285ecf0c56aa787",
+  "main_sha": "175fb7c9cf717c6d9d962a647ec5c78076e15d7f",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "9b6b4e425ecbf3303b176b516285ecf0c56aa787",
+  "latest_deployed_sha": "175fb7c9cf717c6d9d962a647ec5c78076e15d7f",
   "items": [
     {
       "id": "P5.0",
@@ -49,7 +49,7 @@
       "id": "P5.3",
       "status": "partial",
       "evidence": [
-        "PR #118\u2013130 report Mail continuity; legacy fallback audit open"
+        "PR #118–130 report Mail continuity; legacy fallback audit open"
       ],
       "owner_paths": [],
       "acceptance_tests": [],
@@ -571,6 +571,19 @@
         "tests/npc-advice-workstation-flow.mjs: phone checks the bar is docked, at least 44px tall, no text under 12px, and that a tap brings the whole decision into view; desktop checks the bar is absent",
         "6 phone-portrait and tablet incident captures changed (same widths and heights); Claude reviewed each, with a close crop of the bar, before accepting them",
         "Live on Pages at 9b6b4e4 (8 Dec 2026 23:41 UTC)"
+      ]
+    },
+    {
+      "id": "UI.founder-run-choices",
+      "status": "verified",
+      "verified_sha": "175fb7c9cf717c6d9d962a647ec5c78076e15d7f",
+      "blockers": [],
+      "evidence": [
+        "PR #207: founder run choices render as left-aligned stacked cards with a check mark and own fill on the picked card; aria-pressed follows the selection",
+        "replayability.css scopes the card rules above the shared fl-btn rule; mobile-ux.css keeps .replay-choice out of the generic phone button rule",
+        "tests/replayability.mjs: at 390px every founder card is left-aligned, stacked, at least 44px tall, aria-pressed matches, and picked cards differ in edge, fill and check mark",
+        "5 founder captures changed (same widths, new heights); Claude reviewed each, with a close crop of the run choices, before accepting them",
+        "Live on Pages at 175fb7c (14 Dec 2026 15:24 UTC)"
       ]
     }
   ]
