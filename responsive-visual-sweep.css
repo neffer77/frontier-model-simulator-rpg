@@ -79,6 +79,11 @@ html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-f
    every page, so it is read on Home and stays in the page for screen readers elsewhere, as on landscape phones. */
 html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.gameplay-guidance lab-objective-card{padding-block:8px}
 html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>.gameplay-guidance lab-objective-card p{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Phone portrait, system pages: the Home tab in the bottom bar already returns to the company, so the page's own
+   "Return to company" button is dropped there (it stays on landscape phones and wider screens), and the page title
+   is set at a phone headline size so long titles take two lines instead of three. */
+html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"]) .fl-page-head>.fl-page-return{display:none}
+html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"]) .fl-page-head h1{font-size:clamp(26px,7.4vw,30px)!important;line-height:1.12!important}
 html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt{flex-direction:row;align-items:center;gap:12px;margin:6px 12px;padding:8px 8px 8px 12px}
 html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt :is(span,p){display:none}
 html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt b{margin:0}

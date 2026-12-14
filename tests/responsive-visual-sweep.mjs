@@ -99,7 +99,7 @@ for(const d of devices){
   await page.evaluate(()=>{const fixture=document.createElement('section');fixture.id='responsive-table-fixture';fixture.innerHTML='<table style="min-width:2200px"><caption>Capacity comparison</caption><thead><tr><th>System</th><th>Capacity</th></tr></thead><tbody><tr><td>Training</td><td>2200</td></tr></tbody></table>';document.getElementById('app').appendChild(fixture)});await settle(page,55);await sync(page);
   const tableWrap=page.locator('#responsive-table-fixture .fl-responsive-table-wrap');assert.equal(await tableWrap.count(),1,`${d.name}: wide table was not contained`);assert.equal(await tableWrap.getAttribute('data-fl-responsive-scrollable'),'true',`${d.name}: wide table not detected as scrollable`);assert.equal(await tableWrap.getAttribute('role'),'region',`${d.name}: scrollable table region semantics missing`);assert(/horizontally scrollable/i.test(await tableWrap.getAttribute('aria-label')||''),`${d.name}: scrollable table label missing`);await assertContainment(page,d,'wide table fixture');await page.evaluate(()=>document.getElementById('responsive-table-fixture')?.remove());await settle(page,35);
 
-  let tested=0;const landscapeLate=[],brokenWords=[],spilled=[];
+  let tested=0,returns=0;const landscapeLate=[],brokenWords=[],spilled=[];
   for(const screen of inventory.screens){
     await goHome(page);const entry=await availableEntrypoint(page,screen.entrypoints||[]);assert(entry,`${d.name}/${screen.id}: no zero-argument entrypoint`);
     const before=errors.length,result=await invoke(page,entry);assert(result.ok,`${d.name}/${screen.id}: ${entry} threw ${result.error||''}`);await settle(page,50);await dismissStory(page);await sync(page);
@@ -117,6 +117,10 @@ for(const d of devices){
       // ...and the milestone card drops its repeated help sentence there (kept for screen readers), ending right under its title and button; Home shows it.
       const obj=await page.evaluate(()=>{const c=document.querySelector('#app>.gameplay-guidance lab-objective-card');if(!c)return null;const p=c.querySelector('p'),r=c.getBoundingClientRect(),pr=p?p.getBoundingClientRect():null;const last=Math.max(...[...c.querySelectorAll('small,strong,button')].map(e=>e.getBoundingClientRect().bottom));return {h:Math.round(r.height),below:Math.round(r.bottom-last),text:p?p.textContent.trim():'',seen:!!pr&&pr.width>2&&pr.height>2}});
       if(obj&&obj.h>0){assert(obj.text,`${d.name}/${screen.id}: milestone help sentence missing from the page`);assert.equal(obj.seen,screen.id==='company-home',`${d.name}/${screen.id}: milestone help sentence ${obj.seen?'still shown':'hidden on Home'}`);if(screen.id!=='company-home')assert(obj.below<=14,`${d.name}/${screen.id}: milestone card runs ${obj.below}px past its title and button`)}}
+    // Phones: on portrait system pages the page's own "Return to company" button gives way to the Home tab and the title is a phone headline; landscape keeps the button.
+    if(d.mode.startsWith('phone')&&screen.id!=='company-home'){const head=await page.evaluate(()=>{const h=document.querySelector('#app .fl-page-head');if(!h)return null;const ret=h.querySelector(':scope>.fl-page-return'),t=h.querySelector('h1'),home=document.querySelector('.gameplay-bottom-nav [data-campaign-target="home"]');return {ret:!!ret,seen:!!ret&&ret.getClientRects().length>0,h1:t?parseFloat(getComputedStyle(t).fontSize):null,home:!!home&&home.getClientRects().length>0}});
+      if(head?.ret){returns++;if(d.mode==='phone-portrait'){assert(!head.seen,`${d.name}/${screen.id}: Return to company still shown beside the Home tab`);assert(head.home,`${d.name}/${screen.id}: Return to company hidden but the Home tab is not on screen`)}else assert(head.seen,`${d.name}/${screen.id}: Return to company missing on a landscape phone`)}
+      if(d.mode==='phone-portrait'&&head?.h1!=null)assert(head.h1<=30,`${d.name}/${screen.id}: page title is ${head.h1}px on a phone`)}
     // A word split across two lines ("Permi / ssive") reads as broken. Find words on this page whose letters land on more than one line.
     {const split=await page.evaluate(()=>{const out=[];const app=document.getElementById('app');if(!app)return out;const w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT);let n;
       while((n=w.nextNode())&&out.length<12){const el=n.parentElement;if(!el||!el.getClientRects().length)continue;const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none')continue;
@@ -131,6 +135,7 @@ for(const d of devices){
   assert.equal(tested,inventory.screens.length,`${d.name}: incomplete responsive page sweep`);
   assert.deepEqual(spilled,[],`${d.name}: button labels wider than their button (label@width/needed<parent>): ${spilled.join(' | ')}`);
   assert.deepEqual(brokenWords,[],`${d.name}: words split mid-word across two lines (word<tag.class@width<parent>): ${brokenWords.join(' | ')}`);
+  if(d.mode.startsWith('phone'))assert(returns>=20,`${d.name}: only ${returns} system pages had their Return to company button tagged`);
   assert.deepEqual(landscapeLate,[],`${d.name}: route titles start below the top 40% of the first screen (id@px from the top)`);
   assert.equal(errors.length,0,`${d.name}: runtime errors: ${errors.join(' | ')}`);await ctx.close();
 }
