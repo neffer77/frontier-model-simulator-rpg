@@ -55,11 +55,26 @@ const picked=cards.filter(c=>c.sel),unpicked=cards.filter(c=>!c.sel);
 assert.deepEqual(picked.map(c=>c.name).sort(),['Balanced Lab','Frontier Generalist','Standard'],'the three defaults should be the picked cards');
 for(const c of picked){assert.notEqual(c.border,unpicked[0].border,`${c.name}: the picked card needs its own edge colour`);assert.notEqual(c.bg,unpicked[0].bg,`${c.name}: the picked card needs its own fill`);assert(c.check.includes('\u2713'),`${c.name}: the picked card should show a check mark`)}
 for(const c of unpicked)assert(!c.check.includes('\u2713'),`${c.name}: only picked cards show a check mark`);
+await page.evaluate(()=>window.scrollTo(0,0));await settle(page,80);
+const dock=await page.evaluate(()=>{const bar=document.querySelector('.founder-card .founder-launch'),btn=bar?.querySelector('button.primary.huge'),sum=bar?.querySelector('.founder-launch-summary'),cfg=document.querySelector('.replay-founder');if(!bar||!btn||!sum||!cfg)return null;const b=btn.getBoundingClientRect(),r=bar.getBoundingClientRect(),s=sum.getBoundingClientRect(),c=cfg.getBoundingClientRect();
+  return {vh:innerHeight,btnTop:b.top,btnBottom:b.bottom,btnH:b.height,barBottom:r.bottom,barLeft:r.left,barRight:r.right,cardLeft:bar.parentElement.getBoundingClientRect().left,summary:sum.textContent,sumVisible:s.height>0,sumFont:parseFloat(getComputedStyle(sum).fontSize),cfgInsideBar:bar.contains(cfg),cfgBeforeBar:!!(cfg.compareDocumentPosition(bar)&Node.DOCUMENT_POSITION_FOLLOWING),overflowX:document.documentElement.scrollWidth>innerWidth}});
+assert(dock,'the founder screen should have a launch bar with a summary and the Found the lab button');
+assert(!dock.cfgInsideBar&&dock.cfgBeforeBar,'the run choices should sit above the launch bar, not inside it');
+assert(dock.btnTop>=0&&dock.btnBottom<=dock.vh+1,`Found the lab should be on screen at the top of the founder page on a phone (button ${Math.round(dock.btnTop)}-${Math.round(dock.btnBottom)} of ${dock.vh})`);
+assert(Math.abs(dock.barBottom-dock.vh)<=2,`the launch bar should dock at the bottom of the phone screen (bar bottom ${Math.round(dock.barBottom)} of ${dock.vh})`);
+assert(dock.btnH>=44,`Found the lab should be at least 44px tall on a phone (${dock.btnH})`);
+assert.equal(dock.summary,'Standard · Balanced Lab · Frontier Generalist','the launch bar should name the picked difficulty, archetype and challenge');
+assert(dock.sumVisible&&dock.sumFont>=12,`the run summary should show on a phone at 12px or larger (${dock.sumFont}px)`);
+assert(!dock.overflowX,'the docked launch bar must not widen the phone page');
 await page.setViewportSize({width:1280,height:1000});await settle(page,120);
 
 await page.getByRole('button',{name:/Redline/}).click();
 await page.getByRole('button',{name:/Systems Lab/}).click();
 await page.getByRole('button',{name:/Scale Race/}).click();
+const deskDock=await page.evaluate(()=>{const bar=document.querySelector('.founder-card .founder-launch'),sum=bar.querySelector('.founder-launch-summary');return {pos:getComputedStyle(bar).position,sumShown:getComputedStyle(sum).display!=='none',summary:sum.textContent}});
+assert.equal(deskDock.pos,'static','on wide screens the launch button stays in the page flow');
+assert(!deskDock.sumShown,'on wide screens the run summary line stays hidden');
+assert.equal(deskDock.summary,'Redline · Systems Lab · Scale Race','the run summary should follow each new pick');
 await page.getByRole('button',{name:/Found the lab/i}).click();
 await dismissStory(page);
 

@@ -13,3 +13,13 @@
 .replay-founder .replay-choice-grid button.replay-choice.selected{--fl-btn-bg:#0e2738;--fl-btn-border:#79dfff;--fl-btn-hover-bg:#0e2738;--fl-btn-hover-border:#a5ecff;box-shadow:inset 0 0 0 1px #79dfff}
 .replay-founder .replay-choice-grid button.replay-choice.selected::after{content:"\2713";border:0;background:#79dfff;color:#04121c;font:900 12px/20px Inter,ui-sans-serif,sans-serif;text-align:center}
 @media(max-width:720px){.replay-founder .replay-choice-grid{gap:8px}.replay-founder .replay-choice-grid button.replay-choice{min-height:44px}}
+
+/* Founder launch bar. On a phone the run choices are a long stack, so the
+   "Found the lab" button docks at the bottom of the screen with a one-line
+   summary of the picked run. Wider screens keep the button in the flow. */
+.founder-card .founder-launch-summary{display:none}
+@media(max-width:720px){
+  .founder-card .founder-launch{position:sticky;bottom:0;z-index:6;display:grid;gap:8px;margin:12px -24px 0;padding:12px 24px calc(12px + env(safe-area-inset-bottom,0px));background:#080e19f5;border-top:1px solid #2d4364;box-shadow:0 -14px 30px #0009}
+  .founder-card .founder-launch-summary{display:block;font-size:12px;font-weight:700;line-height:1.35;color:#86dffa;text-align:left;overflow-wrap:anywhere}
+  .founder-card .founder-launch .huge{min-height:48px;margin-top:0}
+}
