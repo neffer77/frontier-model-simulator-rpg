@@ -10,7 +10,7 @@ function ensureKnowledgeState(){
   state.organization.nextStandardId ||= 1;
   state.organization.reliability ||= {detection:{},recurrence:{}};
 }
-function knowledgeDomain(type){return ({nan:'training',bubble:'distributed',contam:'evals',ttft:'inference',dpo:'post',dedup:'data',refusal:'safety',scaling:'training',lost:'inference'})[type]||'training'}
+function knowledgeDomain(type){return ({nan:'training',bubble:'distributed',contam:'evals',ttft:'inference',dpo:'post',dedup:'data',refusal:'safety',scaling:'training',lost:'inference',spike:'training',reward:'post',template:'inference',noise:'evals'})[type]||'training'}
 function lessonTemplate(type){const m={
   nan:{title:'Shard-local failures should be replayed before global optimizer changes',lesson:'When a training failure begins exactly at a shard boundary and reproduces on a small replay, isolate the data path before changing global optimization settings.'},
   bubble:{title:'Pipeline degree must scale with useful in-flight microbatches',lesson:'Increasing pipeline parallelism can reduce MFU when fill/drain bubbles grow faster than useful in-flight work.'},
@@ -18,6 +18,10 @@ function lessonTemplate(type){const m={
   dedup:{title:'Deduplicate across the whole corpus, not per shard',lesson:'When training loss improves while held-out loss worsens after a data refresh, check for duplicates that per-shard dedup cannot see.'},
   refusal:{title:'Safety gates are two-sided',lesson:'A safety tune that only shows refusals teaches trigger words. Train on borderline prompts that should be answered and track benign refusal next to harmful compliance.'},
   scaling:{title:'Spend compute on tokens as well as parameters',lesson:'For a fixed budget, compute-optimal training grows data with model size, roughly 20 tokens per parameter. Fit scaling laws on sweeps that vary both.'},
+  spike:{title:'Spikes are a state meeting a batch',lesson:'Rewind before the spike, skip the batches around it, and alert on attention logits before they run away.'},
+  reward:{title:'A reward model is a proxy',lesson:'Track human preference next to reward, keep a KL leash to the starting model, and fix the biases the policy finds.'},
+  template:{title:'Serve the format you trained',lesson:'Chat models follow roles only in their fine-tuning template. Test the token ids, not just the text.'},
+  noise:{title:'Gains need error bars',lesson:'Run several seeds, compare models question by question, and ship only gains clearly larger than the noise.'},
   lost:{title:'More context is not more understanding',lesson:'Long-context models use the edges of a prompt best. Rerank retrieved chunks, keep the best few and put the strongest first and last.'},
   moe:{title:'Mixture-of-experts routers need a balancing pressure',lesson:'When a few experts take most tokens and token drops climb, check that the load-balancing loss is on before raising capacity or adding experts.'},
   ttft:{title:'TTFT and decode latency must be diagnosed separately',lesson:'When TTFT degrades while inter-token latency stays healthy, queued prefill and routing pressure are more informative than generic decode optimization.'},

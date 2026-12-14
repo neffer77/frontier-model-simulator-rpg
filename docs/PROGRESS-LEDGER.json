@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "52e20616674363ff46525321caf5e511cc3f52e0",
+  "main_sha": "3f62ae5db0a34104ce681889cc570c50d324955c",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "52e20616674363ff46525321caf5e511cc3f52e0",
+  "latest_deployed_sha": "3f62ae5db0a34104ce681889cc570c50d324955c",
   "items": [
     {
       "id": "P5.0",
@@ -729,6 +729,17 @@
         "PR #228: Code Lab bugs SHIFT, SCHED, PAD with concepts and review cases; all-fixed +3 bonus; debt links for the five #227 incidents; eight realism audit cards",
         "10 captures (route-code-lab, realism-audit) reviewed by Claude at every viewport before accepting them",
         "Live on Pages at 52e2061 (14 Dec 2026 22:40 UTC)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-229",
+      "status": "verified",
+      "verified_sha": "3f62ae5db0a34104ce681889cc570c50d324955c",
+      "blockers": [],
+      "evidence": [
+        "PR #229: Code Lab bugs SCALE, KVPOS, SAMPLE with concepts and review cases; clean-fix stars; all-clean +3 bonus; three realism audit cards",
+        "10 captures (route-code-lab, realism-audit) reviewed by Claude at every viewport before accepting them",
+        "Live on Pages at 3f62ae5 (14 Dec 2026 23:01 UTC)"
       ]
     }
   ]

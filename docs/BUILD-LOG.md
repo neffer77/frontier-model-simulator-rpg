@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 14 December 2026 | 28 | 38 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM), #211 live at `69c582d` (8:39 AM), #213 live at `15050f1` (9:11 AM), #214 live at `519569d` (9:44 AM), #216 live at `84df907` (10:29 AM), #218 live at `fabd427` (11:11 AM), #220 live at `a25019d` (11:44 AM), #222 live at `ff94dda` (12:27 PM), #225 live at `8aebbc0` (1:06 PM), #226 live at `71aaa13` (1:44 PM), #227 live at `6804de9` (2:19 PM), #228 live at `52e2061` (2:40 PM) |
+| 14 December 2026 | 34 | 47 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM), #211 live at `69c582d` (8:39 AM), #213 live at `15050f1` (9:11 AM), #214 live at `519569d` (9:44 AM), #216 live at `84df907` (10:29 AM), #218 live at `fabd427` (11:11 AM), #220 live at `a25019d` (11:44 AM), #222 live at `ff94dda` (12:27 PM), #225 live at `8aebbc0` (1:06 PM), #226 live at `71aaa13` (1:44 PM), #227 live at `6804de9` (2:19 PM), #228 live at `52e2061` (2:40 PM), #229 live at `3f62ae5` (3:01 PM) |
 | 9 to 13 December 2026 | 0 | 0 | No builds; the build restarted on 14 December |
 | 8 December 2026 | 7 | 10 | #193 live at `7475c42` (12:54 AM), #195 at `3959a10` (5:09 AM), #197 at `abcc49c` (5:46 AM), #199 at `028db31` (10:13 AM), #201 at `46da6de` (2:40 PM), #203 at `790ef9a` (3:12 PM), #205 at `9b6b4e4` (3:48 PM) |
 | 7 December 2026 | 14 | 17 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM), #169 and #170 (upkeep) at `d6a1625` (9:19 AM), #171 at `2077122` (9:45 AM), #172 at `9630152` (10:09 AM), #173 at `873386e` (10:21 AM), #174 at `ccbcaed` (10:47 AM), #176 at `ef487cc` (11:09 AM), #178 and #179 (upkeep) at `1bf10a6` (2:38 PM), #181 and #183 with #185 (upkeep) at `32ff9a3` (4:57 PM), #187 at `0985a64` (5:48 PM), #189 at `205c338` (6:43 PM), #191 at `bb00a9b` (11:53 PM) |
@@ -130,6 +130,23 @@ PR #228, squash-merged as `52e2061`. Pages `build-info.json` showed `gitSha` 52e
    - MoE routing, dedup, over-refusal, compute-optimal scaling, long-context position, next-token targets, LR schedules, loss masking.
 
 Upkeep (not counted): the first CI run flagged 10 captures, all expected (the Code Lab picker grew to nine cards, the realism audit grew by eight). Claude reviewed the picker crops at every screen size (three by three on phones and tablets, nine across on wide screens) before accepting them.
+
+PR #229, squash-merged as `3f62ae5`. Pages `build-info.json` showed `gitSha` 3f62ae5 (built 23:01 UTC, 3:01 PM Pacific). Three more Code Lab bugs, clean-fix stars and a clean-fix bonus.
+
+29. **Code Lab bug 10: attention scores without the √d scale** · M · 2 · learning · PR #229
+   - Every head saturates on one token. Concept SCALE, line notes, one right fix, two plausible wrong ones, review cases.
+30. **Code Lab bug 11: every decoded token at position 0** · M · 2 · learning · PR #229
+   - Output repeats from the second generated token. Concept KVPOS with the same parts.
+31. **Code Lab bug 12: softmax over the batch instead of the vocabulary** · M · 2 · learning · PR #229
+   - Single requests sample uniformly at any temperature. Concept SAMPLE with the same parts.
+32. **Realism audit: three new grounded cards** · S · 1 · learning · PR #229
+   - Attention scaling, KV cache positions, sampling.
+33. **Clean fixes earn a star in the bug picker** · S · 1 · game · PR #229
+   - No wrong line and no wrong fix puts a ★ on the bug's card; the count reads "N of 12 fixed · M clean".
+34. **Fixing every bug cleanly pays a one-time bonus** · S · 1 · game · PR #229
+   - +3 research insights, paid once.
+
+Upkeep (not counted): the first CI run caught the new clean-bonus test redrawing the classic view, which hid the phone picker from the checks after it; the test now keeps the native Code Lab in place. 10 captures changed, all expected (twelve-card picker, three new audit cards), and Claude reviewed the picker crops at every screen size before accepting them.
 
 ## 8 December 2026
 
