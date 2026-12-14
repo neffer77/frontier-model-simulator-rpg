@@ -7,14 +7,14 @@
   "responsiveMatrixVersion": 1,
   "playwrightVersion": "1.54.2",
   "expectedCaptureCount": 255,
-  "generatedAt": "2026-12-14T19:37:28Z",
-  "promotedAt": "2026-12-14T19:37:28.000Z",
+  "generatedAt": "2026-12-14T20:07:44Z",
+  "promotedAt": "2026-12-14T20:07:44.000Z",
   "promotion": {
     "item": "13.17",
     "reviewed": true,
-    "reviewedBy": "Claude (10 changed captures reviewed: Data & Evals, Hiring and Operations on tablet, desktop and wide, where the Return to company button now sits at the top of the page head at its own height instead of stretching to the title block; and phone-portrait Code Lab, where the Company chip is top-aligned instead of stretched; sizes unchanged)",
+    "reviewedBy": "Claude (1 changed capture reviewed: tablet Quarterly Board, where the Return to company button now sits at the top right beside the title, as on the other system pages, instead of below the intro; the title wraps to two lines and the page is 15px taller)",
     "candidateSha256": "bc70e1cb42764caaffcce946621c1c1cdb60d8ab5bc4c00f65149b617a14dd8f",
-    "candidateFile": "CI run for 4f37564 (screenshot regression)"
+    "candidateFile": "CI run for 2c1db5b (screenshot regression)"
   },
   "capturePolicy": {
     "routes": "Every visual-qa/inventory.json screen in graduated empty state",
@@ -1671,10 +1671,10 @@
       "screenId": "roadmap"
     },
     "tablet/route-quarterly-board": {
-      "sha256": "437e6b29386d1be848af3e141571d435e70effe228a75596cffd95df4e87bc7a",
+      "sha256": "abda15ecd77e4f49fa0010ca9c36b015bdbb7921a590366969cf624569039f1a",
       "width": 834,
-      "height": 2229,
-      "bytes": 320952,
+      "height": 2244,
+      "bytes": 324026,
       "label": "Quarterly Board",
       "stateClasses": [
         "unlocked",
