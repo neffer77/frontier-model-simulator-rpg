@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "6804de9fa954a4f9f0ece713ed96bc9d5912a6de",
+  "main_sha": "52e20616674363ff46525321caf5e511cc3f52e0",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "6804de9fa954a4f9f0ece713ed96bc9d5912a6de",
+  "latest_deployed_sha": "52e20616674363ff46525321caf5e511cc3f52e0",
   "items": [
     {
       "id": "P5.0",
@@ -718,6 +718,17 @@
         "PR #227: incidents ROUTE (MoE), DEDUP, ORR, CHIN, LOST with concepts, review cases, workstation cases, postmortems; MoE artifact challenge; tech tree MoE links to ROUTE",
         "65 company-page captures grew with the knowledge panel; Claude reviewed panel crops at every viewport before accepting them",
         "Live on Pages at 6804de9 (14 Dec 2026 22:19 UTC)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-228",
+      "status": "verified",
+      "verified_sha": "52e20616674363ff46525321caf5e511cc3f52e0",
+      "blockers": [],
+      "evidence": [
+        "PR #228: Code Lab bugs SHIFT, SCHED, PAD with concepts and review cases; all-fixed +3 bonus; debt links for the five #227 incidents; eight realism audit cards",
+        "10 captures (route-code-lab, realism-audit) reviewed by Claude at every viewport before accepting them",
+        "Live on Pages at 52e2061 (14 Dec 2026 22:40 UTC)"
       ]
     }
   ]

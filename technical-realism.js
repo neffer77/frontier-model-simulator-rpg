@@ -21,7 +21,12 @@
     lost:{title:'Lost in the Middle: How Language Models Use Long Contexts',url:'https://arxiv.org/abs/2307.03172'},
     xent:{title:'PyTorch torch.nn.functional.cross_entropy',url:'https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.cross_entropy.html'},
     lrsched:{title:'PyTorch: how to adjust the learning rate',url:'https://docs.pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate'},
-    goyal:{title:'Accurate, Large Minibatch SGD (linear scaling and warmup)',url:'https://arxiv.org/abs/1706.02677'}
+    goyal:{title:'Accurate, Large Minibatch SGD (linear scaling and warmup)',url:'https://arxiv.org/abs/1706.02677'},
+    vaswani:{title:'Attention Is All You Need (scaled dot-product attention)',url:'https://arxiv.org/abs/1706.03762'},
+    sdpa:{title:'PyTorch torch.nn.functional.scaled_dot_product_attention',url:'https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html'},
+    rope:{title:'RoFormer: Enhanced Transformer with Rotary Position Embedding',url:'https://arxiv.org/abs/2104.09864'},
+    multinomial:{title:'PyTorch torch.multinomial',url:'https://docs.pytorch.org/docs/stable/generated/torch.multinomial.html'},
+    holtzman:{title:'The Curious Case of Neural Text Degeneration',url:'https://arxiv.org/abs/1904.09751'}
   };
   const AUDIT=[
     {domain:'Training compute',status:'approx',claim:'Dense pretraining uses a 6 × parameters × tokens teaching estimate.',note:'Useful for order-of-magnitude reasoning, not a kernel-level accounting. Architecture, sequence length, recomputation, optimizer work and implementation details matter.',sources:['chinchilla']},
@@ -44,6 +49,9 @@
     {domain:'Next-token targets',status:'grounded',claim:'A causal language model is trained to predict token t+1 from tokens 1 to t, so logits and targets are offset by one position.',note:'The Code Lab loss, sample text and step counts are synthetic; the shift itself is standard.',sources:['xent']},
     {domain:'Learning-rate schedules',status:'grounded',claim:'Warmup and decay are counted in optimizer steps, and scheduler.step() is called once per update.',note:'The 3e-4 peak and 2,000-step warmup are typical teaching values, not a recommendation for any particular model.',sources:['lrsched','goyal']},
     {domain:'Loss masking',status:'grounded',claim:'Padding positions are excluded from the cross-entropy loss with ignore_index, whose PyTorch default is -100.',note:'The 71% padding share in the Code Lab bug is synthetic; real shares depend on length spread and packing.',sources:['xent']},
+    {domain:'Attention scale',status:'grounded',claim:'Scaled dot-product attention divides query-key scores by the square root of the head dimension so that softmax does not saturate as heads get wider.',note:'The 99% attention weight and stalled loss in the Code Lab bug are synthetic illustrations of saturation.',sources:['vaswani','sdpa']},
+    {domain:'KV cache positions',status:'grounded',claim:'With rotary position embeddings, attention depends on the offset between query and key positions, so each decoded token must take the next position after the cached ones.',note:'The 412-token prompt and the repeated sample text are synthetic.',sources:['rope']},
+    {domain:'Sampling',status:'grounded',claim:'Next-token probabilities are a softmax over the vocabulary dimension, temperature divides the logits before softmax, and torch.multinomial draws from each row as its own distribution.',note:'The vocabulary size matches common 2024 to 2026 tokenizers; the random sample text is synthetic.',sources:['multinomial','holtzman']},
     {domain:'SLOs / error budgets',status:'grounded',claim:'Error budgets are used to balance reliability and release velocity.',note:'The simulator’s concrete SLO targets and budget burn are game values, not prescribed production targets.',sources:['sre']},
     {domain:'Incidents',status:'synthetic',claim:'Incident telemetry and answer choices are constructed scenarios.',note:'They are designed to teach evidence-based diagnosis; the exact metric values are not claims about a specific real incident.',sources:[]},
     {domain:'Capability / eval scores',status:'synthetic',claim:'Capability index, migrated model scores, data-mixture projections and experiment deltas are simulated.',note:'They should be read as gameplay feedback, not empirical benchmark predictions.',sources:[]},
