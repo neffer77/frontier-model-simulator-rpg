@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "15050f1e8ba47a75e2b83536377e79cb038ae77c",
+  "main_sha": "519569df73c3784f58144f2f66c363263d30eeac",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "15050f1e8ba47a75e2b83536377e79cb038ae77c",
+  "latest_deployed_sha": "519569df73c3784f58144f2f66c363263d30eeac",
   "items": [
     {
       "id": "P5.0",
@@ -621,6 +621,18 @@
         "tests/responsive-visual-sweep.mjs: company-home keeps the strip taller than 60px; elsewhere a shown strip keeps its three labels, stays one row no taller than 40px, and keeps its values inside",
         "38 phone-portrait captures changed (37 system pages and training-empty), each 68-69px shorter with nothing else moved; Claude reviewed each before accepting them",
         "Live on Pages at 15050f1 (14 Dec 2026 17:11 UTC); the live responsive-visual-sweep.css carries the rule"
+      ]
+    },
+    {
+      "id": "UI.phone-objective-compact",
+      "status": "verified",
+      "verified_sha": "519569df73c3784f58144f2f66c363263d30eeac",
+      "blockers": [],
+      "evidence": [
+        "PR #214: on phone portrait, pages other than company-home visually hide the milestone card help sentence; it stays for screen readers and shows on Home",
+        "tests/responsive-visual-sweep.mjs: the sentence is present, shown only on company-home, and elsewhere the card ends within 14px of its kicker, title and button",
+        "38 phone-portrait captures changed, each 42-43px shorter with nothing else moved; Claude reviewed each before accepting them",
+        "Live on Pages at 519569d (14 Dec 2026 17:44 UTC); the live responsive-visual-sweep.css carries the rule"
       ]
     }
   ]
