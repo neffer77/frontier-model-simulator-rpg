@@ -128,7 +128,7 @@ Current budgets are intentionally regression budgets rather than claims about pr
 
 | Budget | Limit |
 | --- | ---: |
-| Runtime JavaScript | 1.5 MB |
+| Runtime JavaScript | 2 MB (raised from 1.5 MB in budget v4) |
 | Runtime CSS | 600 KB |
 | Runtime asset count | 130 |
 | Largest JS/CSS asset | 300 KB |
