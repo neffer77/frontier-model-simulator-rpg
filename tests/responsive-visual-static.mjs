@@ -74,4 +74,8 @@ assert(/\$\{r\.call\?'':'<button type="button" class="rm-runctl-go" data-rm-adva
 assert.deepEqual(also.sort(),['argmax','contig','cossim','gnorm','klest','logsm','majvote','mup','nosync','tpsplit'],'ten bugs name another valid fix');
 assert(/\$\{b\.also\?`<p class="cb-also" data-c-bug-also><b>Also valid:<\/b> \$\{esc\(b\.also\)\}<\/p>`:''\}/.test(ca),'the done card shows Also valid after the fix');
 assert(/\.cb-also\{[^}]*font-size:14px/.test(cc),'Also valid reads at 14px');}
+// Play-test idea 6: the More sheet footer names the build.
+{const g=read('responsive-gameplay-shell.js'),gc=read('responsive-gameplay-shell.css');const src=g.slice(g.indexOf('function gameplayBuildLine'));const fn=new Function('window',src.slice(0,src.indexOf('\n'))+';return gameplayBuildLine');
+assert.equal(fn({__FRONTIER_BUILD__:{gitSha:'4c6d7a53c163b9b5',builtAt:'2026-12-15T07:44:10Z'}})(),'Build 4c6d7a5 · 15 Dec 2026');assert.equal(fn({})(),'Build local');
+assert(/<p class="gameplay-build" data-gameplay-build>\$\{gameplayBuildLine\(\)\}<\/p><\/section>/.test(g),'the More sheet ends with the build line');assert(/\.gameplay-build\{[^}]*font:12px/.test(gc),'the build line reads at 12px');}
 console.log(JSON.stringify({responsiveStatic:'pass',modes,inventoryScreens:inventory.screens.length,viewports:matrix.viewports.length,cache:`frontier-lab-v${cache[1]}`},null,2));
