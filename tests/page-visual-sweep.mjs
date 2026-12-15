@@ -35,6 +35,8 @@ for(const d of devices){
   const ctx=await browser.newContext({viewport:d.viewport,isMobile:d.isMobile,hasTouch:d.hasTouch});
   const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e?.stack||e)));
   await page.goto(url,{waitUntil:'networkidle'});await page.evaluate(()=>localStorage.clear());await page.reload({waitUntil:'networkidle'});
+  // The sweep runtime marks the page once its deferred script has run; wait for that mark instead of racing it.
+  await page.waitForFunction(()=>document.documentElement.dataset.flPageSweep==='1',null,{timeout:10000}).catch(()=>{});
   assert.equal(await page.evaluate(()=>document.documentElement.dataset.flPageSweep),'1',`${d.name}: page sweep runtime missing`);
   const founder=page.getByRole('button',{name:/found the lab/i});assert(await founder.count(),`${d.name}: founder CTA missing`);await founder.click();await settle(page,80);await dismissStory(page);await graduate(page);
 
