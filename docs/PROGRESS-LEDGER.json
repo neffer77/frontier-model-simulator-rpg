@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "fd4d1a030b2c91ae804ecab9ddaf8908f971ab3f",
+  "main_sha": "f3de140a8c8b4e89b3cdc830bad961976f0d9aa1",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "fd4d1a030b2c91ae804ecab9ddaf8908f971ab3f",
+  "latest_deployed_sha": "f3de140a8c8b4e89b3cdc830bad961976f0d9aa1",
   "items": [
     {
       "id": "P5.0",
@@ -885,6 +885,17 @@
         "PR #244: Code Lab bugs EVALSE, EMA, LRSCALE, GAE, ZLOSS, SOFTCAP with concepts and realism cards; MoE launch card uses active parameters for compute on first paint",
         "10 captures reviewed by Claude before accepting them",
         "Live on Pages at fd4d1a0 (15 Dec 2026 05:19 UTC, 14 Dec Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-245",
+      "status": "verified",
+      "verified_sha": "f3de140a8c8b4e89b3cdc830bad961976f0d9aa1",
+      "blockers": [],
+      "evidence": [
+        "PR #245: Code Lab bugs ECE, BLEUBP, AUXLB, TPSPLIT, RLOO, ADAMW with concepts and realism cards",
+        "10 captures reviewed by Claude before accepting them",
+        "Live on Pages at f3de140 (15 Dec 2026 05:38 UTC, 14 Dec Pacific)"
       ]
     }
   ]
