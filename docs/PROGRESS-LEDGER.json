@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "d44f197c425103bf96bc4d9076e57a25679d3f49",
+  "main_sha": "4671a931f29638476d7c8aa795b3856bcb992d4b",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "d44f197c425103bf96bc4d9076e57a25679d3f49",
+  "latest_deployed_sha": "4671a931f29638476d7c8aa795b3856bcb992d4b",
   "items": [
     {
       "id": "P5.0",
@@ -786,6 +786,17 @@
         "PR #235: Code Lab bugs AMPCLIP, CUDATIME, MAPLOC with concepts and realism cards; next-rank countdown; daily pick",
         "10 captures reviewed by Claude at every viewport before accepting them",
         "Live on Pages at d44f197 (15 Dec 2026 01:45 UTC, 14 Dec Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-236",
+      "status": "verified",
+      "verified_sha": "4671a931f29638476d7c8aa795b3856bcb992d4b",
+      "blockers": [],
+      "evidence": [
+        "PR #236: Code Lab bugs NOGRAD, HEADS, BFSUM, CONTIG, INPLACE, GRADAVG with concepts and realism cards; hint button; daily pick streak",
+        "10 captures reviewed by Claude at every viewport before accepting them",
+        "Live on Pages at 4671a93 (15 Dec 2026 02:14 UTC, 14 Dec Pacific)"
       ]
     }
   ]

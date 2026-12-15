@@ -243,7 +243,25 @@
       notes:{0:'This line only names the function and its inputs.',1:'Looping over every parameter is right.'},
       fixes:[{id:'divide',right:true,code:'        dist.all_reduce(p.grad, op=dist.ReduceOp.SUM)\n        p.grad /= world_size',why:'Each rank now holds the mean gradient over the global batch, the same update one GPU would make with the full batch.'},
         {id:'max',code:'        dist.all_reduce(p.grad, op=dist.ReduceOp.MAX)',why:'MAX keeps the largest value of each element across ranks, which is not a gradient of anything and is biased upward.'},
-        {id:'temp',code:'        dist.all_reduce(p.grad / world_size, op=dist.ReduceOp.SUM)',why:'p.grad / world_size makes a new tensor; all_reduce averages that temporary in place and throws it away, so p.grad is never synced and the ranks drift apart.'}]}
+        {id:'temp',code:'        dist.all_reduce(p.grad / world_size, op=dist.ReduceOp.SUM)',why:'p.grad / world_size makes a new tensor; all_reduce averages that temporary in place and throws it away, so p.grad is never synced and the ranks drift apart.'}]},
+    softdim:{concept:'SOFTDIM',symptom:'Each query\'s attention weights add up to anything from 0.2 to 4.1 instead of 1.',bug:[2],
+      why:'scores has shape (…, queries, keys). Softmax over dim=-2 makes each column (one key across all queries) add up to 1, so a query\'s row can hold almost all or almost none of the probability mass. Attention needs each query to spread exactly 1 across the keys it reads, which is softmax over the last dimension.',
+      notes:{0:'This line only names the function and its inputs.',1:'Scaling the scores by the square root of the head size is right.',3:'Mixing the values with the weights is right.'},
+      fixes:[{id:'lastdim',right:true,code:'    weights = scores.softmax(dim=-1)',why:'Each query\'s row now adds up to 1 over the keys it attends to.'},
+        {id:'batchdim',code:'    weights = scores.softmax(dim=0)',why:'This normalizes across the batch, so one sequence\'s weights depend on what else is in the batch, and rows still do not add up to 1.'},
+        {id:'divide',code:'    weights = scores / scores.sum(dim=-1, keepdim=True)',why:'Rows add up to 1, but scores can be negative, so weights can be negative or blow up when a row sums near zero. Softmax exponentiates first so every weight is positive.'}]},
+    tie:{concept:'TIE',symptom:'The model reports 38.6 million more parameters than the spec, and the output head drifts away from the embedding.',bug:[2],
+      why:'emb.clone() copies the values into new memory, and nn.Parameter makes that copy a second, independent weight. The two start equal, get different gradients and drift apart, and the model carries an extra vocab × width matrix: 50,257 × 768 is about 38.6 million weights. Tying means assigning the same Parameter object, so both layers read and update one matrix.',
+      notes:{0:'This line only names the function and its input.',1:'Reading the embedding Parameter is right.'},
+      fixes:[{id:'share',right:true,code:'    model.lm_head.weight = emb',why:'Both layers now hold the same Parameter, so there is one matrix, one gradient and one optimizer entry.'},
+        {id:'otherway',code:'    model.tok_emb.weight = nn.Parameter(model.lm_head.weight.clone())',why:'This copies in the other direction, so there are still two independent matrices.'},
+        {id:'module',code:'    model.lm_head = model.tok_emb',why:'This swaps the output projection for the embedding module, which looks up rows by token id; the hidden states are floats, not ids, so the forward pass fails.'}]},
+    argmax:{concept:'ARGMAX',symptom:'Validation stops in the accuracy metric: the size of tensor a (10) must match the size of tensor b (256).',bug:[1],
+      why:'logits is shaped (examples, classes). argmax(dim=0) runs down the examples and returns, for each of the 10 classes, which example scored it highest: 10 numbers, not 256 predictions. Each example\'s predicted class is the argmax over the class dimension, the last one.',
+      notes:{0:'This line only names the function and its inputs.',2:'Comparing predictions with labels is right once the predictions have one entry per example.',3:'Averaging over the batch is right.'},
+      fixes:[{id:'classes',right:true,code:'    preds = logits.argmax(dim=-1)',why:'One predicted class per example, the same shape as labels.'},
+        {id:'values',code:'    preds = logits.max(dim=0).values',why:'max returns scores, not class ids, and still runs down the examples.'},
+        {id:'probs',code:'    preds = logits.softmax(dim=-1)',why:'Probabilities are a (256, 10) float tensor, not class ids; comparing them with labels does not measure accuracy.'}]}
   };
   function codeBugLines(s){return String(s.starter||'').replace(/\n+$/,'').split('\n')}
   function codeBugApply(id,fixId){const s=codeScenarios()[id],b=CODE_BUGS[id],f=b?.fixes.find(x=>x.id===fixId);if(!s||!f)return null;const lines=codeBugLines(s);lines.splice(b.bug[0],b.bug.length,...(f.code?f.code.split('\n'):[]));return lines.join('\n')+'\n'}
