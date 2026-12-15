@@ -16,7 +16,7 @@
     if(id==='firstRun')return !!state.activeRun||(state.runHistory||[]).length>0;
     if(id==='firstIncident')return !!state.selectedIncident||(state.runHistory||[]).some(x=>x.incident)||!!state.activeRun?.incident;
     if(id==='firstModel')return (state.models||[]).length>0;
-    if(id==='teamGrowth')return (state.npcEmployees||[]).length>=10||(state.employees||0)>=10;
+    if(id==='teamGrowth')return (Number(state.employees)||0)>=10;
     if(id==='companyPressure')return (state.day||1)>=20||(state.financeStrategy?.rounds||[]).length>0||(state.governance?.motions||[]).length>0||(state.quarterlyBoard?.quarter||1)>1;
     if(id==='criticalDecision')return (state.aiSafety?.deployments||[]).length>0||(state.aiSafety?.residualRisk||0)>.6;
     return false;
