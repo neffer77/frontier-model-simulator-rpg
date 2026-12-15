@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 14 December 2026 | 200 | 325 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM), #211 live at `69c582d` (8:39 AM), #213 live at `15050f1` (9:11 AM), #214 live at `519569d` (9:44 AM), #216 live at `84df907` (10:29 AM), #218 live at `fabd427` (11:11 AM), #220 live at `a25019d` (11:44 AM), #222 live at `ff94dda` (12:27 PM), #225 live at `8aebbc0` (1:06 PM), #226 live at `71aaa13` (1:44 PM), #227 live at `6804de9` (2:19 PM), #228 live at `52e2061` (2:40 PM), #229 live at `3f62ae5` (3:01 PM), #230 live at `3c64383` (3:39 PM), #231 and #232 live at `250b34b` (4:24 PM), #233 live at `17bd6c6` (4:48 PM), #234 live at `265a316` (5:14 PM), #235 live at `d44f197` (5:45 PM), #236 live at `4671a93` (6:14 PM), #237 live at `d6e4279` (6:43 PM), #238 live at `6521b1f` (7:05 PM), #239 live at `885d13b` (7:27 PM), #240 live at `5032eeb` (7:49 PM), #241 live at `5f70853` (8:19 PM), #242 live at `7d92850` (8:44 PM), #243 live at `bfcfe69` (9:02 PM), #244 live at `fd4d1a0` (9:19 PM), #245 live at `f3de140` (9:38 PM), #246 live at `a55e57a` (10:08 PM), #247 live at `c294f05` (10:49 PM), #248 live at `794b404` (11:31 PM) |
+| 14 December 2026 | 212 | 344 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM), #211 live at `69c582d` (8:39 AM), #213 live at `15050f1` (9:11 AM), #214 live at `519569d` (9:44 AM), #216 live at `84df907` (10:29 AM), #218 live at `fabd427` (11:11 AM), #220 live at `a25019d` (11:44 AM), #222 live at `ff94dda` (12:27 PM), #225 live at `8aebbc0` (1:06 PM), #226 live at `71aaa13` (1:44 PM), #227 live at `6804de9` (2:19 PM), #228 live at `52e2061` (2:40 PM), #229 live at `3f62ae5` (3:01 PM), #230 live at `3c64383` (3:39 PM), #231 and #232 live at `250b34b` (4:24 PM), #233 live at `17bd6c6` (4:48 PM), #234 live at `265a316` (5:14 PM), #235 live at `d44f197` (5:45 PM), #236 live at `4671a93` (6:14 PM), #237 live at `d6e4279` (6:43 PM), #238 live at `6521b1f` (7:05 PM), #239 live at `885d13b` (7:27 PM), #240 live at `5032eeb` (7:49 PM), #241 live at `5f70853` (8:19 PM), #242 live at `7d92850` (8:44 PM), #243 live at `bfcfe69` (9:02 PM), #244 live at `fd4d1a0` (9:19 PM), #245 live at `f3de140` (9:38 PM), #246 live at `a55e57a` (10:08 PM), #247 live at `c294f05` (10:49 PM), #248 live at `794b404` (11:31 PM), #249 live at `4c6d7a5` (11:52 PM) |
 | 9 to 13 December 2026 | 0 | 0 | No builds; the build restarted on 14 December |
 | 8 December 2026 | 7 | 10 | #193 live at `7475c42` (12:54 AM), #195 at `3959a10` (5:09 AM), #197 at `abcc49c` (5:46 AM), #199 at `028db31` (10:13 AM), #201 at `46da6de` (2:40 PM), #203 at `790ef9a` (3:12 PM), #205 at `9b6b4e4` (3:48 PM) |
 | 7 December 2026 | 14 | 17 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM), #169 and #170 (upkeep) at `d6a1625` (9:19 AM), #171 at `2077122` (9:45 AM), #172 at `9630152` (10:09 AM), #173 at `873386e` (10:21 AM), #174 at `ccbcaed` (10:47 AM), #176 at `ef487cc` (11:09 AM), #178 and #179 (upkeep) at `1bf10a6` (2:38 PM), #181 and #183 with #185 (upkeep) at `32ff9a3` (4:57 PM), #187 at `0985a64` (5:48 PM), #189 at `205c338` (6:43 PM), #191 at `bb00a9b` (11:53 PM) |
@@ -542,6 +542,34 @@ PR #248 (squash-merged as `794b404`, Pages `build-info.json` showed `gitSha` 794
    - The warning says which day it fired and the runway then, and points to the live runway in the top bar (play-test bug B13).
 
 Upkeep (not counted): the learning library was split into a second file to stay under the per-file budget; 75 captures changed (concept chips, the bug count and the realism tally) and Claude reviewed them before accepting them; CI caught the concept chips below the 12px phone text floor and the Token-weighted loss card wrapping to three lines on phones, so the chips went to 12px and the card is now Per-token loss; the repo build log entry for #247 shipped in this PR.
+
+PR #249 (squash-merged as `4c6d7a5`, Pages `build-info.json` showed `gitSha` 4c6d7a5, 11:52 PM Pacific).
+
+201. **Code Lab bug 119: min-p cutoff that ignores the top token** · M · 2 · learning · PR #249
+   - Concept MINP; the fix scales min_p by the top probability, so flat steps keep their options instead of masking every token.
+202. **Code Lab bug 120: NDCG discount that divides by log2(1)** · M · 2 · learning · PR #249
+   - Concept NDCG; the fix discounts by log2(rank + 1), so a relevant top result scores instead of crashing.
+203. **Code Lab bug 121: rolling KV cache that evicts the attention sinks** · M · 2 · learning · PR #249
+   - Concept ATTNSINK; the fix keeps the first few tokens plus the recent window, so long streams stay stable.
+204. **Code Lab bug 122: muP learning rate scaled the wrong way** · M · 2 · learning · PR #249
+   - Concept MUP; the fix shrinks the hidden-matrix Adam rate by the width ratio, so a proxy-tuned rate transfers.
+205. **Code Lab bug 123: contamination check built from single tokens** · M · 2 · learning · PR #249
+   - Concept NGRAMLAP; the fix cuts test questions into the same 13-token tuples as the training index.
+206. **Code Lab bug 124: advantage that leaks gradient into the value head** · M · 2 · learning · PR #249
+   - Concept ADVDETACH; the fix detaches the advantage, so values stay inside the range of returns.
+207. **Code Lab bug 125: win rate that drops ties** · M · 2 · learning · PR #249
+   - Concept WINRATE; the fix counts each tie as half a win, so 300 wins, 450 ties and 250 losses is a 52.5% win rate.
+208. **Realism audit: seven grounded cards for bugs 119 to 125** · S · 1 · learning · PR #249
+209. **Install card has a Not now button** · S · 1 · game · PR #249
+   - The choice is remembered, and on phones the card shows only on the company home page (play-test idea 8).
+210. **Policy effects apply once per game day** · S · 1 · game · PR #249
+   - Policy pressure no longer nudges trust, revenue and valuation every time the screen redraws (play-test bug B7).
+211. **First training run drops a research insight at 25%** · S · 1 · game · PR #249
+   - The first checkpoint review gives one guaranteed insight as an early reward (play-test idea 3).
+212. **First Night lets you pick your role in the story** · S · 1 · game · PR #249
+   - The last frame of the intro offers the role choice inside the dialog (play-test idea 4).
+
+Upkeep (not counted): 95 captures changed (install card, bug count, realism tally, First Night role choice) and Claude reviewed them before accepting them; the repo build log entry for #248 shipped in this PR.
 
 ## 8 December 2026
 
