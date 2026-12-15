@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "885d13be81aa299d653fb7956e1c8d750820b1ce",
+  "main_sha": "5032eeb4ca4037ec9b83647b131b9311bfb5dcb3",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "885d13be81aa299d653fb7956e1c8d750820b1ce",
+  "latest_deployed_sha": "5032eeb4ca4037ec9b83647b131b9311bfb5dcb3",
   "items": [
     {
       "id": "P5.0",
@@ -830,6 +830,17 @@
         "PR #239: Code Lab bugs LNORM, RESID, POSEMB, TOPP, MEANPOOL, DPOLOSS, GQA, RMSNORM, SWIGLU, TEMP, PPOCLIP, KDTEMP with concepts and realism cards; rank countdown, tomorrow's pick, star tally and new fixes today on the done card",
         "10 captures reviewed by Claude at every viewport before accepting them",
         "Live on Pages at 885d13b (15 Dec 2026 03:27 UTC, 14 Dec Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-240",
+      "status": "verified",
+      "verified_sha": "5032eeb4ca4037ec9b83647b131b9311bfb5dcb3",
+      "blockers": [],
+      "evidence": [
+        "PR #240: Code Lab bugs ROPE, TOPK, BTLOSS, REPPEN, INITSTD, ADAMV with concepts and realism cards; a milestone on every tenth fix and today's new fixes in the picker head",
+        "10 captures reviewed by Claude at every viewport before accepting them",
+        "Live on Pages at 5032eeb (15 Dec 2026 03:49 UTC, 14 Dec Pacific)"
       ]
     }
   ]
