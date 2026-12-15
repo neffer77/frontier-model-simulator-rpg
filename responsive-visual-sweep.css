@@ -157,6 +157,7 @@ html[data-fl-responsive-mode="desktop"] .gameplay-guidance,html[data-fl-responsi
 /* The Insight hint is guidance the player acts on, so it keeps the 12px phone text floor. */
 .tech-insight-hint{font-size:12px;line-height:1.45;color:var(--fl-text-secondary,#b7c4dc);margin:10px 0 0}
 .tech-insight-hint b{color:var(--fl-text-primary,#edf3ff)}
+.explain-meet{font-size:13px;line-height:1.45;color:var(--fl-text-secondary,#b7c4dc);margin:10px 0 0}
 html[data-fl-responsive-mode="tablet"] .fl-responsive-table-wrap>table{min-width:max(100%,760px)}
 
 /* DESKTOP: preserve the dense simulator layout but make all children shrinkable. */

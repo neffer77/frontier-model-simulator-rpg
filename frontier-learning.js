@@ -274,6 +274,13 @@
     LIB.c.BPB,
     LIB.c.MOECAP,
     LIB.c.KLEST,
+    LIB.c.WARMUP,
+    LIB.c.TOKMEAN,
+    LIB.c.ELO,
+    LIB.c.RECALLK,
+    LIB.c.MRR,
+    LIB.c.GUMBEL,
+    LIB.c.LOGSM,
     LIB.c.DDP,
   ].filter(Boolean).map(Object.freeze));
   const BY_ID=new Map(CONCEPTS.map(c=>[c.id,c])),BY_TERM=new Map(CONCEPTS.map(c=>[c.term,c]));
@@ -440,6 +447,13 @@
     BPB:LIB.r.BPB,
     MOECAP:LIB.r.MOECAP,
     KLEST:LIB.r.KLEST,
+    WARMUP:LIB.r.WARMUP,
+    TOKMEAN:LIB.r.TOKMEAN,
+    ELO:LIB.r.ELO,
+    RECALLK:LIB.r.RECALLK,
+    MRR:LIB.r.MRR,
+    GUMBEL:LIB.r.GUMBEL,
+    LOGSM:LIB.r.LOGSM,
     DEDUP:[
       {id:'dedup-shard',prompt:'Dedup runs separately on each of 512 shards. Which duplicates can it never remove?',
         options:[['cross','Copies that sit in different shards'],['exact','Exact copies in the same shard'],['near','Near copies in the same shard']],answer:'cross',
