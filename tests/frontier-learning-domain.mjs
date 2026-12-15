@@ -20,6 +20,7 @@ function fixture(overrides={}){
     frontierMailSnapshot:()=>{throw Error('Mail must not be read when no mailbox exists')}
   };
   context.window=context;vm.createContext(context);
+  vm.runInContext(fs.readFileSync('frontier-learning-library-2.js','utf8'),context,{filename:'frontier-learning-library-2.js'});
   vm.runInContext(fs.readFileSync('frontier-learning-library.js','utf8'),context,{filename:'frontier-learning-library.js'});
   vm.runInContext(fs.readFileSync('frontier-learning.js','utf8'),context,{filename:'frontier-learning.js'});
   return {context,storage,events,navigations};
