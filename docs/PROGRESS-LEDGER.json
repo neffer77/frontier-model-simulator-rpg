@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "4c6d7a53c163b9b59e570b94532a034ffe6c7861",
+  "main_sha": "1154bed16954f8b577b2a73004c7432251360217",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "4c6d7a53c163b9b59e570b94532a034ffe6c7861",
+  "latest_deployed_sha": "1154bed16954f8b577b2a73004c7432251360217",
   "items": [
     {
       "id": "P5.0",
@@ -940,6 +940,17 @@
         "PR #249: Code Lab bugs MINP, NDCG, ATTNSINK, MUP, NGRAMLAP, ADVDETACH, WINRATE with concepts and realism cards; play-test fixes B7 and ideas 3, 4, 8",
         "95 captures reviewed by Claude before accepting them",
         "Live on Pages at 4c6d7a5 (15 Dec 2026 07:52 UTC, 14 Dec Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-250",
+      "status": "verified",
+      "verified_sha": "1154bed16954f8b577b2a73004c7432251360217",
+      "blockers": [],
+      "evidence": [
+        "PR #250: Code Lab bugs LSCALE, FILLMIN, ALIBI, RINGAR, BOOTSTRAP, KLCTRL, NOSYNC with concepts and realism cards; run checkpoint calls, loss curve; play-test ideas 0, 1, 6",
+        "17 captures reviewed by Claude before accepting them",
+        "Live on Pages at 1154bed (15 Dec 2026 12:13 UTC, 15 Dec Pacific)"
       ]
     }
   ]

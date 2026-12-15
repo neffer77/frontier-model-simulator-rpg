@@ -7,14 +7,14 @@
   "responsiveMatrixVersion": 1,
   "playwrightVersion": "1.54.2",
   "expectedCaptureCount": 255,
-  "generatedAt": "2026-12-15T11:56:42Z",
-  "promotedAt": "2026-12-15T11:56:42.000Z",
+  "generatedAt": "2026-12-15T12:15:56Z",
+  "promotedAt": "2026-12-15T12:15:56.000Z",
   "promotion": {
     "item": "13.17",
     "reviewed": true,
-    "reviewedBy": "Claude (141 changed captures reviewed: every screen that renders the research tree now has the 12px line Earn Insight by fixing a Code Lab bug for the first time (+1 each), resolving a training incident (+1, or +2 for an S grade) or shipping a model; Code Lab shows 0 of 104 fixed and 21 to Debugger with two more rows of bug cards; the realism audit gains seven cards from KV cache memory to the KL estimator; on desktop and wide the guidance header now scrolls with the page instead of staying pinned, play-test B3; nothing else moved)",
+    "reviewedBy": "Claude (25 changed captures reviewed: company home, the More sheet over it and the empty training screen show a Next unlock card under the systems head, Technical Debt opens at Chapter 4, 17 more systems open after it, with a Choose a training run button; Code Lab shows 0 of 139 fixed and 28 to Debugger with one more row of bug cards; the realism audit shows 147 grounded with seven new cards from parameter count to GELU; nothing else moved)",
     "candidateSha256": "bc70e1cb42764caaffcce946621c1c1cdb60d8ab5bc4c00f65149b617a14dd8f",
-    "candidateFile": "CI run for 60baf6c (screenshot regression)"
+    "candidateFile": "CI run for 6cf307d (screenshot regression)"
   },
   "capturePolicy": {
     "routes": "Every visual-qa/inventory.json screen in graduated empty state",
@@ -49,10 +49,10 @@
       "screenId": null
     },
     "phone-portrait/company-early": {
-      "sha256": "dee74902d9d1fc643cacd8d98a6bcbad6c1c2eaac053331b5b3b4f9ac954e811",
+      "sha256": "d79ee610747b128e888eefdf8c426a941275767298147e9a8a882e15ad4750fd",
       "width": 390,
-      "height": 8446,
-      "bytes": 1152070,
+      "height": 8590,
+      "bytes": 1170803,
       "label": "Company / Home \u2014 early campaign",
       "stateClasses": [
         "locked",
@@ -62,10 +62,10 @@
       "screenId": null
     },
     "phone-portrait/more-locked": {
-      "sha256": "3241f46ef1e34436e8beb76ade11dfaea134657cea2160913ab9bb19b00f9e80",
+      "sha256": "b6db1dc5982c0846b54bb9861340d8faf92f2565b7e4c31edef336b8ddc7568a",
       "width": 390,
-      "height": 8446,
-      "bytes": 1169880,
+      "height": 8590,
+      "bytes": 1187813,
       "label": "More sheet \u2014 early campaign locks",
       "stateClasses": [
         "locked"
@@ -74,10 +74,10 @@
       "screenId": null
     },
     "phone-portrait/training-empty": {
-      "sha256": "cb74b6e3b700246cf2cf4ba26ab9d783a9dd6dadb3ad3ce9f5463bb26df163f3",
+      "sha256": "d1bf6998a00f1055f90ed0368827abe7fd4aa693d20ae9d799a95ffe66470656",
       "width": 390,
-      "height": 8335,
-      "bytes": 1141041,
+      "height": 8478,
+      "bytes": 1157507,
       "label": "Training Operations \u2014 no active run",
       "stateClasses": [
         "empty",
@@ -164,10 +164,10 @@
       "screenId": "workstation"
     },
     "phone-portrait/route-code-lab": {
-      "sha256": "8a815537ea9329a845cdfc08ab41df806f94faecb6c8306595f24bb196860622",
+      "sha256": "5abd92873c30547c5b8f4b5110ea35a310a3cf465135595830f0ec3a9d9eedff",
       "width": 390,
       "height": 2302,
-      "bytes": 219886,
+      "bytes": 219995,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -656,10 +656,10 @@
       "screenId": null
     },
     "phone-portrait/realism-audit": {
-      "sha256": "d5c93074b0cecbbe1c4b1dd0a58875a57a7c6aad8a73eb5b2e6e439a68279fca",
+      "sha256": "0feda0e80540a02ca590fcf8f15c6e236c16acaf36c76209da9d77e840defab0",
       "width": 390,
-      "height": 46426,
-      "bytes": 4841066,
+      "height": 48642,
+      "bytes": 5069849,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
@@ -705,10 +705,10 @@
       "screenId": null
     },
     "phone-landscape/company-early": {
-      "sha256": "66e9dd69deb331a2752c7626e4408eee9810cc08130eb8df9fb6e89fd1fa1523",
+      "sha256": "0555c1380632209d0761b24cb9b2a29c9f69c25098a5d0a6a4a1d64d55f22464",
       "width": 844,
-      "height": 5385,
-      "bytes": 1429001,
+      "height": 5475,
+      "bytes": 1449909,
       "label": "Company / Home \u2014 early campaign",
       "stateClasses": [
         "locked",
@@ -718,10 +718,10 @@
       "screenId": null
     },
     "phone-landscape/more-locked": {
-      "sha256": "cab512efe67cd84cc004969801279d010e17abab2c11fa3cd9b866870c2c8238",
+      "sha256": "e6143f4d08e7b960cc100c6314907f3623c2d2812fe9db9ca79e3ff402b55974",
       "width": 844,
-      "height": 5385,
-      "bytes": 1512104,
+      "height": 5475,
+      "bytes": 1533153,
       "label": "More sheet \u2014 early campaign locks",
       "stateClasses": [
         "locked"
@@ -730,10 +730,10 @@
       "screenId": null
     },
     "phone-landscape/training-empty": {
-      "sha256": "077b163a4da1789cf467deb4869ac0658d0901ead4530667afa6b9d5e398e719",
+      "sha256": "d06c3fd20f724285c724f7147e6d84dc15fd0d4eb371347efd2c1c1bcaee6572",
       "width": 844,
-      "height": 5196,
-      "bytes": 1409630,
+      "height": 5286,
+      "bytes": 1424819,
       "label": "Training Operations \u2014 no active run",
       "stateClasses": [
         "empty",
@@ -820,10 +820,10 @@
       "screenId": "workstation"
     },
     "phone-landscape/route-code-lab": {
-      "sha256": "7c9c405d9caa4c566ffe4231bcc8a1e825901f20a508e407675df91a490d345e",
+      "sha256": "aee461bfce299ffa3c45474d80beb771dae571906dbec2f31e2931bf592be0c1",
       "width": 844,
-      "height": 4142,
-      "bytes": 648201,
+      "height": 4345,
+      "bytes": 672567,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -1312,10 +1312,10 @@
       "screenId": null
     },
     "phone-landscape/realism-audit": {
-      "sha256": "9fff3ca779ff5b76bafb43205289633f09bcf2f4d1622b112982d5728aa5f21f",
+      "sha256": "01dacadbe3b44cf093addf78739bc764ea58ba33e2ec2ae0e607dd9a3240061a",
       "width": 844,
-      "height": 30456,
-      "bytes": 4845377,
+      "height": 31880,
+      "bytes": 5070916,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
@@ -1361,10 +1361,10 @@
       "screenId": null
     },
     "tablet/company-early": {
-      "sha256": "46d8b6a197e273362cc288e31edaa780919d1014d8ae21e9be14b5d19776731b",
+      "sha256": "47eb4cc68e9055bfac96def150469a9bb240f08b70baf32ffd9818d09a29056d",
       "width": 834,
-      "height": 5591,
-      "bytes": 1482114,
+      "height": 5680,
+      "bytes": 1477362,
       "label": "Company / Home \u2014 early campaign",
       "stateClasses": [
         "locked",
@@ -1374,10 +1374,10 @@
       "screenId": null
     },
     "tablet/more-locked": {
-      "sha256": "86ebc149bff83cb829a5d3fc023ea8f1ec104432cdef9d7dd13ee0b5e917c662",
+      "sha256": "924dc1fb8b378bd2f894c21f9d28b08090db01e9d27b1b66b6582fe5fcd7f1c5",
       "width": 834,
-      "height": 5591,
-      "bytes": 1458994,
+      "height": 5680,
+      "bytes": 1468624,
       "label": "More sheet \u2014 early campaign locks",
       "stateClasses": [
         "locked"
@@ -1386,10 +1386,10 @@
       "screenId": null
     },
     "tablet/training-empty": {
-      "sha256": "46d8b6a197e273362cc288e31edaa780919d1014d8ae21e9be14b5d19776731b",
+      "sha256": "47eb4cc68e9055bfac96def150469a9bb240f08b70baf32ffd9818d09a29056d",
       "width": 834,
-      "height": 5591,
-      "bytes": 1482114,
+      "height": 5680,
+      "bytes": 1477362,
       "label": "Training Operations \u2014 no active run",
       "stateClasses": [
         "empty",
@@ -1476,10 +1476,10 @@
       "screenId": "workstation"
     },
     "tablet/route-code-lab": {
-      "sha256": "13a7c3e7d665f928f7742e9ce57b9f0735d358d374e55488258523d4b62f7c6c",
+      "sha256": "558a08941fa9c4754cc5676a76a22408136a7e238612f5647105bdbd5b8b1ff8",
       "width": 834,
-      "height": 4467,
-      "bytes": 704451,
+      "height": 4671,
+      "bytes": 726009,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -1968,10 +1968,10 @@
       "screenId": null
     },
     "tablet/realism-audit": {
-      "sha256": "69d74e8fec7bccf5d2bc8fbc372b668c9b86ca173a59c8b596f66b9784dfcda1",
+      "sha256": "99c441541fd75a855efd560642051508986a2edf4ec2cb46d7d83b1cf260362c",
       "width": 834,
-      "height": 30619,
-      "bytes": 4864696,
+      "height": 32043,
+      "bytes": 5091875,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
@@ -2017,10 +2017,10 @@
       "screenId": null
     },
     "desktop/company-early": {
-      "sha256": "9219d4c3caa231639a7743576f45f4a4b1f81924a95a9e84ab3b5ee45ca5944e",
+      "sha256": "f9ebd330c7087fb8e1b980a71ab6b70253520e67faa85432ebb7b556dfb6751d",
       "width": 1440,
-      "height": 3996,
-      "bytes": 1722590,
+      "height": 4086,
+      "bytes": 1724728,
       "label": "Company / Home \u2014 early campaign",
       "stateClasses": [
         "locked",
@@ -2030,10 +2030,10 @@
       "screenId": null
     },
     "desktop/more-locked": {
-      "sha256": "aab414008ab2647f326a44657e4338c80a6cad37afd98fedacadfe749828cc24",
+      "sha256": "05b3e731930e150aff9e22f6f83547bd6a85bd42fedc6b57e5d5c750c7a8c1b1",
       "width": 1440,
-      "height": 3996,
-      "bytes": 1633346,
+      "height": 4086,
+      "bytes": 1648194,
       "label": "More sheet \u2014 early campaign locks",
       "stateClasses": [
         "locked"
@@ -2042,10 +2042,10 @@
       "screenId": null
     },
     "desktop/training-empty": {
-      "sha256": "9219d4c3caa231639a7743576f45f4a4b1f81924a95a9e84ab3b5ee45ca5944e",
+      "sha256": "f9ebd330c7087fb8e1b980a71ab6b70253520e67faa85432ebb7b556dfb6751d",
       "width": 1440,
-      "height": 3996,
-      "bytes": 1722590,
+      "height": 4086,
+      "bytes": 1724728,
       "label": "Training Operations \u2014 no active run",
       "stateClasses": [
         "empty",
@@ -2132,10 +2132,10 @@
       "screenId": "workstation"
     },
     "desktop/route-code-lab": {
-      "sha256": "1704c1e7626f34cc2954311a2e52b5e0c14348dd2791ad615ab9639d70efffe8",
+      "sha256": "54d371cdd6020817d5d125a790f232af13475c6be1baf9941aa8f274c4e69834",
       "width": 1440,
-      "height": 3709,
-      "bytes": 780063,
+      "height": 3901,
+      "bytes": 813688,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -2624,10 +2624,10 @@
       "screenId": null
     },
     "desktop/realism-audit": {
-      "sha256": "24b70dc1259a8cdbd7d087074dcf38c1be65390fc63dd3a9f07372c19f422c5b",
+      "sha256": "17091dacf3482b54b4499475bad9bd071155227b466b5a7be6deddc1e2341ca7",
       "width": 1440,
-      "height": 16660,
-      "bytes": 4204742,
+      "height": 17522,
+      "bytes": 4398861,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
@@ -2673,10 +2673,10 @@
       "screenId": null
     },
     "wide/company-early": {
-      "sha256": "f9dd21c27fad6c7cfea62e8baabe993115f84596e2d9766811d23f8e57b01301",
+      "sha256": "2272088c0edde7611ea80f9b30c3f7c878a753b61a2326534418a4c5aacc8aa7",
       "width": 1920,
-      "height": 3918,
-      "bytes": 1964039,
+      "height": 4007,
+      "bytes": 1984357,
       "label": "Company / Home \u2014 early campaign",
       "stateClasses": [
         "locked",
@@ -2686,10 +2686,10 @@
       "screenId": null
     },
     "wide/more-locked": {
-      "sha256": "ad162cb25e5d98c0c05055f6ae91e4dc2563ca8cfc0e64b29d21e261bf657c86",
+      "sha256": "c4d8d117c900e3f8bf3ba813cb1191f06f517c392a274a470e7374e99632f057",
       "width": 1920,
-      "height": 3918,
-      "bytes": 1733840,
+      "height": 4007,
+      "bytes": 1784045,
       "label": "More sheet \u2014 early campaign locks",
       "stateClasses": [
         "locked"
@@ -2698,10 +2698,10 @@
       "screenId": null
     },
     "wide/training-empty": {
-      "sha256": "f9dd21c27fad6c7cfea62e8baabe993115f84596e2d9766811d23f8e57b01301",
+      "sha256": "2272088c0edde7611ea80f9b30c3f7c878a753b61a2326534418a4c5aacc8aa7",
       "width": 1920,
-      "height": 3918,
-      "bytes": 1964039,
+      "height": 4007,
+      "bytes": 1984357,
       "label": "Training Operations \u2014 no active run",
       "stateClasses": [
         "empty",
@@ -2788,10 +2788,10 @@
       "screenId": "workstation"
     },
     "wide/route-code-lab": {
-      "sha256": "12155a503def1f7b25f2885ad7f7cc6c2c81fe2a0e04a1449742e58425657620",
+      "sha256": "14b334a01bd68164d0e4dc412dd7e646c1cbae0cba17421fc907001d298403cb",
       "width": 1920,
-      "height": 3709,
-      "bytes": 1008178,
+      "height": 3901,
+      "bytes": 1050420,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -3280,10 +3280,10 @@
       "screenId": null
     },
     "wide/realism-audit": {
-      "sha256": "a85ed7ce09148de15f4e53ce7f1a97cdb8d602df1288ee1215c91da7b3948943",
+      "sha256": "399ed5171b272f6eb01884a598335d688a2181797efadfc83322b6987fa9744f",
       "width": 1920,
-      "height": 15870,
-      "bytes": 4276051,
+      "height": 16645,
+      "bytes": 4459444,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"

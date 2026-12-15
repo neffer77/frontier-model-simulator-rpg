@@ -111,6 +111,31 @@
     }
     if(!grid.children.length)group.remove();
   }
+  // Home shows one next unlock, so the locked tiles read as a path rather than clutter.
+  function ensureNextUnlock(){
+    const s=safeState(),app=document.getElementById('app');if(!app)return;
+    const hub=app.querySelector('.company-system-hub'),old=app.querySelector('.fl-next-unlock');
+    const registry=s?.started&&s.view==='company'&&typeof window.campaignUnlockRegistry==='function'?window.campaignUnlockRegistry().filter(x=>x.kind==='system'):[];
+    const locked=registry.filter(x=>!x.unlocked);
+    if(!hub||!locked.length){old?.remove();return}
+    const next=locked.reduce((a,b)=>(b.unlockChapter??99)<(a.unlockChapter??99)?b:a);
+    const later=locked.length-1,key=`${next.target}|${next.unlockKicker}|${later}|${next.currentCta||''}`;
+    let el=hub.querySelector(':scope > .fl-next-unlock');
+    if(old&&old!==el)old.remove();
+    if(!el){
+      el=document.createElement('div');el.className='fl-next-unlock';el.setAttribute('role','note');
+      el.innerHTML='<span class="fl-next-unlock-icon" aria-hidden="true">🔓</span><div class="fl-next-unlock-copy"><span class="fl-next-unlock-kicker">NEXT UNLOCK</span><b></b><small></small></div><button type="button" class="fl-next-unlock-go"></button>';
+      el.querySelector('button').addEventListener('click',()=>{const p=planFor(el.dataset.flNextTarget);if(p)objectiveAction(p)});
+      const head=hub.querySelector(':scope > .company-system-hub-head');
+      if(head)head.insertAdjacentElement('afterend',el);else hub.prepend(el);
+    }
+    if(el.dataset.flNextKey===key)return;
+    el.dataset.flNextKey=key;el.dataset.flNextTarget=next.target;
+    const chapter=next.unlockChapter?`Chapter ${next.unlockChapter}`:String(next.unlockKicker||'later in the story');
+    el.querySelector('b').textContent=`${next.label} opens at ${chapter}`;
+    el.querySelector('small').textContent=later?`${later} more system${later===1?'':'s'} open after it as the story goes on.`:'The last locked system.';
+    const go=el.querySelector('button');go.textContent=`${next.currentCta||'Continue the story'} →`;go.hidden=!next.currentAction;
+  }
   function decorateCampaign(root=document){
     let count=0;
     const seenCompanyTargets=new Set();
@@ -181,6 +206,7 @@
   function sync(){
     queued=false;const s=safeState();if(!s?.started)return;
     ensureCompanyPlaceholders();
+    ensureNextUnlock();
     const campaignLocks=decorateCampaign(document),unavailable=decorateUnavailable(document);
     const app=document.getElementById('app');if(app){app.dataset.flCampaignLocks=String(campaignLocks);app.dataset.flUnavailableControls=String(unavailable)}
     const panel=document.querySelector('.fl-lock-explainer');if(panel){const p=planFor(panel.dataset.flLockPanel);if(!p||p.unlocked)removePanel()}
