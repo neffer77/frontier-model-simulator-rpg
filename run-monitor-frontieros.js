@@ -135,7 +135,7 @@
   function runControl(){
     const s=live(),r=s.activeRun;
     if(r){const pct=Math.max(0,Math.min(100,Math.round(r.progress||0)));
-      return `<section class="rm-runctl" data-rm-runctl="active" aria-label="Run control"><header><span>RUN CONTROL</span><strong>${esc(r.name)} · ${esc(r.phase||'')}</strong></header><div class="rm-runctl-bar" role="progressbar" aria-label="Run progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><p>${pct}% complete · loss ${Number(r.loss||0).toFixed(3)}. Each advance moves the run forward and spends simulated days. An incident can page you mid-run, and then the run waits for your diagnosis.</p><button type="button" class="rm-runctl-go" data-rm-advance>Advance training</button></section>`}
+      return `<section class="rm-runctl" data-rm-runctl="active" aria-label="Run control"><header><span>RUN CONTROL</span><strong>${esc(r.name)} · ${esc(r.phase||'')}</strong></header><div class="rm-runctl-bar" role="progressbar" aria-label="Run progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><p>${pct}% complete · loss ${Number(r.loss||0).toFixed(3)}. Each advance moves the run forward and spends simulated days. An incident can page you mid-run, and then the run waits for your diagnosis.</p>${typeof window.runCallHtml==='function'?window.runCallHtml(r):''}${r.call?'':'<button type="button" class="rm-runctl-go" data-rm-advance>Advance training</button>'}</section>`}
     const rows=tierRows(),last=Array.isArray(s.models)&&s.models.length?s.models[s.models.length-1]:null,tech=Array.isArray(s.tech)?s.tech.length:0;
     const proj=t=>{const p=capabilityParts(t.paramsB,tech).total,d=last?p-(Number(last.score)||0):null;return `<em class="rm-tier-proj" data-rm-proj="${p}">Index ≈ ${p}${d==null?'':` (${d>=0?'+':'−'}${Math.abs(d)})`}</em>`};
     return `${runReportHtml()}<section class="rm-runctl" data-rm-runctl="idle" aria-label="Run control"><header><span>RUN CONTROL</span><strong>Choose the next run</strong></header><p>Start small enough to learn. Bigger runs need infrastructure and research, not just money. Each run shows the capability index it would reach with your research today.</p><div class="rm-tiers">${rows.map(x=>`<button type="button" class="rm-tier" data-rm-launch="${esc(x.t.id)}" ${x.reason?'disabled':''}><b>${esc(x.t.name)}</b><span>${esc(x.tokensB)}B tokens · ${esc(x.hours.toLocaleString('en-US'))} H100h</span>${proj(x.t)}<small>${x.reason?esc(x.reason):`$${esc(x.t.costM)}M launch budget`}</small></button>`).join('')}</div></section>`+scaleHtml();
@@ -260,4 +260,65 @@ ${window.frontierCheckHtml?.(concept,{context:'Same concept, new situation. Your
   window.frontierRunMonitorOpen=open;window.frontierRunMonitorSetView=setView;window.frontierRunMonitorAskTeam=askTeam;window.frontierRunMonitorSnapshot=snapshot;window.frontierRunReport=runReport;window.frontierScalePlan=scalePlan;window.frontierRunStory=runStory;window.frontierLineage=lineage;window.frontierCapabilityParts=capabilityParts;
   try{window.frontierRegisterCommand?.('run-monitor.open',payload=>open(payload||{}),{replace:true,source:'run-monitor-frontieros',description:'Open the native FrontierOS Run Monitor',idempotent:true});}catch(e){}
   window.frontierEmitEvent?.('run-monitor.ready',{schemaVersion:2,views:VIEWS,journeys:['npc-advice-mail']},{source:'run-monitor-frontieros'});
+})();
+// Run checkpoint calls (play-test idea 1): at 35% and 70% a live run stops for one judgment call
+// with a visible trade-off. A right call trims the loss and marks the concept seen; the first right
+// answer to each call pays one insight. Advance waits until the call is answered.
+(function(){
+  'use strict';
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const CALLS=[
+    {id:'spike',term:'SPIKE',title:'Loss spike at the checkpoint',signal:'Train loss jumped about 3× in one step and gradient norm hit 40, then only partly recovered.',
+      opts:[['rollback','Roll back to the last checkpoint and skip the batches around the spike',1,'Large runs restart from a checkpoint before the spike and skip the data that triggered it; the PaLM report describes doing exactly this.'],
+            ['push','Keep training and let the loss recover on its own',0,'A partial recovery often hides damaged weights, and spikes tend to return. Rolling back is cheaper than finishing a damaged run.'],
+            ['raiselr','Raise the learning rate to climb out faster',0,'A higher learning rate makes the next spike more likely, not less.']]},
+    {id:'gradnorm',term:'GRAD',title:'Gradient norm creeping up',signal:'Over the last 2,000 steps the global gradient norm has doubled, with more frequent spikes.',
+      opts:[['clip','Clip the global gradient norm at 1.0',1,'Global-norm clipping caps the size of any single update, the standard guard in transformer training.'],
+            ['nodecay','Turn off weight decay',0,'Weight decay shrinks weights slowly; removing it does nothing to cap one large update.'],
+            ['bigbatch','Make the batch ten times larger right now',0,'A sudden 10× batch change shifts the effective learning rate and the run’s dynamics; it is not a quick fix for unstable updates.']]},
+    {id:'dupes',term:'DEDUP',title:'Train loss falls, held-out loss does not',signal:'Train loss keeps dropping, held-out loss has been flat for three checkpoints, and one data shard repeats the same pages hundreds of times.',
+      opts:[['dedup','Deduplicate the shard and resume from the checkpoint',1,'Repeated pages teach the model to memorize them; deduplicated data gives the same compute more to learn from.'],
+            ['longer','Train longer so held-out loss catches up',0,'More epochs over duplicates widen the gap between train and held-out loss.'],
+            ['lr','Lower the learning rate',0,'The gap comes from the data, not the step size.']]},
+    {id:'contam',term:'CONTAM',title:'A benchmark jumps 15 points',signal:'This checkpoint scores 15 points higher on one benchmark, but held-out loss barely moved.',
+      opts:[['overlap','Check the training data for n-gram overlap with the benchmark before reporting',1,'A jump with no matching loss change is the classic sign of test questions leaking into training data. Check overlap first.'],
+            ['announce','Announce the result to the board',0,'If the questions leaked, the score measures memorization, and the claim falls apart later.'],
+            ['more','Add more data like the benchmark',0,'That makes any leak worse and still does not tell you whether the gain is real.']]},
+    {id:'loader',term:'MFU',title:'Throughput fell by 30%',signal:'GPU utilization dropped from 52% to 36% MFU. Profiles show GPUs idle while the next batch loads.',
+      opts:[['workers','Add dataloader workers and prefetch the next batches',1,'Idle gaps between steps mean the input pipeline is the bottleneck. More workers and prefetching keep the GPUs fed.'],
+            ['smaller','Switch to a smaller model',0,'A smaller model makes each step shorter, so the GPUs wait on data even more of the time.'],
+            ['lr','Raise the learning rate to make up the lost time',0,'The learning rate changes what each step does, not how many steps fit in a day.']]},
+    {id:'noise',term:'NOISE',title:'Eval moved 0.4 points',signal:'Your 200-question eval went from 61.2% to 61.6% between checkpoints.',
+      opts:[['ci','Report it with a confidence interval and treat it as no change yet',1,'With 200 questions the standard error is about 3.4 points, so a 0.4-point move is well inside noise.'],
+            ['win','Call it a real improvement',0,'The change is about a tenth of the standard error. It could easily reverse at the next checkpoint.'],
+            ['mix','Change the data mix to chase the gain',0,'Steering a run on noise wastes compute and makes later results harder to read.']]}
+  ];
+  const MARKS=[35,70];
+  function S(){try{return typeof state!=='undefined'?state:null}catch(e){return null}}
+  function pick(s){const n=Number(s.runCallSeq)||0;s.runCallSeq=n+1;return CALLS[n%CALLS.length]}
+  function lossCurve(r){const h=(Array.isArray(r.lossHist)?r.lossHist:[]).slice(-16);if(h.length<2)return'';const lo=Math.min(...h),hi=Math.max(...h),span=hi-lo||1;const pts=h.map((v,i)=>`${Math.round(i*200/(h.length-1))},${Math.round(4+(v-lo)/span*40)}`).join(' ');return `<figure class="rc-curve" data-run-curve="${h.length}"><svg viewBox="0 0 200 48" role="img" aria-label="Train loss over the last ${h.length} advances, from ${h[0].toFixed(3)} to ${h[h.length-1].toFixed(3)}"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><figcaption>Train loss, last ${h.length} advances: ${h[0].toFixed(3)} → ${h[h.length-1].toFixed(3)}</figcaption></figure>`}
+  function callHtml(r){
+    if(!r)return'';const curve=lossCurve(r);
+    if(r.call){const c=CALLS.find(x=>x.id===r.call);if(!c)return curve;
+      return `${curve}<section class="rc-call" data-run-call="${c.id}" aria-label="Checkpoint call"><header><span>CHECKPOINT CALL · ${r.callAt||''}%</span><strong>${esc(c.title)}</strong></header><p>${esc(c.signal)}</p><div class="rc-opts" role="group" aria-label="Your call">${c.opts.map(o=>`<button type="button" data-run-call-opt="${o[0]}" onclick="answerRunCall('${o[0]}')">${esc(o[1])}</button>`).join('')}</div><small>Training waits for your call. A right call trims the loss; the first right answer to each call pays 1 insight.</small></section>`}
+    const l=r.lastCall;if(l){const c=CALLS.find(x=>x.id===l.id),o=c&&c.opts.find(x=>x[0]===l.picked);if(c&&o)return `${curve}<p class="rc-result is-${l.right?'right':'wrong'}" data-run-call-result="${l.right?'right':'wrong'}"><b>${l.right?'Right call.':'Costly call.'}</b> ${esc(o[3])}${l.right&&l.paid?' +1 insight.':''}</p>`}
+    return curve}
+  function answerRunCall(optId){const s=S(),r=s&&s.activeRun;if(!r||!r.call)return false;const c=CALLS.find(x=>x.id===r.call),o=c&&c.opts.find(x=>x[0]===optId);if(!o)return false;
+    const right=!!o[2];s.knowledge=s.knowledge||{};s.knowledge[c.term]=(s.knowledge[c.term]||0)+(right?1:0);s.runCallsRight=s.runCallsRight||{};let paid=false;
+    if(right){r.loss=Math.max(1.3,(Number(r.loss)||3)*.985);if(!s.runCallsRight[c.id]){s.runCallsRight[c.id]=true;s.research=(Number(s.research)||0)+1;paid=true}}
+    else{r.loss=(Number(r.loss)||3)*1.02;s.day=(Number(s.day)||1)+1}
+    r.lossHist=(Array.isArray(r.lossHist)?r.lossHist:[]).concat(+Number(r.loss).toFixed(4)).slice(-24);
+    r.lastCall={id:c.id,picked:optId,right,paid};r.call=null;
+    try{if(typeof log==='function')log(`${right?'✅':'⚠️'} ${r.name} checkpoint call, ${c.title.toLowerCase()}: ${o[3]}${paid?' +1 insight.':''}`)}catch(e){}
+    try{if(typeof save==='function')save();if(typeof render==='function')render()}catch(e){}
+    window.frontierEmitEvent?.('run.call.answered',{id:c.id,picked:optId,right,paid},{source:'run-calls'});return true}
+  const base=typeof advanceRun==='function'?advanceRun:null;
+  if(base){window.advanceRun=function(){const s=S(),r0=s&&s.activeRun;if(r0&&r0.call){try{if(typeof render==='function')render()}catch(e){}return}
+    const before=r0?Number(r0.progress)||0:0,name=r0&&r0.name;if(r0){r0.lastCall=null;if(!Array.isArray(r0.lossHist))r0.lossHist=[+Number(r0.loss||0).toFixed(4)]}
+    base.apply(this,arguments);const r=s&&s.activeRun;if(!r||r.name!==name)return;
+    r.lossHist=(Array.isArray(r.lossHist)?r.lossHist:[]).concat(+Number(r.loss||0).toFixed(4)).slice(-24);
+    const after=Number(r.progress)||0,mark=MARKS.find(m=>before<m&&after>=m);
+    if(mark&&!r.incident&&!r.call&&after<100){r.call=pick(s).id;r.callAt=mark;try{if(typeof log==='function')log(`🧭 ${r.name} reached its ${mark}% checkpoint: a judgment call is waiting in run control.`)}catch(e){}}
+    try{if(typeof save==='function')save();if(typeof render==='function')render()}catch(e){}}}
+  window.answerRunCall=answerRunCall;window.runCallHtml=callHtml;window.RUN_CALLS=CALLS;
 })();
