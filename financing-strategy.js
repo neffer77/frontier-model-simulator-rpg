@@ -108,6 +108,8 @@ function executeStrategicDeal(type){
 }
 function financeRunwayMonths(){
   const finance=ensureFinanceStrategyState();
+  // One runway everywhere (play-test B5): the balance model already counts debt service in the burn.
+  if(typeof balanceRunwayMonths==='function')return balanceRunwayMonths();
   const base=typeof quarterlyRunway==='function'?quarterlyRunway():12;
   const service=finance.monthlyDebtServiceM||0;
   return Math.max(0,Number((base-service*1.8).toFixed(1)));

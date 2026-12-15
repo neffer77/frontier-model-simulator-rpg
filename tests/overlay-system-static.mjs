@@ -44,4 +44,10 @@ const cacheVersion=Number(sw.match(/frontier-lab-v(\d+)/)?.[1]||0);assert(cacheV
 
 for(const id of ['story-intro','training-incident','technical-explainer','milestone','company-priority','more-locked','more-unlocked'])assert(inventory.specialCaptures.some(x=>x.id===id),`Item 13.1 overlay inventory missing ${id}`);
 
+// Play-test B2: the return briefing and a story scene must never stack; the briefing goes first.
+const engagement=read('engagement.js'),workstation=read('workstation.css');
+assert(engagement.includes("document.body.classList.add('lab-brief-open')"),'lab briefing must mark the body while it is open');
+assert(engagement.includes("document.body.classList.remove('lab-brief-open')"),'closing the lab briefing must clear the body mark');
+assert(workstation.includes('body.lab-brief-open .story-overlay{display:none}'),'story scene must wait while the lab briefing is open');
+
 console.log(JSON.stringify({overlayStatic:'pass',overlays:expected.length,stack:expected.map(x=>x[0]),roleContract:'incident=alertdialog, others=dialog',cache:`frontier-lab-v${cacheVersion}`},null,2));
