@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "1154bed16954f8b577b2a73004c7432251360217",
+  "main_sha": "93c44377df2de45d970d929e3473d367fa972cea",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "1154bed16954f8b577b2a73004c7432251360217",
+  "latest_deployed_sha": "93c44377df2de45d970d929e3473d367fa972cea",
   "items": [
     {
       "id": "P5.0",
@@ -951,6 +951,17 @@
         "PR #250: Code Lab bugs LSCALE, FILLMIN, ALIBI, RINGAR, BOOTSTRAP, KLCTRL, NOSYNC with concepts and realism cards; run checkpoint calls, loss curve; play-test ideas 0, 1, 6",
         "17 captures reviewed by Claude before accepting them",
         "Live on Pages at 1154bed (15 Dec 2026 12:13 UTC, 15 Dec Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-251",
+      "status": "verified",
+      "verified_sha": "93c44377df2de45d970d929e3473d367fa972cea",
+      "blockers": [],
+      "evidence": [
+        "PR #251: Code Lab bugs PARAMS, ENTROPY, BRIER, KAPPA, REWNORM, CTXFIT, GELU with concepts and realism cards; next-unlock card on Home (play-test idea 2, in part)",
+        "25 captures reviewed by Claude before accepting them",
+        "Live on Pages at 93c4437 (15 Dec 2026 16:54 UTC, 15 Dec Pacific)"
       ]
     }
   ]

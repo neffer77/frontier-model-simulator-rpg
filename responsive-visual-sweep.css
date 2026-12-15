@@ -95,6 +95,8 @@ html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt{flex-direction
 html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt :is(span,p){display:none}
 html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt b{margin:0}
 html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt button{width:auto;flex:0 0 auto;min-height:44px}
+html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt>div:first-child{flex:1 1 auto;min-width:0}
+html[data-fl-responsive-mode="phone-portrait"] lab-install-prompt .lab-install-actions{width:auto;flex:0 0 auto}
 html[data-fl-responsive-mode="phone-portrait"] #app[data-fl-page-id]:not([data-fl-page-id="company-home"])>lab-install-prompt{display:none!important}
 html[data-fl-responsive-mode="phone-portrait"] .gameplay-bottom-nav{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));transform:none;width:auto;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px}
 html[data-fl-responsive-mode="phone-portrait"] .gameplay-bottom-nav button{min-width:0;min-height:52px;padding-inline:2px}
