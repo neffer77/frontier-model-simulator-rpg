@@ -14,7 +14,7 @@
     "reviewed": true,
     "reviewedBy": "Claude (10 changed captures reviewed: the Code Lab picker shows the row of three holding the open bug and an All 24 bugs button on phones, with the mission and code back in the first screen, and all twenty-four bugs in four rows of six with no button on tablets and wider, every card readable; the realism audit lists three more grounded cards; no overlap or clipping)",
     "candidateSha256": "bc70e1cb42764caaffcce946621c1c1cdb60d8ab5bc4c00f65149b617a14dd8f",
-    "candidateFile": "CI run for x (screenshot regression)"
+    "candidateFile": "CI run for ad3418a (screenshot regression)"
   },
   "capturePolicy": {
     "routes": "Every visual-qa/inventory.json screen in graduated empty state",
