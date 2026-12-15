@@ -1,4 +1,3 @@
 {
-  "keys": "*",
-  "focus": [".story-role", ".code-levels", ".lab-install-actions"]
+  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early"]
 }
