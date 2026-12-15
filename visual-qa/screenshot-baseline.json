@@ -7,14 +7,14 @@
   "responsiveMatrixVersion": 1,
   "playwrightVersion": "1.54.2",
   "expectedCaptureCount": 255,
-  "generatedAt": "2026-12-15T03:35:45Z",
-  "promotedAt": "2026-12-15T03:35:45.000Z",
+  "generatedAt": "2026-12-15T04:06:17Z",
+  "promotedAt": "2026-12-15T04:06:17.000Z",
   "promotion": {
     "item": "13.17",
     "reviewed": true,
-    "reviewedBy": "Claude (10 changed captures reviewed: the Code Lab picker shows one row of three with an All 60 bugs button and 0 of 60 fixed with an empty progress bar on phones, and all sixty bugs in ten rows of six ending in RoPE, Top-k, Reward model, Repetition penalty, Init scale and Adam second moment on tablets and wider, every card readable, the countdown reads Trainee, 12 to Debugger; the realism audit counts 70 grounded cards; no overlap or clipping beyond the fixed menu bar)",
+    "reviewedBy": "Claude (10 changed captures reviewed: the Code Lab picker shows one row of three with an All 66 bugs button and 0 of 66 fixed with an empty progress bar on phones, and all sixty-six bugs in eleven rows of six with LR schedule marked as the daily pick on tablets and wider, every card readable, the countdown reads Trainee, 14 to Debugger; the realism audit counts 76 grounded cards; no overlap or clipping beyond the fixed menu bar)",
     "candidateSha256": "bc70e1cb42764caaffcce946621c1c1cdb60d8ab5bc4c00f65149b617a14dd8f",
-    "candidateFile": "CI run for 5ee486c (screenshot regression)"
+    "candidateFile": "CI run for 22bd802 (screenshot regression)"
   },
   "capturePolicy": {
     "routes": "Every visual-qa/inventory.json screen in graduated empty state",
@@ -164,10 +164,10 @@
       "screenId": "workstation"
     },
     "phone-portrait/route-code-lab": {
-      "sha256": "624b723f0087ffa06e36eb6f2bf92f0ef0bd77dd6719906b1881a1e98dc80b00",
+      "sha256": "9c6177c2de7aa45ddada5ccc524a7d3912b171f6a3374c1b8d9effe4bf6392a7",
       "width": 390,
       "height": 2010,
-      "bytes": 204323,
+      "bytes": 204246,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -656,10 +656,10 @@
       "screenId": null
     },
     "phone-portrait/realism-audit": {
-      "sha256": "1850329b65b14152f92f5274c073d206a8e664a3985c0a988a9d601a9072f441",
+      "sha256": "5abeef5af6b09a34c34de5060d263e58768e8d4cf90de36d514f9b4745689926",
       "width": 390,
-      "height": 24540,
-      "bytes": 2516649,
+      "height": 26262,
+      "bytes": 2709691,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
@@ -820,10 +820,10 @@
       "screenId": "workstation"
     },
     "phone-landscape/route-code-lab": {
-      "sha256": "305e39b9ffa3648d1aa6d566a9ad39a616d590ecc5984fb69cc299a7d5dbc5d5",
+      "sha256": "cccc54bc5c57f49441d03f868d0c5299fc97ad9631a9e175ee35fdcd33a946e3",
       "width": 844,
-      "height": 2557,
-      "bytes": 415203,
+      "height": 2665,
+      "bytes": 433474,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -1312,10 +1312,10 @@
       "screenId": null
     },
     "phone-landscape/realism-audit": {
-      "sha256": "71aac48e2073613e6bff3b35088ea3a92c095952418c37a8bcd4a0f2e9e59a66",
+      "sha256": "eb930f7ac6eb9604f664be19b453e771c0ffaa282db2655dd822c2a41ebbf3a2",
       "width": 844,
-      "height": 16540,
-      "bytes": 2527430,
+      "height": 17705,
+      "bytes": 2718448,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
@@ -1476,10 +1476,10 @@
       "screenId": "workstation"
     },
     "tablet/route-code-lab": {
-      "sha256": "6bb4c7c3a325993903f1b16e76186561e94fcd50f567d3aa35a8d7c0f5b720b9",
+      "sha256": "85345842376e9188214082cf0123964076152f358001cfa889db722d302c0927",
       "width": 834,
-      "height": 2883,
-      "bytes": 478559,
+      "height": 2991,
+      "bytes": 495319,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -1968,10 +1968,10 @@
       "screenId": null
     },
     "tablet/realism-audit": {
-      "sha256": "6d1561da41f9b9f2fb9c41d4dbc2e10e526198e3b890588adf1847d220f04b58",
+      "sha256": "dcd58403c3ba4a2703b4a3966e79bad3f3cce7ae383f4db326b60f73f53424d9",
       "width": 834,
-      "height": 16626,
-      "bytes": 2535260,
+      "height": 17815,
+      "bytes": 2728050,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
@@ -2132,10 +2132,10 @@
       "screenId": "workstation"
     },
     "desktop/route-code-lab": {
-      "sha256": "03ab3ce0d25d34874e62be0cad949e4e6aa97954280250f10ad5397f64df5ac0",
+      "sha256": "132c5b18818de8be604d381813d0b8de7f329de7a64f6c9962f7e63c265a553a",
       "width": 1440,
-      "height": 2380,
-      "bytes": 521978,
+      "height": 2476,
+      "bytes": 541945,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -2624,10 +2624,10 @@
       "screenId": null
     },
     "desktop/realism-audit": {
-      "sha256": "eb2104b78fca86841f817f87605a937920c450ef4a25efdb0819b9c28e71e700",
+      "sha256": "fe8270c61a6f2c87efcf1af6e51d8b78d5a670544dad338d3883bebf1dee4317",
       "width": 1440,
-      "height": 9016,
-      "bytes": 2234425,
+      "height": 9657,
+      "bytes": 2397490,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
@@ -2788,10 +2788,10 @@
       "screenId": "workstation"
     },
     "wide/route-code-lab": {
-      "sha256": "63f152645df5e2313d5a5b4dd172a794374854f002cc0c98184891eb0256808d",
+      "sha256": "03667b5fe34be1baffcc37c5dabe2f3646a1c4e816b99fde0e95dca261faef86",
       "width": 1920,
-      "height": 2380,
-      "bytes": 672065,
+      "height": 2476,
+      "bytes": 695434,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -3280,10 +3280,10 @@
       "screenId": null
     },
     "wide/realism-audit": {
-      "sha256": "d1f58b5fe916637153d46b0b69738d35dba00ffebd6b307c6edab1ff61a10693",
+      "sha256": "3ec7379827ea2075a28eb91334f345a64735fe074acea33f32e755464efae811",
       "width": 1920,
-      "height": 8657,
-      "bytes": 2361874,
+      "height": 9274,
+      "bytes": 2525981,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
