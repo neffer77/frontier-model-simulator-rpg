@@ -69,4 +69,9 @@ w.advanceRun();assert.equal(r.lastCall,null,'the result clears on the next advan
 const d=state.day;w.answerRunCall('nodecay');assert.equal(state.research,1,'a wrong call pays nothing');assert.equal(state.day,d+1,'a wrong call costs a day');assert.match(w.runCallHtml(r),/data-run-call-result="wrong"/);
 const rmc=read('run-monitor-frontieros.css');for(const sel of['.rc-call p{','.rc-opts button{','.rc-result{'])assert(new RegExp(sel.replace(/[.{]/g,m=>'\\'+m)+'[^}]*font-size:14px').test(rmc),`${sel} reads at 14px`);assert(/\.rc-opts button\{[^}]*min-height:44px/.test(rmc),'call options are 44px tap targets');assert(/\.rc-curve figcaption\{font-size:12px/.test(rmc));
 assert(/\$\{r\.call\?'':'<button type="button" class="rm-runctl-go" data-rm-advance>/.test(rm),'run control hides Advance while a call waits');assert(/runCallHtml\(r\)/.test(read('frontier-lab.js')),'the classic run panel shows the call too');}
+// Play-test idea 0: the done card names another valid fix where the tests accept one.
+{const ca=read('command-adapters.js'),cc=read('code-lab.css');const also=[...ca.matchAll(/\n    ([a-z0-9]+):\{concept:'[A-Z0-9]+',also:'/g)].map(m=>m[1]);
+assert.deepEqual(also.sort(),['argmax','contig','cossim','gnorm','klest','logsm','majvote','mup','nosync','tpsplit'],'ten bugs name another valid fix');
+assert(/\$\{b\.also\?`<p class="cb-also" data-c-bug-also><b>Also valid:<\/b> \$\{esc\(b\.also\)\}<\/p>`:''\}/.test(ca),'the done card shows Also valid after the fix');
+assert(/\.cb-also\{[^}]*font-size:14px/.test(cc),'Also valid reads at 14px');}
 console.log(JSON.stringify({responsiveStatic:'pass',modes,inventoryScreens:inventory.screens.length,viewports:matrix.viewports.length,cache:`frontier-lab-v${cache[1]}`},null,2));
