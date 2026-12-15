@@ -248,6 +248,12 @@
     LIB.c.QFILTER,
     LIB.c.GBATCH,
     LIB.c.BESTOFN,
+    LIB.c.EVALSE,
+    LIB.c.EMA,
+    LIB.c.LRSCALE,
+    LIB.c.GAE,
+    LIB.c.ZLOSS,
+    LIB.c.SOFTCAP,
     LIB.c.DDP,
   ].filter(Boolean).map(Object.freeze));
   const BY_ID=new Map(CONCEPTS.map(c=>[c.id,c])),BY_TERM=new Map(CONCEPTS.map(c=>[c.term,c]));
@@ -388,6 +394,12 @@
     QFILTER:LIB.r.QFILTER,
     GBATCH:LIB.r.GBATCH,
     BESTOFN:LIB.r.BESTOFN,
+    EVALSE:LIB.r.EVALSE,
+    EMA:LIB.r.EMA,
+    LRSCALE:LIB.r.LRSCALE,
+    GAE:LIB.r.GAE,
+    ZLOSS:LIB.r.ZLOSS,
+    SOFTCAP:LIB.r.SOFTCAP,
     DEDUP:[
       {id:'dedup-shard',prompt:'Dedup runs separately on each of 512 shards. Which duplicates can it never remove?',
         options:[['cross','Copies that sit in different shards'],['exact','Exact copies in the same shard'],['near','Near copies in the same shard']],answer:'cross',
