@@ -122,7 +122,8 @@ function evaluateRunwayCrisis(){
     if(state.quarterlyBoard?.board)state.quarterlyBoard.board.investorPatience=Math.max(0,(state.quarterlyBoard.board.investorPatience||.7)-.12);
     const executive=state.roadmapPressure?.executive;
     if(executive)executive.boardConfidence=Math.max(0,Number(executive.boardConfidence||0)-.08);
-    log?.(`🚨 Runway crisis: ${runway} months remaining.`);
+    // Logged once, so it names the day and the runway at that moment rather than reading as the live figure (play-test B13).
+    log?.(`🚨 Runway crisis on day ${state.day||1}: runway fell to ${runway} months. Live runway is in the top bar.`);
   }else if(runway>=6&&finance.crisis){
     finance.crisis.resolvedDay=state.day||1;
     finance.crisis=null;
