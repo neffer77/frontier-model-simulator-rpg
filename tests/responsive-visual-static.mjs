@@ -44,4 +44,6 @@ assert(pkg.scripts['test:qa'].includes('responsive-visual-sweep.mjs'),'responsiv
 assert(inventory.screens.length>=30,`expected broad page inventory, found ${inventory.screens.length}`);
 assert(matrix.contracts.some(x=>/horizontal document overflow/i.test(x)),'responsive matrix must document page-overflow contract');
 assert(matrix.contracts.some(x=>/tables scroll locally/i.test(x)),'responsive matrix must document table-local-scroll contract');
+{const sweep=read('responsive-visual-sweep.css');assert(/html\[data-fl-responsive-mode="desktop"\] \.gameplay-guidance,html\[data-fl-responsive-mode="wide"\] \.gameplay-guidance\{position:relative\}/.test(sweep),'desktop and wide guidance header must scroll with the page so it never covers Advance training (play-test B3)');
+const lab=read('frontier-lab.js');assert(lab.includes('${techTree()}${insightHint()}')&&/function insightHint\(\)\{[^\n]*Code Lab bug[^\n]*training incident[^\n]*shipping a model/.test(lab),'the research tree must say how to earn Insight');}
 console.log(JSON.stringify({responsiveStatic:'pass',modes,inventoryScreens:inventory.screens.length,viewports:matrix.viewports.length,cache:`frontier-lab-v${cache[1]}`},null,2));
