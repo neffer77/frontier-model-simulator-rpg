@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 14 December 2026 | 51 | 74 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM), #211 live at `69c582d` (8:39 AM), #213 live at `15050f1` (9:11 AM), #214 live at `519569d` (9:44 AM), #216 live at `84df907` (10:29 AM), #218 live at `fabd427` (11:11 AM), #220 live at `a25019d` (11:44 AM), #222 live at `ff94dda` (12:27 PM), #225 live at `8aebbc0` (1:06 PM), #226 live at `71aaa13` (1:44 PM), #227 live at `6804de9` (2:19 PM), #228 live at `52e2061` (2:40 PM), #229 live at `3f62ae5` (3:01 PM), #230 live at `3c64383` (3:39 PM), #231 and #232 live at `250b34b` (4:24 PM) |
+| 14 December 2026 | 62 | 91 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM), #211 live at `69c582d` (8:39 AM), #213 live at `15050f1` (9:11 AM), #214 live at `519569d` (9:44 AM), #216 live at `84df907` (10:29 AM), #218 live at `fabd427` (11:11 AM), #220 live at `a25019d` (11:44 AM), #222 live at `ff94dda` (12:27 PM), #225 live at `8aebbc0` (1:06 PM), #226 live at `71aaa13` (1:44 PM), #227 live at `6804de9` (2:19 PM), #228 live at `52e2061` (2:40 PM), #229 live at `3f62ae5` (3:01 PM), #230 live at `3c64383` (3:39 PM), #231 and #232 live at `250b34b` (4:24 PM), #233 live at `17bd6c6` (4:48 PM), #234 live at `265a316` (5:14 PM) |
 | 9 to 13 December 2026 | 0 | 0 | No builds; the build restarted on 14 December |
 | 8 December 2026 | 7 | 10 | #193 live at `7475c42` (12:54 AM), #195 at `3959a10` (5:09 AM), #197 at `abcc49c` (5:46 AM), #199 at `028db31` (10:13 AM), #201 at `46da6de` (2:40 PM), #203 at `790ef9a` (3:12 PM), #205 at `9b6b4e4` (3:48 PM) |
 | 7 December 2026 | 14 | 17 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM), #169 and #170 (upkeep) at `d6a1625` (9:19 AM), #171 at `2077122` (9:45 AM), #172 at `9630152` (10:09 AM), #173 at `873386e` (10:21 AM), #174 at `ccbcaed` (10:47 AM), #176 at `ef487cc` (11:09 AM), #178 and #179 (upkeep) at `1bf10a6` (2:38 PM), #181 and #183 with #185 (upkeep) at `32ff9a3` (4:57 PM), #187 at `0985a64` (5:48 PM), #189 at `205c338` (6:43 PM), #191 at `bb00a9b` (11:53 PM) |
@@ -188,6 +188,30 @@ PR #231 (squash-merged as `3c0cd30`) and PR #232 (squash-merged as `250b34b`). #
 51. **A "New rank" line when a fix lifts the debugger rank** · S · 1 · game · PR #232
 
 Upkeep (not counted): #231's deploy failed when the page sweep test checked for its runtime before the page had loaded it; #232 makes that test wait up to 10 seconds, with the check unchanged. #232's first run caught its rank-up test leaving a learning record behind; it now restores it. Each release changed 10 captures, all expected, and Claude reviewed the picker crops on phone, tablet and wide before accepting them.
+
+PR #233 (squash-merged as `17bd6c6`, live 4:48 PM Pacific) and PR #234 (squash-merged as `265a316`, Pages `build-info.json` showed `gitSha` 265a316, built 01:14 UTC, 5:14 PM Pacific).
+
+52. **Code Lab bug 19: right padding for batched generation** · M · 2 · learning · PR #233
+   - Concept PADSIDE; the fix sets `tok.padding_side = 'left'`.
+53. **Code Lab bug 20: every rank writing the checkpoint** · M · 2 · learning · PR #233
+   - Concept RANK0; the fix saves on rank 0 and waits at a barrier.
+54. **Code Lab bug 21: new tokens without a bigger embedding table** · M · 2 · learning · PR #233
+   - Concept VOCAB; the fix is `model.resize_token_embeddings(len(tok))`.
+55. **Realism audit: three grounded cards for bugs 19 to 21** · S · 1 · learning · PR #233
+56. **Clean-fix streak** · S · 1 · game · PR #233
+   - First fixes with no wrong line and no wrong pick count up in the picker; every third in a row pays 1 research insight.
+57. **Code Lab bug 22: probabilities passed to cross-entropy** · M · 2 · learning · PR #234
+   - Concept LOGITS.
+58. **Code Lab bug 23: functional dropout left on in eval mode** · M · 2 · learning · PR #234
+   - Concept FDROP; the fix passes `training=self.training`.
+59. **Code Lab bug 24: an inverted attention mask** · M · 2 · learning · PR #234
+   - Concept SDPAMASK; in `scaled_dot_product_attention` True means attend.
+60. **Realism audit: three grounded cards for bugs 22 to 24** · S · 1 · learning · PR #234
+61. **Best streak line on the done card** · S · 1 · game · PR #234
+62. **Phone bug picker folds to one row** · S · 1 · game · PR #234
+   - Phones show the row holding the open bug and an "All N bugs" button, so the mission and code stay in the first screen.
+
+Upkeep (not counted): #234's first screenshot run showed the phone's show-all button on tablet and desktop too, because the shared `button.fl-btn` rule outranked the hide rule; the hide rule now sits under `.code-shell`, and a wide-screen test checks the button stays hidden. Each release changed 10 captures (route-code-lab and realism-audit at every viewport), and Claude reviewed them before accepting.
 
 ## 8 December 2026
 

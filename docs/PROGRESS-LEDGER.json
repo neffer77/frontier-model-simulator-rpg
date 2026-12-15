@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "250b34b8c87139e5a167c373280f1cf83de46159",
+  "main_sha": "265a31656c484704bf24f2fe2b743f10de0afe06",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "250b34b8c87139e5a167c373280f1cf83de46159",
+  "latest_deployed_sha": "265a31656c484704bf24f2fe2b743f10de0afe06",
   "items": [
     {
       "id": "P5.0",
@@ -763,6 +763,18 @@
         "PR #232: Code Lab bugs ZERO, LEAK, RESUME with concepts and realism cards; New rank line; page sweep test waits for its runtime",
         "10 + 10 captures (route-code-lab and realism-audit) reviewed by Claude at every viewport before accepting them",
         "Live on Pages at 250b34b (14 Dec 2026 00:24 UTC)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-233-234",
+      "status": "verified",
+      "verified_sha": "265a31656c484704bf24f2fe2b743f10de0afe06",
+      "blockers": [],
+      "evidence": [
+        "PR #233: Code Lab bugs PADSIDE, RANK0, VOCAB with concepts and realism cards; clean-fix streak",
+        "PR #234: Code Lab bugs LOGITS, FDROP, SDPAMASK with concepts and realism cards; best streak line; phone picker folds to one row",
+        "10 + 10 captures reviewed by Claude at every viewport before accepting them",
+        "Live on Pages at 265a316 (15 Dec 2026 01:14 UTC, 14 Dec Pacific)"
       ]
     }
   ]
