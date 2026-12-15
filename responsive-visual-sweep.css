@@ -152,6 +152,8 @@ html[data-fl-responsive-mode="tablet"] .gameplay-system-grid{grid-template-colum
 /* Tablet: the help line and milestone card stayed pinned to the top while scrolling and covered about a fifth of the screen.
    As on phones, they now scroll away with the page; the bottom bar stays docked. */
 html[data-fl-responsive-mode="tablet"] .gameplay-guidance{position:relative;grid-template-columns:minmax(0,1fr) minmax(300px,.8fr)}
+/* Desktop and wide: the guidance header scrolls with the page, so it never sits over the action it points to (play-test B3). */
+html[data-fl-responsive-mode="desktop"] .gameplay-guidance,html[data-fl-responsive-mode="wide"] .gameplay-guidance{position:relative}
 html[data-fl-responsive-mode="tablet"] .fl-responsive-table-wrap>table{min-width:max(100%,760px)}
 
 /* DESKTOP: preserve the dense simulator layout but make all children shrinkable. */
