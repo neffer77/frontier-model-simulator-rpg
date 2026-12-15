@@ -154,6 +154,9 @@ html[data-fl-responsive-mode="tablet"] .gameplay-system-grid{grid-template-colum
 html[data-fl-responsive-mode="tablet"] .gameplay-guidance{position:relative;grid-template-columns:minmax(0,1fr) minmax(300px,.8fr)}
 /* Desktop and wide: the guidance header scrolls with the page, so it never sits over the action it points to (play-test B3). */
 html[data-fl-responsive-mode="desktop"] .gameplay-guidance,html[data-fl-responsive-mode="wide"] .gameplay-guidance{position:relative}
+/* The Insight hint is guidance the player acts on, so it keeps the 12px phone text floor. */
+.tech-insight-hint{font-size:12px;line-height:1.45;color:var(--fl-text-secondary,#b7c4dc);margin:10px 0 0}
+.tech-insight-hint b{color:var(--fl-text-primary,#edf3ff)}
 html[data-fl-responsive-mode="tablet"] .fl-responsive-table-wrap>table{min-width:max(100%,760px)}
 
 /* DESKTOP: preserve the dense simulator layout but make all children shrinkable. */
