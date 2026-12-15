@@ -71,7 +71,7 @@ const rmc=read('run-monitor-frontieros.css');for(const sel of['.rc-call p{','.rc
 assert(/\$\{r\.call\?'':'<button type="button" class="rm-runctl-go" data-rm-advance>/.test(rm),'run control hides Advance while a call waits');assert(/runCallHtml\(r\)/.test(read('frontier-lab.js')),'the classic run panel shows the call too');}
 // Play-test idea 0: the done card names another valid fix where the tests accept one.
 {const ca=read('command-adapters.js'),cc=read('code-lab.css');const also=[...ca.matchAll(/\n    ([a-z0-9]+):\{concept:'[A-Z0-9]+',also:'/g)].map(m=>m[1]);
-assert.deepEqual(also.sort(),['argmax','contig','cossim','gnorm','klest','lion','logsm','majvote','mup','nosync','orpo','tpsplit'],'twelve bugs name another valid fix');
+assert.deepEqual(also.sort(),['argmax','contig','cossim','gnorm','klest','lion','logsm','majvote','mup','nodecay','nosync','orpo','tpsplit'],'thirteen bugs name another valid fix');
 assert(/\$\{b\.also\?`<p class="cb-also" data-c-bug-also><b>Also valid:<\/b> \$\{esc\(b\.also\)\}<\/p>`:''\}/.test(ca),'the done card shows Also valid after the fix');
 assert(/\.cb-also\{[^}]*font-size:14px/.test(cc),'Also valid reads at 14px');}
 // Play-test idea 6: the More sheet footer names the build.
