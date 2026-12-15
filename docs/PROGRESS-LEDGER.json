@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "a55e57a6d7dbc0597af74fe3aa3b043556894dca",
+  "main_sha": "c294f05d9c5df3495e5f8e8b37ce8531b71e2138",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "a55e57a6d7dbc0597af74fe3aa3b043556894dca",
+  "latest_deployed_sha": "c294f05d9c5df3495e5f8e8b37ce8531b71e2138",
   "items": [
     {
       "id": "P5.0",
@@ -907,6 +907,17 @@
         "PR #246: Code Lab bugs FLOPS, CHINOPT, MFU, PIPEBUB, ZERO3, MAJVOTE, GNORM with concepts and realism cards; play-test fixes B2, B4, B5, B8",
         "100 captures reviewed by Claude before accepting them",
         "Live on Pages at a55e57a (15 Dec 2026 06:08 UTC, 14 Dec Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-247",
+      "status": "verified",
+      "verified_sha": "c294f05d9c5df3495e5f8e8b37ce8531b71e2138",
+      "blockers": [],
+      "evidence": [
+        "PR #247: Code Lab bugs FLOPS, CHINOPT, MFU, PIPEBUB, ZERO3, MAJVOTE, GNORM with concepts and realism cards; play-test fixes B2, B4, B5, B8",
+        "141 captures reviewed by Claude before accepting them",
+        "Live on Pages at c294f05 (15 Dec 2026 06:49 UTC, 14 Dec Pacific)"
       ]
     }
   ]
