@@ -63,6 +63,9 @@ try{
         assert.equal(result.state.savedStory.active,null);
         assert(result.state.savedStory.seen.includes('intro'),'canonical story dismissal must persist');
         if(scenario.delayMs)assert(result.state.delayedFrames>=2,'both opening and closing frames must be delayed');
+        await page.evaluate(()=>render());await page.waitForFunction(()=>window.__storyStartup.pendingFrames===0);
+        const team=await page.evaluate(()=>({active:state.story.active,employees:state.employees}));
+        assert.notEqual(team.active,'teamGrowth',`the ten-person team milestone must wait for ten people, not open with ${team.employees}`);
       }
       assert.deepEqual(errors,[]);
       result.pass=true;
