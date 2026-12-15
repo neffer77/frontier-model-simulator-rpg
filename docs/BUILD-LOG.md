@@ -502,8 +502,8 @@ Upkeep (not counted): 141 captures changed (every screen with the research tree,
 
 PR #248 (squash-merged as `794b404`, Pages `build-info.json` showed `gitSha` 794b404, 11:31 PM Pacific).
 
-181. **Concept chips show the full concept name** · S · 1 · learning · PR #248
-   - Each research chip shows its short code over the full name, so GRAD reads as Gradient norm (play-test idea 5).
+181. **Concept chips show the full name and where to meet it** · S · 1 · learning · PR #248
+   - Each research chip shows its short code over the full name, so GRAD reads as Gradient norm, and an unseen concept's explainer says where you meet it (play-test idea 5).
 182. **Code Lab bug 105: LR warmup that stays at zero** · M · 2 · learning · PR #248
    - Concept WARMUP; the fix uses true division so the learning rate climbs in equal steps instead of flooring to 0.
 183. **Code Lab bug 106: averaging batch means instead of tokens** · M · 2 · learning · PR #248
