@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "4671a931f29638476d7c8aa795b3856bcb992d4b",
+  "main_sha": "d6e4279e496d5a0770d7d31dff61b308e5f724c8",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "4671a931f29638476d7c8aa795b3856bcb992d4b",
+  "latest_deployed_sha": "d6e4279e496d5a0770d7d31dff61b308e5f724c8",
   "items": [
     {
       "id": "P5.0",
@@ -797,6 +797,17 @@
         "PR #236: Code Lab bugs NOGRAD, HEADS, BFSUM, CONTIG, INPLACE, GRADAVG with concepts and realism cards; hint button; daily pick streak",
         "10 captures reviewed by Claude at every viewport before accepting them",
         "Live on Pages at 4671a93 (15 Dec 2026 02:14 UTC, 14 Dec Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-237",
+      "status": "verified",
+      "verified_sha": "d6e4279e496d5a0770d7d31dff61b308e5f724c8",
+      "blockers": [],
+      "evidence": [
+        "PR #237: Code Lab bugs SOFTDIM, TIE, ARGMAX with concepts and realism cards; rank progress bar",
+        "10 captures reviewed by Claude at every viewport before accepting them",
+        "Live on Pages at d6e4279 (15 Dec 2026 02:43 UTC, 14 Dec Pacific)"
       ]
     }
   ]

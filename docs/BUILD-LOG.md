@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 14 December 2026 | 77 | 116 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM), #211 live at `69c582d` (8:39 AM), #213 live at `15050f1` (9:11 AM), #214 live at `519569d` (9:44 AM), #216 live at `84df907` (10:29 AM), #218 live at `fabd427` (11:11 AM), #220 live at `a25019d` (11:44 AM), #222 live at `ff94dda` (12:27 PM), #225 live at `8aebbc0` (1:06 PM), #226 live at `71aaa13` (1:44 PM), #227 live at `6804de9` (2:19 PM), #228 live at `52e2061` (2:40 PM), #229 live at `3f62ae5` (3:01 PM), #230 live at `3c64383` (3:39 PM), #231 and #232 live at `250b34b` (4:24 PM), #233 live at `17bd6c6` (4:48 PM), #234 live at `265a316` (5:14 PM), #235 live at `d44f197` (5:45 PM), #236 live at `4671a93` (6:14 PM) |
+| 14 December 2026 | 82 | 124 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM), #211 live at `69c582d` (8:39 AM), #213 live at `15050f1` (9:11 AM), #214 live at `519569d` (9:44 AM), #216 live at `84df907` (10:29 AM), #218 live at `fabd427` (11:11 AM), #220 live at `a25019d` (11:44 AM), #222 live at `ff94dda` (12:27 PM), #225 live at `8aebbc0` (1:06 PM), #226 live at `71aaa13` (1:44 PM), #227 live at `6804de9` (2:19 PM), #228 live at `52e2061` (2:40 PM), #229 live at `3f62ae5` (3:01 PM), #230 live at `3c64383` (3:39 PM), #231 and #232 live at `250b34b` (4:24 PM), #233 live at `17bd6c6` (4:48 PM), #234 live at `265a316` (5:14 PM), #235 live at `d44f197` (5:45 PM), #236 live at `4671a93` (6:14 PM), #237 live at `d6e4279` (6:43 PM) |
 | 9 to 13 December 2026 | 0 | 0 | No builds; the build restarted on 14 December |
 | 8 December 2026 | 7 | 10 | #193 live at `7475c42` (12:54 AM), #195 at `3959a10` (5:09 AM), #197 at `abcc49c` (5:46 AM), #199 at `028db31` (10:13 AM), #201 at `46da6de` (2:40 PM), #203 at `790ef9a` (3:12 PM), #205 at `9b6b4e4` (3:48 PM) |
 | 7 December 2026 | 14 | 17 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM), #169 and #170 (upkeep) at `d6a1625` (9:19 AM), #171 at `2077122` (9:45 AM), #172 at `9630152` (10:09 AM), #173 at `873386e` (10:21 AM), #174 at `ccbcaed` (10:47 AM), #176 at `ef487cc` (11:09 AM), #178 and #179 (upkeep) at `1bf10a6` (2:38 PM), #181 and #183 with #185 (upkeep) at `32ff9a3` (4:57 PM), #187 at `0985a64` (5:48 PM), #189 at `205c338` (6:43 PM), #191 at `bb00a9b` (11:53 PM) |
@@ -250,6 +250,20 @@ PR #236 (squash-merged as `4671a93`, Pages `build-info.json` showed `gitSha` 467
    - Fixing today's pick on back-to-back days builds a streak shown in the picker head; every third day pays one more insight.
 
 Upkeep (not counted): the first CI run of #236 failed once in the company dashboard test (the organizer flag was not set yet on the phone run, in code #236 does not touch); the next run with batch 12 folded in passed it. 10 captures changed (route-code-lab and realism-audit at every viewport) and Claude reviewed them before accepting them.
+
+PR #237 (squash-merged as `d6e4279`, Pages `build-info.json` showed `gitSha` d6e4279, built 02:43 UTC, 6:43 PM Pacific).
+
+78. **Code Lab bug 34: softmax over the wrong axis** · M · 2 · learning · PR #237
+   - Concept SOFTDIM; softmax over `dim=-2` normalizes each key across queries, so the fix takes it over the last dimension so each query's weights add up to 1.
+79. **Code Lab bug 35: a cloned output head instead of a tied one** · M · 2 · learning · PR #237
+   - Concept TIE; `nn.Parameter(emb.clone())` makes a second 38.6-million-weight matrix that drifts, so the fix assigns the same Parameter to the output head.
+80. **Code Lab bug 36: argmax down the examples** · M · 2 · learning · PR #237
+   - Concept ARGMAX; `argmax(dim=0)` returns one entry per class, so the fix takes the argmax over the class dimension.
+81. **Realism audit: three grounded cards for bugs 34 to 36** · S · 1 · learning · PR #237
+82. **Rank progress bar** · S · 1 · game · PR #237
+   - A thin bar under the picker header fills toward the next debugger rank.
+
+Upkeep (not counted): 10 captures changed (route-code-lab and realism-audit at every viewport) and Claude reviewed them before accepting them; the repo build log entry for #236 shipped in this PR.
 
 ## 8 December 2026
 
