@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "d6e4279e496d5a0770d7d31dff61b308e5f724c8",
+  "main_sha": "6521b1fe56956dd19a357a942961bd08de1eded3",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "d6e4279e496d5a0770d7d31dff61b308e5f724c8",
+  "latest_deployed_sha": "6521b1fe56956dd19a357a942961bd08de1eded3",
   "items": [
     {
       "id": "P5.0",
@@ -808,6 +808,17 @@
         "PR #237: Code Lab bugs SOFTDIM, TIE, ARGMAX with concepts and realism cards; rank progress bar",
         "10 captures reviewed by Claude at every viewport before accepting them",
         "Live on Pages at d6e4279 (15 Dec 2026 02:43 UTC, 14 Dec Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-238",
+      "status": "verified",
+      "verified_sha": "6521b1fe56956dd19a357a942961bd08de1eded3",
+      "blockers": [],
+      "evidence": [
+        "PR #238: Code Lab bugs SHARD, SFTMASK, GREEDY, EOS, KLPEN, PPL with concepts and realism cards; best pick streak; daily pick reaches every bug",
+        "10 captures reviewed by Claude at every viewport before accepting them",
+        "Live on Pages at 6521b1f (15 Dec 2026 03:05 UTC, 14 Dec Pacific)"
       ]
     }
   ]
