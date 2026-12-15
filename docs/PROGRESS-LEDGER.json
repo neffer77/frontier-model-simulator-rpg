@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "bfcfe695274714611e7d882f900f60a9b3aa8c2c",
+  "main_sha": "fd4d1a030b2c91ae804ecab9ddaf8908f971ab3f",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "bfcfe695274714611e7d882f900f60a9b3aa8c2c",
+  "latest_deployed_sha": "fd4d1a030b2c91ae804ecab9ddaf8908f971ab3f",
   "items": [
     {
       "id": "P5.0",
@@ -874,6 +874,17 @@
         "PR #243: Code Lab bugs PASSK, ADAMBIAS, SPECDEC, QFILTER, GBATCH, BESTOFN with concepts and realism cards; GradScaler accepted for bug 1; team milestone waits for ten people; 380px code editor",
         "58 captures reviewed by Claude before accepting them",
         "Live on Pages at bfcfe69 (15 Dec 2026 05:02 UTC, 14 Dec Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-244",
+      "status": "verified",
+      "verified_sha": "fd4d1a030b2c91ae804ecab9ddaf8908f971ab3f",
+      "blockers": [],
+      "evidence": [
+        "PR #244: Code Lab bugs EVALSE, EMA, LRSCALE, GAE, ZLOSS, SOFTCAP with concepts and realism cards; MoE launch card uses active parameters for compute on first paint",
+        "10 captures reviewed by Claude before accepting them",
+        "Live on Pages at fd4d1a0 (15 Dec 2026 05:19 UTC, 14 Dec Pacific)"
       ]
     }
   ]
