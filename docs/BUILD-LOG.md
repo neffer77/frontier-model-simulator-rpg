@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 15 December 2026 | 12 | 20 | #250 live at `1154bed` (4:13 AM) |
+| 15 December 2026 | 21 | 37 | #250 live at `1154bed` (4:13 AM), #251 live at `93c4437` (8:54 AM) |
 | 14 December 2026 | 212 | 344 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM), #211 live at `69c582d` (8:39 AM), #213 live at `15050f1` (9:11 AM), #214 live at `519569d` (9:44 AM), #216 live at `84df907` (10:29 AM), #218 live at `fabd427` (11:11 AM), #220 live at `a25019d` (11:44 AM), #222 live at `ff94dda` (12:27 PM), #225 live at `8aebbc0` (1:06 PM), #226 live at `71aaa13` (1:44 PM), #227 live at `6804de9` (2:19 PM), #228 live at `52e2061` (2:40 PM), #229 live at `3f62ae5` (3:01 PM), #230 live at `3c64383` (3:39 PM), #231 and #232 live at `250b34b` (4:24 PM), #233 live at `17bd6c6` (4:48 PM), #234 live at `265a316` (5:14 PM), #235 live at `d44f197` (5:45 PM), #236 live at `4671a93` (6:14 PM), #237 live at `d6e4279` (6:43 PM), #238 live at `6521b1f` (7:05 PM), #239 live at `885d13b` (7:27 PM), #240 live at `5032eeb` (7:49 PM), #241 live at `5f70853` (8:19 PM), #242 live at `7d92850` (8:44 PM), #243 live at `bfcfe69` (9:02 PM), #244 live at `fd4d1a0` (9:19 PM), #245 live at `f3de140` (9:38 PM), #246 live at `a55e57a` (10:08 PM), #247 live at `c294f05` (10:49 PM), #248 live at `794b404` (11:31 PM), #249 live at `4c6d7a5` (11:52 PM) |
 | 9 to 13 December 2026 | 0 | 0 | No builds; the build restarted on 14 December |
 | 8 December 2026 | 7 | 10 | #193 live at `7475c42` (12:54 AM), #195 at `3959a10` (5:09 AM), #197 at `abcc49c` (5:46 AM), #199 at `028db31` (10:13 AM), #201 at `46da6de` (2:40 PM), #203 at `790ef9a` (3:12 PM), #205 at `9b6b4e4` (3:48 PM) |
@@ -45,6 +45,28 @@ PR #250 (squash-merged as `1154bed`, Pages `build-info.json` showed `gitSha` 115
    - The foot of the More sheet reads the live build and date (play-test idea 6).
 
 Upkeep (not counted): 17 captures changed (More sheet, Code Lab bug count, realism tally) and Claude reviewed them before accepting them; the repo build log entry for #249 shipped in this PR.
+
+PR #251 (squash-merged as `93c4437`, Pages `build-info.json` showed `gitSha` 93c4437, 8:54 AM Pacific).
+
+13. **Code Lab bug 133: parameter count that leaves out the MLP** · M · 2 · learning · PR #251
+   - Concept PARAMS; the fix counts 12·d² per layer (4d² attention, 8d² MLP), so a 32-layer, 4,096-wide plan books 6.6 billion parameters.
+14. **Code Lab bug 134: entropy bonus missing its minus sign** · M · 2 · learning · PR #251
+   - Concept ENTROPY; the fix returns minus the sum of p log p, so the bonus rewards exploring instead of certainty.
+15. **Code Lab bug 135: Brier score that does not square the errors** · M · 2 · learning · PR #251
+   - Concept BRIER; the fix squares each error, so an honest 70% forecast beats rounding to 0 or 1.
+16. **Code Lab bug 136: Cohen’s kappa divided by the wrong amount** · M · 2 · learning · PR #251
+   - Concept KAPPA; the fix divides by 1 minus chance agreement, so kappa stays at or below 1.
+17. **Code Lab bug 137: reward normalization by the variance** · M · 2 · learning · PR #251
+   - Concept REWNORM; the fix divides by the standard deviation plus a small epsilon, so tightly clustered batches no longer blow up.
+18. **Code Lab bug 138: new-token budget that ignores the prompt** · M · 2 · learning · PR #251
+   - Concept CTXFIT; the fix caps new tokens at the room left in the context window.
+19. **Code Lab bug 139: tanh GELU without its one half** · M · 2 · learning · PR #251
+   - Concept GELU; the fix keeps the 0.5 factor, so large activations match the reference.
+20. **Realism audit: seven grounded cards for bugs 133 to 139** · S · 1 · learning · PR #251
+21. **Home names the next system to unlock** · M · 2 · game · PR #251
+   - A card shows the next locked system, the chapter that opens it and a button to continue the current objective (play-test idea 2, in part).
+
+Upkeep (not counted): 25 captures changed (next-unlock card, Code Lab bug count, realism tally) and Claude reviewed them before accepting them; a domain-count test moved to the new totals; the repo build log entry for #250 shipped in this PR.
 
 ## 14 December 2026
 
