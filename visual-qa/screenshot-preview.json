@@ -1,3 +1,4 @@
 {
-  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early"]
+  "keys": ["*"],
+  "focus": [".code-levels", ".cb-hint-row"]
 }
