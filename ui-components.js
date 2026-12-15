@@ -21,7 +21,7 @@
     }
   }
   class LabInstallPrompt extends HTMLElement{
-    connectedCallback(){this.innerHTML=`<div><span>INSTALL FRONTIER LAB</span><b>Launch like an app</b><p>Install this web game for a standalone home-screen experience.</p></div><button type="button">Install</button>`;this.querySelector('button').onclick=()=>window.frontierInstallApp?.();}
+    connectedCallback(){this.innerHTML=`<div><span>INSTALL FRONTIER LAB</span><b>Launch like an app</b><p>Install this web game for a standalone home-screen experience.</p></div><div class="lab-install-actions"><button type="button" class="lab-install-later">Not now</button><button type="button" class="lab-install-go">Install</button></div>`;this.querySelector('.lab-install-go').onclick=()=>window.frontierInstallApp?.();this.querySelector('.lab-install-later').onclick=()=>{try{localStorage.setItem('frontier.installDismissed','1')}catch(e){}this.remove()};}
   }
   if(!customElements.get('lab-objective-card'))customElements.define('lab-objective-card',LabObjectiveCard);
   if(!customElements.get('lab-disclosure'))customElements.define('lab-disclosure',LabDisclosure);

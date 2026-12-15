@@ -288,6 +288,13 @@
     LIB.c.TOKF1,
     LIB.c.COSSIM,
     LIB.c.DOUBLEBOS,
+    LIB.c.MINP,
+    LIB.c.NDCG,
+    LIB.c.ATTNSINK,
+    LIB.c.MUP,
+    LIB.c.NGRAMLAP,
+    LIB.c.ADVDETACH,
+    LIB.c.WINRATE,
     LIB.c.DDP,
   ].filter(Boolean).map(Object.freeze));
   const BY_ID=new Map(CONCEPTS.map(c=>[c.id,c])),BY_TERM=new Map(CONCEPTS.map(c=>[c.term,c]));
@@ -468,6 +475,13 @@
     TOKF1:LIB.r.TOKF1,
     COSSIM:LIB.r.COSSIM,
     DOUBLEBOS:LIB.r.DOUBLEBOS,
+    MINP:LIB.r.MINP,
+    NDCG:LIB.r.NDCG,
+    ATTNSINK:LIB.r.ATTNSINK,
+    MUP:LIB.r.MUP,
+    NGRAMLAP:LIB.r.NGRAMLAP,
+    ADVDETACH:LIB.r.ADVDETACH,
+    WINRATE:LIB.r.WINRATE,
     DEDUP:[
       {id:'dedup-shard',prompt:'Dedup runs separately on each of 512 shards. Which duplicates can it never remove?',
         options:[['cross','Copies that sit in different shards'],['exact','Exact copies in the same shard'],['near','Near copies in the same shard']],answer:'cross',

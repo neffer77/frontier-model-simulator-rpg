@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 14 December 2026 | 180 | 291 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM), #211 live at `69c582d` (8:39 AM), #213 live at `15050f1` (9:11 AM), #214 live at `519569d` (9:44 AM), #216 live at `84df907` (10:29 AM), #218 live at `fabd427` (11:11 AM), #220 live at `a25019d` (11:44 AM), #222 live at `ff94dda` (12:27 PM), #225 live at `8aebbc0` (1:06 PM), #226 live at `71aaa13` (1:44 PM), #227 live at `6804de9` (2:19 PM), #228 live at `52e2061` (2:40 PM), #229 live at `3f62ae5` (3:01 PM), #230 live at `3c64383` (3:39 PM), #231 and #232 live at `250b34b` (4:24 PM), #233 live at `17bd6c6` (4:48 PM), #234 live at `265a316` (5:14 PM), #235 live at `d44f197` (5:45 PM), #236 live at `4671a93` (6:14 PM), #237 live at `d6e4279` (6:43 PM), #238 live at `6521b1f` (7:05 PM), #239 live at `885d13b` (7:27 PM), #240 live at `5032eeb` (7:49 PM), #241 live at `5f70853` (8:19 PM), #242 live at `7d92850` (8:44 PM), #243 live at `bfcfe69` (9:02 PM), #244 live at `fd4d1a0` (9:19 PM), #245 live at `f3de140` (9:38 PM), #246 live at `a55e57a` (10:08 PM), #247 live at `c294f05` (10:49 PM) |
+| 14 December 2026 | 200 | 325 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM), #211 live at `69c582d` (8:39 AM), #213 live at `15050f1` (9:11 AM), #214 live at `519569d` (9:44 AM), #216 live at `84df907` (10:29 AM), #218 live at `fabd427` (11:11 AM), #220 live at `a25019d` (11:44 AM), #222 live at `ff94dda` (12:27 PM), #225 live at `8aebbc0` (1:06 PM), #226 live at `71aaa13` (1:44 PM), #227 live at `6804de9` (2:19 PM), #228 live at `52e2061` (2:40 PM), #229 live at `3f62ae5` (3:01 PM), #230 live at `3c64383` (3:39 PM), #231 and #232 live at `250b34b` (4:24 PM), #233 live at `17bd6c6` (4:48 PM), #234 live at `265a316` (5:14 PM), #235 live at `d44f197` (5:45 PM), #236 live at `4671a93` (6:14 PM), #237 live at `d6e4279` (6:43 PM), #238 live at `6521b1f` (7:05 PM), #239 live at `885d13b` (7:27 PM), #240 live at `5032eeb` (7:49 PM), #241 live at `5f70853` (8:19 PM), #242 live at `7d92850` (8:44 PM), #243 live at `bfcfe69` (9:02 PM), #244 live at `fd4d1a0` (9:19 PM), #245 live at `f3de140` (9:38 PM), #246 live at `a55e57a` (10:08 PM), #247 live at `c294f05` (10:49 PM), #248 live at `794b404` (11:31 PM) |
 | 9 to 13 December 2026 | 0 | 0 | No builds; the build restarted on 14 December |
 | 8 December 2026 | 7 | 10 | #193 live at `7475c42` (12:54 AM), #195 at `3959a10` (5:09 AM), #197 at `abcc49c` (5:46 AM), #199 at `028db31` (10:13 AM), #201 at `46da6de` (2:40 PM), #203 at `790ef9a` (3:12 PM), #205 at `9b6b4e4` (3:48 PM) |
 | 7 December 2026 | 14 | 17 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM), #169 and #170 (upkeep) at `d6a1625` (9:19 AM), #171 at `2077122` (9:45 AM), #172 at `9630152` (10:09 AM), #173 at `873386e` (10:21 AM), #174 at `ccbcaed` (10:47 AM), #176 at `ef487cc` (11:09 AM), #178 and #179 (upkeep) at `1bf10a6` (2:38 PM), #181 and #183 with #185 (upkeep) at `32ff9a3` (4:57 PM), #187 at `0985a64` (5:48 PM), #189 at `205c338` (6:43 PM), #191 at `bb00a9b` (11:53 PM) |
@@ -499,6 +499,49 @@ PR #247 (squash-merged as `c294f05`, Pages `build-info.json` showed `gitSha` c29
    - It no longer sits over the Advance training button on desktop and wide screens (play-test bug B3).
 
 Upkeep (not counted): 141 captures changed (every screen with the research tree, Code Lab, the realism audit and the desktop header) and Claude reviewed them before accepting them; the first CI run caught the Insight line at 10px on phones, so it got its own 12px style; the Code Lab tests now pick the right daily bug for 104 bugs; the repo build log entry for #246 shipped in this PR.
+
+PR #248 (squash-merged as `794b404`, Pages `build-info.json` showed `gitSha` 794b404, 11:31 PM Pacific).
+
+181. **Concept chips show the full name and where to meet it** · S · 1 · learning · PR #248
+   - Each research chip shows its short code over the full name, so GRAD reads as Gradient norm, and an unseen concept's explainer says where you meet it (play-test idea 5).
+182. **Code Lab bug 105: LR warmup that stays at zero** · M · 2 · learning · PR #248
+   - Concept WARMUP; the fix uses true division so the learning rate climbs in equal steps instead of flooring to 0.
+183. **Code Lab bug 106: averaging batch means instead of tokens** · M · 2 · learning · PR #248
+   - Concept TOKMEAN; the fix adds every token loss and divides by the total token count.
+184. **Code Lab bug 107: Arena Elo with the ratings swapped** · M · 2 · learning · PR #248
+   - Concept ELO; the fix uses 1 / (1 + 10^((R_B - R_A) / 400)), so a 200-point favourite expects about 76%.
+185. **Code Lab bug 108: recall@k divided by k** · M · 2 · learning · PR #248
+   - Concept RECALLK; the fix divides hits by the number of relevant documents, not by k.
+186. **Code Lab bug 109: reciprocal rank counted from zero** · M · 2 · learning · PR #248
+   - Concept MRR; the fix counts positions from 1, so a top hit scores 1 instead of dividing by zero.
+187. **Code Lab bug 110: Gumbel-max with exponential noise** · M · 2 · learning · PR #248
+   - Concept GUMBEL; the fix uses -log(-log u), so samples match the softmax exactly.
+188. **Code Lab bug 111: log of softmax that underflows to -inf** · M · 2 · learning · PR #248
+   - Concept LOGSM; the fix calls log_softmax, which stays finite for every logit.
+189. **Code Lab bug 112: Jaccard dedup divided by one document** · M · 2 · learning · PR #248
+   - Concept JACCARD; the fix divides shared shingles by the union, not by one side.
+190. **Code Lab bug 113: position interpolation that stretches instead of shrinks** · M · 2 · learning · PR #248
+   - Concept POSINTERP; the fix divides positions by the length ratio so they stay in the trained range.
+191. **Code Lab bug 114: every DataLoader worker on the same seed** · M · 2 · learning · PR #248
+   - Concept WORKERSEED; the fix adds the worker id so workers draw different augmentations.
+192. **Code Lab bug 115: exact match without normalization** · M · 2 · learning · PR #248
+   - Concept EXACTMATCH; the fix lowercases, strips punctuation and articles, and collapses whitespace before comparing.
+193. **Code Lab bug 116: token F1 where precision equals recall** · M · 2 · learning · PR #248
+   - Concept TOKF1; the fix divides precision by the predicted length.
+194. **Code Lab bug 117: retrieval ranked by raw dot product** · M · 2 · learning · PR #248
+   - Concept COSSIM; the fix divides by both norms so only direction counts.
+195. **Code Lab bug 118: chat template plus a second BOS** · M · 2 · learning · PR #248
+   - Concept DOUBLEBOS; the fix tokenizes templated text without adding special tokens again.
+196. **Realism audit: seven grounded cards for bugs 105 to 111** · S · 1 · learning · PR #248
+197. **Realism audit: seven grounded cards for bugs 112 to 118** · S · 1 · learning · PR #248
+198. **Code Lab bug 1 accepts a GradScaler passed in as an argument** · S · 1 · learning · PR #248
+   - The standard fix now passes however the scaler reaches the training step (play-test bug B11).
+199. **Run telemetry shows FLOPs and compute used so far** · S · 1 · game · PR #248
+   - Both count up against the planned totals as training advances, and the panel says compute is reserved at launch (play-test bug B12).
+200. **The runway crisis line names its day** · S · 1 · game · PR #248
+   - The warning says which day it fired and the runway then, and points to the live runway in the top bar (play-test bug B13).
+
+Upkeep (not counted): the learning library was split into a second file to stay under the per-file budget; 75 captures changed (concept chips, the bug count and the realism tally) and Claude reviewed them before accepting them; CI caught the concept chips below the 12px phone text floor and the Token-weighted loss card wrapping to three lines on phones, so the chips went to 12px and the card is now Per-token loss; the repo build log entry for #247 shipped in this PR.
 
 ## 8 December 2026
 
