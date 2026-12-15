@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 14 December 2026 | 135 | 214 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM), #211 live at `69c582d` (8:39 AM), #213 live at `15050f1` (9:11 AM), #214 live at `519569d` (9:44 AM), #216 live at `84df907` (10:29 AM), #218 live at `fabd427` (11:11 AM), #220 live at `a25019d` (11:44 AM), #222 live at `ff94dda` (12:27 PM), #225 live at `8aebbc0` (1:06 PM), #226 live at `71aaa13` (1:44 PM), #227 live at `6804de9` (2:19 PM), #228 live at `52e2061` (2:40 PM), #229 live at `3f62ae5` (3:01 PM), #230 live at `3c64383` (3:39 PM), #231 and #232 live at `250b34b` (4:24 PM), #233 live at `17bd6c6` (4:48 PM), #234 live at `265a316` (5:14 PM), #235 live at `d44f197` (5:45 PM), #236 live at `4671a93` (6:14 PM), #237 live at `d6e4279` (6:43 PM), #238 live at `6521b1f` (7:05 PM), #239 live at `885d13b` (7:27 PM), #240 live at `5032eeb` (7:49 PM), #241 live at `5f70853` (8:19 PM), #242 live at `7d92850` (8:44 PM) |
+| 14 December 2026 | 144 | 229 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM), #211 live at `69c582d` (8:39 AM), #213 live at `15050f1` (9:11 AM), #214 live at `519569d` (9:44 AM), #216 live at `84df907` (10:29 AM), #218 live at `fabd427` (11:11 AM), #220 live at `a25019d` (11:44 AM), #222 live at `ff94dda` (12:27 PM), #225 live at `8aebbc0` (1:06 PM), #226 live at `71aaa13` (1:44 PM), #227 live at `6804de9` (2:19 PM), #228 live at `52e2061` (2:40 PM), #229 live at `3f62ae5` (3:01 PM), #230 live at `3c64383` (3:39 PM), #231 and #232 live at `250b34b` (4:24 PM), #233 live at `17bd6c6` (4:48 PM), #234 live at `265a316` (5:14 PM), #235 live at `d44f197` (5:45 PM), #236 live at `4671a93` (6:14 PM), #237 live at `d6e4279` (6:43 PM), #238 live at `6521b1f` (7:05 PM), #239 live at `885d13b` (7:27 PM), #240 live at `5032eeb` (7:49 PM), #241 live at `5f70853` (8:19 PM), #242 live at `7d92850` (8:44 PM), #243 live at `bfcfe69` (9:02 PM) |
 | 9 to 13 December 2026 | 0 | 0 | No builds; the build restarted on 14 December |
 | 8 December 2026 | 7 | 10 | #193 live at `7475c42` (12:54 AM), #195 at `3959a10` (5:09 AM), #197 at `abcc49c` (5:46 AM), #199 at `028db31` (10:13 AM), #201 at `46da6de` (2:40 PM), #203 at `790ef9a` (3:12 PM), #205 at `9b6b4e4` (3:48 PM) |
 | 7 December 2026 | 14 | 17 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM), #169 and #170 (upkeep) at `d6a1625` (9:19 AM), #171 at `2077122` (9:45 AM), #172 at `9630152` (10:09 AM), #173 at `873386e` (10:21 AM), #174 at `ccbcaed` (10:47 AM), #176 at `ef487cc` (11:09 AM), #178 and #179 (upkeep) at `1bf10a6` (2:38 PM), #181 and #183 with #185 (upkeep) at `32ff9a3` (4:57 PM), #187 at `0985a64` (5:48 PM), #189 at `205c338` (6:43 PM), #191 at `bb00a9b` (11:53 PM) |
@@ -389,6 +389,28 @@ PR #242 (squash-merged as `7d92850`, Pages `build-info.json` showed `gitSha` 7d9
    - Fixing the last bug in a domain grants one research insight, and the done card says the domain is complete.
 
 Upkeep (not counted): 10 captures changed (route-code-lab and realism-audit at every viewport) and Claude reviewed them before accepting them; the repo build log entry for #241 shipped in this PR; the JavaScript budget was raised from 1.5 MB to 2 MB (release budgets v4) at the project owner's decision of 14 Dec 2026.
+
+PR #243 (squash-merged as `bfcfe69`, Pages `build-info.json` showed `gitSha` bfcfe69, 9:02 PM Pacific).
+
+136. **Code Lab bug 73: a pass@k estimate that treats draws as independent** · M · 2 · learning · PR #243
+   - Concept PASSK; the fix uses the unbiased estimator 1 - C(n - c, k) / C(n, k) over n samples.
+137. **Code Lab bug 74: Adam bias correction that multiplies b1 by t** · M · 2 · learning · PR #243
+   - Concept ADAMBIAS; the fix divides the first moment by 1 - b1 ** t.
+138. **Code Lab bug 75: speculative decoding with the ratio upside down** · M · 2 · learning · PR #243
+   - Concept SPECDEC; the fix accepts a draft token with probability min(1, p / q), target over draft.
+139. **Code Lab bug 76: a quality filter that keeps the low scores** · M · 2 · learning · PR #243
+   - Concept QFILTER; the fix keeps documents whose score is at or above the threshold.
+140. **Code Lab bug 77: every rank loading the whole global batch** · M · 2 · learning · PR #243
+   - Concept GBATCH; the fix gives each rank global_batch // world_size examples.
+141. **Code Lab bug 78: best-of-n that keeps the lowest-reward sample** · M · 2 · learning · PR #243
+   - Concept BESTOFN; the fix keeps the sample with the highest reward.
+142. **Realism audit: six grounded cards for bugs 73 to 78** · S · 1 · learning · PR #243
+143. **Code Lab bug 1 accepts the GradScaler fix** · S · 1 · learning · PR #243
+   - Keeping FP16 autocast and scaling the loss with a GradScaler now passes, as well as switching to bf16 (play-test bug B9).
+144. **Team milestone waits for ten people** · S · 1 · game · PR #243
+   - The Team Milestone story no longer opens on Day 1 with five people (play-test bug B1); the code editor also keeps a 380px height on every screen (B10).
+
+Upkeep (not counted): 58 captures changed (Code Lab and realism audit at every viewport, and the founder story card on company, training, hiring, roadmap and governance screens now that the team milestone waits) and Claude reviewed them before accepting them; the repo build log entry for #242 shipped in this PR.
 
 ## 8 December 2026
 

@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "7d928500ec85e0c3e97dbc662de175d59de38b4f",
+  "main_sha": "bfcfe695274714611e7d882f900f60a9b3aa8c2c",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "7d928500ec85e0c3e97dbc662de175d59de38b4f",
+  "latest_deployed_sha": "bfcfe695274714611e7d882f900f60a9b3aa8c2c",
   "items": [
     {
       "id": "P5.0",
@@ -860,9 +860,20 @@
       "verified_sha": "7d928500ec85e0c3e97dbc662de175d59de38b4f",
       "blockers": [],
       "evidence": [
-        "PR #242: Code Lab bugs LORA, SMAX, KVCAT, INT8, NCE, GRPOADV with concepts and realism cards; domain progress and the next bug in the same domain on the done card; fault tables compacted under the JS budget",
+        "PR #242: Code Lab bugs DROPSCALE, SMOOTH, COSINE, BEAMLEN, PACK, MIX with concepts and realism cards; a domain-complete reward of one research insight; JavaScript budget raised to 2 MB at the owner's decision",
         "10 captures reviewed by Claude at every viewport before accepting them",
         "Live on Pages at 7d92850 (15 Dec 2026 04:44 UTC, 14 Dec Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-243",
+      "status": "verified",
+      "verified_sha": "bfcfe695274714611e7d882f900f60a9b3aa8c2c",
+      "blockers": [],
+      "evidence": [
+        "PR #243: Code Lab bugs PASSK, ADAMBIAS, SPECDEC, QFILTER, GBATCH, BESTOFN with concepts and realism cards; GradScaler accepted for bug 1; team milestone waits for ten people; 380px code editor",
+        "58 captures reviewed by Claude before accepting them",
+        "Live on Pages at bfcfe69 (15 Dec 2026 05:02 UTC, 14 Dec Pacific)"
       ]
     }
   ]
