@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "5f70853aa49aeb8d44588e3cf68f762b84a8ce49",
+  "main_sha": "7d928500ec85e0c3e97dbc662de175d59de38b4f",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "5f70853aa49aeb8d44588e3cf68f762b84a8ce49",
+  "latest_deployed_sha": "7d928500ec85e0c3e97dbc662de175d59de38b4f",
   "items": [
     {
       "id": "P5.0",
@@ -852,6 +852,17 @@
         "PR #241: Code Lab bugs LORA, SMAX, KVCAT, INT8, NCE, GRPOADV with concepts and realism cards; domain progress and the next bug in the same domain on the done card; fault tables compacted under the JS budget",
         "10 captures reviewed by Claude at every viewport before accepting them",
         "Live on Pages at 5f70853 (15 Dec 2026 04:19 UTC, 14 Dec Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-242",
+      "status": "verified",
+      "verified_sha": "7d928500ec85e0c3e97dbc662de175d59de38b4f",
+      "blockers": [],
+      "evidence": [
+        "PR #242: Code Lab bugs LORA, SMAX, KVCAT, INT8, NCE, GRPOADV with concepts and realism cards; domain progress and the next bug in the same domain on the done card; fault tables compacted under the JS budget",
+        "10 captures reviewed by Claude at every viewport before accepting them",
+        "Live on Pages at 7d92850 (15 Dec 2026 04:44 UTC, 14 Dec Pacific)"
       ]
     }
   ]
