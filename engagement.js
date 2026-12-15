@@ -24,7 +24,7 @@ function nextUnlockText(){
   if(locked)return `${locked.name}: needs infra ${locked.minInfra}${locked.requires?` + ${locked.requires}`:""}`;
   return "Frontier-scale research campaign";
 }
-function closeLabBriefing(){_briefingPending=false;const el=document.querySelector('.lab-brief-back');if(el)el.remove()}
+function closeLabBriefing(){_briefingPending=false;const el=document.querySelector('.lab-brief-back');if(el)el.remove();document.body.classList.remove('lab-brief-open')}
 function labBriefing(){
   if(!_briefingPending||!state.started)return"";
   const hours=Math.max(4,Math.round((Date.now()-_previousSeen)/3600000));
@@ -33,7 +33,7 @@ function labBriefing(){
   return `<div class="lab-brief-back"><div class="lab-brief"><div class="eyebrow">LAB BRIEFING · ${hours}H SINCE LAST SESSION</div><h2>${esc(state.company)} is exactly where you left it.</h2><p>No streak lost. No progress expired. Here is the shortest path back into flow.</p><div class="brief-grid"><div><span>TRAINING</span><b>${esc(run)}</b></div><div><span>COMPETITION</span><b>Helix score ${rival}</b></div><div><span>MASTERY TARGET</span><b>${masteryTarget()}</b></div><div><span>NEXT UNLOCK</span><b>${esc(nextUnlockText())}</b></div></div><div class="focus-thread"><span>NEXT THREAD</span><b>${esc(nextFocusThread())}</b></div><button class="primary" onclick="closeLabBriefing()">JUMP BACK IN →</button></div></div>`;
 }
 function injectFocusThread(){
-  if(!state.started)return;const campus=document.querySelector('.campus');if(!campus)return;const old=campus.querySelector('.focus-thread-chip');if(old)old.remove();campus.insertAdjacentHTML('beforeend',`<div class="focus-thread-chip"><span>FOCUS THREAD</span><b>${esc(nextFocusThread())}</b></div>`);if(_briefingPending&&!document.querySelector('.lab-brief-back'))document.body.insertAdjacentHTML('beforeend',labBriefing());
+  if(!state.started)return;const campus=document.querySelector('.campus');if(!campus)return;const old=campus.querySelector('.focus-thread-chip');if(old)old.remove();campus.insertAdjacentHTML('beforeend',`<div class="focus-thread-chip"><span>FOCUS THREAD</span><b>${esc(nextFocusThread())}</b></div>`);if(_briefingPending&&!document.querySelector('.lab-brief-back')){const html=labBriefing();if(html){document.body.insertAdjacentHTML('beforeend',html);document.body.classList.add('lab-brief-open')}}
 }
 const _engagementRender=render;
 render=function(){_engagementRender();injectFocusThread()};
