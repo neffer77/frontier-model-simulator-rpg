@@ -1,3 +1,4 @@
 {
-  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early"]
+  "keys": "*",
+  "focus": [".knowledge-name", ".telemetry-grid", ".code-levels"]
 }
