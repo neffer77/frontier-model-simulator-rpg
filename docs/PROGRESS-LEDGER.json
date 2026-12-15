@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "3c64383bc468c10902d355d328f961087388035b",
+  "main_sha": "250b34b8c87139e5a167c373280f1cf83de46159",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "3c64383bc468c10902d355d328f961087388035b",
+  "latest_deployed_sha": "250b34b8c87139e5a167c373280f1cf83de46159",
   "items": [
     {
       "id": "P5.0",
@@ -751,6 +751,18 @@
         "PR #230: incidents SPIKE, RHACK, TMPL, NOISE with roles, cases, lessons, postmortems, debt links, concepts and realism cards; Code Lab Next bug button",
         "70 captures (13 company-page scenes and realism-audit) reviewed by Claude at every viewport before accepting them",
         "Live on Pages at 3c64383 (14 Dec 2026 23:39 UTC)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-231-232",
+      "status": "verified",
+      "verified_sha": "250b34b8c87139e5a167c373280f1cf83de46159",
+      "blockers": [],
+      "evidence": [
+        "PR #231: Code Lab bugs CLIP, DECAY, SHUF with concepts and realism cards; debugger rank in the picker",
+        "PR #232: Code Lab bugs ZERO, LEAK, RESUME with concepts and realism cards; New rank line; page sweep test waits for its runtime",
+        "10 + 10 captures (route-code-lab and realism-audit) reviewed by Claude at every viewport before accepting them",
+        "Live on Pages at 250b34b (14 Dec 2026 00:24 UTC)"
       ]
     }
   ]
