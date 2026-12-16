@@ -4,3 +4,7 @@
 .balance-tempo span{display:block;font-size:10px;letter-spacing:.14em;color:#7fb2d0;font-weight:900}.balance-tempo b{display:block;margin-top:4px;color:#edfaff;font-size:15px}.balance-tempo small{display:block;margin-top:3px;color:#9fb4c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .balance-tempo.runway-watch{border-color:#705f32}.balance-tempo.runway-low,.balance-tempo.runway-critical{border-color:#7c3542}.balance-tempo.runway-critical{box-shadow:0 0 0 1px #ff718522,0 12px 34px #0005}
 @media(max-width:720px){.balance-tempo{grid-template-columns:1fr 1fr}.balance-tempo>div:last-child{grid-column:1/-1}.balance-tempo b{font-size:14px}.balance-tempo small{white-space:normal}}
+
+.feed .feed-x{font-style:normal;margin-left:6px;padding:0 6px;border-radius:999px;background:#13233a;color:#9fd8ff;font-size:10px;font-weight:800;white-space:nowrap}
+.tech-node.affordable{border-color:#4fd3a4;box-shadow:inset 0 0 0 1px #4fd3a433,0 0 22px #4fd3a41f}.tech-node.affordable small{color:#8ff0c8}
+.run-progress .run-eta{display:block;margin-top:6px;font-size:12px;color:#9fb4c4}

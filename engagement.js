@@ -9,6 +9,8 @@ function masteryTarget(){
   const keys=["GRAD","PP","ROUTE","DEDUP","ORR","CHIN","LOST","SPIKE","RHACK","TMPL","NOISE","CONTAM","TTFT","DPO","FSDP","FP8","FLASH"];
   return keys.sort((a,b)=>(state.knowledge[a]||0)-(state.knowledge[b]||0))[0];
 }
+// The briefing names the concept in full, so a new player knows what PP or ORR means (play-test idea 5).
+function masteryTargetLabel(){const k=masteryTarget(),name=typeof CONCEPT_CHIP_NAMES==='object'&&CONCEPT_CHIP_NAMES?CONCEPT_CHIP_NAMES[k]:null;return name?`${name} (${k})`:k}
 function nextFocusThread(){
   if(state.selectedIncident){const i=INCIDENTS.find(x=>x.id===state.selectedIncident);return i?`Resolve ${i.title}`:"Resolve live incident"}
   if(state.activeRun)return `Advance ${state.activeRun.name} · ${state.activeRun.progress}% complete`;
@@ -30,7 +32,7 @@ function labBriefing(){
   const hours=Math.max(4,Math.round((Date.now()-_previousSeen)/3600000));
   const run=state.activeRun?`${state.activeRun.name} · ${state.activeRun.progress}% · ${state.activeRun.phase}`:"No active training run";
   const rival=typeof rivalScore==="function"?rivalScore():"—";
-  return `<div class="lab-brief-back"><div class="lab-brief"><div class="eyebrow">LAB BRIEFING · ${hours}H SINCE LAST SESSION</div><h2>${esc(state.company)} is exactly where you left it.</h2><p>No streak lost. No progress expired. Here is the shortest path back into flow.</p><div class="brief-grid"><div><span>TRAINING</span><b>${esc(run)}</b></div><div><span>COMPETITION</span><b>Helix score ${rival}</b></div><div><span>MASTERY TARGET</span><b>${masteryTarget()}</b></div><div><span>NEXT UNLOCK</span><b>${esc(nextUnlockText())}</b></div></div><div class="focus-thread"><span>NEXT THREAD</span><b>${esc(nextFocusThread())}</b></div><button class="primary" onclick="closeLabBriefing()">JUMP BACK IN →</button></div></div>`;
+  return `<div class="lab-brief-back"><div class="lab-brief"><div class="eyebrow">LAB BRIEFING · ${hours}H SINCE LAST SESSION</div><h2>${esc(state.company)} is exactly where you left it.</h2><p>No streak lost. No progress expired. Here is the shortest path back into flow.</p><div class="brief-grid"><div><span>TRAINING</span><b>${esc(run)}</b></div><div><span>COMPETITION</span><b>Helix score ${rival}</b></div><div><span>MASTERY TARGET</span><b>${esc(masteryTargetLabel())}</b></div><div><span>NEXT UNLOCK</span><b>${esc(nextUnlockText())}</b></div></div><div class="focus-thread"><span>NEXT THREAD</span><b>${esc(nextFocusThread())}</b></div><button class="primary" data-testid="jump-back-in" onclick="closeLabBriefing()">JUMP BACK IN →</button></div></div>`;
 }
 function injectFocusThread(){
   if(!state.started)return;const campus=document.querySelector('.campus');if(!campus)return;const old=campus.querySelector('.focus-thread-chip');if(old)old.remove();campus.insertAdjacentHTML('beforeend',`<div class="focus-thread-chip"><span>FOCUS THREAD</span><b>${esc(nextFocusThread())}</b></div>`);if(_briefingPending&&!document.querySelector('.lab-brief-back')){const html=labBriefing();if(html){document.body.insertAdjacentHTML('beforeend',html);document.body.classList.add('lab-brief-open')}}
