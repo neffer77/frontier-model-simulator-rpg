@@ -24,6 +24,22 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
   assert.equal(text(1,2),'2 insight · 1 more needed');assert.equal(text(2,2),'2 insight · ready to research');assert.equal(text(5,2),'2 insight · ready to research');
   assert(/afford\?" affordable":""/.test(lab),'an affordable node gets the affordable class');assert(css.includes('.tech-node.affordable{'),'the affordable node has a style')}
 
+// Weekly goals pay one insight each, a bonus for all three, and a streak across full weeks.
+{const src=['weekNumber','weekGoals','markWeekGoal','weekGoalsHtml'].map(n=>grab(lab,n)).join('\n');const wg=lab.slice(lab.indexOf('const WEEK_GOALS='),lab.indexOf('\n',lab.indexOf('const WEEK_GOALS=')));
+  const make=()=>{const state={day:1,research:0,feed:[]};const log=m=>state.feed.unshift(m);const api=new Function('state','log','esc',`${wg}\n${src};return {weekNumber,weekGoals,markWeekGoal,weekGoalsHtml}`)(state,log,esc);return {state,...api}};
+  const t=make();assert.equal(t.weekNumber(1),1);assert.equal(t.weekNumber(7),1);assert.equal(t.weekNumber(8),2);
+  assert.match(t.weekGoalsHtml(),/data-week-goals="0"/);assert.match(t.weekGoalsHtml(),/Week 1 goals · 0\/3/);assert.match(t.weekGoalsHtml(),/7 days left/);
+  t.markWeekGoal('ship');assert.equal(t.state.research,1,'a goal pays one insight');t.markWeekGoal('ship');assert.equal(t.state.research,1,'a goal pays once a week');
+  t.markWeekGoal('nope');assert.equal(t.state.research,1);t.state.day=7;assert.match(t.weekGoalsHtml(),/Last day/);
+  t.markWeekGoal('incident');t.markWeekGoal('research');assert.equal(t.state.research,4,'all three goals pay a bonus insight');assert.equal(t.state.weekGoals.streak,1);
+  assert.match(t.weekGoalsHtml(),/data-week-goals="3"/);assert.match(t.weekGoalsHtml(),/All done · 1-week streak/);assert.match(t.state.feed[0],/All three week 1 goals done\. \+1 bonus insight/);
+  t.state.day=9;assert.match(t.weekGoalsHtml(),/Week 2 goals · 0\/3/);assert.equal(t.state.weekGoals.streak,1,'a full week keeps the streak into the next week');
+  ['ship','incident','research'].forEach(t.markWeekGoal);assert.equal(t.state.weekGoals.streak,2);assert.match(t.state.feed[0],/a 2-week streak/);
+  t.state.day=30;t.weekGoals();assert.equal(t.state.weekGoals.streak,0,'a skipped week resets the streak');
+  const u=make();u.markWeekGoal('ship');u.state.day=8;u.weekGoals();assert.equal(u.state.weekGoals.streak,0,'an unfinished week resets the streak');assert.deepEqual(u.state.weekGoals.done,{});
+  assert(lab.includes('markWeekGoal("research");save();render()}')&&lab.includes('markWeekGoal("ship");save();render()}')&&lab.includes('state.reputation+=2;markWeekGoal("incident");'),'research, ship and right incident calls tick their goals');
+  assert(lab.includes('</div>${weekGoalsHtml()}${r?runPanel(r):launchPanel()}</section>'),'the goals card sits at the top of training operations');assert(css.includes('.week-goals li.done{'),'finished goals have a style')}
+
 // Stable hooks for automated play-testing on the main actions.
 for(const [src,id] of [[lab,'advance-training'],[lab,'open-incident'],[lab,'tech-${t.id}'],[engage,'jump-back-in']])assert(src.includes(`data-testid="${id}"`),`data-testid ${id} missing`);
 console.log('game feedback static checks passed');
