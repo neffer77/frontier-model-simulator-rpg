@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 15 December 2026 | 21 | 37 | #250 live at `1154bed` (4:13 AM), #251 live at `93c4437` (8:54 AM) |
+| 15 December 2026 | 40 | 70 | #250 live at `1154bed` (4:13 AM), #251 live at `93c4437` (8:54 AM), #252 live at `f555bb8` (2:02 PM), #253 live at `7fbe510` (2:20 PM) |
 | 14 December 2026 | 212 | 344 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM), #211 live at `69c582d` (8:39 AM), #213 live at `15050f1` (9:11 AM), #214 live at `519569d` (9:44 AM), #216 live at `84df907` (10:29 AM), #218 live at `fabd427` (11:11 AM), #220 live at `a25019d` (11:44 AM), #222 live at `ff94dda` (12:27 PM), #225 live at `8aebbc0` (1:06 PM), #226 live at `71aaa13` (1:44 PM), #227 live at `6804de9` (2:19 PM), #228 live at `52e2061` (2:40 PM), #229 live at `3f62ae5` (3:01 PM), #230 live at `3c64383` (3:39 PM), #231 and #232 live at `250b34b` (4:24 PM), #233 live at `17bd6c6` (4:48 PM), #234 live at `265a316` (5:14 PM), #235 live at `d44f197` (5:45 PM), #236 live at `4671a93` (6:14 PM), #237 live at `d6e4279` (6:43 PM), #238 live at `6521b1f` (7:05 PM), #239 live at `885d13b` (7:27 PM), #240 live at `5032eeb` (7:49 PM), #241 live at `5f70853` (8:19 PM), #242 live at `7d92850` (8:44 PM), #243 live at `bfcfe69` (9:02 PM), #244 live at `fd4d1a0` (9:19 PM), #245 live at `f3de140` (9:38 PM), #246 live at `a55e57a` (10:08 PM), #247 live at `c294f05` (10:49 PM), #248 live at `794b404` (11:31 PM), #249 live at `4c6d7a5` (11:52 PM) |
 | 9 to 13 December 2026 | 0 | 0 | No builds; the build restarted on 14 December |
 | 8 December 2026 | 7 | 10 | #193 live at `7475c42` (12:54 AM), #195 at `3959a10` (5:09 AM), #197 at `abcc49c` (5:46 AM), #199 at `028db31` (10:13 AM), #201 at `46da6de` (2:40 PM), #203 at `790ef9a` (3:12 PM), #205 at `9b6b4e4` (3:48 PM) |
@@ -67,6 +67,52 @@ PR #251 (squash-merged as `93c4437`, Pages `build-info.json` showed `gitSha` 93c
    - A card shows the next locked system, the chapter that opens it and a button to continue the current objective (play-test idea 2, in part).
 
 Upkeep (not counted): 25 captures changed (next-unlock card, Code Lab bug count, realism tally) and Claude reviewed them before accepting them; a domain-count test moved to the new totals; the repo build log entry for #250 shipped in this PR.
+
+PR #252 (squash-merged as `f555bb8`, Pages `build-info.json` showed `gitSha` f555bb8, 2:02 PM Pacific).
+
+22. **Phone install card fits the screen** · S · 1 · game · PR #252
+   - The install prompt no longer runs past the right edge on a phone.
+23. **Loss curve draws at the right height** · S · 1 · game · PR #252
+   - The training chart plots high losses near the top and stretches to fill its box.
+24. **Code Lab bug 140: gradient noise scale over the wrong norm** · M · 2 · learning · PR #252
+   - Concept GNS; the fix divides the noise by the squared gradient norm, not the norm itself.
+25. **Code Lab bug 141: Lion update that skips the sign** · M · 2 · learning · PR #252
+   - Concept LION; the fix steps by the sign of the interpolated update.
+26. **Code Lab bug 142: Amdahl speedup with the fractions swapped** · M · 2 · learning · PR #252
+   - Concept AMDAHL; the fix splits only the parallel 95% across 64 GPUs, about 15 times faster instead of 1.05.
+27. **Code Lab bug 143: language sampling that multiplies by alpha** · M · 2 · learning · PR #252
+   - Concept LANGSAMP; the fix raises each language’s size to the power alpha before normalizing, so small languages get a larger share.
+28. **Code Lab bug 144: eval sample size that forgets to square** · M · 2 · learning · PR #252
+   - Concept POWER; the fix squares the ratio of spread to effect, so detecting a 2-point gain needs about 4,900 questions, not 70.
+29. **Code Lab bug 145: warmup-stable-decay schedule that cools down early** · M · 2 · learning · PR #252
+   - Concept WSD; the fix starts the cooldown in the last tenth of training instead of after the first tenth.
+30. **Code Lab bug 146: ORPO odds ratio** · M · 2 · learning · PR #252
+   - Concept ORPO; the fix takes log odds as log p minus log(1 - p).
+31. **Realism audit: seven grounded cards for bugs 140 to 146** · S · 1 · learning · PR #252
+
+Upkeep (not counted): 10 captures changed (Code Lab bug count and realism tally) and Claude reviewed them before accepting them.
+
+PR #253 (squash-merged as `7fbe510`, Pages `build-info.json` showed `gitSha` 7fbe510, built 2:20 PM Pacific).
+
+32. **Play-test state summary** · S · 1 · game · PR #253
+   - Window.frontierPlaytestState() returns the day, cash, run, objective and Code Lab progress as plain JSON for automated play-testers (play-test idea 7, in part).
+33. **Code Lab bug 147: MinHash estimate over both lengths** · M · 2 · learning · PR #253
+   - Concept MINHASH; the fix divides matching slots by the signature length, so near-duplicates score 0.90.
+34. **Code Lab bug 148: checkpointing memory multiplied** · M · 2 · learning · PR #253
+   - Concept RECOMP; the fix stores the segment boundaries plus one segment, 16 layers instead of 520.
+35. **Code Lab bug 149: bus bandwidth missing its factor of 2** · M · 2 · learning · PR #253
+   - Concept BUSBW; the fix scales algorithm bandwidth by 2(n - 1)/n.
+36. **Code Lab bug 150: Spearman correlation denominator** · M · 2 · learning · PR #253
+   - Concept SPEARMAN; the fix divides by n(n² - 1).
+37. **Code Lab bug 151: SimPO reward normalized on one side** · M · 2 · learning · PR #253
+   - Concept SIMPO; the fix divides both rewards by their lengths.
+38. **Code Lab bug 152: BPE merge picks the rarest pair** · M · 2 · learning · PR #253
+   - Concept BPE; the fix merges the most frequent pair.
+39. **Code Lab bug 153: weight decay groups swapped** · M · 2 · learning · PR #253
+   - Concept NODECAY; the fix exempts biases and norm gains and decays the matrices.
+40. **Realism audit: seven grounded cards for bugs 147 to 153** · S · 1 · learning · PR #253
+
+Upkeep (not counted): 10 captures changed (Code Lab bug count and realism tally) and Claude reviewed them before accepting them.
 
 ## 14 December 2026
 

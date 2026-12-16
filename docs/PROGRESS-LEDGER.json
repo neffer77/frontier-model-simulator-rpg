@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "93c44377df2de45d970d929e3473d367fa972cea",
+  "main_sha": "7fbe5108bde14954a068bdebf0b34a966ec0f73f",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "93c44377df2de45d970d929e3473d367fa972cea",
+  "latest_deployed_sha": "7fbe5108bde14954a068bdebf0b34a966ec0f73f",
   "items": [
     {
       "id": "P5.0",
@@ -962,6 +962,28 @@
         "PR #251: Code Lab bugs PARAMS, ENTROPY, BRIER, KAPPA, REWNORM, CTXFIT, GELU with concepts and realism cards; next-unlock card on Home (play-test idea 2, in part)",
         "25 captures reviewed by Claude before accepting them",
         "Live on Pages at 93c4437 (15 Dec 2026 16:54 UTC, 15 Dec Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-252",
+      "status": "verified",
+      "verified_sha": "f555bb833f9d3f64cf00c81b6dee3b4291d7e77f",
+      "blockers": [],
+      "evidence": [
+        "PR #252: phone install card and loss curve fixes; Code Lab bugs GNS, LION, AMDAHL, LANGSAMP, POWER, WSD, ORPO with concepts and realism cards",
+        "10 captures reviewed by Claude before accepting them",
+        "Live on Pages at f555bb8 (15 Dec 2026 21:55 UTC build, 15 Dec Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-253",
+      "status": "verified",
+      "verified_sha": "7fbe5108bde14954a068bdebf0b34a966ec0f73f",
+      "blockers": [],
+      "evidence": [
+        "PR #253: play-test state summary; Code Lab bugs MINHASH, RECOMP, BUSBW, SPEARMAN, SIMPO, BPE, NODECAY with concepts and realism cards",
+        "10 captures reviewed by Claude before accepting them",
+        "Live on Pages at 7fbe510 (15 Dec 2026 22:20 UTC build, 15 Dec Pacific)"
       ]
     }
   ]
