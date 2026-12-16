@@ -4,3 +4,17 @@
 .balance-tempo span{display:block;font-size:10px;letter-spacing:.14em;color:#7fb2d0;font-weight:900}.balance-tempo b{display:block;margin-top:4px;color:#edfaff;font-size:15px}.balance-tempo small{display:block;margin-top:3px;color:#9fb4c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .balance-tempo.runway-watch{border-color:#705f32}.balance-tempo.runway-low,.balance-tempo.runway-critical{border-color:#7c3542}.balance-tempo.runway-critical{box-shadow:0 0 0 1px #ff718522,0 12px 34px #0005}
 @media(max-width:720px){.balance-tempo{grid-template-columns:1fr 1fr}.balance-tempo>div:last-child{grid-column:1/-1}.balance-tempo b{font-size:14px}.balance-tempo small{white-space:normal}}
+
+.feed .feed-x{font-style:normal;margin-left:6px;padding:0 6px;border-radius:999px;background:#13233a;color:#9fd8ff;font-size:10px;font-weight:800;white-space:nowrap}
+.tech-node.affordable{border-color:#4fd3a4;box-shadow:inset 0 0 0 1px #4fd3a433,0 0 22px #4fd3a41f}.tech-node.affordable small{color:#8ff0c8}
+.run-progress .run-eta{display:block;margin-top:6px;font-size:12px;color:#9fb4c4}
+.week-goals{margin:0 0 12px;padding:10px 12px;border:1px solid rgba(120,200,255,.22);border-radius:12px;background:rgba(14,30,48,.55)}
+.week-goals .wg-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;align-items:baseline}
+.week-goals .wg-head b{font-size:14px;color:#e8f3ff}
+.week-goals .wg-head span{font-size:12px;color:#9fb4c4}
+.week-goals ul{list-style:none;margin:8px 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.week-goals li{display:flex;align-items:center;gap:6px;min-height:32px;padding:4px 10px 4px 6px;border-radius:999px;border:1px solid rgba(160,190,215,.28);font-size:13px;color:#c9d8e6}
+.week-goals li i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid #7f98ad;font-style:normal;font-size:12px;line-height:1}
+.week-goals li.done{border-color:rgba(98,220,160,.55);color:#e6fff2;background:rgba(40,120,80,.25)}
+.week-goals li.done i{border-color:#62dca0;background:#62dca0;color:#06281a}
+.week-goals small{display:block;font-size:12px;color:#9fb4c4}

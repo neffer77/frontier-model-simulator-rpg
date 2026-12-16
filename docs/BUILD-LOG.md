@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 15 December 2026 | 40 | 70 | #250 live at `1154bed` (4:13 AM), #251 live at `93c4437` (8:54 AM), #252 live at `f555bb8` (2:02 PM), #253 live at `7fbe510` (2:20 PM) |
+| 15 December 2026 | 49 | 86 | #250 live at `1154bed` (4:13 AM), #251 live at `93c4437` (8:54 AM), #252 live at `f555bb8` (2:02 PM), #253 live at `7fbe510` (2:20 PM), #254 live at `f0de0eb` (7:23 PM) |
 | 14 December 2026 | 212 | 344 | #207 live at `175fb7c` (7:24 AM), #209 live at `6f68091` (8:07 AM), #211 live at `69c582d` (8:39 AM), #213 live at `15050f1` (9:11 AM), #214 live at `519569d` (9:44 AM), #216 live at `84df907` (10:29 AM), #218 live at `fabd427` (11:11 AM), #220 live at `a25019d` (11:44 AM), #222 live at `ff94dda` (12:27 PM), #225 live at `8aebbc0` (1:06 PM), #226 live at `71aaa13` (1:44 PM), #227 live at `6804de9` (2:19 PM), #228 live at `52e2061` (2:40 PM), #229 live at `3f62ae5` (3:01 PM), #230 live at `3c64383` (3:39 PM), #231 and #232 live at `250b34b` (4:24 PM), #233 live at `17bd6c6` (4:48 PM), #234 live at `265a316` (5:14 PM), #235 live at `d44f197` (5:45 PM), #236 live at `4671a93` (6:14 PM), #237 live at `d6e4279` (6:43 PM), #238 live at `6521b1f` (7:05 PM), #239 live at `885d13b` (7:27 PM), #240 live at `5032eeb` (7:49 PM), #241 live at `5f70853` (8:19 PM), #242 live at `7d92850` (8:44 PM), #243 live at `bfcfe69` (9:02 PM), #244 live at `fd4d1a0` (9:19 PM), #245 live at `f3de140` (9:38 PM), #246 live at `a55e57a` (10:08 PM), #247 live at `c294f05` (10:49 PM), #248 live at `794b404` (11:31 PM), #249 live at `4c6d7a5` (11:52 PM) |
 | 9 to 13 December 2026 | 0 | 0 | No builds; the build restarted on 14 December |
 | 8 December 2026 | 7 | 10 | #193 live at `7475c42` (12:54 AM), #195 at `3959a10` (5:09 AM), #197 at `abcc49c` (5:46 AM), #199 at `028db31` (10:13 AM), #201 at `46da6de` (2:40 PM), #203 at `790ef9a` (3:12 PM), #205 at `9b6b4e4` (3:48 PM) |
@@ -113,6 +113,28 @@ PR #253 (squash-merged as `7fbe510`, Pages `build-info.json` showed `gitSha` 7fb
 40. **Realism audit: seven grounded cards for bugs 147 to 153** · S · 1 · learning · PR #253
 
 Upkeep (not counted): 10 captures changed (Code Lab bug count and realism tally) and Claude reviewed them before accepting them.
+
+PR #254 (squash-merged as `f0de0eb`, Pages `build-info.json` showed `gitSha` f0de0eb, built 7:23 PM Pacific).
+
+41. **Play-test links for a fresh, repeatable game** · S · 1 · game · PR #254
+   - `?fresh=1` starts a new company without touching the save, and `?seed=N` makes every random roll repeat; the play-test summary reports both (play-test idea 7, in part).
+42. **Code Lab bug 154: IPO target gap** · M · 2 · learning · PR #254
+   - Concept IPO; the fix pulls the gap toward 1/(2τ), which is 5 at τ = 0.1.
+43. **Code Lab bug 155: SwiGLU hidden width** · M · 2 · learning · PR #254
+   - Concept FFNRATIO; the fix shrinks the hidden layer to 8d/3 so the three matrices match the old MLP's parameters.
+44. **Code Lab bug 156: global rank** · M · 2 · learning · PR #254
+   - Concept GLOBALRANK; the fix offsets each node by its GPU count.
+45. **Code Lab bug 157: macro average** · M · 2 · learning · PR #254
+   - Concept MACROAVG; the fix averages per-subject accuracy instead of pooling questions.
+46. **Code Lab bug 158: early stopping patience** · M · 2 · learning · PR #254
+   - Concept EARLYSTOP; the fix stops only after the loss has not improved for `patience` checks.
+47. **Code Lab bug 159: multiple-choice length normalization** · M · 2 · learning · PR #254
+   - Concept MCNORM; the fix scores each option by mean log-probability per token.
+48. **Code Lab bug 160: RoPE frequency exponent** · M · 2 · learning · PR #254
+   - Concept ROPEFREQ; the fix uses base^(-2i/d), so the slowest pair repeats after about 54,000 positions.
+49. **Realism audit: seven grounded cards for bugs 154 to 160** · S · 1 · learning · PR #254
+
+Upkeep (not counted): two rank checks moved to the 160-bug Debugger cut of 32; 10 captures changed (Code Lab bug count and realism tally) and Claude reviewed them before accepting them.
 
 ## 14 December 2026
 
