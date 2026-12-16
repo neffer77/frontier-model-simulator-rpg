@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "7fbe5108bde14954a068bdebf0b34a966ec0f73f",
+  "main_sha": "f0de0eb18769060282b0b84cab1d6c3bfb13b45a",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "7fbe5108bde14954a068bdebf0b34a966ec0f73f",
+  "latest_deployed_sha": "f0de0eb18769060282b0b84cab1d6c3bfb13b45a",
   "items": [
     {
       "id": "P5.0",
@@ -984,6 +984,17 @@
         "PR #253: play-test state summary; Code Lab bugs MINHASH, RECOMP, BUSBW, SPEARMAN, SIMPO, BPE, NODECAY with concepts and realism cards",
         "10 captures reviewed by Claude before accepting them",
         "Live on Pages at 7fbe510 (15 Dec 2026 22:20 UTC build, 15 Dec Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-254",
+      "status": "verified",
+      "verified_sha": "f0de0eb18769060282b0b84cab1d6c3bfb13b45a",
+      "blockers": [],
+      "evidence": [
+        "PR #254: ?fresh=1 and ?seed=N play-test links; Code Lab bugs IPO, FFNRATIO, GLOBALRANK, MACROAVG, EARLYSTOP, MCNORM, ROPEFREQ with concepts and realism cards",
+        "10 captures reviewed by Claude before accepting them",
+        "Live on Pages at f0de0eb (16 Dec 2026 03:23 UTC build, 15 Dec Pacific)"
       ]
     }
   ]
