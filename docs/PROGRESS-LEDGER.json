@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "7ab93ca0943b17218c833830769306e0a7143577",
+  "main_sha": "369a8561bdf485ca15428dc6efa912b8ee8f4e69",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "7ab93ca0943b17218c833830769306e0a7143577",
+  "latest_deployed_sha": "369a8561bdf485ca15428dc6efa912b8ee8f4e69",
   "items": [
     {
       "id": "P5.0",
@@ -1039,6 +1039,28 @@
         "PR #258: week close line, Helix overtake line, pass-Helix line on ship",
         "No captures changed",
         "Live on Pages at 7ab93ca (21 Dec 2026 12:07 UTC build, 21 Dec Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-259",
+      "status": "verified",
+      "verified_sha": "dba35a3a8a40dc38617b297489eaea0ae81f702f",
+      "blockers": [],
+      "evidence": [
+        "PR #259: JavaScript budget 2.5 MB at the owner's choice; Code Lab bugs SAMPLERLEN, GROUPQUANT, CLIPSYM, DOCMASK, CLIPACCUM, EMBSCALE, CLASSWEIGHT with concepts and realism cards",
+        "10 captures reviewed by Claude before accepting them",
+        "Live on Pages at dba35a3 (21 Dec 2026 16:56 UTC build, 21 Dec Pacific)"
+      ]
+    },
+    {
+      "id": "GAME.batch-260",
+      "status": "verified",
+      "verified_sha": "369a8561bdf485ca15428dc6efa912b8ee8f4e69",
+      "blockers": [],
+      "evidence": [
+        "PR #260: best weekly-goal streak on the goals card, Helix's next model on the race line",
+        "60 captures reviewed by Claude before accepting them",
+        "Live on Pages at 369a856 (21 Dec 2026 17:31 UTC build, 21 Dec Pacific)"
       ]
     }
   ]

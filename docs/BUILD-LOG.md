@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 21 December 2026 | 15 | 23 | #256 live at `5eaa1f2` (3:26 AM), #257 live at `22e2f9e` (3:49 AM), #258 live at `7ab93ca` (4:07 AM) |
+| 21 December 2026 | 25 | 40 | #256 live at `5eaa1f2` (3:26 AM), #257 live at `22e2f9e` (3:49 AM), #258 live at `7ab93ca` (4:07 AM), #259 live at `dba35a3` (8:56 AM), #260 live at `369a856` (9:31 AM) |
 | 17 to 20 December 2026 | 0 | 0 | No builds; paused on a usage limit |
 | 16 December 2026 | 8 | 10 | #255 live at `da385d6` (12:19 AM) |
 | 15 December 2026 | 49 | 86 | #250 live at `1154bed` (4:13 AM), #251 live at `93c4437` (8:54 AM), #252 live at `f555bb8` (2:02 PM), #253 live at `7fbe510` (2:20 PM), #254 live at `f0de0eb` (7:23 PM) |
@@ -20,6 +20,34 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 21 December 2026
+
+PR #260 (squash-merged as `369a856`, Pages `build-info.json` showed `gitSha` 369a856, built 9:31 AM Pacific).
+
+24. **Weekly goals remember your best streak** · S · 1 · game · PR #260
+   - The goals card adds " · best N" once a streak has been broken.
+25. **The race line says when Helix ships its next model** · S · 1 · game · PR #260
+
+Upkeep (not counted): 60 captures changed (the race line's extra clause) and Claude reviewed them before accepting them.
+
+PR #259 (squash-merged as `dba35a3`, Pages `build-info.json` showed `gitSha` dba35a3, built 8:56 AM Pacific).
+
+16. **Code Lab bug 168: a sampler that leaves one rank a sample short** · M · 2 · learning · PR #259
+   - Concept SAMPLERLEN; the fix gives every rank ceil(n / world) samples.
+17. **Code Lab bug 169: one int4 scale for the whole matrix** · M · 2 · learning · PR #259
+   - Concept GROUPQUANT; the fix takes one scale per group of 128 weights.
+18. **Code Lab bug 170: a CLIP loss that trains one direction** · M · 2 · learning · PR #259
+   - Concept CLIPSYM; the fix averages the image-to-caption and caption-to-image losses.
+19. **Code Lab bug 171: packed documents that attend to each other** · M · 2 · learning · PR #259
+   - Concept DOCMASK; the fix keeps attention inside each document.
+20. **Code Lab bug 172: clipping inside the accumulation loop** · M · 2 · learning · PR #259
+   - Concept CLIPACCUM; the fix clips once, after the last micro-batch.
+21. **Code Lab bug 173: embeddings scaled by d_model** · M · 2 · learning · PR #259
+   - Concept EMBSCALE; the fix multiplies by the square root of d_model.
+22. **Code Lab bug 174: class weights that favour the common class** · M · 2 · learning · PR #259
+   - Concept CLASSWEIGHT; the fix uses total / (classes × count).
+23. **Realism audit: seven grounded cards for bugs 168 to 174** · S · 1 · learning · PR #259
+
+Upkeep (not counted): the JavaScript budget rose from 2 MB to 2.5 MB at the owner's choice (first-load, CSS and render limits unchanged); 10 captures changed (Code Lab bug count and realism tally) and Claude reviewed them before accepting them.
 
 PR #256 (squash-merged as `5eaa1f2`, Pages `build-info.json` showed `gitSha` 5eaa1f2, built 3:26 AM Pacific).
 
