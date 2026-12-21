@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-14",
+  "as_of": "2026-12-21",
   "repo": "neffer77/frontier-model-simulator-rpg",
   "status_note": "Live ledger. Status changes only with evidence: a merged PR, green CI on its head, and the Pages build-info SHA. Pacific dates.",
   "status_values": [
@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "f0de0eb18769060282b0b84cab1d6c3bfb13b45a",
+  "main_sha": "da385d65e8c713729a67d262359a72ccdea0e2c3",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "f0de0eb18769060282b0b84cab1d6c3bfb13b45a",
+  "latest_deployed_sha": "da385d65e8c713729a67d262359a72ccdea0e2c3",
   "items": [
     {
       "id": "P5.0",
@@ -995,6 +995,17 @@
         "PR #254: ?fresh=1 and ?seed=N play-test links; Code Lab bugs IPO, FFNRATIO, GLOBALRANK, MACROAVG, EARLYSTOP, MCNORM, ROPEFREQ with concepts and realism cards",
         "10 captures reviewed by Claude before accepting them",
         "Live on Pages at f0de0eb (16 Dec 2026 03:23 UTC build, 15 Dec Pacific)"
+      ]
+    },
+    {
+      "id": "GAME.batch-255",
+      "status": "verified",
+      "verified_sha": "da385d65e8c713729a67d262359a72ccdea0e2c3",
+      "blockers": [],
+      "evidence": [
+        "PR #255: rival race and next target on the ship reveal, affordable research nodes, run press estimate, folded company log, full concept name in the briefing, data-testid hooks, weekly goals with a streak",
+        "65 captures reviewed by Claude before accepting them",
+        "Live on Pages at da385d6 (16 Dec 2026 08:19 UTC build, 16 Dec Pacific)"
       ]
     }
   ]
