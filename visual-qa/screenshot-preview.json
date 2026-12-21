@@ -1,4 +1,4 @@
 {
-  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early", "phone-portrait/route-training"],
+  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early", "wide/company-populated", "wide/milestone"],
   "focus": [".race-line", ".feedpanel"]
 }
