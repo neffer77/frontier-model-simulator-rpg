@@ -1,4 +1,4 @@
 {
-  "keys": ["phone-portrait/company-early", "phone-portrait/route-company-home", "phone-portrait/training-empty", "phone-portrait/more-locked", "phone-landscape/training-incident"],
-  "focus": [".company-system-hub-head", ".company-system-group"]
+  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early", "phone-portrait/route-training"],
+  "focus": [".race-line", ".company-system-hub-head"]
 }
