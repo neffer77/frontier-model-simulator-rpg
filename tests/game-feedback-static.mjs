@@ -75,8 +75,8 @@ console.log('run estimate checks passed');
   t.api.rivalNews();assert.equal(t.state.feed.length,1,'one news line per step');
   t.set(67);t.api.rivalNews();assert.equal(t.state.feed[0],'📰 Helix shipped Helix-3 at capability 67. Helix has overtaken you: your best model scores 61, 6 behind.');assert.equal(t.state.rivalNews.ahead,false);
   t.set(72);t.api.rivalNews();assert.equal(t.state.feed[0],'📰 Helix shipped Helix-4 at capability 72. Your best model scores 61, 11 behind.','the overtake is called out once');assert.equal(t.state.rivalNews.last,70);
-  assert.match(t.api.raceLineHtml(),/^<p class="race-line" data-race-line>Helix is at 72\. Your best model scores 61, 11 behind\.<\/p>$/);
-  const u=make([]);assert.equal(u.api.bestModelScore(),0);assert.match(u.api.raceLineHtml(),/Helix is at 52\. Your first model sets your pace\./);
+  assert.match(t.api.raceLineHtml(),/^<p class="race-line" data-race-line>Helix is at 72\. Your best model scores 61, 11 behind\. Helix ships its next model at 75\.<\/p>$/);
+  const u=make([]);assert.equal(u.api.bestModelScore(),0);assert.match(u.api.raceLineHtml(),/Helix is at 52\. Your first model sets your pace\. Helix ships its next model at 55\./);
   u.api.rivalNews();u.set(55);u.api.rivalNews();assert.match(u.state.feed[0],/Helix-2 at capability 55\. You have not shipped a model yet\./);
   assert(lab.includes('state.day+=Math.max(1,Math.round(inc/3));if(weekNumber(state.day)!==wk0)weekClosedNews(wk0);rivalNews();'),'each training press can close the week and bring Helix news');
   assert(lab.includes('Larger runs require infrastructure and research—not just money.</p>${raceLineHtml()}'),'the launch panel shows the race line');
@@ -111,3 +111,13 @@ console.log('week close and overtake checks passed');
 // A ship that takes you past Helix says so, and later Helix news can call the overtake again.
 {assert(lab.includes('if(rv!==null&&prevBest<rv&&m.score>=rv){if(state.rivalNews)state.rivalNews.ahead=true;log(`🚀 ${m.name} ${m.score>rv?`passes Helix by ${m.score-rv}`:"draws level with Helix"} at capability ${m.score}.`)}'),'passing Helix is logged on the ship')}
 console.log('pass Helix check passed');
+
+// The goals card keeps your best streak and shows it once the current streak falls below it.
+{const src=['weekNumber','weekGoals','markWeekGoal','weekGoalsHtml'].map(n=>grab(lab,n)).join('\n');const wg=lab.slice(lab.indexOf('const WEEK_GOALS='),lab.indexOf('\n',lab.indexOf('const WEEK_GOALS=')));
+  const state={day:1,research:0,feed:[]};const api=new Function('state','log','esc',`${wg}\n${src};return {weekGoals,markWeekGoal,weekGoalsHtml}`)(state,m=>state.feed.unshift(m),esc);
+  const all=()=>['ship','incident','research'].forEach(api.markWeekGoal);
+  all();state.day=8;all();assert.equal(state.weekGoals.best,2);assert.doesNotMatch(api.weekGoalsHtml(),/ · best/,'no best tag while the streak is the best');
+  state.day=22;api.weekGoals();assert.equal(state.weekGoals.streak,0);assert.equal(state.weekGoals.best,2,'a broken streak keeps the best');
+  assert.match(api.weekGoalsHtml(),/<span>7 days left · best 2<\/span>/);
+  all();assert.match(api.weekGoalsHtml(),/All done · 1-week streak · best 2/)}
+console.log('best streak checks passed');
