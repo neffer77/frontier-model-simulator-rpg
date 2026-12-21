@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "5eaa1f251efdb601a18c6ff4cd974e15c4f56502",
+  "main_sha": "22e2f9ec366ea90e0000b59ac2bf8c08b5e5e919",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "5eaa1f251efdb601a18c6ff4cd974e15c4f56502",
+  "latest_deployed_sha": "22e2f9ec366ea90e0000b59ac2bf8c08b5e5e919",
   "items": [
     {
       "id": "P5.0",
@@ -1017,6 +1017,17 @@
         "PR #256: Code Lab bugs ADAMMEM, ROUTERNORM, NGRAMBLOCK, PRECISION, QKNORM, LOGRATIO, KVRING with concepts and realism cards",
         "10 captures reviewed by Claude before accepting them",
         "Live on Pages at 5eaa1f2 (21 Dec 2026 11:26 UTC build, 21 Dec Pacific)"
+      ]
+    },
+    {
+      "id": "GAME.batch-257",
+      "status": "verified",
+      "verified_sha": "22e2f9ec366ea90e0000b59ac2bf8c08b5e5e919",
+      "blockers": [],
+      "evidence": [
+        "PR #257: Helix news in the company log, race line on the launch panel, New best line on ship, window.frontierSelfPlay",
+        "60 captures reviewed by Claude before accepting them",
+        "Live on Pages at 22e2f9e (21 Dec 2026 11:49 UTC build, 21 Dec Pacific)"
       ]
     }
   ]

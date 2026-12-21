@@ -73,11 +73,12 @@ console.log('run estimate checks passed');
   t.set(54);t.api.rivalNews();assert.equal(t.state.feed.length,0,'no news until Helix climbs 5 points');
   t.set(56);t.api.rivalNews();assert.equal(t.state.feed[0],'📰 Helix shipped Helix-2 at capability 56. Your best model scores 61, 5 ahead.');
   t.api.rivalNews();assert.equal(t.state.feed.length,1,'one news line per step');
-  t.set(67);t.api.rivalNews();assert.equal(t.state.feed[0],'📰 Helix shipped Helix-3 at capability 67. Your best model scores 61, 6 behind.');assert.equal(t.state.rivalNews.last,65);
-  assert.match(t.api.raceLineHtml(),/^<p class="race-line" data-race-line>Helix is at 67\. Your best model scores 61, 6 behind\.<\/p>$/);
+  t.set(67);t.api.rivalNews();assert.equal(t.state.feed[0],'📰 Helix shipped Helix-3 at capability 67. Helix has overtaken you: your best model scores 61, 6 behind.');assert.equal(t.state.rivalNews.ahead,false);
+  t.set(72);t.api.rivalNews();assert.equal(t.state.feed[0],'📰 Helix shipped Helix-4 at capability 72. Your best model scores 61, 11 behind.','the overtake is called out once');assert.equal(t.state.rivalNews.last,70);
+  assert.match(t.api.raceLineHtml(),/^<p class="race-line" data-race-line>Helix is at 72\. Your best model scores 61, 11 behind\.<\/p>$/);
   const u=make([]);assert.equal(u.api.bestModelScore(),0);assert.match(u.api.raceLineHtml(),/Helix is at 52\. Your first model sets your pace\./);
   u.api.rivalNews();u.set(55);u.api.rivalNews();assert.match(u.state.feed[0],/Helix-2 at capability 55\. You have not shipped a model yet\./);
-  assert(lab.includes('state.day+=Math.max(1,Math.round(inc/3));rivalNews();'),'each training press can bring Helix news');
+  assert(lab.includes('state.day+=Math.max(1,Math.round(inc/3));if(weekNumber(state.day)!==wk0)weekClosedNews(wk0);rivalNews();'),'each training press can close the week and bring Helix news');
   assert(lab.includes('Larger runs require infrastructure and research—not just money.</p>${raceLineHtml()}'),'the launch panel shows the race line');
   assert(css.includes('.race-line{'),'the race line has a style')}
 
@@ -95,3 +96,18 @@ console.log('run estimate checks passed');
   t=make({progress:0});assert.equal(t.fn(500).pressed,3,'self-play stops at the incident however many presses are asked for');assert(grab(lab,'frontierSelfPlay').includes('Math.min(50,'),'self-play caps at 50 presses');assert.equal(make({progress:0}).fn('x').pressed,0);
   assert(lab.includes('window.frontierSelfPlay=frontierSelfPlay;'),'the helper is on window')}
 console.log('rival race and self-play checks passed');
+
+// Crossing into a new week closes the old one in the log with its goal count and streak.
+{const wg=lab.slice(lab.indexOf('const WEEK_GOALS='),lab.indexOf('\n',lab.indexOf('const WEEK_GOALS=')));
+  const make=g=>{const state={weekGoals:g,feed:[]};const fn=new Function('state','log',`${wg}\n${grab(lab,'weekClosedNews')};return weekClosedNews`)(state,m=>state.feed.unshift(m));return {state,fn}};
+  let t=make({week:2,done:{ship:true,research:true},streak:0,bonus:false});t.fn(2);assert.equal(t.state.feed[0],"📅 Week 2 closed with 2 of 3 goals. Week 3's goals are up.");
+  t=make({week:3,done:{ship:true,incident:true,research:true},streak:2,bonus:true});t.fn(3);assert.equal(t.state.feed[0],"📅 Week 3 closed with all 3 goals. Your streak is 2 weeks. Week 4's goals are up.");
+  t=make({week:1,done:{ship:true,incident:true,research:true},streak:1,bonus:true});t.fn(1);assert.match(t.state.feed[0],/Your streak is 1 week\. /);
+  t=make({week:5,done:{ship:true},streak:0,bonus:false});t.fn(4);assert.equal(t.state.feed[0],"📅 Week 4 closed with 0 of 3 goals. Week 5's goals are up.",'a week the card never tracked closes at zero');
+  t=make(undefined);t.fn(1);assert.match(t.state.feed[0],/Week 1 closed with 0 of 3 goals/);
+  assert(lab.includes('before=r.progress,wk0=weekNumber(state.day);'),'the press remembers the week it started in')}
+console.log('week close and overtake checks passed');
+
+// A ship that takes you past Helix says so, and later Helix news can call the overtake again.
+{assert(lab.includes('if(rv!==null&&prevBest<rv&&m.score>=rv){if(state.rivalNews)state.rivalNews.ahead=true;log(`🚀 ${m.name} ${m.score>rv?`passes Helix by ${m.score-rv}`:"draws level with Helix"} at capability ${m.score}.`)}'),'passing Helix is logged on the ship')}
+console.log('pass Helix check passed');

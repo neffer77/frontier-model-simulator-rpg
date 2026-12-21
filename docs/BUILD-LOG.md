@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 21 December 2026 | 8 | 15 | #256 live at `5eaa1f2` (3:26 AM) |
+| 21 December 2026 | 12 | 20 | #256 live at `5eaa1f2` (3:26 AM), #257 live at `22e2f9e` (3:49 AM) |
 | 17 to 20 December 2026 | 0 | 0 | No builds; paused on a usage limit |
 | 16 December 2026 | 8 | 10 | #255 live at `da385d6` (12:19 AM) |
 | 15 December 2026 | 49 | 86 | #250 live at `1154bed` (4:13 AM), #251 live at `93c4437` (8:54 AM), #252 live at `f555bb8` (2:02 PM), #253 live at `7fbe510` (2:20 PM), #254 live at `f0de0eb` (7:23 PM) |
@@ -38,6 +38,15 @@ PR #256 (squash-merged as `5eaa1f2`, Pages `build-info.json` showed `gitSha` 5ea
 7. **Code Lab bug 167: rolling KV cache slot** · M · 2 · learning · PR #256
    - Concept KVRING; the fix stores position i in slot i mod W.
 8. **Realism audit: seven grounded cards for bugs 161 to 167** · S · 1 · learning · PR #256
+
+9. **Helix ships its own models as the days pass** · M · 2 · game · PR #257
+   - Each time Helix's capability climbs 5 points the company log says whether your best model is ahead or behind.
+10. **A race line on the launch panel** · S · 1 · game · PR #257
+11. **A New best line when a ship beats your record** · S · 1 · game · PR #257
+12. **A self-play helper for play-testing** · S · 1 · game · PR #257
+   - `window.frontierSelfPlay(n)` presses Advance training up to 50 times and says what stopped it.
+
+PR #257 (squash-merged as `22e2f9e`, Pages `build-info.json` showed `gitSha` 22e2f9e, built 3:49 AM Pacific). Upkeep: 60 captures changed (12 company and training views, about 50 px taller by the race line) and Claude reviewed them before accepting them.
 
 Upkeep (not counted): the two concept library files lost their indentation (about 19 KB) so JavaScript fits the 2 MB budget; rank and daily-pick checks moved to the 167-bug cuts; 10 captures changed (Code Lab bug count and realism tally) and Claude reviewed them before accepting them.
 
