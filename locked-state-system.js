@@ -78,7 +78,7 @@
     ensureLockMeta(el,plan);bindLockHandler(el);return true;
   }
   function ensureCompanyPlaceholders(){
-    const s=safeState(),app=document.getElementById('app');if(!s?.started||s.view!=='company'||!app)return;
+    const s=safeState(),app=document.getElementById('app');if(!s?.started||(s.view||'company')!=='company'||!app)return;
     const registry=typeof window.campaignUnlockRegistry==='function'?window.campaignUnlockRegistry().filter(x=>x.kind==='system'):[];
     if(!registry.length)return;
     let hub=app.querySelector('.company-system-hub');

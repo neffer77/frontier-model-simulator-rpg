@@ -1,4 +1,4 @@
 {
-  "keys": ["phone-portrait/founder", "phone-portrait/route-code-lab", "phone-portrait/route-training", "phone-portrait/realism-audit"],
-  "focus": [".progress-head", ".founder-card"]
+  "keys": ["phone-portrait/founder", "phone-portrait/company-early", "phone-portrait/route-training", "phone-portrait/route-code-lab", "phone-portrait/realism-audit"],
+  "focus": [".company-system-hub-head", ".progress-head", ".founder-card"]
 }

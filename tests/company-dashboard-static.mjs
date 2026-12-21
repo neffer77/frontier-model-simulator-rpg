@@ -24,6 +24,8 @@ for(const signal of ['dataeval','tech debt','architecture','model famil','mainte
 for(const contract of ['frontierCompanyDashboardSync','MutationObserver','dataset.flCompanyDashboard','dashboardSignature','isLauncher','groupFor','orderFor']){
   assert(js.includes(contract),`Company/Home runtime contract missing ${contract}`);
 }
+// A fresh lab has no saved view yet; it still shows the company home, so the hub must group its launchers (play-test B14).
+assert(js.includes("(state.view||'company')!=='company'"),'a new game with no saved view must still group company systems into the hub');
 assert(js.includes("return button.getAttribute('data-campaign-target')||specificLaunchClass(button)"),'dashboard launcher identity must prefer semantic campaign target over CSS generation identity');
 
 const styles=[...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(m=>m[1]);
