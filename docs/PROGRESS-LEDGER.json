@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "22e2f9ec366ea90e0000b59ac2bf8c08b5e5e919",
+  "main_sha": "7ab93ca0943b17218c833830769306e0a7143577",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "22e2f9ec366ea90e0000b59ac2bf8c08b5e5e919",
+  "latest_deployed_sha": "7ab93ca0943b17218c833830769306e0a7143577",
   "items": [
     {
       "id": "P5.0",
@@ -1028,6 +1028,17 @@
         "PR #257: Helix news in the company log, race line on the launch panel, New best line on ship, window.frontierSelfPlay",
         "60 captures reviewed by Claude before accepting them",
         "Live on Pages at 22e2f9e (21 Dec 2026 11:49 UTC build, 21 Dec Pacific)"
+      ]
+    },
+    {
+      "id": "GAME.batch-258",
+      "status": "verified",
+      "verified_sha": "7ab93ca0943b17218c833830769306e0a7143577",
+      "blockers": [],
+      "evidence": [
+        "PR #258: week close line, Helix overtake line, pass-Helix line on ship",
+        "No captures changed",
+        "Live on Pages at 7ab93ca (21 Dec 2026 12:07 UTC build, 21 Dec Pacific)"
       ]
     }
   ]

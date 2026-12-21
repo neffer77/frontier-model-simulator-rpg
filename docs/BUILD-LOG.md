@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 21 December 2026 | 12 | 20 | #256 live at `5eaa1f2` (3:26 AM), #257 live at `22e2f9e` (3:49 AM) |
+| 21 December 2026 | 15 | 23 | #256 live at `5eaa1f2` (3:26 AM), #257 live at `22e2f9e` (3:49 AM), #258 live at `7ab93ca` (4:07 AM) |
 | 17 to 20 December 2026 | 0 | 0 | No builds; paused on a usage limit |
 | 16 December 2026 | 8 | 10 | #255 live at `da385d6` (12:19 AM) |
 | 15 December 2026 | 49 | 86 | #250 live at `1154bed` (4:13 AM), #251 live at `93c4437` (8:54 AM), #252 live at `f555bb8` (2:02 PM), #253 live at `7fbe510` (2:20 PM), #254 live at `f0de0eb` (7:23 PM) |
@@ -45,6 +45,12 @@ PR #256 (squash-merged as `5eaa1f2`, Pages `build-info.json` showed `gitSha` 5ea
 11. **A New best line when a ship beats your record** · S · 1 · game · PR #257
 12. **A self-play helper for play-testing** · S · 1 · game · PR #257
    - `window.frontierSelfPlay(n)` presses Advance training up to 50 times and says what stopped it.
+
+13. **Each in-game week closes in the log with its goal count** · S · 1 · game · PR #258
+14. **Helix news says when Helix overtakes you** · S · 1 · game · PR #258
+15. **A ship that passes Helix says so** · S · 1 · game · PR #258
+
+PR #258 (squash-merged as `7ab93ca`, Pages `build-info.json` showed `gitSha` 7ab93ca, built 4:07 AM Pacific). No captures changed.
 
 PR #257 (squash-merged as `22e2f9e`, Pages `build-info.json` showed `gitSha` 22e2f9e, built 3:49 AM Pacific). Upkeep: 60 captures changed (12 company and training views, about 50 px taller by the race line) and Claude reviewed them before accepting them.
 
