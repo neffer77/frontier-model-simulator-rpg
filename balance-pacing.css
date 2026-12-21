@@ -18,3 +18,5 @@
 .week-goals li.done{border-color:rgba(98,220,160,.55);color:#e6fff2;background:rgba(40,120,80,.25)}
 .week-goals li.done i{border-color:#62dca0;background:#62dca0;color:#06281a}
 .week-goals small{display:block;font-size:12px;color:#9fb4c4}
+/* The race line under the launch lead: where Helix stands against your best model. */
+.race-line{margin:-2px 0 12px;font-size:13px;line-height:1.45;color:#cfe4f5}
