@@ -78,6 +78,7 @@
   .company-system-hub-copy h2{font-size:18px}.company-system-hub-copy p{font-size:12px}
   /* Phone text floor: nothing in the hub reads below 12px. */
   .company-system-hub .company-system-count,.company-system-hub .company-system-group-count,.company-system-hub .company-system-group-head strong,.company-system-hub .company-system-group-head small,.company-system-hub .fl-launch>small{font-size:12px}
+  .company-system-hub .company-system-group-head small{font-size:12px!important}
   .company-system-groups{gap:8px}
   .company-system-group{padding:10px}
   .company-system-launch-grid{grid-template-columns:1fr;gap:7px}
