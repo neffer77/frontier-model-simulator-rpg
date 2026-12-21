@@ -63,3 +63,35 @@ console.log('run estimate checks passed');
 
 // The ship reveal names the next model tier to work toward.
 {const mom=read('momentum.js');assert(mom.includes('<div class="next-target"><span>NEXT TARGET</span><b>${esc(nextUnlockText())}</b></div>'),'the ship reveal names the next target');assert(read('momentum.css').includes('.next-target{'),'the next target has a style')}
+
+// Helix ships a new model each time its score climbs 5 points; the log says where you stand, once per step.
+{const src=['bestModelScore','raceGapText','rivalNews','raceLineHtml'].map(n=>grab(lab,n)).join('\n');
+  const make=(models)=>{const state={day:1,models,feed:[]};let score=52;const api=new Function('state','log','rivalScore',`${src};return {bestModelScore,raceGapText,rivalNews,raceLineHtml}`)(state,m=>state.feed.unshift(m),()=>score);return {state,api,set:v=>{score=v}}};
+  const t=make([{score:58},{score:61}]);assert.equal(t.api.bestModelScore(),61);
+  assert.equal(t.api.raceGapText(61,52),'9 ahead');assert.equal(t.api.raceGapText(52,52),'level');assert.equal(t.api.raceGapText(50,52),'2 behind');
+  t.api.rivalNews();assert.equal(t.state.feed.length,0,'the first check only records where Helix is');assert.deepEqual(t.state.rivalNews,{last:50,count:0});
+  t.set(54);t.api.rivalNews();assert.equal(t.state.feed.length,0,'no news until Helix climbs 5 points');
+  t.set(56);t.api.rivalNews();assert.equal(t.state.feed[0],'📰 Helix shipped Helix-2 at capability 56. Your best model scores 61, 5 ahead.');
+  t.api.rivalNews();assert.equal(t.state.feed.length,1,'one news line per step');
+  t.set(67);t.api.rivalNews();assert.equal(t.state.feed[0],'📰 Helix shipped Helix-3 at capability 67. Your best model scores 61, 6 behind.');assert.equal(t.state.rivalNews.last,65);
+  assert.match(t.api.raceLineHtml(),/^<p class="race-line" data-race-line>Helix is at 67\. Your best model scores 61, 6 behind\.<\/p>$/);
+  const u=make([]);assert.equal(u.api.bestModelScore(),0);assert.match(u.api.raceLineHtml(),/Helix is at 52\. Your first model sets your pace\./);
+  u.api.rivalNews();u.set(55);u.api.rivalNews();assert.match(u.state.feed[0],/Helix-2 at capability 55\. You have not shipped a model yet\./);
+  assert(lab.includes('state.day+=Math.max(1,Math.round(inc/3));rivalNews();'),'each training press can bring Helix news');
+  assert(lab.includes('Larger runs require infrastructure and research—not just money.</p>${raceLineHtml()}'),'the launch panel shows the race line');
+  assert(css.includes('.race-line{'),'the race line has a style')}
+
+// A ship that beats your best model says so in the log.
+{assert(lab.includes('function completeRun(){const prevBest=bestModelScore(),'),'the ship remembers your previous best');
+  assert(lab.includes('if(prevBest&&m.score>prevBest)log(`⭐ New best model: ${m.name} at capability ${m.score}, up ${m.score-prevBest} on your previous best.`);'),'a new best is logged')}
+
+// The self-play helper presses Advance training until a run ships, an incident opens, or the count runs out.
+{const make=(run)=>{const state={day:3,activeRun:run};const presses=[];const advanceRun=()=>{presses.push(1);const r=state.activeRun;r.progress+=10;if(r.progress===30)r.incident='nan';if(r.progress>=100)state.activeRun=null};
+    const fn=new Function('state','advanceRun',`${grab(lab,'frontierSelfPlay')};return frontierSelfPlay`)(state,advanceRun);return {state,fn,presses}};
+  let t=make({progress:0});assert.deepEqual(t.fn(2),{pressed:2,stopped:null,day:3,progress:20});
+  assert.deepEqual(t.fn(10),{pressed:1,stopped:'incident',day:3,progress:30},'an incident stops self-play');
+  t=make({progress:80});assert.deepEqual(t.fn(10),{pressed:2,stopped:'shipped',day:3,progress:null});
+  t=make(null);assert.deepEqual(t.fn(5),{pressed:0,stopped:'no-run',day:3,progress:null});
+  t=make({progress:0});assert.equal(t.fn(500).pressed,3,'self-play stops at the incident however many presses are asked for');assert(grab(lab,'frontierSelfPlay').includes('Math.min(50,'),'self-play caps at 50 presses');assert.equal(make({progress:0}).fn('x').pressed,0);
+  assert(lab.includes('window.frontierSelfPlay=frontierSelfPlay;'),'the helper is on window')}
+console.log('rival race and self-play checks passed');

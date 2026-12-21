@@ -1,4 +1,4 @@
 {
-  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early", "phone-portrait/route-training", "phone-portrait/training-incident"],
-  "focus": [".week-goals", "[data-run-eta]", ".feedpanel", ".tech-tree"]
+  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early", "phone-portrait/route-training"],
+  "focus": [".race-line", ".feedpanel"]
 }
