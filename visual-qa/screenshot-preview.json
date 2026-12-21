@@ -1,4 +1,4 @@
 {
-  "keys": ["phone-portrait/story-intro", "phone-landscape/story-intro", "tablet/story-intro", "desktop/story-intro", "wide/story-intro"],
-  "focus": [".company-system-hub-head", ".company-system-group-head"]
+  "keys": ["phone-portrait/company-early", "phone-portrait/route-company-home", "phone-portrait/training-empty", "phone-portrait/more-locked", "phone-landscape/training-incident"],
+  "focus": [".company-system-hub-head", ".company-system-group"]
 }
