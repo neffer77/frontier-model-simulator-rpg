@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "da385d65e8c713729a67d262359a72ccdea0e2c3",
+  "main_sha": "5eaa1f251efdb601a18c6ff4cd974e15c4f56502",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "da385d65e8c713729a67d262359a72ccdea0e2c3",
+  "latest_deployed_sha": "5eaa1f251efdb601a18c6ff4cd974e15c4f56502",
   "items": [
     {
       "id": "P5.0",
@@ -1006,6 +1006,17 @@
         "PR #255: rival race and next target on the ship reveal, affordable research nodes, run press estimate, folded company log, full concept name in the briefing, data-testid hooks, weekly goals with a streak",
         "65 captures reviewed by Claude before accepting them",
         "Live on Pages at da385d6 (16 Dec 2026 08:19 UTC build, 16 Dec Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-256",
+      "status": "verified",
+      "verified_sha": "5eaa1f251efdb601a18c6ff4cd974e15c4f56502",
+      "blockers": [],
+      "evidence": [
+        "PR #256: Code Lab bugs ADAMMEM, ROUTERNORM, NGRAMBLOCK, PRECISION, QKNORM, LOGRATIO, KVRING with concepts and realism cards",
+        "10 captures reviewed by Claude before accepting them",
+        "Live on Pages at 5eaa1f2 (21 Dec 2026 11:26 UTC build, 21 Dec Pacific)"
       ]
     }
   ]

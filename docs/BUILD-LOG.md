@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 21 December 2026 | 0 | 0 | So far; the build restarted this morning after a usage-limit pause |
+| 21 December 2026 | 8 | 15 | #256 live at `5eaa1f2` (3:26 AM) |
 | 17 to 20 December 2026 | 0 | 0 | No builds; paused on a usage limit |
 | 16 December 2026 | 8 | 10 | #255 live at `da385d6` (12:19 AM) |
 | 15 December 2026 | 49 | 86 | #250 live at `1154bed` (4:13 AM), #251 live at `93c4437` (8:54 AM), #252 live at `f555bb8` (2:02 PM), #253 live at `7fbe510` (2:20 PM), #254 live at `f0de0eb` (7:23 PM) |
@@ -18,6 +18,28 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 7 December 2026 | 14 | 17 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM), #169 and #170 (upkeep) at `d6a1625` (9:19 AM), #171 at `2077122` (9:45 AM), #172 at `9630152` (10:09 AM), #173 at `873386e` (10:21 AM), #174 at `ccbcaed` (10:47 AM), #176 at `ef487cc` (11:09 AM), #178 and #179 (upkeep) at `1bf10a6` (2:38 PM), #181 and #183 with #185 (upkeep) at `32ff9a3` (4:57 PM), #187 at `0985a64` (5:48 PM), #189 at `205c338` (6:43 PM), #191 at `bb00a9b` (11:53 PM) |
 | 1 December 2026 | 17 | 25 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM), #150 and #151 at `39678cb` (2:14 AM), #152 at `f8c454c` (2:32 AM), #153 and #154 at `a5b7817` (3:09 AM), #155 at `ba36573` (3:25 AM), #156 and #157 at `76a490a` (8:22 AM), #158 at `a91674a` (9:00 AM), #161 at `d9bdc91` (9:59 AM), #159 at `bd6fa69` (10:12 AM), #162 at `747191a` (10:23 AM), #163 at `ecbcaa2` (10:38 AM), #160 and #164 at `480845f` (11:10 AM) |
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
+
+## 21 December 2026
+
+PR #256 (squash-merged as `5eaa1f2`, Pages `build-info.json` showed `gitSha` 5eaa1f2, built 3:26 AM Pacific).
+
+1. **Code Lab bug 161: Adam memory per parameter** · M · 2 · learning · PR #256
+   - Concept ADAMMEM; the fix counts 12 bytes of fp32 optimizer state, 16 bytes per parameter in all.
+2. **Code Lab bug 162: top-k router weights** · M · 2 · learning · PR #256
+   - Concept ROUTERNORM; the fix divides the k kept weights by their sum.
+3. **Code Lab bug 163: n-gram repeat blocking** · M · 2 · learning · PR #256
+   - Concept NGRAMBLOCK; the fix compares the first n - 1 tokens of each earlier n-gram with the prefix.
+4. **Code Lab bug 164: precision** · M · 2 · learning · PR #256
+   - Concept PRECISION; the fix divides by true and false positives.
+5. **Code Lab bug 165: QK normalization axis** · M · 2 · learning · PR #256
+   - Concept QKNORM; the fix normalizes over head_dim.
+6. **Code Lab bug 166: PPO ratio** · M · 2 · learning · PR #256
+   - Concept LOGRATIO; the fix exponentiates the log-probability difference.
+7. **Code Lab bug 167: rolling KV cache slot** · M · 2 · learning · PR #256
+   - Concept KVRING; the fix stores position i in slot i mod W.
+8. **Realism audit: seven grounded cards for bugs 161 to 167** · S · 1 · learning · PR #256
+
+Upkeep (not counted): the two concept library files lost their indentation (about 19 KB) so JavaScript fits the 2 MB budget; rank and daily-pick checks moved to the 167-bug cuts; 10 captures changed (Code Lab bug count and realism tally) and Claude reviewed them before accepting them.
 
 ## 16 December 2026
 
