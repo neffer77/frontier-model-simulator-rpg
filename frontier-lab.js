@@ -69,7 +69,7 @@ function projectedScore(t){return Math.round(42+Math.log10(t.paramsB+1)*18+(stat
 function shipVsHelix(sc){const r=typeof rivalScore==="function"?rivalScore():null;return r==null?"":sc>r?", ahead of Helix":sc===r?", level with Helix":", behind Helix"}
 function tierShipHtml(t){const sc=projectedScore(t);return `<strong class="tier-ship" data-tier-ship="${sc}">Ships at about ${sc}${shipVsHelix(sc)}</strong>`}
 // Under the run's progress bar: the capability this run would ship at with today's research.
-function runShipHtml(r){const t=MODEL_TIERS.find(x=>x.id===r.tier);if(!t)return"";const sc=projectedScore(t);return `<small class="run-ship" data-run-ship="${sc}">${esc(r.name)} ships at about ${sc}${shipVsHelix(sc)}</small>`}
+function runShipHtml(r){const t=MODEL_TIERS.find(x=>x.id===r.tier);if(!t)return"";const sc=projectedScore(t),rv=typeof rivalScore==="function"?rivalScore():null;return `<small class="run-ship${rv!=null&&sc<rv?" behind":""}" data-run-ship="${sc}">${esc(r.name)} ships at about ${sc}${shipVsHelix(sc)}</small>`}
 // Each later model in the lineage shows its gain on the one before it.
 function scoreDeltaText(d){return d>0?` (+${d})`:d<0?` (−${-d})`:" (±0)"}
 function bestModelScore(){return (state.models||[]).reduce((m,x)=>Math.max(m,Number(x.score)||0),0)}
