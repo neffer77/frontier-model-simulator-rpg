@@ -7,14 +7,14 @@
   "responsiveMatrixVersion": 1,
   "playwrightVersion": "1.54.2",
   "expectedCaptureCount": 255,
-  "generatedAt": "2026-12-22T01:50:40Z",
-  "promotedAt": "2026-12-22T01:50:40.000Z",
+  "generatedAt": "2026-12-22T02:33:27Z",
+  "promotedAt": "2026-12-22T02:33:27.000Z",
   "promotion": {
     "item": "13.17",
     "reviewed": true,
-    "reviewedBy": "Claude (70 changed captures reviewed: company and training views about 20 to 43 px taller from the tier-card projection, checked in the phone tier-grid crop with no overlap or cut-off text; Code Lab shows 188 bugs and 38 to Debugger; realism audit 196 grounded)",
+    "reviewedBy": "Claude (5 changed training-incident captures reviewed: the run panel gains one projection line, checked in the phone run-progress crop with no overlap or cut-off text)",
     "candidateSha256": "bc70e1cb42764caaffcce946621c1c1cdb60d8ab5bc4c00f65149b617a14dd8f",
-    "candidateFile": "CI run for 68a0e33 (screenshot regression)"
+    "candidateFile": "CI run for c439955 (screenshot regression)"
   },
   "capturePolicy": {
     "routes": "Every visual-qa/inventory.json screen in graduated empty state",
@@ -606,10 +606,10 @@
       "screenId": null
     },
     "phone-portrait/training-incident": {
-      "sha256": "d08fe1b8660d5549a9f2223512d51d62c4f6f80c335de5416aa2a198f574a593",
+      "sha256": "46ccf41f8a9911fb2ef38d2b99dec8b6981647441345ab98ef4459cef9a814f4",
       "width": 390,
-      "height": 8975,
-      "bytes": 1190915,
+      "height": 8996,
+      "bytes": 1196001,
       "label": "Training incident investigation",
       "stateClasses": [
         "error",
@@ -1262,10 +1262,10 @@
       "screenId": null
     },
     "phone-landscape/training-incident": {
-      "sha256": "6294eee36f4c39f89209226d5c4ae8b11c0605a45dbce3a6533327b0c4a060fa",
+      "sha256": "fa3036f831cbbb65b8a0e84a883d4a71cb34e0f7fc896cc961c8f3ef7d02c639",
       "width": 844,
-      "height": 5523,
-      "bytes": 1759078,
+      "height": 5543,
+      "bytes": 1768094,
       "label": "Training incident investigation",
       "stateClasses": [
         "error",
@@ -1918,10 +1918,10 @@
       "screenId": null
     },
     "tablet/training-incident": {
-      "sha256": "ac73f6c8fe12d42d6cf15e56c76d3c8183486acfac2b4008dc30772490ad1455",
+      "sha256": "0098fb8d0b85b1f7f66cf843e19aef734f7ec086a2102ac555962a1754d1b3a7",
       "width": 834,
-      "height": 5921,
-      "bytes": 1729905,
+      "height": 5942,
+      "bytes": 1739570,
       "label": "Training incident investigation",
       "stateClasses": [
         "error",
@@ -2574,10 +2574,10 @@
       "screenId": null
     },
     "desktop/training-incident": {
-      "sha256": "0af8dde48acb554cb6d7383aaa53d9950ec9d90639af8737c7a03f868ebf6400",
+      "sha256": "c48641b5f2fca3395d2d48b931d510ebbf226e13f947eced9271ed40f8fee11a",
       "width": 1440,
-      "height": 4183,
-      "bytes": 1967047,
+      "height": 4203,
+      "bytes": 1969549,
       "label": "Training incident investigation",
       "stateClasses": [
         "error",
@@ -3230,10 +3230,10 @@
       "screenId": null
     },
     "wide/training-incident": {
-      "sha256": "b9b6547e55f7c39a018169d7a4a3e879de049f0c17f9c875138bb5dbbc5a1541",
+      "sha256": "dc5f9da22076fef748e4006018116d3bfa63db53250e2899d65b0e42717d17c5",
       "width": 1920,
-      "height": 4065,
-      "bytes": 2079963,
+      "height": 4085,
+      "bytes": 2092951,
       "label": "Training incident investigation",
       "stateClasses": [
         "error",
