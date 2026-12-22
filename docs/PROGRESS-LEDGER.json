@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "c28ba0ffe3ce1a2de839371d9b9dafe1225ded7b",
+  "main_sha": "ec89375abcc6f4e3304c8b3a10eba956579d7d16",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "c28ba0ffe3ce1a2de839371d9b9dafe1225ded7b",
+  "latest_deployed_sha": "ec89375abcc6f4e3304c8b3a10eba956579d7d16",
   "items": [
     {
       "id": "P5.0",
@@ -49,7 +49,7 @@
       "id": "P5.3",
       "status": "partial",
       "evidence": [
-        "PR #118–130 report Mail continuity; legacy fallback audit open"
+        "PR #118\u2013130 report Mail continuity; legacy fallback audit open"
       ],
       "owner_paths": [],
       "acceptance_tests": [],
@@ -641,7 +641,7 @@
       "verified_sha": "84df907b839d538a79e3b2a07efeaa06dcd7c8e8",
       "blockers": [],
       "evidence": [
-        "PR #216: page sweep tags a head \"Return to company\" button as fl-page-return; on phone portrait it shows as a compact \"← Company\" control on the kicker row and those page titles are 26-30px",
+        "PR #216: page sweep tags a head \"Return to company\" button as fl-page-return; on phone portrait it shows as a compact \"\u2190 Company\" control on the kicker row and those page titles are 26-30px",
         "tests/responsive-visual-sweep.mjs: control visible above the title, at most 130px wide and at least 44px tall, on screen; at least 20 pages tagged; titles at most 30px; landscape keeps the full button",
         "Existing VIS-002 check kept the return control visible; Code Lab and Training unchanged after scoping",
         "34 phone-portrait captures changed; Claude reviewed each before accepting them",
@@ -654,7 +654,7 @@
       "verified_sha": "fabd4272f3698fbfc2e6a7fcea4423dc93eeab5a",
       "blockers": [],
       "evidence": [
-        "PR #218: the \"PHASE 4x · \" prefix removed from 34 page kickers; kickers name the system only",
+        "PR #218: the \"PHASE 4x \u00b7 \" prefix removed from 34 page kickers; kickers name the system only",
         "tests/responsive-visual-sweep.mjs: no visible page kicker matches a phase label, on all five screen sizes",
         "170 captures changed (34 pages x 5 sizes), identical hashes across two runs; Claude reviewed each page head before accepting them",
         "Live on Pages at fabd427 (14 Dec 2026 19:11 UTC); live critical-path.js kicker reads CRITICAL PATH"
@@ -1083,6 +1083,17 @@
         "PR #262: Code Lab bugs PACKPOS, VCLIP, SQRTLR, MULTILABEL, WER, LOGSUM, SCHEDACCUM with concepts and realism cards; ship projection on tier cards",
         "70 captures reviewed by Claude before accepting them",
         "Live on Pages at c28ba0f (22 Dec 2026 01:59 UTC build, 21 Dec Pacific)"
+      ]
+    },
+    {
+      "id": "GAME.batch-263",
+      "status": "verified",
+      "verified_sha": "ec89375abcc6f4e3304c8b3a10eba956579d7d16",
+      "blockers": [],
+      "evidence": [
+        "PR #263: run panel ship projection (amber when behind Helix), lineage score gains, research ship bonus line",
+        "5 training-incident captures reviewed by Claude before accepting them",
+        "Live on Pages at ec89375 (22 Dec 2026 02:42 UTC build, 6:42 PM Pacific 21 Dec)"
       ]
     }
   ]

@@ -47,6 +47,7 @@ html[data-fl-responsive-mode="phone-portrait"] body{padding-bottom:calc(var(--fl
 html[data-fl-responsive-mode="phone-portrait"] .game-shell{padding:8px max(10px,env(safe-area-inset-right)) 12px max(10px,env(safe-area-inset-left))}
 html[data-fl-responsive-mode="phone-portrait"] .hud{display:flex;flex-direction:column;align-items:stretch;gap:10px}
 html[data-fl-responsive-mode="phone-portrait"] .resource-strip{width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html[data-fl-responsive-mode="phone-portrait"] .replay-hud{margin:6px 0;padding:8px 12px}
 html[data-fl-responsive-mode="phone-portrait"] :is(.world-grid,.hiring-layout,.lab-grid,.company-system-groups){grid-template-columns:minmax(0,1fr)!important}
 html[data-fl-responsive-mode="phone-portrait"] .fl-page-shell>:where(.fl-page-grid),
 html[data-fl-responsive-mode="phone-portrait"] .fl-page-shell>main>:where(.fl-page-grid){grid-template-columns:minmax(0,1fr)!important}
