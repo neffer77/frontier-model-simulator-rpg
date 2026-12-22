@@ -75,7 +75,10 @@
 @media(max-width:720px){
   .company-system-hub{margin:8px 0 10px;padding:12px;border-radius:var(--fl-radius-lg)}
   .company-system-hub-head{align-items:flex-start;margin-bottom:9px;padding-bottom:9px}
-  .company-system-hub-copy h2{font-size:18px}.company-system-hub-copy p{font-size:10px}
+  .company-system-hub-copy h2{font-size:18px}.company-system-hub-copy p{font-size:12px}
+  /* Phone text floor: nothing in the hub reads below 12px. */
+  .company-system-hub .company-system-count,.company-system-hub .company-system-group-count,.company-system-hub .company-system-group-head strong,.company-system-hub .company-system-group-head small,.company-system-hub .fl-launch>small{font-size:12px}
+  .company-system-hub .company-system-group-head small{font-size:12px!important}
   .company-system-groups{gap:8px}
   .company-system-group{padding:10px}
   .company-system-launch-grid{grid-template-columns:1fr;gap:7px}

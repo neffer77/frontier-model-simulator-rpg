@@ -7,14 +7,14 @@
   "responsiveMatrixVersion": 1,
   "playwrightVersion": "1.54.2",
   "expectedCaptureCount": 255,
-  "generatedAt": "2026-12-21T17:24:31Z",
-  "promotedAt": "2026-12-21T17:24:31.000Z",
+  "generatedAt": "2026-12-21T22:21:33Z",
+  "promotedAt": "2026-12-21T22:21:33.000Z",
   "promotion": {
     "item": "13.17",
     "reviewed": true,
-    "reviewedBy": "Claude (4 wide captures reviewed: company-populated, technical-explainer, milestone and company-priority; wide crops show the race line on one line, Helix is at 48. Your best model scores 61, 13 ahead. Helix ships its next model at 50., same height; the same hashes came from two runs)",
+    "reviewedBy": "Claude (33 changed captures reviewed: founder now says Ten people; Code Lab shows 181 bugs and 37 to Debugger; realism audit 189 grounded; story intro background now has the grouped systems hub; phone company views show the hub at 12px text with first screens unchanged)",
     "candidateSha256": "bc70e1cb42764caaffcce946621c1c1cdb60d8ab5bc4c00f65149b617a14dd8f",
-    "candidateFile": "CI run for 2ff4b09 (screenshot regression)"
+    "candidateFile": "CI run for 3158b7d (screenshot regression)"
   },
   "capturePolicy": {
     "routes": "Every visual-qa/inventory.json screen in graduated empty state",
@@ -25,10 +25,10 @@
   },
   "captures": {
     "phone-portrait/founder": {
-      "sha256": "27315d4907b12e3cf3672cd344cef9ca3e1cab59b03a388a51b7a16d7221b4e4",
+      "sha256": "131a853935b4b8295f7987dbf9cb35ff1534352203af805ac05c221db056fd1f",
       "width": 390,
       "height": 2621,
-      "bytes": 299621,
+      "bytes": 299369,
       "label": "Founder setup",
       "stateClasses": [
         "empty"
@@ -37,10 +37,10 @@
       "screenId": null
     },
     "phone-portrait/story-intro": {
-      "sha256": "493e9029e26af52a834826bd997a33094cb7938e5c2b51e266d7fcd61af7f319",
+      "sha256": "9f4a00bdbfee122a4a70cfca184f0fd3ce0104495d47efbc327a4d3c74f3c200",
       "width": 390,
-      "height": 9916,
-      "bytes": 1338897,
+      "height": 8984,
+      "bytes": 1207860,
       "label": "Intro story overlay",
       "stateClasses": [
         "populated"
@@ -49,10 +49,10 @@
       "screenId": null
     },
     "phone-portrait/company-early": {
-      "sha256": "d56b948bdc892837dc10225c44d248f3464b3506929a5bccff1d3189d17f705f",
+      "sha256": "ed40f2ebfdb6d7327e2be1de1c1c8205049b4b6a73729bcb0f14d9ddc5bbfd04",
       "width": 390,
-      "height": 8833,
-      "bytes": 1208818,
+      "height": 9143,
+      "bytes": 1245679,
       "label": "Company / Home \u2014 early campaign",
       "stateClasses": [
         "locked",
@@ -62,10 +62,10 @@
       "screenId": null
     },
     "phone-portrait/more-locked": {
-      "sha256": "eebe883c5c6dd96c99422ee8fc7927f07e3f167d92bb8507e07770966346b5d3",
+      "sha256": "8ae2473a7cb1e7c36eeb56385b75dc8dbfa201c4225b0a5f8ddf80814a45f035",
       "width": 390,
-      "height": 8833,
-      "bytes": 1226121,
+      "height": 9143,
+      "bytes": 1260234,
       "label": "More sheet \u2014 early campaign locks",
       "stateClasses": [
         "locked"
@@ -74,10 +74,10 @@
       "screenId": null
     },
     "phone-portrait/training-empty": {
-      "sha256": "b03a6bf44de79ad5d83d262c6dbfaa1f9b95a19a84b17e9b2fc9d1ece9d4d66d",
+      "sha256": "23ceb085383038578c67f89d1c5241980b5c80fe03892c8d3a52b1117e8afa2d",
       "width": 390,
-      "height": 8759,
-      "bytes": 1203700,
+      "height": 9086,
+      "bytes": 1240334,
       "label": "Training Operations \u2014 no active run",
       "stateClasses": [
         "empty",
@@ -87,10 +87,10 @@
       "screenId": null
     },
     "phone-portrait/more-unlocked": {
-      "sha256": "d2960a31100df7b100b6e8363eddb778cbc78e64158708965a5f9fa10507f028",
+      "sha256": "233a1a356a076707701650ae00917b6eed4c25ba281541ba3db22a47f9dbdb69",
       "width": 390,
-      "height": 9166,
-      "bytes": 1228635,
+      "height": 9582,
+      "bytes": 1280466,
       "label": "More sheet \u2014 graduated campaign",
       "stateClasses": [
         "unlocked"
@@ -99,10 +99,10 @@
       "screenId": null
     },
     "phone-portrait/route-company-home": {
-      "sha256": "62395f26ba578a6f005172520cc75e3a55dae13f8d333bc1f9bd4fde765a3950",
+      "sha256": "8ba2668a146a487e72c35833b71e8bec75e0ecc8346cdb8111394616d856c866",
       "width": 390,
-      "height": 9166,
-      "bytes": 1255781,
+      "height": 9582,
+      "bytes": 1314235,
       "label": "Company / Home",
       "stateClasses": [
         "unlocked",
@@ -112,10 +112,10 @@
       "screenId": "company-home"
     },
     "phone-portrait/route-training": {
-      "sha256": "c97505d7a49564260b73792dd04f795f261a8156902221ca778e001a97763f0a",
+      "sha256": "7de87c5c7f8182b3d77fa17ac5dfb9f0d717002f334f2415a041723b45a7516f",
       "width": 390,
-      "height": 9025,
-      "bytes": 1250643,
+      "height": 9473,
+      "bytes": 1308772,
       "label": "Training Operations",
       "stateClasses": [
         "unlocked",
@@ -151,10 +151,10 @@
       "screenId": "model-lab"
     },
     "phone-portrait/route-workstation": {
-      "sha256": "5758651c164363a6e9f05f73f4b62123abbc0eb27a7e3145f121147ff893b743",
+      "sha256": "5dc525f448d54dd0b7729318512e3cd1b63985b56054d9a0150529aca5cecdb6",
       "width": 390,
-      "height": 9025,
-      "bytes": 1215589,
+      "height": 9473,
+      "bytes": 1267873,
       "label": "Engineer Workstation",
       "stateClasses": [
         "unlocked",
@@ -164,10 +164,10 @@
       "screenId": "workstation"
     },
     "phone-portrait/route-code-lab": {
-      "sha256": "8812769b59968754212cebcd64dcf4d2dcbd98836ed0ec793273c507ec4dbd88",
+      "sha256": "9a706eae6a5bb567add27a3c5d2942a4a7f2ae5bf9a5a5c6970172e5a33d6ef8",
       "width": 390,
       "height": 2302,
-      "bytes": 219796,
+      "bytes": 219709,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -593,10 +593,10 @@
       "screenId": "communications"
     },
     "phone-portrait/company-populated": {
-      "sha256": "d11c784ea54c5fb4bbc33bab7d2509c91912b4bdd48e6728f1b75035154b6322",
+      "sha256": "37fff1b2248eb34dbe40b6592df6e4fd10c577446ed3660949ef6f125b8fd2a0",
       "width": 390,
-      "height": 9149,
-      "bytes": 1258252,
+      "height": 9565,
+      "bytes": 1313613,
       "label": "Company / Home \u2014 representative model/run data",
       "stateClasses": [
         "populated",
@@ -606,10 +606,10 @@
       "screenId": null
     },
     "phone-portrait/training-incident": {
-      "sha256": "3d8a1526ff2c3d62ee5643e4f785744734464a8814aae2f758750e39b93d5e07",
+      "sha256": "d08fe1b8660d5549a9f2223512d51d62c4f6f80c335de5416aa2a198f574a593",
       "width": 390,
-      "height": 8647,
-      "bytes": 1170356,
+      "height": 8975,
+      "bytes": 1190915,
       "label": "Training incident investigation",
       "stateClasses": [
         "error",
@@ -619,10 +619,10 @@
       "screenId": null
     },
     "phone-portrait/technical-explainer": {
-      "sha256": "afbbdda22526470502e92d6f92a53279a78b4a5fe6a81fe18e212547a06d0979",
+      "sha256": "10927a410468690a0e3ffe78351549776cfdeab83b6f539c5a8764146eff895d",
       "width": 390,
-      "height": 9128,
-      "bytes": 1244092,
+      "height": 9544,
+      "bytes": 1297492,
       "label": "Technical explainer modal",
       "stateClasses": [
         "populated"
@@ -631,10 +631,10 @@
       "screenId": null
     },
     "phone-portrait/milestone": {
-      "sha256": "4fb04f30260ac2f92c34741b5008e6d91b3a8f59233225017b511b4c91319713",
+      "sha256": "fc83eace75ab7671f64d2f860bd31a2ab50cb3640b6b303ef719ee2ac9b436d7",
       "width": 390,
-      "height": 9128,
-      "bytes": 1219462,
+      "height": 9544,
+      "bytes": 1272868,
       "label": "Milestone celebration overlay",
       "stateClasses": [
         "populated"
@@ -643,10 +643,10 @@
       "screenId": null
     },
     "phone-portrait/company-priority": {
-      "sha256": "1e30d09db0bd85d3e84c847a62fc664ebca36d7054b3440329a422ea1d72e6db",
+      "sha256": "f969c919eedaee168add3e9c5e6a902149c623f26ff52e6adb8ff14c199056f6",
       "width": 390,
-      "height": 9128,
-      "bytes": 1242865,
+      "height": 9544,
+      "bytes": 1296045,
       "label": "Company priority decision",
       "stateClasses": [
         "populated",
@@ -656,10 +656,10 @@
       "screenId": null
     },
     "phone-portrait/realism-audit": {
-      "sha256": "7e13d6f92969f8f6539c1fe4d5428cb12e7bfe42bacb75349e22172947934199",
+      "sha256": "f81bdd234bef9d674d73b225d310aec1274c80d1c7f3a899400b477d31247b49",
       "width": 390,
-      "height": 60597,
-      "bytes": 6327705,
+      "height": 63072,
+      "bytes": 6594886,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
@@ -681,10 +681,10 @@
       "screenId": null
     },
     "phone-landscape/founder": {
-      "sha256": "370a95514fc33901b18a383c2ad7c794bb6f377a77cf4705edaa3f2816845d8b",
+      "sha256": "790f6fbd9a7685b346e4d67343b7a9710d5ce4dee183bf280acf74813c3cdb26",
       "width": 844,
       "height": 1918,
-      "bytes": 477974,
+      "bytes": 478010,
       "label": "Founder setup",
       "stateClasses": [
         "empty"
@@ -693,10 +693,10 @@
       "screenId": null
     },
     "phone-landscape/story-intro": {
-      "sha256": "9f033f34d52263a4041c78e224f753c9d5100bd3c05fec10781c45d7fe3884c3",
+      "sha256": "86e15c0657904d94ed1e58a440c9f225a83b4b0cb0b17f5434ddba1e0a94436f",
       "width": 844,
-      "height": 7891,
-      "bytes": 2046568,
+      "height": 5530,
+      "bytes": 1486730,
       "label": "Intro story overlay",
       "stateClasses": [
         "populated"
@@ -820,10 +820,10 @@
       "screenId": "workstation"
     },
     "phone-landscape/route-code-lab": {
-      "sha256": "cc85983ccbaf8ee8d5b6400bc1f64b3581ca4ceb737c2562042b22894da0296c",
+      "sha256": "21d0c649de8104c429e5e7628482d9d27a04d477606735aacba3d1dd996e4903",
       "width": 844,
-      "height": 4884,
-      "bytes": 776694,
+      "height": 5087,
+      "bytes": 806285,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -1262,10 +1262,10 @@
       "screenId": null
     },
     "phone-landscape/training-incident": {
-      "sha256": "56129d7c484440b1e1b73e6bc3d1821bfa10de8238f8dff3ca68f2dbb4c6ccb0",
+      "sha256": "6294eee36f4c39f89209226d5c4ae8b11c0605a45dbce3a6533327b0c4a060fa",
       "width": 844,
-      "height": 5720,
-      "bytes": 1791571,
+      "height": 5523,
+      "bytes": 1759078,
       "label": "Training incident investigation",
       "stateClasses": [
         "error",
@@ -1312,10 +1312,10 @@
       "screenId": null
     },
     "phone-landscape/realism-audit": {
-      "sha256": "ba3e5a956a6ac20ee9d836df78b9acc10437228a1f4399add2ab6a8604984380",
+      "sha256": "6aec31d91c0bd72e6a692a481614b865ab070bf4ee6379142ffe7b71875e3d8a",
       "width": 844,
-      "height": 39149,
-      "bytes": 6322642,
+      "height": 40670,
+      "bytes": 6589220,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
@@ -1337,10 +1337,10 @@
       "screenId": null
     },
     "tablet/founder": {
-      "sha256": "db4ddb44cd8a5f7cb156aae48689a45ac5647d516044c91c14fc8a0389c84366",
+      "sha256": "7a1ed115219fa9850b36430dd4dc02c8dc3d5ebbef1273ea409c67c19e284188",
       "width": 834,
       "height": 1858,
-      "bytes": 460024,
+      "bytes": 460017,
       "label": "Founder setup",
       "stateClasses": [
         "empty"
@@ -1349,10 +1349,10 @@
       "screenId": null
     },
     "tablet/story-intro": {
-      "sha256": "8625d8e2858c6af59a2cb1d18ba1383e5a059ce526d1d9be42847be4adefcbac",
+      "sha256": "8f232e427d9d333b028fbcbdfda2eb511e9bcee7a1d8e6a3ed18f2d83aaa3f0f",
       "width": 834,
-      "height": 8104,
-      "bytes": 2014035,
+      "height": 5743,
+      "bytes": 1435081,
       "label": "Intro story overlay",
       "stateClasses": [
         "populated"
@@ -1476,10 +1476,10 @@
       "screenId": "workstation"
     },
     "tablet/route-code-lab": {
-      "sha256": "c83aab9468fad9cf57f3d61c11cdc90e8a3ca4f42ae0b9a6e6b86e44b7b87c2d",
+      "sha256": "8df4f8c943afae20db1dd1e2f48e8f77f4074371ba113ed0cf6b7916072e86fd",
       "width": 834,
-      "height": 5209,
-      "bytes": 819480,
+      "height": 5413,
+      "bytes": 842373,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -1968,10 +1968,10 @@
       "screenId": null
     },
     "tablet/realism-audit": {
-      "sha256": "88ea1b7bebe35d6129bd9e6bb6e3f8ab55ca86bfbe73fdab3f78ca3f1654e957",
+      "sha256": "94da38a170321f42f68eaa24761b4bf44e93c99a47e81ff12d21c796c43d18fb",
       "width": 834,
-      "height": 39398,
-      "bytes": 6348463,
+      "height": 40919,
+      "bytes": 6616573,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
@@ -1993,10 +1993,10 @@
       "screenId": null
     },
     "desktop/founder": {
-      "sha256": "3df572a5fb4c2cd0116cf4a3d0968056d2147e89bcd5af63838e7b001b1b5420",
+      "sha256": "c04c5ade0309eda9450685f5e1b0e37fa6c7348927e68424960d6bf05c41ed01",
       "width": 1440,
       "height": 1893,
-      "bytes": 889519,
+      "bytes": 889561,
       "label": "Founder setup",
       "stateClasses": [
         "empty"
@@ -2005,10 +2005,10 @@
       "screenId": null
     },
     "desktop/story-intro": {
-      "sha256": "15db8d0088fd7460fa76ca34c756b74dc55b8495c2520bbad799a457fb2c01a8",
+      "sha256": "30d3f0c1a2706a765202040d5a5ed05b9fb518414940c3d134480479afde396a",
       "width": 1440,
-      "height": 7009,
-      "bytes": 2444989,
+      "height": 4222,
+      "bytes": 1646417,
       "label": "Intro story overlay",
       "stateClasses": [
         "populated"
@@ -2132,10 +2132,10 @@
       "screenId": "workstation"
     },
     "desktop/route-code-lab": {
-      "sha256": "721a5ea71065aeaaef9f4d0873c5ef90f02bf204878a3c59f72f081ee052af01",
+      "sha256": "5ca49a9d2ea970dd875d09543be3b82c8336b28601baac76566e3c12c5ac0446",
       "width": 1440,
-      "height": 4381,
-      "bytes": 914474,
+      "height": 4573,
+      "bytes": 945457,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -2624,10 +2624,10 @@
       "screenId": null
     },
     "desktop/realism-audit": {
-      "sha256": "390149a7797c459c4a1598478e4577365798b9cbe6c0c80e3e8c39f52a5d47a2",
+      "sha256": "5105e369c805566c74c1cb9e8c1e8f88d25265becfeaec39c3d79fdc5b391000",
       "width": 1440,
-      "height": 21521,
-      "bytes": 5485814,
+      "height": 22501,
+      "bytes": 5719920,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
@@ -2649,10 +2649,10 @@
       "screenId": null
     },
     "wide/founder": {
-      "sha256": "dfe13ac5a32573acbdac36782441a5d20cf45f5fa1c2ae2db681cf94e840d2d4",
+      "sha256": "5fd879ebb412f87920b47bd02b0836a71d8042df3aac5de461d6c7336a7f8fc6",
       "width": 1920,
       "height": 1893,
-      "bytes": 1204182,
+      "bytes": 1204086,
       "label": "Founder setup",
       "stateClasses": [
         "empty"
@@ -2661,10 +2661,10 @@
       "screenId": null
     },
     "wide/story-intro": {
-      "sha256": "1f728695778b35fa7c0450e925f9f7d83607c563d2429b5adfe86f2646d9aef7",
+      "sha256": "98a8c0d828a1a4947747285136add2c7f200cba67dd545f5fc95da78abd8d3e2",
       "width": 1920,
-      "height": 6913,
-      "bytes": 2686360,
+      "height": 4086,
+      "bytes": 1770198,
       "label": "Intro story overlay",
       "stateClasses": [
         "populated"
@@ -2788,10 +2788,10 @@
       "screenId": "workstation"
     },
     "wide/route-code-lab": {
-      "sha256": "db012b95fe4d115a61ebda0d4cc14c54947625de9bb9bc646190d37ad6663c27",
+      "sha256": "98d7af9dc2149bec25b339bb6d214cff89544c5ce89d19047fea7b61302837f3",
       "width": 1920,
-      "height": 4381,
-      "bytes": 1140591,
+      "height": 4573,
+      "bytes": 1227603,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -3280,10 +3280,10 @@
       "screenId": null
     },
     "wide/realism-audit": {
-      "sha256": "0a710d832aaec214655b7fe06c9abbaead6cfc87dcb5e588e0cd231a2d857dde",
+      "sha256": "f288f91913e7faebb4157afd03f52d700fb2831f64b7d06a9931a9f3996bc2e1",
       "width": 1920,
-      "height": 20420,
-      "bytes": 5510260,
+      "height": 21302,
+      "bytes": 5738679,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"

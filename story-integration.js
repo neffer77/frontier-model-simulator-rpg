@@ -23,7 +23,7 @@
   }
   function start(id){ensure();const s=id==='intro'?INTRO:MILESTONES[id];if(!s)return;state.story.active=id;state.story.index=0;state.story.objective={kicker:s.kicker,title:s.title,body:s.objective,cta:s.cta,action:s.action,tone:id==='firstIncident'?'danger':'active'};save()}
   function maybe(){ensure();if(!state.started||state.story.active||!state.story.seen.includes('intro'))return;for(const id of Object.keys(MILESTONES)){if(!state.story.seen.includes(id)&&ready(id)){start(id);break}}}
-  function close(){ensure();const id=state.story.active;if(id&&!state.story.seen.includes(id))state.story.seen.push(id);state.story.active=null;state.story.index=0;suppressMilestoneOnce=true;save();render()}
+  function close(){ensure();const id=state.story.active;if(id&&!state.story.seen.includes(id))state.story.seen.push(id);state.story.active=null;state.story.index=0;suppressMilestoneOnce=true;save();if(id==='firstRun'&&typeof window.gameplayGoTrain==='function')window.gameplayGoTrain();else render()}
   function next(){const s=data();if(!s)return close();if(state.story.index<s.frames.length-1){state.story.index++;save();render()}else close()}
   // Play-test idea 4: the First Night ends with the role choice inside the dialog, not in a bar elsewhere.
   function rolePick(s){const roles=typeof ROLES!=='undefined'?ROLES:[];if(s.id!=='intro'||state.story.index!==s.frames.length-1||!roles.length)return '';return `<label class="story-role"><span>Choose your role</span><select data-story-role onchange="switchRole(this.value)">${roles.map(r=>`<option value="${r}"${state.role===r?' selected':''}>${r}</option>`).join('')}</select><em>Your role decides which training incidents reach you. Full-Stack sees them all; switch any time in the role bar.</em></label>`}

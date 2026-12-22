@@ -86,7 +86,7 @@
     const app=document.getElementById('app');
     const shell=app?.querySelector('.game-shell');
     const existing=app?.querySelector('.company-system-hub');
-    if(!shell||typeof state==='undefined'||!state?.started||state.view!=='company'){existing?.remove();return}
+    if(!shell||typeof state==='undefined'||!state?.started||(state.view||'company')!=='company'){existing?.remove();return}
     const buttons=allLaunchers(shell,existing);
     if(!buttons.length){existing?.remove();return}
 
