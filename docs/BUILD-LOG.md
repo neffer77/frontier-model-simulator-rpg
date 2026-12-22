@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 21 December 2026 | 25 | 40 | #256 live at `5eaa1f2` (3:26 AM), #257 live at `22e2f9e` (3:49 AM), #258 live at `7ab93ca` (4:07 AM), #259 live at `dba35a3` (8:56 AM), #260 live at `369a856` (9:31 AM) |
+| 21 December 2026 | 37 | 59 | #256 live at `5eaa1f2` (3:26 AM), #257 live at `22e2f9e` (3:49 AM), #258 live at `7ab93ca` (4:07 AM), #259 live at `dba35a3` (8:56 AM), #260 live at `369a856` (9:31 AM), #261 live at `461208f` (5:30 PM) |
 | 17 to 20 December 2026 | 0 | 0 | No builds; paused on a usage limit |
 | 16 December 2026 | 8 | 10 | #255 live at `da385d6` (12:19 AM) |
 | 15 December 2026 | 49 | 86 | #250 live at `1154bed` (4:13 AM), #251 live at `93c4437` (8:54 AM), #252 live at `f555bb8` (2:02 PM), #253 live at `7fbe510` (2:20 PM), #254 live at `f0de0eb` (7:23 PM) |
@@ -20,6 +20,31 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 21 December 2026
+
+PR #261 (squash-merged as `461208f`, Pages `build-info.json` showed `gitSha` 461208f, built 5:30 PM Pacific).
+
+26. **Code Lab bug 175: checkpoints summed instead of averaged** · M · 2 · learning · PR #261
+   - Concept CKPTAVG; the fix divides by the number of checkpoints.
+27. **Code Lab bug 176: a prefix cache keyed by the block alone** · M · 2 · learning · PR #261
+   - Concept PREFIXHASH; the fix hashes the prefix with the block.
+28. **Code Lab bug 177: left-padded prompts that start at a late position** · M · 2 · learning · PR #261
+   - Concept PADPOS; the fix counts positions from the attention mask.
+29. **Code Lab bug 178: exact dedup that hashes the raw text** · M · 2 · learning · PR #261
+   - Concept EXACTDEDUP; the fix hashes the normalized text.
+30. **Code Lab bug 179: a chat prompt with no assistant header** · M · 2 · learning · PR #261
+   - Concept GENPROMPT; the fix ends the prompt with the assistant header.
+31. **Code Lab bug 180: an odd vocabulary size** · M · 2 · learning · PR #261
+   - Concept VOCABPAD; the fix rounds the vocabulary up to a multiple of 64.
+32. **Code Lab bug 181: an AUROC divided by the positives alone** · M · 2 · learning · PR #261
+   - Concept AUROC; the fix divides by positives times negatives.
+33. **Realism audit: seven grounded cards for bugs 175 to 181** · S · 1 · learning · PR #261
+34. **A new game groups its company systems below training on phones** · S · 1 · game · PR #261
+   - Play-test B14: a game with no saved view now counts as the company home, and the hub's phone text is 12px or larger.
+35. **Skipping the first-run story lands on Training Operations** · S · 1 · game · PR #261
+36. **A new run says WARMUP, not VALIDATION** · S · 1 · game · PR #261
+37. **The founding screen says ten people, like the header** · S · 1 · game · PR #261
+
+Upkeep (not counted): 33 captures changed (Code Lab bug count, realism tally, founding line, the grouped hub behind the intro story and the 12px phone hub) and Claude reviewed them before accepting them.
 
 PR #260 (squash-merged as `369a856`, Pages `build-info.json` showed `gitSha` 369a856, built 9:31 AM Pacific).
 

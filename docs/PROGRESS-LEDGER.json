@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "369a8561bdf485ca15428dc6efa912b8ee8f4e69",
+  "main_sha": "461208fef4ee1c6cb767a7a14f14a5378564d1a3",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "369a8561bdf485ca15428dc6efa912b8ee8f4e69",
+  "latest_deployed_sha": "461208fef4ee1c6cb767a7a14f14a5378564d1a3",
   "items": [
     {
       "id": "P5.0",
@@ -1061,6 +1061,17 @@
         "PR #260: best weekly-goal streak on the goals card, Helix's next model on the race line",
         "60 captures reviewed by Claude before accepting them",
         "Live on Pages at 369a856 (21 Dec 2026 17:31 UTC build, 21 Dec Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-261",
+      "status": "verified",
+      "verified_sha": "461208fef4ee1c6cb767a7a14f14a5378564d1a3",
+      "blockers": [],
+      "evidence": [
+        "PR #261: Code Lab bugs CKPTAVG, PREFIXHASH, PADPOS, EXACTDEDUP, GENPROMPT, VOCABPAD, AUROC with concepts and realism cards; play-test fixes B14 to B17",
+        "33 captures reviewed by Claude before accepting them",
+        "Live on Pages at 461208f (22 Dec 2026 01:30 UTC build, 21 Dec Pacific)"
       ]
     }
   ]

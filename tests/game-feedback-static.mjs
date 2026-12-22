@@ -121,3 +121,16 @@ console.log('pass Helix check passed');
   assert.match(api.weekGoalsHtml(),/<span>7 days left · best 2<\/span>/);
   all();assert.match(api.weekGoalsHtml(),/All done · 1-week streak · best 2/)}
 console.log('best streak checks passed');
+
+// Launchable tier cards say what capability the model would ship at today and how that compares with Helix.
+{const src=['projectedScore','tierShipHtml'].map(n=>grab(lab,n)).join('\n');
+  const make=(tech,rival)=>new Function('state','rivalScore',`${src};return {projectedScore,tierShipHtml}`)({tech},rival==null?undefined:()=>rival);
+  const a=make([],48);assert.equal(a.projectedScore({paramsB:0.35}),44);assert.equal(a.projectedScore({paramsB:1.3}),49);
+  assert.equal(a.tierShipHtml({paramsB:1.3}),'<strong class="tier-ship" data-tier-ship="49">Ships at about 49, ahead of Helix</strong>');
+  assert.match(a.tierShipHtml({paramsB:0.35}),/Ships at about 44, behind Helix/);
+  assert.match(make(['flash','fsdp'],47).tierShipHtml({paramsB:0.35}),/Ships at about 47, level with Helix/);
+  assert.equal(make([],null).tierShipHtml({paramsB:1.3}),'<strong class="tier-ship" data-tier-ship="49">Ships at about 49</strong>');
+  assert(lab.includes('score:projectedScore(t),'),'a shipped model scores with the same formula the cards show');
+  assert(lab.includes('${ok?tierShipHtml(t):""}'),'only launchable cards show the projection');
+  assert(/\.tier \.tier-ship\{[^}]*font-size:12px/.test(css),'the projection reads at 12px')}
+console.log('tier projection checks passed');
