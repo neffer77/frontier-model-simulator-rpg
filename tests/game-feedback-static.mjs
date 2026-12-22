@@ -123,7 +123,7 @@ console.log('pass Helix check passed');
 console.log('best streak checks passed');
 
 // Launchable tier cards say what capability the model would ship at today and how that compares with Helix.
-{const src=['projectedScore','tierShipHtml'].map(n=>grab(lab,n)).join('\n');
+{const src=['projectedScore','shipVsHelix','tierShipHtml'].map(n=>grab(lab,n)).join('\n');
   const make=(tech,rival)=>new Function('state','rivalScore',`${src};return {projectedScore,tierShipHtml}`)({tech},rival==null?undefined:()=>rival);
   const a=make([],48);assert.equal(a.projectedScore({paramsB:0.35}),44);assert.equal(a.projectedScore({paramsB:1.3}),49);
   assert.equal(a.tierShipHtml({paramsB:1.3}),'<strong class="tier-ship" data-tier-ship="49">Ships at about 49, ahead of Helix</strong>');
@@ -134,3 +134,18 @@ console.log('best streak checks passed');
   assert(lab.includes('${ok?tierShipHtml(t):""}'),'only launchable cards show the projection');
   assert(/\.tier \.tier-ship\{[^}]*font-size:12px/.test(css),'the projection reads at 12px')}
 console.log('tier projection checks passed');
+
+// The run panel says what the running model would ship at, the lineage shows each model's gain, and research names its ship bonus.
+{const src=['projectedScore','shipVsHelix','runShipHtml','scoreDeltaText'].map(n=>grab(lab,n)).join('\n');
+  const api=new Function('state','rivalScore','MODEL_TIERS','esc',`${src};return {runShipHtml,scoreDeltaText}`)({tech:['flash']},()=>48,[{id:'s',paramsB:1.3}],x=>String(x));
+  assert.equal(api.runShipHtml({tier:'s',name:'NOVA-2'}),'<small class="run-ship" data-run-ship="50">NOVA-2 ships at about 50, ahead of Helix</small>');
+  assert.equal(api.runShipHtml({tier:'missing',name:'X'}),'');
+  const behind=new Function('state','rivalScore','MODEL_TIERS','esc',`${src};return runShipHtml`)({tech:[]},()=>60,[{id:'s',paramsB:1.3}],x=>String(x));
+  assert(behind({tier:'s',name:'NOVA-2'}).startsWith('<small class="run-ship behind"'),'a run that would ship behind Helix is marked behind');
+  assert(/\.run-progress \.run-ship\.behind\{color:#f5c56b\}/.test(css),'a run behind Helix reads in amber');
+  assert.deepEqual([3,-2,0].map(api.scoreDeltaText),[' (+3)',' (−2)',' (±0)']);
+  assert(lab.includes('${runEtaHtml(r)}${runShipHtml(r)}</div>'),'the run panel shows the ship projection under the estimate');
+  assert(lab.includes('steps · score ${m.score}${i?scoreDeltaText(m.score-(Number(state.models[i-1].score)||0)):""}</small>'),'later lineage nodes show their gain');
+  assert(lab.includes('Every later model ships about 1.5 capability higher.'),'a breakthrough names its ship bonus');
+  assert(/\.run-progress \.run-ship\{[^}]*font-size:12px/.test(css),'the run projection reads at 12px')}
+console.log('run projection and lineage checks passed');

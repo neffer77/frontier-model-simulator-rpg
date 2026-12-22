@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 21 December 2026 | 37 | 59 | #256 live at `5eaa1f2` (3:26 AM), #257 live at `22e2f9e` (3:49 AM), #258 live at `7ab93ca` (4:07 AM), #259 live at `dba35a3` (8:56 AM), #260 live at `369a856` (9:31 AM), #261 live at `461208f` (5:30 PM) |
+| 21 December 2026 | 46 | 75 | #256 live at `5eaa1f2` (3:26 AM), #257 live at `22e2f9e` (3:49 AM), #258 live at `7ab93ca` (4:07 AM), #259 live at `dba35a3` (8:56 AM), #260 live at `369a856` (9:31 AM), #261 live at `461208f` (5:30 PM), #262 live at `c28ba0f` (5:59 PM) |
 | 17 to 20 December 2026 | 0 | 0 | No builds; paused on a usage limit |
 | 16 December 2026 | 8 | 10 | #255 live at `da385d6` (12:19 AM) |
 | 15 December 2026 | 49 | 86 | #250 live at `1154bed` (4:13 AM), #251 live at `93c4437` (8:54 AM), #252 live at `f555bb8` (2:02 PM), #253 live at `7fbe510` (2:20 PM), #254 live at `f0de0eb` (7:23 PM) |
@@ -20,6 +20,28 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 21 December 2026
+
+PR #262 (squash-merged as `c28ba0f`, Pages `build-info.json` showed `gitSha` c28ba0f, built 5:59 PM Pacific).
+
+38. **Code Lab bug 182: packed documents whose positions run on** · M · 2 · learning · PR #262
+   - Concept PACKPOS; the fix restarts positions at every document.
+39. **Code Lab bug 183: a PPO value clip that caps the value itself** · M · 2 · learning · PR #262
+   - Concept VCLIP; the fix clips the change from the old value.
+40. **Code Lab bug 184: Adam scaled with SGD's linear rule** · M · 2 · learning · PR #262
+   - Concept SQRTLR; the fix scales by the square root of the batch ratio.
+41. **Code Lab bug 185: softmax across independent labels** · M · 2 · learning · PR #262
+   - Concept MULTILABEL; the fix uses a sigmoid per label.
+42. **Code Lab bug 186: word error rate over the wrong length** · M · 2 · learning · PR #262
+   - Concept WER; the fix divides by the reference length.
+43. **Code Lab bug 187: a sequence score that underflows to zero** · M · 2 · learning · PR #262
+   - Concept LOGSUM; the fix adds log-probabilities.
+44. **Code Lab bug 188: a scheduler stepped on every micro-batch** · M · 2 · learning · PR #262
+   - Concept SCHEDACCUM; the fix steps the scheduler once, after the optimizer.
+45. **Realism audit: seven grounded cards for bugs 182 to 188** · S · 1 · learning · PR #262
+46. **Tier cards say the capability they would ship at** · S · 1 · game · PR #262
+   - Each launchable card says "Ships at about N" and whether that beats Helix.
+
+Upkeep (not counted): 70 captures changed (tier cards about 20 to 43 px taller, Code Lab bug count, realism tally) and Claude reviewed them before accepting them.
 
 PR #261 (squash-merged as `461208f`, Pages `build-info.json` showed `gitSha` 461208f, built 5:30 PM Pacific).
 
