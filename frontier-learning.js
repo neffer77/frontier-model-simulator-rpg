@@ -351,6 +351,13 @@
     LIB.c.GENPROMPT,
     LIB.c.VOCABPAD,
     LIB.c.AUROC,
+    LIB.c.PACKPOS,
+    LIB.c.VCLIP,
+    LIB.c.SQRTLR,
+    LIB.c.MULTILABEL,
+    LIB.c.WER,
+    LIB.c.LOGSUM,
+    LIB.c.SCHEDACCUM,
     LIB.c.DDP,
   ].filter(Boolean).map(Object.freeze));
   const BY_ID=new Map(CONCEPTS.map(c=>[c.id,c])),BY_TERM=new Map(CONCEPTS.map(c=>[c.term,c]));
@@ -594,6 +601,13 @@
     GENPROMPT:LIB.r.GENPROMPT,
     VOCABPAD:LIB.r.VOCABPAD,
     AUROC:LIB.r.AUROC,
+    PACKPOS:LIB.r.PACKPOS,
+    VCLIP:LIB.r.VCLIP,
+    SQRTLR:LIB.r.SQRTLR,
+    MULTILABEL:LIB.r.MULTILABEL,
+    WER:LIB.r.WER,
+    LOGSUM:LIB.r.LOGSUM,
+    SCHEDACCUM:LIB.r.SCHEDACCUM,
     DEDUP:[
       {id:'dedup-shard',prompt:'Dedup runs separately on each of 512 shards. Which duplicates can it never remove?',
         options:[['cross','Copies that sit in different shards'],['exact','Exact copies in the same shard'],['near','Near copies in the same shard']],answer:'cross',
