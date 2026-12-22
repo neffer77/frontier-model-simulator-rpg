@@ -1,4 +1,4 @@
 {
-  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early", "phone-portrait/route-training"],
-  "focus": [".race-line", ".tier-ship"]
+  "keys": ["phone-portrait/route-code-lab", "phone-portrait/route-training", "phone-portrait/company-populated", "phone-portrait/realism-audit"],
+  "focus": [".run-progress", ".lineage", ".feedpanel"]
 }

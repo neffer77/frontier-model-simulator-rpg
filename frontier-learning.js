@@ -358,6 +358,13 @@
     LIB.c.WER,
     LIB.c.LOGSUM,
     LIB.c.SCHEDACCUM,
+    LIB.c.FOCAL,
+    LIB.c.FP32MASTER,
+    LIB.c.PAGEDBLOCKS,
+    LIB.c.TPROW,
+    LIB.c.SPLITLEAK,
+    LIB.c.RMLAST,
+    LIB.c.FBETA,
     LIB.c.DDP,
   ].filter(Boolean).map(Object.freeze));
   const BY_ID=new Map(CONCEPTS.map(c=>[c.id,c])),BY_TERM=new Map(CONCEPTS.map(c=>[c.term,c]));
@@ -608,6 +615,13 @@
     WER:LIB.r.WER,
     LOGSUM:LIB.r.LOGSUM,
     SCHEDACCUM:LIB.r.SCHEDACCUM,
+    FOCAL:LIB.r.FOCAL,
+    FP32MASTER:LIB.r.FP32MASTER,
+    PAGEDBLOCKS:LIB.r.PAGEDBLOCKS,
+    TPROW:LIB.r.TPROW,
+    SPLITLEAK:LIB.r.SPLITLEAK,
+    RMLAST:LIB.r.RMLAST,
+    FBETA:LIB.r.FBETA,
     DEDUP:[
       {id:'dedup-shard',prompt:'Dedup runs separately on each of 512 shards. Which duplicates can it never remove?',
         options:[['cross','Copies that sit in different shards'],['exact','Exact copies in the same shard'],['near','Near copies in the same shard']],answer:'cross',
