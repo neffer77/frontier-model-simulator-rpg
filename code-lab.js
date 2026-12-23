@@ -1170,7 +1170,7 @@ def is_test(chunk, test_pct=10):
     loss = model(batch).loss
     return loss + wd * sum((p ** 2).sum() for p in model.parameters())
 `,tests:[['leaves decay to AdamW',/return loss$/m],['computes the model loss',/loss = model\(batch\)\.loss/],['keeps the decay setting',/wd=0\.1/]],fault:'decay_twice'},
-  ddpprefix:{id:'ddpprefix',label:'DDP checkpoint keys',title:'Strip the module. prefix when loading',brief:'A checkpoint saved from a DDP-wrapped model has every key prefixed with module.. Loading it into the plain model with strict=False matches no key and raises nothing, so the eval runs on random weights and scores 25% on a 4-choice test. Fix the load, then launch a validation job.',file:'load.py',starter:`def load_weights(model, path):
+  ddpprefix:{id:'ddpprefix',label:'DDP key prefix',title:'Strip the module. prefix when loading',brief:'A checkpoint saved from a DDP-wrapped model has every key prefixed with module.. Loading it into the plain model with strict=False matches no key and raises nothing, so the eval runs on random weights and scores 25% on a 4-choice test. Fix the load, then launch a validation job.',file:'load.py',starter:`def load_weights(model, path):
     state = torch.load(path, map_location='cpu')
     model.load_state_dict(state, strict=False)
 `,tests:[['strips the DDP prefix',/k\.removeprefix\('module\.'\)/],['loads strictly',/model\.load_state_dict\(\{[^\n]*\}\)$/m],['loads onto the CPU first',/map_location='cpu'/]],fault:'ckpt_prefix'},
