@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "0ede9947b457b63fd226661da9aef8c6f3253215",
+  "main_sha": "fd6c76a0bd1e9914b3f96338ee464abfd462447f",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "db976d68fe8cb9a99765ad03a235dcb8fbfbf8ea",
+  "latest_deployed_sha": "fd6c76a0bd1e9914b3f96338ee464abfd462447f",
   "items": [
     {
       "id": "P5.0",
@@ -1142,14 +1142,24 @@
     },
     {
       "id": "CODELAB.batch-268",
-      "status": "merged",
+      "status": "verified",
       "verified_sha": "0ede9947b457b63fd226661da9aef8c6f3253215",
-      "blockers": [
-        "Pages deploy for 0ede994 stopped: the screenshot shard hit its 330 s gate timeout (it passed in 257 to 324 s on the PR runs); the next merge redeploys"
-      ],
+      "blockers": [],
       "evidence": [
         "PR #268: Code Lab bugs WARMUPACCUM, ANSWEREXTRACT, TRUNCSIDE, STOPSTRING, MIXTOKENS, DPOREF, LOSSLOG with concepts and realism cards",
-        "10 captures reviewed by Claude before accepting them"
+        "10 captures reviewed by Claude before accepting them",
+        "Its own Pages deploy stopped at the 330 s screenshot gate; live with #269 on Pages at fd6c76a (23 Dec 2026 18:49 UTC build, 10:49 AM Pacific)"
+      ]
+    },
+    {
+      "id": "UPKEEP.batch-269",
+      "status": "verified",
+      "verified_sha": "fd6c76a0bd1e9914b3f96338ee464abfd462447f",
+      "blockers": [],
+      "evidence": [
+        "PR #269: Code Lab line notes for bugs 189+ in code-lab-bugs-2.js; run panel shows the right-call streak and best",
+        "All checks green; screenshot check took 5 min 19 s of its 5.5-minute limit",
+        "Live on Pages at fd6c76a (23 Dec 2026 18:49 UTC build, 10:49 AM Pacific)"
       ]
     }
   ]
