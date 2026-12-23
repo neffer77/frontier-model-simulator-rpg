@@ -7,14 +7,14 @@
   "responsiveMatrixVersion": 1,
   "playwrightVersion": "1.54.2",
   "expectedCaptureCount": 255,
-  "generatedAt": "2026-12-23T18:19:49Z",
-  "promotedAt": "2026-12-23T18:19:49.000Z",
+  "generatedAt": "2026-12-23T18:25:57Z",
+  "promotedAt": "2026-12-23T18:25:57.000Z",
   "promotion": {
     "item": "13.17",
     "reviewed": true,
-    "reviewedBy": "Claude (9 changed Code Lab and realism-audit captures; reviewed at phone size: Code Lab shows 209 bugs and 42 to Debugger, the audit shows 217 grounded and a crop of the new Truncation side card; no overlap or cut-off text)",
+    "reviewedBy": "Claude (wide realism-audit capture, reported one run later than the other nine: 775 px taller for the same seven cards, in line with earlier wide growth; the cards were reviewed at phone size)",
     "candidateSha256": "bc70e1cb42764caaffcce946621c1c1cdb60d8ab5bc4c00f65149b617a14dd8f",
-    "candidateFile": "CI run for 0f12bf8 (screenshot regression)"
+    "candidateFile": "CI run for d12817c (screenshot regression)"
   },
   "capturePolicy": {
     "routes": "Every visual-qa/inventory.json screen in graduated empty state",
@@ -3280,10 +3280,10 @@
       "screenId": null
     },
     "wide/realism-audit": {
-      "sha256": "96f0aab012b55fcbc7243ade4ba48a5921eb60d9cf636d49c93a1cb726941123",
+      "sha256": "6cbc8ec832de15090f313a3b140e6a15772c1524bdc26cda8bf368588c09c30e",
       "width": 1920,
-      "height": 23524,
-      "bytes": 6312982,
+      "height": 24299,
+      "bytes": 6496474,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
