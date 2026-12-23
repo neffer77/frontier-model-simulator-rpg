@@ -7,14 +7,14 @@
   "responsiveMatrixVersion": 1,
   "playwrightVersion": "1.54.2",
   "expectedCaptureCount": 255,
-  "generatedAt": "2026-12-23T18:25:57Z",
-  "promotedAt": "2026-12-23T18:25:57.000Z",
+  "generatedAt": "2026-12-23T19:52:01Z",
+  "promotedAt": "2026-12-23T19:52:01.000Z",
   "promotion": {
     "item": "13.17",
     "reviewed": true,
-    "reviewedBy": "Claude (wide realism-audit capture, reported one run later than the other nine: 775 px taller for the same seven cards, in line with earlier wide growth; the cards were reviewed at phone size)",
+    "reviewedBy": "Claude (phone realism-audit capture: the new Judge order card reviewed in a phone-size crop, no overflow or cut text; the six other new cards share the same card layout with text of similar length)",
     "candidateSha256": "bc70e1cb42764caaffcce946621c1c1cdb60d8ab5bc4c00f65149b617a14dd8f",
-    "candidateFile": "CI run for d12817c (screenshot regression)"
+    "candidateFile": "CI run for 6ae5d78 (screenshot regression)"
   },
   "capturePolicy": {
     "routes": "Every visual-qa/inventory.json screen in graduated empty state",
@@ -164,10 +164,10 @@
       "screenId": "workstation"
     },
     "phone-portrait/route-code-lab": {
-      "sha256": "eb1bbbd8d877a979455c985881a99c1e6f4317137fe1ad34e69edec646c50a91",
+      "sha256": "9323523cca11f9c9a79697c46eff1996b1610e53b1a23dc81128f7d4a7c268c9",
       "width": 390,
       "height": 2302,
-      "bytes": 220082,
+      "bytes": 219881,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -656,10 +656,10 @@
       "screenId": null
     },
     "phone-portrait/realism-audit": {
-      "sha256": "78289f2c7bf1ae1156d6d32c1fc63ba0b7d6adb29790ebda8a7e3436c881f722",
+      "sha256": "2a145d2e82f55ea594aff82b6473438ffe53a0c5f50db73b30478b526ee366cf",
       "width": 390,
-      "height": 71960,
-      "bytes": 7482674,
+      "height": 74066,
+      "bytes": 7693291,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
@@ -820,10 +820,10 @@
       "screenId": "workstation"
     },
     "phone-landscape/route-code-lab": {
-      "sha256": "fe61c074c5aecb11fffe675c922aeeca2cfad37809ae7a3db630afa940050522",
+      "sha256": "8c8e670fabad57eb69005a2d95a11e7ed9302ec183b0f8b531d5c7c9c8d76625",
       "width": 844,
-      "height": 5530,
-      "bytes": 888171,
+      "height": 5637,
+      "bytes": 922073,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -1312,10 +1312,10 @@
       "screenId": null
     },
     "phone-landscape/realism-audit": {
-      "sha256": "315a845c10e62b10e6d4060cde128fcbb0a857f4e34ce1d17bb3466a11adde7f",
+      "sha256": "78b468bb806fe0c051d73faaf931ef1b2f4639ac5efe1a9177f9ed34627a3fba",
       "width": 844,
-      "height": 46364,
-      "bytes": 7476668,
+      "height": 47766,
+      "bytes": 7684711,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
@@ -1476,10 +1476,10 @@
       "screenId": "workstation"
     },
     "tablet/route-code-lab": {
-      "sha256": "71ebf95da568ce6ee01e6100e71b5518a94fb30a8926431590b38b64851fa9a6",
+      "sha256": "34ea2acbf27fa32c3dc8113130a6e73db7529a745bec87e53501468e90f71f5b",
       "width": 834,
-      "height": 5856,
-      "bytes": 913414,
+      "height": 5963,
+      "bytes": 944582,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -1968,10 +1968,10 @@
       "screenId": null
     },
     "tablet/realism-audit": {
-      "sha256": "46365b5581c42405146ca45499fcb77bb4c6c3fc77999c55851f53e6ed28eabf",
+      "sha256": "259e5b570702f558be1ac11a4dbc843f23af4859effbeed2e4eba62cd40ed4bc",
       "width": 834,
-      "height": 46613,
-      "bytes": 7505710,
+      "height": 48036,
+      "bytes": 7713513,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
@@ -2132,10 +2132,10 @@
       "screenId": "workstation"
     },
     "desktop/route-code-lab": {
-      "sha256": "814c3fe986b1a5c2d369c0b31a37cb4e32110da9962acb575178e6122681541e",
+      "sha256": "655411fe1433db016414cb744989f620a88da615568d5a8be3c03436c2bb0be3",
       "width": 1440,
-      "height": 4957,
-      "bytes": 977417,
+      "height": 5053,
+      "bytes": 1012080,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -2624,10 +2624,10 @@
       "screenId": null
     },
     "desktop/realism-audit": {
-      "sha256": "b6e92f52e34257858bbf86164152fc7bd3a3742aefcc1440bf3ce41675e02151",
+      "sha256": "310b0ea54c77a6f1377324a06596fda0b077976a71449a7996c10c39f19fdf89",
       "width": 1440,
-      "height": 25606,
-      "bytes": 6471354,
+      "height": 26264,
+      "bytes": 6653943,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
@@ -2788,10 +2788,10 @@
       "screenId": "workstation"
     },
     "wide/route-code-lab": {
-      "sha256": "bdd7c668996c3fba8e50b450bf6ca95cbe9f35f22d25c511bba43aa012b74fea",
+      "sha256": "4db635e77503b1c27bfe3efa56e0381d710e28e90352468fb47b23171f264e8d",
       "width": 1920,
-      "height": 4957,
-      "bytes": 1331861,
+      "height": 5053,
+      "bytes": 1346263,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -3280,10 +3280,10 @@
       "screenId": null
     },
     "wide/realism-audit": {
-      "sha256": "6cbc8ec832de15090f313a3b140e6a15772c1524bdc26cda8bf368588c09c30e",
+      "sha256": "41ae42ad57a436eb5ee6de0048c019f693e70dd71bfd38500aba6c3813e8e4f6",
       "width": 1920,
-      "height": 24299,
-      "bytes": 6496474,
+      "height": 25001,
+      "bytes": 6691469,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"

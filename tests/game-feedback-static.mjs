@@ -156,6 +156,15 @@ console.log('run projection and lineage checks passed');
   assert(lab.includes('${i===best?\'<em class="model-best">Best</em>\':""}'),'the best model is badged in the lineage');
   assert(/\.model-node \.model-best\{[^}]*font-size:12px/.test(css),'the best badge reads at 12px')}
 console.log('best model badge checks passed');
+{const api=new Function(`${grab(lab,'lineageSumText')};return lineageSumText`)();
+  assert.equal(api([{score:44}],50),'','one model needs no summary');
+  assert.equal(api([{score:44},{score:51}],48),'2 models shipped · best 51 · 3 ahead of Helix','a lead over Helix is counted');
+  assert.equal(api([{score:44},{score:51},{score:49}],55),'3 models shipped · best 51 · Helix leads by 4','a Helix lead is counted');
+  assert.equal(api([{score:44},{score:50}],50),'2 models shipped · best 50 · level with Helix','a tie with Helix says level');
+  assert.equal(api([{score:44},{score:50}],NaN),'2 models shipped · best 50','no rival score leaves Helix out');
+  assert(lab.includes('<p class="lineage-sum" data-lineage-sum>${esc(sum)}</p>'),'the summary sits above the lineage');
+  assert(/\.lineage-sum\{[^}]*font-size:12px/.test(css),'the lineage summary reads at 12px')}
+console.log('lineage summary checks passed');
 {const api=new Function('state',`${grab(lab,'callStreakHtml')};return callStreakHtml`);
   assert.equal(api({})(),'','no streak line before a best streak of two');
   assert.equal(api({callStreak:1,callStreakBest:1})(),'','one right call is not a streak');
