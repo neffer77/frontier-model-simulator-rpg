@@ -156,4 +156,13 @@ console.log('run projection and lineage checks passed');
   assert(lab.includes('${i===best?\'<em class="model-best">Best</em>\':""}'),'the best model is badged in the lineage');
   assert(/\.model-node \.model-best\{[^}]*font-size:12px/.test(css),'the best badge reads at 12px')}
 console.log('best model badge checks passed');
+{const api=new Function('state',`${grab(lab,'callStreakHtml')};return callStreakHtml`);
+  assert.equal(api({})(),'','no streak line before a best streak of two');
+  assert.equal(api({callStreak:1,callStreakBest:1})(),'','one right call is not a streak');
+  assert.equal(api({callStreak:3,callStreakBest:3})(),'<small class="run-streak" data-run-streak="3">Right calls in a row: 3 · best 3</small>');
+  assert.equal(api({callStreak:0,callStreakBest:4})(),'<small class="run-streak" data-run-streak="0">Right calls in a row: 0 · best 4</small>','the best streak stays in view after a costly call');
+  assert(lab.includes('${runShipHtml(r)}</div>${callStreakHtml()}<div class="telemetry-grid">'),'the run panel shows the call streak under the projection');
+  assert(/\.run-streak\{[^}]*font-size:12px/.test(css),'the streak line reads at 12px')}
+console.log('run call streak checks passed');
+
 
