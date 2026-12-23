@@ -8,7 +8,8 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 21 December 2026 | 49 | 78 | #256 live at `5eaa1f2` (3:26 AM), #257 live at `22e2f9e` (3:49 AM), #258 live at `7ab93ca` (4:07 AM), #259 live at `dba35a3` (8:56 AM), #260 live at `369a856` (9:31 AM), #261 live at `461208f` (5:30 PM), #262 live at `c28ba0f` (5:59 PM), #263 live at `ec89375` (6:42 PM) |
+| 22 December 2026 | 0 | 0 | No builds; waiting on the first-load limit choice |
+| 21 December 2026 | 51 | 80 | #256 live at `5eaa1f2` (3:26 AM), #257 live at `22e2f9e` (3:49 AM), #258 live at `7ab93ca` (4:07 AM), #259 live at `dba35a3` (8:56 AM), #260 live at `369a856` (9:31 AM), #261 live at `461208f` (5:30 PM), #262 live at `c28ba0f` (5:59 PM), #263 live at `ec89375` (6:42 PM), #264 live at `99ed104` (7:14 PM) |
 | 17 to 20 December 2026 | 0 | 0 | No builds; paused on a usage limit |
 | 16 December 2026 | 8 | 10 | #255 live at `da385d6` (12:19 AM) |
 | 15 December 2026 | 49 | 86 | #250 live at `1154bed` (4:13 AM), #251 live at `93c4437` (8:54 AM), #252 live at `f555bb8` (2:02 PM), #253 live at `7fbe510` (2:20 PM), #254 live at `f0de0eb` (7:23 PM) |
@@ -20,6 +21,12 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 21 December 2026
+
+PR #264 (squash-merged as `99ed104`, Pages `build-info.json` showed `gitSha` 99ed104, built 7:14 PM Pacific).
+
+50. **The install card waits until the first model ships** · S · 1 · game · PR #264
+   - A new run's first phone screen reaches Live Company sooner (play-test idea 9).
+51. **A shorter run card on phones** · S · 1 · game · PR #264
 
 PR #263 (squash-merged as `ec89375`, Pages `build-info.json` showed `gitSha` ec89375, built 6:42 PM Pacific).
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-23",
   "repo": "neffer77/frontier-model-simulator-rpg",
   "status_note": "Live ledger. Status changes only with evidence: a merged PR, green CI on its head, and the Pages build-info SHA. Pacific dates.",
   "status_values": [
@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "ec89375abcc6f4e3304c8b3a10eba956579d7d16",
+  "main_sha": "99ed104a9adf4a18aacdc63018f235161c2e434a",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "ec89375abcc6f4e3304c8b3a10eba956579d7d16",
+  "latest_deployed_sha": "99ed104a9adf4a18aacdc63018f235161c2e434a",
   "items": [
     {
       "id": "P5.0",
@@ -1094,6 +1094,17 @@
         "PR #263: run panel ship projection (amber when behind Helix), lineage score gains, research ship bonus line",
         "5 training-incident captures reviewed by Claude before accepting them",
         "Live on Pages at ec89375 (22 Dec 2026 02:42 UTC build, 6:42 PM Pacific 21 Dec)"
+      ]
+    },
+    {
+      "id": "GAME.batch-264",
+      "status": "verified",
+      "verified_sha": "99ed104a9adf4a18aacdc63018f235161c2e434a",
+      "blockers": [],
+      "evidence": [
+        "PR #264: install card waits until the first model ships; compact run card on phones",
+        "13 phone-portrait captures reviewed by Claude before accepting them",
+        "Live on Pages at 99ed104 (22 Dec 2026 03:14 UTC build, 7:14 PM Pacific 21 Dec)"
       ]
     }
   ]
