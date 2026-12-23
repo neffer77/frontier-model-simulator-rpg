@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 23 December 2026 | 37 | 65 | #265 live at `eb5f9f4` (9:02 AM), #266 live at `1fa92b9` (9:44 AM), #267 live at `db976d6` (9:59 AM), #268 and #269 live at `fd6c76a` (10:49 AM), #270 (upkeep) live at `0c7f60a` (11:37 AM), #271 live at `2173c86` (11:59 AM) |
+| 23 December 2026 | 56 | 98 | #265 live at `eb5f9f4` (9:02 AM), #266 live at `1fa92b9` (9:44 AM), #267 live at `db976d6` (9:59 AM), #268 and #269 live at `fd6c76a` (10:49 AM), #270 (upkeep) live at `0c7f60a` (11:37 AM), #271 live at `2173c86` (11:59 AM), #272 live at `60511e7` (12:56 PM) |
 | 22 December 2026 | 0 | 0 | No builds; waiting on the first-load limit choice |
 | 21 December 2026 | 51 | 80 | #256 live at `5eaa1f2` (3:26 AM), #257 live at `22e2f9e` (3:49 AM), #258 live at `7ab93ca` (4:07 AM), #259 live at `dba35a3` (8:56 AM), #260 live at `369a856` (9:31 AM), #261 live at `461208f` (5:30 PM), #262 live at `c28ba0f` (5:59 PM), #263 live at `ec89375` (6:42 PM), #264 live at `99ed104` (7:14 PM) |
 | 17 to 20 December 2026 | 0 | 0 | No builds; paused on a usage limit |
@@ -22,6 +22,28 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 23 December 2026
+
+PR #272 (squash-merged as `60511e7`, Pages `build-info.json` showed `gitSha` 60511e7, built 12:56 PM Pacific).
+
+38. **Code Lab bug 217: swapped Adam betas** · M · 2 · learning · PR #272
+39. **Code Lab bug 218: a gradient norm read after zero_grad** · M · 2 · learning · PR #272
+40. **Code Lab bug 219: LoRA with B initialized randomly** · M · 2 · learning · PR #272
+41. **Code Lab bug 220: sequence shards gathered along the batch axis** · M · 2 · learning · PR #272
+42. **Code Lab bug 221: data-parallel replicas seeded by rank** · M · 2 · learning · PR #272
+43. **Code Lab bug 222: perplexity in base 2 for a loss in nats** · M · 2 · learning · PR #272
+44. **Code Lab bug 223: an attention mask applied after the softmax** · M · 2 · learning · PR #272
+45. **Realism audit: seven grounded cards for bugs 217 to 223** · S · 1 · learning · PR #272
+46. **Code Lab bug 224: accuracy averaged over batches** · M · 2 · learning · PR #272
+47. **Code Lab bug 225: a threshold tuned on the test set** · M · 2 · learning · PR #272
+48. **Code Lab bug 226: weight decay applied twice** · M · 2 · learning · PR #272
+49. **Code Lab bug 227: a DDP checkpoint loaded with its module. prefix** · M · 2 · learning · PR #272
+50. **Code Lab bug 228: a causal mask that blocks the diagonal** · M · 2 · learning · PR #272
+51. **Code Lab bug 229: an all-reduce called on rank 0 only** · M · 2 · learning · PR #272
+52. **Code Lab bug 230: PPO advantages whitened with padding** · M · 2 · learning · PR #272
+53. **Realism audit: seven grounded cards for bugs 224 to 230** · S · 1 · learning · PR #272
+54. **The race line says about how many days until Helix ships next** · S · 1 · game · PR #272
+55. **A week's last day says how many goals are left** · S · 1 · game · PR #272
+56. **A finished week says when the next one starts** · S · 1 · game · PR #272
 
 PR #271 (squash-merged as `2173c86`, Pages `build-info.json` showed `gitSha` 2173c86, built 11:59 AM Pacific).
 
