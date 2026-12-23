@@ -8,6 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
+| 23 December 2026 | 8 | 15 | #265 live at `eb5f9f4` (9:02 AM) |
 | 22 December 2026 | 0 | 0 | No builds; waiting on the first-load limit choice |
 | 21 December 2026 | 51 | 80 | #256 live at `5eaa1f2` (3:26 AM), #257 live at `22e2f9e` (3:49 AM), #258 live at `7ab93ca` (4:07 AM), #259 live at `dba35a3` (8:56 AM), #260 live at `369a856` (9:31 AM), #261 live at `461208f` (5:30 PM), #262 live at `c28ba0f` (5:59 PM), #263 live at `ec89375` (6:42 PM), #264 live at `99ed104` (7:14 PM) |
 | 17 to 20 December 2026 | 0 | 0 | No builds; paused on a usage limit |
@@ -19,6 +20,19 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 7 December 2026 | 14 | 17 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM), #169 and #170 (upkeep) at `d6a1625` (9:19 AM), #171 at `2077122` (9:45 AM), #172 at `9630152` (10:09 AM), #173 at `873386e` (10:21 AM), #174 at `ccbcaed` (10:47 AM), #176 at `ef487cc` (11:09 AM), #178 and #179 (upkeep) at `1bf10a6` (2:38 PM), #181 and #183 with #185 (upkeep) at `32ff9a3` (4:57 PM), #187 at `0985a64` (5:48 PM), #189 at `205c338` (6:43 PM), #191 at `bb00a9b` (11:53 PM) |
 | 1 December 2026 | 17 | 25 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM), #150 and #151 at `39678cb` (2:14 AM), #152 at `f8c454c` (2:32 AM), #153 and #154 at `a5b7817` (3:09 AM), #155 at `ba36573` (3:25 AM), #156 and #157 at `76a490a` (8:22 AM), #158 at `a91674a` (9:00 AM), #161 at `d9bdc91` (9:59 AM), #159 at `bd6fa69` (10:12 AM), #162 at `747191a` (10:23 AM), #163 at `ecbcaa2` (10:38 AM), #160 and #164 at `480845f` (11:10 AM) |
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
+
+## 23 December 2026
+
+PR #265 (squash-merged as `eb5f9f4`, Pages `build-info.json` showed `gitSha` eb5f9f4, built 9:02 AM Pacific). Upkeep, not counted: the initial-transfer budget rose from 2.5 MB to 3 MB, the owner's choice over loading Code Lab on demand.
+
+1. **Code Lab bug 189: focal loss that weights the easy examples up** · M · 2 · learning · PR #265
+2. **Code Lab bug 190: bf16 updates without fp32 master weights** · M · 2 · learning · PR #265
+3. **Code Lab bug 191: a paged KV cache that rounds its block count down** · M · 2 · learning · PR #265
+4. **Code Lab bug 192: a row-parallel layer that concatenates partial sums** · M · 2 · learning · PR #265
+5. **Code Lab bug 193: a train/test split by chunk instead of by document** · M · 2 · learning · PR #265
+6. **Code Lab bug 194: a reward read at a padding position** · M · 2 · learning · PR #265
+7. **Code Lab bug 195: an F-beta with beta squared on the wrong side** · M · 2 · learning · PR #265
+8. **Realism audit: seven grounded cards for bugs 189 to 195** · S · 1 · learning · PR #265
 
 ## 21 December 2026
 

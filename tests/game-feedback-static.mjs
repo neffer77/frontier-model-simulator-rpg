@@ -149,3 +149,11 @@ console.log('tier projection checks passed');
   assert(lab.includes('Every later model ships about 1.5 capability higher.'),'a breakthrough names its ship bonus');
   assert(/\.run-progress \.run-ship\{[^}]*font-size:12px/.test(css),'the run projection reads at 12px')}
 console.log('run projection and lineage checks passed');
+{const api=new Function(`${grab(lab,'bestModelIndex')};return bestModelIndex`)();
+  assert.equal(api([{score:44}]),-1,'one model needs no best badge');
+  assert.equal(api([{score:44},{score:51},{score:49}]),1,'the highest score is the best model');
+  assert.equal(api([{score:50},{score:50}]),0,'a tie keeps the earlier model');
+  assert(lab.includes('${i===best?\'<em class="model-best">Best</em>\':""}'),'the best model is badged in the lineage');
+  assert(/\.model-node \.model-best\{[^}]*font-size:12px/.test(css),'the best badge reads at 12px')}
+console.log('best model badge checks passed');
+
