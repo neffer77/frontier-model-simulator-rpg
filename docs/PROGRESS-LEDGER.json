@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "61d46a3043dd3170924f9cc71b0c4fdd70611878",
+  "main_sha": "dba330b13813a489a28035ddb3b8e5e121a20e5f",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "61d46a3043dd3170924f9cc71b0c4fdd70611878",
+  "latest_deployed_sha": "dba330b13813a489a28035ddb3b8e5e121a20e5f",
   "items": [
     {
       "id": "P5.0",
@@ -1226,6 +1226,17 @@
         "PR #275: Code Lab bugs LOSSEMA to NCCLDEVICE (245 to 251) with concepts and realism cards; week-goal count and Helix next-model lines in the log",
         "10 changed captures reviewed by Claude before accepting them",
         "Live on Pages at 61d46a3 (23 Dec 2026 22:30 UTC build, 2:30 PM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-276",
+      "status": "verified",
+      "verified_sha": "dba330b13813a489a28035ddb3b8e5e121a20e5f",
+      "blockers": [],
+      "evidence": [
+        "PR #276: Code Lab bugs DOUBLEMEAN to UNEVENSHARD (252 to 258) with concepts and realism cards; ship payout and next-week lines in the log",
+        "10 changed captures reviewed by Claude before accepting them",
+        "Live on Pages at dba330b (23 Dec 2026 22:57 UTC build, 2:57 PM Pacific)"
       ]
     }
   ]
