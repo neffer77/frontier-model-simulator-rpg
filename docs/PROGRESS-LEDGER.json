@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "60511e7b20f12e7e7d47a83da2036d708e27ef42",
+  "main_sha": "804acba38a0b45b91df2aa88242319f13bb6c35a",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "60511e7b20f12e7e7d47a83da2036d708e27ef42",
+  "latest_deployed_sha": "804acba38a0b45b91df2aa88242319f13bb6c35a",
   "items": [
     {
       "id": "P5.0",
@@ -1193,6 +1193,17 @@
         "PR #272: Code Lab bugs ADAMBETAS to ADVMASKPAD (217 to 230) with concepts and realism cards; Helix ETA, last-day and next-week goal lines",
         "All changed captures reviewed by Claude before accepting them; a phone check caught a three-line bug card label, shortened before merge",
         "Live on Pages at 60511e7 (23 Dec 2026 20:56 UTC build, 12:56 PM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-273",
+      "status": "verified",
+      "verified_sha": "804acba38a0b45b91df2aa88242319f13bb6c35a",
+      "blockers": [],
+      "evidence": [
+        "PR #273: Code Lab bugs CLIPVALUE to SAVEBARRIER (231 to 237) with concepts and realism cards",
+        "10 changed captures reviewed by Claude before accepting them",
+        "Live on Pages at 804acba (23 Dec 2026 21:23 UTC build, 1:23 PM Pacific)"
       ]
     }
   ]

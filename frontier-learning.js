@@ -407,6 +407,13 @@
     LIB.c.REFDROPOUT,
     LIB.c.POSOFF,
     LIB.c.SAVEBARRIER,
+    LIB.c.PPLMEAN,
+    LIB.c.RANKMEAN,
+    LIB.c.FFNACT,
+    LIB.c.ATTNDROP,
+    LIB.c.SCHEDRESUME,
+    LIB.c.GRPOLEN,
+    LIB.c.NANSKIP,
     LIB.c.DDP,
   ].filter(Boolean).map(Object.freeze));
   const BY_ID=new Map(CONCEPTS.map(c=>[c.id,c])),BY_TERM=new Map(CONCEPTS.map(c=>[c.term,c]));
@@ -706,6 +713,13 @@
     REFDROPOUT:LIB.r.REFDROPOUT,
     POSOFF:LIB.r.POSOFF,
     SAVEBARRIER:LIB.r.SAVEBARRIER,
+    PPLMEAN:LIB.r.PPLMEAN,
+    RANKMEAN:LIB.r.RANKMEAN,
+    FFNACT:LIB.r.FFNACT,
+    ATTNDROP:LIB.r.ATTNDROP,
+    SCHEDRESUME:LIB.r.SCHEDRESUME,
+    GRPOLEN:LIB.r.GRPOLEN,
+    NANSKIP:LIB.r.NANSKIP,
     DEDUP:[
       {id:'dedup-shard',prompt:'Dedup runs separately on each of 512 shards. Which duplicates can it never remove?',
         options:[['cross','Copies that sit in different shards'],['exact','Exact copies in the same shard'],['near','Near copies in the same shard']],answer:'cross',
@@ -1052,6 +1066,8 @@
 
   g.frontierConcepts=()=>CONCEPTS.map(c=>({id:c.id,term:c.term,title:c.title,domain:c.domain,prerequisites:[...c.prerequisites]}));
   g.frontierConcept=concept;
+  const BY_SCENARIO=new Map(CONCEPTS.filter(c=>c.scenario).map(c=>[c.scenario,c]));
+  g.frontierScenarioDomain=id=>BY_SCENARIO.get(String(id))?.domain||null;
   g.frontierConceptForIncident=conceptForIncident;
   g.frontierConceptHtml=conceptHtml;
   g.frontierCheckHtml=checkHtml;

@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 23 December 2026 | 56 | 98 | #265 live at `eb5f9f4` (9:02 AM), #266 live at `1fa92b9` (9:44 AM), #267 live at `db976d6` (9:59 AM), #268 and #269 live at `fd6c76a` (10:49 AM), #270 (upkeep) live at `0c7f60a` (11:37 AM), #271 live at `2173c86` (11:59 AM), #272 live at `60511e7` (12:56 PM) |
+| 23 December 2026 | 64 | 113 | #265 live at `eb5f9f4` (9:02 AM), #266 live at `1fa92b9` (9:44 AM), #267 live at `db976d6` (9:59 AM), #268 and #269 live at `fd6c76a` (10:49 AM), #270 (upkeep) live at `0c7f60a` (11:37 AM), #271 live at `2173c86` (11:59 AM), #272 live at `60511e7` (12:56 PM), #273 live at `804acba` (1:23 PM) |
 | 22 December 2026 | 0 | 0 | No builds; waiting on the first-load limit choice |
 | 21 December 2026 | 51 | 80 | #256 live at `5eaa1f2` (3:26 AM), #257 live at `22e2f9e` (3:49 AM), #258 live at `7ab93ca` (4:07 AM), #259 live at `dba35a3` (8:56 AM), #260 live at `369a856` (9:31 AM), #261 live at `461208f` (5:30 PM), #262 live at `c28ba0f` (5:59 PM), #263 live at `ec89375` (6:42 PM), #264 live at `99ed104` (7:14 PM) |
 | 17 to 20 December 2026 | 0 | 0 | No builds; paused on a usage limit |
@@ -22,6 +22,17 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 23 December 2026
+
+PR #273 (squash-merged as `804acba`, Pages `build-info.json` showed `gitSha` 804acba, built 1:23 PM Pacific).
+
+57. **Code Lab bug 231: gradients clipped by value instead of norm** · M · 2 · learning · PR #273
+58. **Code Lab bug 232: answer letters scored without their leading space** · M · 2 · learning · PR #273
+59. **Code Lab bug 233: the best seed reported against a mean** · M · 2 · learning · PR #273
+60. **Code Lab bug 234: PPO old log-probs recomputed every epoch** · M · 2 · learning · PR #273
+61. **Code Lab bug 235: a reference model left in training mode** · M · 2 · learning · PR #273
+62. **Code Lab bug 236: positions counted from 1** · M · 2 · learning · PR #273
+63. **Code Lab bug 237: ranks that reload a checkpoint too early** · M · 2 · learning · PR #273
+64. **Realism audit: seven grounded cards for bugs 231 to 237** · S · 1 · learning · PR #273
 
 PR #272 (squash-merged as `60511e7`, Pages `build-info.json` showed `gitSha` 60511e7, built 12:56 PM Pacific).
 
