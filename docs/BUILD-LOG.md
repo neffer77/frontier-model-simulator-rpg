@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 23 December 2026 | 77 | 134 | #265 live at `eb5f9f4` (9:02 AM), #266 live at `1fa92b9` (9:44 AM), #267 live at `db976d6` (9:59 AM), #268 and #269 live at `fd6c76a` (10:49 AM), #270 (upkeep) live at `0c7f60a` (11:37 AM), #271 live at `2173c86` (11:59 AM), #272 live at `60511e7` (12:56 PM), #273 live at `804acba` (1:23 PM), #274 live at `4f5e960` (1:59 PM) |
+| 23 December 2026 | 87 | 151 | #265 live at `eb5f9f4` (9:02 AM), #266 live at `1fa92b9` (9:44 AM), #267 live at `db976d6` (9:59 AM), #268 and #269 live at `fd6c76a` (10:49 AM), #270 (upkeep) live at `0c7f60a` (11:37 AM), #271 live at `2173c86` (11:59 AM), #272 live at `60511e7` (12:56 PM), #273 live at `804acba` (1:23 PM), #274 live at `4f5e960` (1:59 PM), #275 live at `61d46a3` (2:30 PM) |
 | 22 December 2026 | 0 | 0 | No builds; waiting on the first-load limit choice |
 | 21 December 2026 | 51 | 80 | #256 live at `5eaa1f2` (3:26 AM), #257 live at `22e2f9e` (3:49 AM), #258 live at `7ab93ca` (4:07 AM), #259 live at `dba35a3` (8:56 AM), #260 live at `369a856` (9:31 AM), #261 live at `461208f` (5:30 PM), #262 live at `c28ba0f` (5:59 PM), #263 live at `ec89375` (6:42 PM), #264 live at `99ed104` (7:14 PM) |
 | 17 to 20 December 2026 | 0 | 0 | No builds; paused on a usage limit |
@@ -22,6 +22,19 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 23 December 2026
+
+PR #275 (squash-merged as `61d46a3`, Pages `build-info.json` showed `gitSha` 61d46a3, built 2:30 PM Pacific).
+
+78. **Code Lab bug 245: a smoothed loss with no bias correction** · M · 2 · learning · PR #275
+79. **Code Lab bug 246: a seed set after the model is built** · M · 2 · learning · PR #275
+80. **Code Lab bug 247: router noise left on at evaluation** · M · 2 · learning · PR #275
+81. **Code Lab bug 248: linear weights initialized to zero** · M · 2 · learning · PR #275
+82. **Code Lab bug 249: preference pairs shuffled apart** · M · 2 · learning · PR #275
+83. **Code Lab bug 250: timed-out code runs counted as passes** · M · 2 · learning · PR #275
+84. **Code Lab bug 251: a CPU tensor sent to an NCCL all-reduce** · M · 2 · learning · PR #275
+85. **Realism audit: seven grounded cards for bugs 245 to 251** · S · 1 · learning · PR #275
+86. **A finished week goal says how many are left** · S · 1 · game · PR #275
+87. **Helix news says when its next model is due** · S · 1 · game · PR #275
 
 PR #274 (squash-merged as `4f5e960`, Pages `build-info.json` showed `gitSha` 4f5e960, built 1:59 PM Pacific).
 

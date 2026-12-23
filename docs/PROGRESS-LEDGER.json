@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "4f5e96023ce9c6b2545a1fe2d0c3131ae9e78529",
+  "main_sha": "61d46a3043dd3170924f9cc71b0c4fdd70611878",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "4f5e96023ce9c6b2545a1fe2d0c3131ae9e78529",
+  "latest_deployed_sha": "61d46a3043dd3170924f9cc71b0c4fdd70611878",
   "items": [
     {
       "id": "P5.0",
@@ -1215,6 +1215,17 @@
         "PR #274: Code Lab bugs PPLMEAN to NANSKIP (238 to 244) with concepts and realism cards; topic chips and a Next unfixed jump on the open phone bug list; play-test B18 and B19 fixed; Helix catch-up line on ship",
         "10 changed captures reviewed by Claude before accepting them",
         "Live on Pages at 4f5e960 (23 Dec 2026 21:59 UTC build, 1:59 PM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-275",
+      "status": "verified",
+      "verified_sha": "61d46a3043dd3170924f9cc71b0c4fdd70611878",
+      "blockers": [],
+      "evidence": [
+        "PR #275: Code Lab bugs LOSSEMA to NCCLDEVICE (245 to 251) with concepts and realism cards; week-goal count and Helix next-model lines in the log",
+        "10 changed captures reviewed by Claude before accepting them",
+        "Live on Pages at 61d46a3 (23 Dec 2026 22:30 UTC build, 2:30 PM Pacific)"
       ]
     }
   ]

@@ -421,6 +421,13 @@
     LIB.c.PAIRSHUFFLE,
     LIB.c.TIMEOUTPASS,
     LIB.c.NCCLDEVICE,
+    LIB.c.DOUBLEMEAN,
+    LIB.c.FP32LOGITS,
+    LIB.c.GROUPRESHAPE,
+    LIB.c.EVALSPLIT,
+    LIB.c.MAXNEWTOK,
+    LIB.c.FSDPOPTIM,
+    LIB.c.UNEVENSHARD,
     LIB.c.DDP,
   ].filter(Boolean).map(Object.freeze));
   const BY_ID=new Map(CONCEPTS.map(c=>[c.id,c])),BY_TERM=new Map(CONCEPTS.map(c=>[c.term,c]));
@@ -734,6 +741,13 @@
     PAIRSHUFFLE:LIB.r.PAIRSHUFFLE,
     TIMEOUTPASS:LIB.r.TIMEOUTPASS,
     NCCLDEVICE:LIB.r.NCCLDEVICE,
+    DOUBLEMEAN:LIB.r.DOUBLEMEAN,
+    FP32LOGITS:LIB.r.FP32LOGITS,
+    GROUPRESHAPE:LIB.r.GROUPRESHAPE,
+    EVALSPLIT:LIB.r.EVALSPLIT,
+    MAXNEWTOK:LIB.r.MAXNEWTOK,
+    FSDPOPTIM:LIB.r.FSDPOPTIM,
+    UNEVENSHARD:LIB.r.UNEVENSHARD,
     DEDUP:[
       {id:'dedup-shard',prompt:'Dedup runs separately on each of 512 shards. Which duplicates can it never remove?',
         options:[['cross','Copies that sit in different shards'],['exact','Exact copies in the same shard'],['near','Near copies in the same shard']],answer:'cross',
