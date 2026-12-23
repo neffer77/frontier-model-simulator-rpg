@@ -1,4 +1,15 @@
 {
-  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early", "phone-portrait/route-training"],
-  "focus": [".race-line", ".tier-ship"]
+  "keys": [
+    "phone-portrait/realism-audit",
+    "phone-portrait/route-code-lab"
+  ],
+  "focus": [
+    ".realism-grid>.realism-card:nth-child(211)",
+    ".realism-grid>.realism-card:nth-child(212)",
+    ".realism-grid>.realism-card:nth-child(213)",
+    ".realism-grid>.realism-card:nth-child(214)",
+    ".realism-grid>.realism-card:nth-child(215)",
+    ".realism-grid>.realism-card:nth-child(216)",
+    ".realism-grid>.realism-card:nth-child(217)"
+  ]
 }
