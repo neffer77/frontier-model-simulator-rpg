@@ -1,16 +1,4 @@
 {
-  "keys": [
-    "phone-portrait/realism-audit",
-    "phone-portrait/route-code-lab"
-  ],
-  "focus": [
-    ".realism-grid>.realism-card:nth-child(218)",
-    ".realism-grid>.realism-card:nth-child(219)",
-    ".realism-grid>.realism-card:nth-child(220)",
-    ".realism-grid>.realism-card:nth-child(221)",
-    ".realism-grid>.realism-card:nth-child(222)",
-    ".realism-grid>.realism-card:nth-child(223)",
-    ".realism-grid>.realism-card:nth-child(224)",
-    "[data-code-level=\"mcletter\"]"
-  ]
+  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early", "phone-portrait/route-training"],
+  "focus": [".race-line", ".tier-ship"]
 }
