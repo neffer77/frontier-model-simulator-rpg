@@ -656,10 +656,10 @@
       "screenId": null
     },
     "phone-portrait/realism-audit": {
-      "sha256": "bf1a708751e9c1ccc2b53bedd15676ab4b9b4cf6d7d6cda2fab23e45c10714f3",
+      "sha256": "46ffecc54290fca5ee9eff97a29defac197d6c5cf250e82d70e7bae70100ab0d",
       "width": 390,
-      "height": 67559,
-      "bytes": 7045198,
+      "height": 65374,
+      "bytes": 7045461,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
