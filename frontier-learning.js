@@ -435,6 +435,13 @@
     LIB.c.VTARGET,
     LIB.c.SKIPDENOM,
     LIB.c.BCASTSRC,
+    LIB.c.VALLOADER,
+    LIB.c.FREEZESCOPE,
+    LIB.c.ATTNVALUES,
+    LIB.c.PADMASKAXIS,
+    LIB.c.PREFTIES,
+    LIB.c.PASSKGREEDY,
+    LIB.c.UNUSEDPARAMS,
     LIB.c.DDP,
   ].filter(Boolean).map(Object.freeze));
   const BY_ID=new Map(CONCEPTS.map(c=>[c.id,c])),BY_TERM=new Map(CONCEPTS.map(c=>[c.term,c]));
@@ -762,6 +769,13 @@
     VTARGET:LIB.r.VTARGET,
     SKIPDENOM:LIB.r.SKIPDENOM,
     BCASTSRC:LIB.r.BCASTSRC,
+    VALLOADER:LIB.r.VALLOADER,
+    FREEZESCOPE:LIB.r.FREEZESCOPE,
+    ATTNVALUES:LIB.r.ATTNVALUES,
+    PADMASKAXIS:LIB.r.PADMASKAXIS,
+    PREFTIES:LIB.r.PREFTIES,
+    PASSKGREEDY:LIB.r.PASSKGREEDY,
+    UNUSEDPARAMS:LIB.r.UNUSEDPARAMS,
     DEDUP:[
       {id:'dedup-shard',prompt:'Dedup runs separately on each of 512 shards. Which duplicates can it never remove?',
         options:[['cross','Copies that sit in different shards'],['exact','Exact copies in the same shard'],['near','Near copies in the same shard']],answer:'cross',

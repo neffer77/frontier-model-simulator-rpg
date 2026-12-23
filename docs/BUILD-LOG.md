@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 23 December 2026 | 97 | 168 | #265 live at `eb5f9f4` (9:02 AM), #266 live at `1fa92b9` (9:44 AM), #267 live at `db976d6` (9:59 AM), #268 and #269 live at `fd6c76a` (10:49 AM), #270 (upkeep) live at `0c7f60a` (11:37 AM), #271 live at `2173c86` (11:59 AM), #272 live at `60511e7` (12:56 PM), #273 live at `804acba` (1:23 PM), #274 live at `4f5e960` (1:59 PM), #275 live at `61d46a3` (2:30 PM), #276 live at `dba330b` (2:57 PM) |
+| 23 December 2026 | 107 | 185 | #265 live at `eb5f9f4` (9:02 AM), #266 live at `1fa92b9` (9:44 AM), #267 live at `db976d6` (9:59 AM), #268 and #269 live at `fd6c76a` (10:49 AM), #270 (upkeep) live at `0c7f60a` (11:37 AM), #271 live at `2173c86` (11:59 AM), #272 live at `60511e7` (12:56 PM), #273 live at `804acba` (1:23 PM), #274 live at `4f5e960` (1:59 PM), #275 live at `61d46a3` (2:30 PM), #276 live at `dba330b` (2:57 PM), #277 live at `4319a21` (3:24 PM) |
 | 22 December 2026 | 0 | 0 | No builds; waiting on the first-load limit choice |
 | 21 December 2026 | 51 | 80 | #256 live at `5eaa1f2` (3:26 AM), #257 live at `22e2f9e` (3:49 AM), #258 live at `7ab93ca` (4:07 AM), #259 live at `dba35a3` (8:56 AM), #260 live at `369a856` (9:31 AM), #261 live at `461208f` (5:30 PM), #262 live at `c28ba0f` (5:59 PM), #263 live at `ec89375` (6:42 PM), #264 live at `99ed104` (7:14 PM) |
 | 17 to 20 December 2026 | 0 | 0 | No builds; paused on a usage limit |
@@ -22,6 +22,19 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 23 December 2026
+
+PR #277 (squash-merged as `4319a21`, Pages `build-info.json` showed `gitSha` 4319a21, built 3:24 PM Pacific).
+
+98. **Code Lab bug 259: an optimizer rebuilt every epoch** · M · 2 · learning · PR #277
+99. **Code Lab bug 260: a best checkpoint chosen by the highest loss** · M · 2 · learning · PR #277
+100. **Code Lab bug 261: dropout on the residual stream** · M · 2 · learning · PR #277
+101. **Code Lab bug 262: router probabilities detached from the graph** · M · 2 · learning · PR #277
+102. **Code Lab bug 263: a value head fitted to advantages** · M · 2 · learning · PR #277
+103. **Code Lab bug 264: unanswered questions dropped from the accuracy** · M · 2 · learning · PR #277
+104. **Code Lab bug 265: weights broadcast from the wrong rank** · M · 2 · learning · PR #277
+105. **Realism audit: seven grounded cards for bugs 259 to 265** · S · 1 · learning · PR #277
+106. **A week goal finished on the last day is called just in time** · S · 1 · game · PR #277
+107. **Every fifth ship is a lineage milestone** · S · 1 · game · PR #277
 
 PR #276 (squash-merged as `dba330b`, Pages `build-info.json` showed `gitSha` dba330b, built 2:57 PM Pacific).
 
