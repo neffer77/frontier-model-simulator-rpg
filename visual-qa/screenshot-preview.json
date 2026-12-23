@@ -1,14 +1,4 @@
 {
-  "keys": [
-    "phone-portrait/realism-audit"
-  ],
-  "focus": [
-    ".realism-grid>.realism-card:nth-child(204)",
-    ".realism-grid>.realism-card:nth-child(205)",
-    ".realism-grid>.realism-card:nth-child(206)",
-    ".realism-grid>.realism-card:nth-child(207)",
-    ".realism-grid>.realism-card:nth-child(208)",
-    ".realism-grid>.realism-card:nth-child(209)",
-    ".realism-grid>.realism-card:nth-child(210)"
-  ]
+  "keys": ["phone-portrait/route-code-lab", "phone-portrait/route-training", "phone-portrait/company-early"],
+  "focus": [".race-line", ".week-goals"]
 }

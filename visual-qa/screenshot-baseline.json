@@ -7,14 +7,14 @@
   "responsiveMatrixVersion": 1,
   "playwrightVersion": "1.54.2",
   "expectedCaptureCount": 255,
-  "generatedAt": "2026-12-23T19:52:01Z",
-  "promotedAt": "2026-12-23T19:52:01.000Z",
+  "generatedAt": "2026-12-23T20:13:42Z",
+  "promotedAt": "2026-12-23T20:13:42.000Z",
   "promotion": {
     "item": "13.17",
     "reviewed": true,
-    "reviewedBy": "Claude (phone realism-audit capture: the new Judge order card reviewed in a phone-size crop, no overflow or cut text; the six other new cards share the same card layout with text of similar length)",
+    "reviewedBy": "Claude (realism-audit captures at 223 bugs: all seven new cards reviewed in phone-size crops, no overflow or cut text; other changed captures are held for review)",
     "candidateSha256": "bc70e1cb42764caaffcce946621c1c1cdb60d8ab5bc4c00f65149b617a14dd8f",
-    "candidateFile": "CI run for 6ae5d78 (screenshot regression)"
+    "candidateFile": "CI run for 7c59482 (screenshot regression)"
   },
   "capturePolicy": {
     "routes": "Every visual-qa/inventory.json screen in graduated empty state",
@@ -656,10 +656,10 @@
       "screenId": null
     },
     "phone-portrait/realism-audit": {
-      "sha256": "2a145d2e82f55ea594aff82b6473438ffe53a0c5f50db73b30478b526ee366cf",
+      "sha256": "8edec129def8371464e24a6bbe12c452799b026328c699056dc7f5e74ff825bf",
       "width": 390,
-      "height": 74066,
-      "bytes": 7693291,
+      "height": 76214,
+      "bytes": 7896520,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
@@ -1312,10 +1312,10 @@
       "screenId": null
     },
     "phone-landscape/realism-audit": {
-      "sha256": "78b468bb806fe0c051d73faaf931ef1b2f4639ac5efe1a9177f9ed34627a3fba",
+      "sha256": "23e547345aed52a769fe6d8c7b1d850186564f1ab0ca05b6a3961c97030ae317",
       "width": 844,
-      "height": 47766,
-      "bytes": 7684711,
+      "height": 49093,
+      "bytes": 7882180,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
@@ -1968,10 +1968,10 @@
       "screenId": null
     },
     "tablet/realism-audit": {
-      "sha256": "259e5b570702f558be1ac11a4dbc843f23af4859effbeed2e4eba62cd40ed4bc",
+      "sha256": "8ececb4709c762be888acb5ccdd58f7812960f0146922859d611713391154c23",
       "width": 834,
-      "height": 48036,
-      "bytes": 7713513,
+      "height": 49385,
+      "bytes": 8069424,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
@@ -2624,10 +2624,10 @@
       "screenId": null
     },
     "desktop/realism-audit": {
-      "sha256": "310b0ea54c77a6f1377324a06596fda0b077976a71449a7996c10c39f19fdf89",
+      "sha256": "d3a1c60f24d72c57cf5e11dc48159077d3275dbcc34535d4aec9c4131ff811e0",
       "width": 1440,
-      "height": 26264,
-      "bytes": 6653943,
+      "height": 27125,
+      "bytes": 6822617,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
@@ -3280,10 +3280,10 @@
       "screenId": null
     },
     "wide/realism-audit": {
-      "sha256": "41ae42ad57a436eb5ee6de0048c019f693e70dd71bfd38500aba6c3813e8e4f6",
+      "sha256": "ec039ff459f9ef4309b13e9acc67908c716672d5a2024e13167671b00077616c",
       "width": 1920,
-      "height": 25001,
-      "bytes": 6691469,
+      "height": 25743,
+      "bytes": 6860989,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
