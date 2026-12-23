@@ -31,8 +31,8 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
   assert.match(t.weekGoalsHtml(),/data-week-goals="0"/);assert.match(t.weekGoalsHtml(),/Week 1 goals · 0\/3/);assert.match(t.weekGoalsHtml(),/7 days left/);
   t.markWeekGoal('ship');assert.equal(t.state.research,1,'a goal pays one insight');t.markWeekGoal('ship');assert.equal(t.state.research,1,'a goal pays once a week');
   t.markWeekGoal('nope');assert.equal(t.state.research,1);t.state.day=7;assert.match(t.weekGoalsHtml(),/<span class="wg-urgent" data-week-urgent>Last day · \d left/);
-  t.markWeekGoal('incident');t.markWeekGoal('research');assert.equal(t.state.research,4,'all three goals pay a bonus insight');assert.equal(t.state.weekGoals.streak,1);
-  assert.match(t.weekGoalsHtml(),/data-week-goals="3"/);assert.match(t.weekGoalsHtml(),/All done · 1-week streak/);assert.match(t.state.feed[0],/All three week 1 goals done\. \+1 bonus insight/);
+  t.markWeekGoal('incident');t.markWeekGoal('research');assert.equal(t.state.research,4,'all three goals pay a bonus insight');assert.match(t.weekGoalsHtml(),/All done · next week in 1 day/,'a finished week says when the next one starts');t.state.day=3;assert.match(t.weekGoalsHtml(),/All done · next week in 5 days/);t.state.day=7;assert.equal(t.state.weekGoals.streak,1);
+  assert.match(t.weekGoalsHtml(),/data-week-goals="3"/);assert.match(t.weekGoalsHtml(),/All done · next week in 1 day · 1-week streak/);assert.match(t.state.feed[0],/All three week 1 goals done\. \+1 bonus insight/);
   t.state.day=9;assert.match(t.weekGoalsHtml(),/Week 2 goals · 0\/3/);assert.equal(t.state.weekGoals.streak,1,'a full week keeps the streak into the next week');
   ['ship','incident','research'].forEach(t.markWeekGoal);assert.equal(t.state.weekGoals.streak,2);assert.match(t.state.feed[0],/a 2-week streak/);
   t.state.day=30;t.weekGoals();assert.equal(t.state.weekGoals.streak,0,'a skipped week resets the streak');
@@ -119,7 +119,7 @@ console.log('pass Helix check passed');
   all();state.day=8;all();assert.equal(state.weekGoals.best,2);assert.doesNotMatch(api.weekGoalsHtml(),/ · best/,'no best tag while the streak is the best');
   state.day=22;api.weekGoals();assert.equal(state.weekGoals.streak,0);assert.equal(state.weekGoals.best,2,'a broken streak keeps the best');
   assert.match(api.weekGoalsHtml(),/<span>7 days left · best 2<\/span>/);
-  all();assert.match(api.weekGoalsHtml(),/All done · 1-week streak · best 2/)}
+  all();assert.match(api.weekGoalsHtml(),/All done · next week in 7 days · 1-week streak · best 2/)}
 console.log('best streak checks passed');
 
 // Launchable tier cards say what capability the model would ship at today and how that compares with Helix.
