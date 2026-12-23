@@ -30,7 +30,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
   const t=make();assert.equal(t.weekNumber(1),1);assert.equal(t.weekNumber(7),1);assert.equal(t.weekNumber(8),2);
   assert.match(t.weekGoalsHtml(),/data-week-goals="0"/);assert.match(t.weekGoalsHtml(),/Week 1 goals · 0\/3/);assert.match(t.weekGoalsHtml(),/7 days left/);
   t.markWeekGoal('ship');assert.equal(t.state.research,1,'a goal pays one insight');t.markWeekGoal('ship');assert.equal(t.state.research,1,'a goal pays once a week');
-  t.markWeekGoal('nope');assert.equal(t.state.research,1);t.state.day=7;assert.match(t.weekGoalsHtml(),/Last day/);
+  t.markWeekGoal('nope');assert.equal(t.state.research,1);t.state.day=7;assert.match(t.weekGoalsHtml(),/<span class="wg-urgent" data-week-urgent>Last day · \d left/);
   t.markWeekGoal('incident');t.markWeekGoal('research');assert.equal(t.state.research,4,'all three goals pay a bonus insight');assert.equal(t.state.weekGoals.streak,1);
   assert.match(t.weekGoalsHtml(),/data-week-goals="3"/);assert.match(t.weekGoalsHtml(),/All done · 1-week streak/);assert.match(t.state.feed[0],/All three week 1 goals done\. \+1 bonus insight/);
   t.state.day=9;assert.match(t.weekGoalsHtml(),/Week 2 goals · 0\/3/);assert.equal(t.state.weekGoals.streak,1,'a full week keeps the streak into the next week');
@@ -65,7 +65,7 @@ console.log('run estimate checks passed');
 {const mom=read('momentum.js');assert(mom.includes('<div class="next-target"><span>NEXT TARGET</span><b>${esc(nextUnlockText())}</b></div>'),'the ship reveal names the next target');assert(read('momentum.css').includes('.next-target{'),'the next target has a style')}
 
 // Helix ships a new model each time its score climbs 5 points; the log says where you stand, once per step.
-{const src=['bestModelScore','raceGapText','rivalNews','raceLineHtml'].map(n=>grab(lab,n)).join('\n');
+{const src=['bestModelScore','raceGapText','rivalNews','helixDaysText','raceLineHtml'].map(n=>grab(lab,n)).join('\n');
   const make=(models)=>{const state={day:1,models,feed:[]};let score=52;const api=new Function('state','log','rivalScore',`${src};return {bestModelScore,raceGapText,rivalNews,raceLineHtml}`)(state,m=>state.feed.unshift(m),()=>score);return {state,api,set:v=>{score=v}}};
   const t=make([{score:58},{score:61}]);assert.equal(t.api.bestModelScore(),61);
   assert.equal(t.api.raceGapText(61,52),'9 ahead');assert.equal(t.api.raceGapText(52,52),'level');assert.equal(t.api.raceGapText(50,52),'2 behind');
@@ -75,8 +75,8 @@ console.log('run estimate checks passed');
   t.api.rivalNews();assert.equal(t.state.feed.length,1,'one news line per step');
   t.set(67);t.api.rivalNews();assert.equal(t.state.feed[0],'📰 Helix shipped Helix-3 at capability 67. Helix has overtaken you: your best model scores 61, 6 behind.');assert.equal(t.state.rivalNews.ahead,false);
   t.set(72);t.api.rivalNews();assert.equal(t.state.feed[0],'📰 Helix shipped Helix-4 at capability 72. Your best model scores 61, 11 behind.','the overtake is called out once');assert.equal(t.state.rivalNews.last,70);
-  assert.match(t.api.raceLineHtml(),/^<p class="race-line" data-race-line>Helix is at 72\. Your best model scores 61, 11 behind\. Helix ships its next model at 75\.<\/p>$/);
-  const u=make([]);assert.equal(u.api.bestModelScore(),0);assert.match(u.api.raceLineHtml(),/Helix is at 52\. Your first model sets your pace\. Helix ships its next model at 55\./);
+  assert.match(t.api.raceLineHtml(),/^<p class="race-line" data-race-line>Helix is at 72\. Your best model scores 61, 11 behind\. Helix ships its next model at 75, in about 19 days\.<\/p>$/);
+  const u=make([]);assert.equal(u.api.bestModelScore(),0);assert.match(u.api.raceLineHtml(),/Helix is at 52\. Your first model sets your pace\. Helix ships its next model at 55, in about 19 days\./);
   u.api.rivalNews();u.set(55);u.api.rivalNews();assert.match(u.state.feed[0],/Helix-2 at capability 55\. You have not shipped a model yet\./);
   assert(lab.includes('state.day+=Math.max(1,Math.round(inc/3));if(weekNumber(state.day)!==wk0)weekClosedNews(wk0);rivalNews();'),'each training press can close the week and bring Helix news');
   assert(lab.includes('Larger runs require infrastructure and research—not just money.</p>${raceLineHtml()}'),'the launch panel shows the race line');
@@ -165,6 +165,12 @@ console.log('best model badge checks passed');
   assert(lab.includes('<p class="lineage-sum" data-lineage-sum>${esc(sum)}</p>'),'the summary sits above the lineage');
   assert(/\.lineage-sum\{[^}]*font-size:12px/.test(css),'the lineage summary reads at 12px')}
 console.log('lineage summary checks passed');
+{const api=new Function(`${grab(lab,'helixDaysText')};return helixDaysText`)();
+  assert.equal(api(72,75),'19 days','three points at 0.16 a day is about 19 days');
+  assert.equal(api(74,75),'7 days','one point is about 7 days');
+  assert.equal(api(75,75),'1 day','a due ship says 1 day');
+  assert(/\.wg-urgent\{[^}]*color:#f5c56b/.test(css),'the last-day line stands out')}
+console.log('helix eta and last-day checks passed');
 {const api=new Function('state',`${grab(lab,'callStreakHtml')};return callStreakHtml`);
   assert.equal(api({})(),'','no streak line before a best streak of two');
   assert.equal(api({callStreak:1,callStreakBest:1})(),'','one right call is not a streak');
