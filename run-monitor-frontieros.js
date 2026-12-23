@@ -301,15 +301,16 @@ ${window.frontierCheckHtml?.(concept,{context:'Same concept, new situation. Your
     if(!r)return'';const curve=lossCurve(r);
     if(r.call){const c=CALLS.find(x=>x.id===r.call);if(!c)return curve;
       return `${curve}<section class="rc-call" data-run-call="${c.id}" aria-label="Checkpoint call"><header><span>CHECKPOINT CALL · ${r.callAt||''}%</span><strong>${esc(c.title)}</strong></header><p>${esc(c.signal)}</p><div class="rc-opts" role="group" aria-label="Your call">${c.opts.map(o=>`<button type="button" data-run-call-opt="${o[0]}" onclick="answerRunCall('${o[0]}')">${esc(o[1])}</button>`).join('')}</div><small>Training waits for your call. A right call trims the loss; the first right answer to each call pays 1 insight.</small></section>`}
-    const l=r.lastCall;if(l){const c=CALLS.find(x=>x.id===l.id),o=c&&c.opts.find(x=>x[0]===l.picked);if(c&&o)return `${curve}<p class="rc-result is-${l.right?'right':'wrong'}" data-run-call-result="${l.right?'right':'wrong'}"><b>${l.right?'Right call.':'Costly call.'}</b> ${esc(o[3])}${l.right&&l.paid?' +1 insight.':''}</p>`}
+    const l=r.lastCall;if(l){const c=CALLS.find(x=>x.id===l.id),o=c&&c.opts.find(x=>x[0]===l.picked);if(c&&o)return `${curve}<p class="rc-result is-${l.right?'right':'wrong'}" data-run-call-result="${l.right?'right':'wrong'}"><b>${l.right?'Right call.':'Costly call.'}</b> ${esc(o[3])}${l.right&&l.paid?' +1 insight.':''}${callStreakText(l)?`<span class="rc-streak" data-run-call-streak="${l.right?l.streak:0}">${callStreakText(l)}</span>`:''}</p>`}
     return curve}
+  function callStreakText(l){if(!l)return '';if(l.right&&l.streak>1)return `${l.streak} right calls in a row`;if(!l.right&&l.ended>1)return `Your streak of ${l.ended} right calls ended`;return ''}
   function answerRunCall(optId){const s=S(),r=s&&s.activeRun;if(!r||!r.call)return false;const c=CALLS.find(x=>x.id===r.call),o=c&&c.opts.find(x=>x[0]===optId);if(!o)return false;
-    const right=!!o[2];s.knowledge=s.knowledge||{};s.knowledge[c.term]=(s.knowledge[c.term]||0)+(right?1:0);s.runCallsRight=s.runCallsRight||{};let paid=false;
+    const right=!!o[2];const prevStreak=Number(s.callStreak)||0;s.callStreak=right?prevStreak+1:0;s.callStreakBest=Math.max(Number(s.callStreakBest)||0,s.callStreak);s.knowledge=s.knowledge||{};s.knowledge[c.term]=(s.knowledge[c.term]||0)+(right?1:0);s.runCallsRight=s.runCallsRight||{};let paid=false;
     if(right){r.loss=Math.max(1.3,(Number(r.loss)||3)*.985);if(!s.runCallsRight[c.id]){s.runCallsRight[c.id]=true;s.research=(Number(s.research)||0)+1;paid=true}}
     else{r.loss=(Number(r.loss)||3)*1.02;s.day=(Number(s.day)||1)+1}
     r.lossHist=(Array.isArray(r.lossHist)?r.lossHist:[]).concat(+Number(r.loss).toFixed(4)).slice(-24);
-    r.lastCall={id:c.id,picked:optId,right,paid};r.call=null;
-    try{if(typeof log==='function')log(`${right?'✅':'⚠️'} ${r.name} checkpoint call, ${c.title.toLowerCase()}: ${o[3]}${paid?' +1 insight.':''}`)}catch(e){}
+    r.lastCall={id:c.id,picked:optId,right,paid,streak:s.callStreak,ended:right?0:prevStreak};r.call=null;
+    try{if(typeof log==='function')log(`${right?'✅':'⚠️'} ${r.name} checkpoint call, ${c.title.toLowerCase()}: ${o[3]}${paid?' +1 insight.':''}${callStreakText(r.lastCall)?' '+callStreakText(r.lastCall)+'.':''}`)}catch(e){}
     try{if(typeof save==='function')save();if(typeof render==='function')render()}catch(e){}
     window.frontierEmitEvent?.('run.call.answered',{id:c.id,picked:optId,right,paid},{source:'run-calls'});return true}
   const base=typeof advanceRun==='function'?advanceRun:null;

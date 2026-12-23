@@ -70,6 +70,16 @@ w.advanceRun();assert.equal(r.lastCall,null,'the result clears on the next advan
 const d=state.day;w.answerRunCall('nodecay');assert.equal(state.research,1,'a wrong call pays nothing');assert.equal(state.day,d+1,'a wrong call costs a day');assert.match(w.runCallHtml(r),/data-run-call-result="wrong"/);
 const rmc=read('run-monitor-frontieros.css');for(const sel of['.rc-call p{','.rc-opts button{','.rc-result{'])assert(new RegExp(sel.replace(/[.{]/g,m=>'\\'+m)+'[^}]*font-size:14px').test(rmc),`${sel} reads at 14px`);assert(/\.rc-opts button\{[^}]*min-height:44px/.test(rmc),'call options are 44px tap targets');assert(/\.rc-curve figcaption\{font-size:12px/.test(rmc));
 assert(/\$\{r\.call\?'':'<button type="button" class="rm-runctl-go" data-rm-advance>/.test(rm),'run control hides Advance while a call waits');assert(/runCallHtml\(r\)/.test(read('frontier-lab.js')),'the classic run panel shows the call too');}
+{const rm=read('run-monitor-frontieros.js'),tail=rm.slice(rm.indexOf('// Run checkpoint calls'));
+const state={day:1,research:0,knowledge:{},activeRun:{name:'NOVA-1',progress:30,loss:3,incident:null}};const logs=[];
+const w=new Function('window','state','log','save','render','advanceRun',tail.replace('const base=typeof advanceRun===\'function\'?advanceRun:null;','const base=advanceRun;')+'\nreturn window;')({},state,m=>logs.push(m),()=>{},()=>{},function(){state.activeRun.progress+=10;state.activeRun.loss*=.97});
+const rightOf=id=>w.RUN_CALLS.find(c=>c.id===id).opts.find(o=>o[2])[0],wrongOf=id=>w.RUN_CALLS.find(c=>c.id===id).opts.find(o=>!o[2])[0];const r=state.activeRun;
+w.advanceRun();w.answerRunCall(rightOf(r.call));assert.equal(state.callStreak,1);assert.doesNotMatch(w.runCallHtml(r),/data-run-call-streak/,'one right call is not yet a streak');
+w.advanceRun();w.advanceRun();w.advanceRun();w.advanceRun();assert(r.call,'a second call opens at 70%');w.answerRunCall(rightOf(r.call));assert.equal(state.callStreak,2);assert.equal(state.callStreakBest,2);
+assert.match(w.runCallHtml(r),/<span class="rc-streak" data-run-call-streak="2">2 right calls in a row<\/span>/,'two right calls in a row show on the result');assert.match(logs[logs.length-1],/ 2 right calls in a row\.$/,'the log names the streak');
+r.progress=30;r.callsDone=[];r.callAt=null;w.advanceRun();const id=r.call;assert(id,'a new call opens');w.answerRunCall(wrongOf(id));assert.equal(state.callStreak,0,'a costly call resets the streak');assert.equal(state.callStreakBest,2,'the best streak stays');
+assert.match(w.runCallHtml(r),/data-run-call-streak="0">Your streak of 2 right calls ended<\/span>/,'a costly call says the streak ended');
+const css=read('run-monitor-frontieros.css');assert(/\.rc-result \.rc-streak\{[^}]*font-size:12px/.test(css),'the streak line reads at 12px');assert(/\.rc-result\.is-wrong \.rc-streak\{color:#f5c56b\}/.test(css),'an ended streak reads in amber')}
 // Play-test idea 0: the done card names another valid fix where the tests accept one.
 {const ca=read('command-adapters.js'),cc=read('code-lab.css');const also=[...ca.matchAll(/\n    ([a-z0-9]+):\{concept:'[A-Z0-9]+',also:'/g)].map(m=>m[1]);
 assert.deepEqual(also.sort(),['argmax','contig','cossim','gnorm','klest','lion','logsm','majvote','mup','nodecay','nosync','orpo','tpsplit'],'thirteen bugs name another valid fix');

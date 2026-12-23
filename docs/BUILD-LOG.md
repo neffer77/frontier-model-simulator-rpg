@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 23 December 2026 | 8 | 15 | #265 live at `eb5f9f4` (9:02 AM) |
+| 23 December 2026 | 17 | 31 | #265 live at `eb5f9f4` (9:02 AM), #266 live at `1fa92b9` (9:44 AM) |
 | 22 December 2026 | 0 | 0 | No builds; waiting on the first-load limit choice |
 | 21 December 2026 | 51 | 80 | #256 live at `5eaa1f2` (3:26 AM), #257 live at `22e2f9e` (3:49 AM), #258 live at `7ab93ca` (4:07 AM), #259 live at `dba35a3` (8:56 AM), #260 live at `369a856` (9:31 AM), #261 live at `461208f` (5:30 PM), #262 live at `c28ba0f` (5:59 PM), #263 live at `ec89375` (6:42 PM), #264 live at `99ed104` (7:14 PM) |
 | 17 to 20 December 2026 | 0 | 0 | No builds; paused on a usage limit |
@@ -22,6 +22,18 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 23 December 2026
+
+PR #266 (squash-merged as `1fa92b9`, Pages `build-info.json` showed `gitSha` 1fa92b9, built 9:44 AM Pacific). Upkeep, not counted: the newest concept pages moved to a third library file so no file passes the per-asset budget.
+
+9. **Code Lab bug 196: layer-wise LR decay that shrinks the top layers** · M · 2 · learning · PR #266
+10. **Code Lab bug 197: an unpaired error bar on a shared-question gap** · M · 2 · learning · PR #266
+11. **Code Lab bug 198: batched generation that stops at the first finished row** · M · 2 · learning · PR #266
+12. **Code Lab bug 199: strided perplexity that scores tokens twice** · M · 2 · learning · PR #266
+13. **Code Lab bug 200: a nucleus picked before temperature** · M · 2 · learning · PR #266
+14. **Code Lab bug 201: RoPE applied to the values** · M · 2 · learning · PR #266
+15. **Code Lab bug 202: eval results that keep the sampler's repeats** · M · 2 · learning · PR #266
+16. **Realism audit: seven grounded cards for bugs 196 to 202** · S · 1 · learning · PR #266
+17. **The lineage marks your best model** · S · 1 · game · PR #266
 
 PR #265 (squash-merged as `eb5f9f4`, Pages `build-info.json` showed `gitSha` eb5f9f4, built 9:02 AM Pacific). Upkeep, not counted: the initial-transfer budget rose from 2.5 MB to 3 MB, the owner's choice over loading Code Lab on demand.
 

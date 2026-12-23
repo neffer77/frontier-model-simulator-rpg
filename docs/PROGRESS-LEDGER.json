@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "eb5f9f41a0ddc5ab9b16f40e1e9f2eb0280eba3f",
+  "main_sha": "1fa92b9751def44264ed91a81537e2d87762fcf4",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "eb5f9f41a0ddc5ab9b16f40e1e9f2eb0280eba3f",
+  "latest_deployed_sha": "1fa92b9751def44264ed91a81537e2d87762fcf4",
   "items": [
     {
       "id": "P5.0",
@@ -1116,6 +1116,17 @@
         "PR #265: initial-transfer budget raised to 3 MB at the owner's choice; Code Lab bugs FOCAL, FP32MASTER, PAGEDBLOCKS, TPROW, SPLITLEAK, RMLAST, FBETA with concepts and realism cards",
         "10 captures reviewed by Claude before accepting them",
         "Live on Pages at eb5f9f4 (23 Dec 2026 17:02 UTC build, 9:02 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-266",
+      "status": "verified",
+      "verified_sha": "1fa92b9751def44264ed91a81537e2d87762fcf4",
+      "blockers": [],
+      "evidence": [
+        "PR #266: Code Lab bugs LLRD, PAIREDSE, BATCHSTOP, PPLSTRIDE, TEMPTOPP, ROPEV, EVALDUP with concepts and realism cards in a third concept library file; Best badge in the lineage",
+        "10 captures reviewed by Claude before accepting them",
+        "Live on Pages at 1fa92b9 (23 Dec 2026 17:44 UTC build, 9:44 AM Pacific)"
       ]
     }
   ]
