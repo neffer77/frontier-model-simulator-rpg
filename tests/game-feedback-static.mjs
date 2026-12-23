@@ -73,7 +73,7 @@ console.log('run estimate checks passed');
   t.set(54);t.api.rivalNews();assert.equal(t.state.feed.length,0,'no news until Helix climbs 5 points');
   t.set(56);t.api.rivalNews();assert.equal(t.state.feed[0],'📰 Helix shipped Helix-2 at capability 56. Your best model scores 61, 5 ahead. Helix-3 is about 25 days out.');
   t.api.rivalNews();assert.equal(t.state.feed.length,1,'one news line per step');
-  t.set(67);t.api.rivalNews();assert.equal(t.state.feed[0],'📰 Helix shipped Helix-3 at capability 67. Helix has overtaken you: your best model scores 61, 6 behind. Helix-4 is about 19 days out.');assert.equal(t.state.rivalNews.ahead,false);
+  t.set(67);t.api.rivalNews();assert.equal(t.state.feed[0],'📰 Helix shipped Helix-3 at capability 67. Helix has overtaken you: your best model scores 61, 6 behind. Ship 68 or more to retake the lead. Helix-4 is about 19 days out.');assert.equal(t.state.rivalNews.ahead,false);
   t.set(72);t.api.rivalNews();assert.equal(t.state.feed[0],'📰 Helix shipped Helix-4 at capability 72. Your best model scores 61, 11 behind. Helix-5 is about 19 days out.','the overtake is called out once');assert.equal(t.state.rivalNews.last,70);
   assert.match(t.api.raceLineHtml(),/^<p class="race-line" data-race-line>Helix is at 72\. Your best model scores 61, 11 behind\. Helix ships its next model at 75, in about 19 days\.<\/p>$/);
   const u=make([]);assert.equal(u.api.bestModelScore(),0);assert.match(u.api.raceLineHtml(),/Helix is at 52\. Your first model sets your pace\. Helix ships its next model at 55, in about 19 days\./);
@@ -114,6 +114,7 @@ console.log('week close and overtake checks passed');
   assert.equal(race('Atlas-3',64,58,61),'🚀 Atlas-3 passes Helix by 3 at capability 64.');assert.equal(race('Atlas-3',61,58,61),'🚀 Atlas-3 draws level with Helix at capability 61.');
   const earned=new Function(`${grab(lab,'shipEarnedText')};return shipEarnedText`)();assert.equal(earned({reputation:12,research:2,cashM:3.5}),'+12 reputation, +2 insight, +$3.5M.');assert.equal(earned({reputation:4,research:1,cashM:.15}),'+4 reputation, +1 insight, +$150K.','small payouts read in thousands');
   assert(lab.includes('It is now permanent company history. ${shipEarnedText(earned)}'),'the ship line says what it paid');
+  assert(lab.includes('if(!state.models.slice(0,-1).some(x=>x.tier===m.tier))log(`🆕 Your first ${m.tier} model shipped.`);'),'the first ship of each tier is called out');
   assert(lab.includes('if(state.models.length>=5&&state.models.length%5===0)log(`🏛 ${state.models.length} models shipped so far.`);'),'every fifth ship is a lineage milestone');
   assert.equal(race('Atlas-2',55,50,61),'🎯 Helix still leads at 61. Your next model needs 62 to pass it.','a ship that still trails names the score that passes Helix');
   assert.equal(race('Atlas-4',70,66,61),'','no race line once you are already ahead');assert.equal(race('Atlas-1',40,0,null),'','no race line before Helix exists')}
