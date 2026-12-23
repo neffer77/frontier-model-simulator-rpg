@@ -99,4 +99,6 @@ button.rm-scale-opt:focus-visible,button.rm-scale-mult:focus-visible{outline:2px
 .rc-opts button:hover,.rc-opts button:focus-visible{border-color:#ffcf6e;outline:none;box-shadow:0 0 0 2px #ffcf6e55}
 .rc-call small{font-size:12px;color:#c9bb98}
 .rc-result{margin:0;padding:10px 12px;font-size:14px;line-height:1.45;border-left:4px solid #6df6c0;background:#0c2119;color:#d6f5e8}
+.rc-result .rc-streak{display:block;margin-top:4px;font-size:12px;font-weight:700;color:#78e7bb}
+.rc-result.is-wrong .rc-streak{color:#f5c56b}
 .rc-result.is-wrong{border-left-color:#ff8d95;background:#24100f;color:#f5d9d6}
