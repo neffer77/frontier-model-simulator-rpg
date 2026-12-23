@@ -10,6 +10,7 @@
 .run-progress .run-eta{display:block;margin-top:6px;font-size:12px;color:#9fb4c4}
 .run-progress .run-ship{display:block;margin-top:3px;font-size:12px;font-weight:600;color:#78e7bb}
 .run-progress .run-ship.behind{color:#f5c56b}
+.model-node .model-best{margin-left:6px;font-style:normal;font-size:12px;font-weight:700;color:#ffdb77}
 .week-goals{margin:0 0 12px;padding:10px 12px;border:1px solid rgba(120,200,255,.22);border-radius:12px;background:rgba(14,30,48,.55)}
 .week-goals .wg-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;align-items:baseline}
 .week-goals .wg-head b{font-size:14px;color:#e8f3ff}

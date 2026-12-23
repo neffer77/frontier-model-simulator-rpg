@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "99ed104a9adf4a18aacdc63018f235161c2e434a",
+  "main_sha": "eb5f9f41a0ddc5ab9b16f40e1e9f2eb0280eba3f",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "99ed104a9adf4a18aacdc63018f235161c2e434a",
+  "latest_deployed_sha": "eb5f9f41a0ddc5ab9b16f40e1e9f2eb0280eba3f",
   "items": [
     {
       "id": "P5.0",
@@ -1105,6 +1105,17 @@
         "PR #264: install card waits until the first model ships; compact run card on phones",
         "13 phone-portrait captures reviewed by Claude before accepting them",
         "Live on Pages at 99ed104 (22 Dec 2026 03:14 UTC build, 7:14 PM Pacific 21 Dec)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-265",
+      "status": "verified",
+      "verified_sha": "eb5f9f41a0ddc5ab9b16f40e1e9f2eb0280eba3f",
+      "blockers": [],
+      "evidence": [
+        "PR #265: initial-transfer budget raised to 3 MB at the owner's choice; Code Lab bugs FOCAL, FP32MASTER, PAGEDBLOCKS, TPROW, SPLITLEAK, RMLAST, FBETA with concepts and realism cards",
+        "10 captures reviewed by Claude before accepting them",
+        "Live on Pages at eb5f9f4 (23 Dec 2026 17:02 UTC build, 9:02 AM Pacific)"
       ]
     }
   ]

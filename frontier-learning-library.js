@@ -1009,8 +1009,10 @@ why:'The Bradley–Terry form treats σ of the margin as the preference probabil
 options:[['const','Its gradient never fades'],['lr','The learning rate is too high'],['data','The pairs are noisy']],answer:'const',
 why:'Every extra point of margin lowers the loss by the same amount.'}],
 };
-// The later Code Lab concepts live in frontier-learning-library-2.js, loaded just before this file, so neither file grows past the per-asset budget.
+// The later Code Lab concepts live in frontier-learning-library-2.js and -3.js, loaded just before this file, so no file grows past the per-asset budget.
 const more=window.FRONTIER_CONCEPT_LIBRARY_MORE;
 if(more){Object.assign(c,more.c);Object.assign(r,more.r);delete window.FRONTIER_CONCEPT_LIBRARY_MORE}
+const more3=window.FRONTIER_CONCEPT_LIBRARY_MORE3;
+if(more3){Object.assign(c,more3.c);Object.assign(r,more3.r);delete window.FRONTIER_CONCEPT_LIBRARY_MORE3}
 window.FRONTIER_CONCEPT_LIBRARY=Object.freeze({c:Object.freeze(c),r:Object.freeze(r)});
 })();
