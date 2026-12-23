@@ -1,4 +1,4 @@
 {
-  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early", "phone-portrait/route-training"],
-  "focus": [".race-line", ".tier-ship"]
+  "keys": ["tablet/route-code-lab", "phone-landscape/route-code-lab", "desktop/route-code-lab"],
+  "focus": ["[data-code-level=\"ddpprefix\"]", "[data-code-level=\"rank0collective\"]"]
 }
