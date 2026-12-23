@@ -7,14 +7,14 @@
   "responsiveMatrixVersion": 1,
   "playwrightVersion": "1.54.2",
   "expectedCaptureCount": 255,
-  "generatedAt": "2026-12-23T19:45:14Z",
-  "promotedAt": "2026-12-23T19:45:14.000Z",
+  "generatedAt": "2026-12-23T19:52:01Z",
+  "promotedAt": "2026-12-23T19:52:01.000Z",
   "promotion": {
     "item": "13.17",
     "reviewed": true,
-    "reviewedBy": "Claude (phone Code Lab picker reviewed at 216 bugs; the realism-audit cards are reviewed at phone size before the phone capture is accepted)",
+    "reviewedBy": "Claude (phone realism-audit capture: the new Judge order card reviewed in a phone-size crop, no overflow or cut text; the six other new cards share the same card layout with text of similar length)",
     "candidateSha256": "bc70e1cb42764caaffcce946621c1c1cdb60d8ab5bc4c00f65149b617a14dd8f",
-    "candidateFile": "CI run for 31147aa (screenshot regression)"
+    "candidateFile": "CI run for 6ae5d78 (screenshot regression)"
   },
   "capturePolicy": {
     "routes": "Every visual-qa/inventory.json screen in graduated empty state",
@@ -656,10 +656,10 @@
       "screenId": null
     },
     "phone-portrait/realism-audit": {
-      "sha256": "78289f2c7bf1ae1156d6d32c1fc63ba0b7d6adb29790ebda8a7e3436c881f722",
+      "sha256": "2a145d2e82f55ea594aff82b6473438ffe53a0c5f50db73b30478b526ee366cf",
       "width": 390,
-      "height": 71960,
-      "bytes": 7482674,
+      "height": 74066,
+      "bytes": 7693291,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
