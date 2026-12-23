@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 23 December 2026 | 17 | 31 | #265 live at `eb5f9f4` (9:02 AM), #266 live at `1fa92b9` (9:44 AM) |
+| 23 December 2026 | 19 | 33 | #265 live at `eb5f9f4` (9:02 AM), #266 live at `1fa92b9` (9:44 AM), #267 live at `db976d6` (9:59 AM) |
 | 22 December 2026 | 0 | 0 | No builds; waiting on the first-load limit choice |
 | 21 December 2026 | 51 | 80 | #256 live at `5eaa1f2` (3:26 AM), #257 live at `22e2f9e` (3:49 AM), #258 live at `7ab93ca` (4:07 AM), #259 live at `dba35a3` (8:56 AM), #260 live at `369a856` (9:31 AM), #261 live at `461208f` (5:30 PM), #262 live at `c28ba0f` (5:59 PM), #263 live at `ec89375` (6:42 PM), #264 live at `99ed104` (7:14 PM) |
 | 17 to 20 December 2026 | 0 | 0 | No builds; paused on a usage limit |
@@ -22,6 +22,12 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 23 December 2026
+
+PR #267 (squash-merged as `db976d6`, Pages `build-info.json` showed `gitSha` db976d6, built 9:59 AM Pacific).
+
+18. **A streak for right checkpoint calls** · S · 1 · game · PR #267
+   - From two in a row, the result line and the company log name the streak; the best is kept.
+19. **A costly call says the streak ended** · S · 1 · game · PR #267
 
 PR #266 (squash-merged as `1fa92b9`, Pages `build-info.json` showed `gitSha` 1fa92b9, built 9:44 AM Pacific). Upkeep, not counted: the newest concept pages moved to a third library file so no file passes the per-asset budget.
 

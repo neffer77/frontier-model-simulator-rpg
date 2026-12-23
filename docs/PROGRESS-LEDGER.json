@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "1fa92b9751def44264ed91a81537e2d87762fcf4",
+  "main_sha": "db976d68fe8cb9a99765ad03a235dcb8fbfbf8ea",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "1fa92b9751def44264ed91a81537e2d87762fcf4",
+  "latest_deployed_sha": "db976d68fe8cb9a99765ad03a235dcb8fbfbf8ea",
   "items": [
     {
       "id": "P5.0",
@@ -1127,6 +1127,17 @@
         "PR #266: Code Lab bugs LLRD, PAIREDSE, BATCHSTOP, PPLSTRIDE, TEMPTOPP, ROPEV, EVALDUP with concepts and realism cards in a third concept library file; Best badge in the lineage",
         "10 captures reviewed by Claude before accepting them",
         "Live on Pages at 1fa92b9 (23 Dec 2026 17:44 UTC build, 9:44 AM Pacific)"
+      ]
+    },
+    {
+      "id": "GAME.batch-267",
+      "status": "verified",
+      "verified_sha": "db976d68fe8cb9a99765ad03a235dcb8fbfbf8ea",
+      "blockers": [],
+      "evidence": [
+        "PR #267: a streak for right checkpoint calls, and a line when a costly call ends it",
+        "All 24 checks green with no screenshot changes",
+        "Live on Pages at db976d6 (23 Dec 2026 17:59 UTC build, 9:59 AM Pacific)"
       ]
     }
   ]
