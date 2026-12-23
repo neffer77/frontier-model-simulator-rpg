@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 23 December 2026 | 64 | 113 | #265 live at `eb5f9f4` (9:02 AM), #266 live at `1fa92b9` (9:44 AM), #267 live at `db976d6` (9:59 AM), #268 and #269 live at `fd6c76a` (10:49 AM), #270 (upkeep) live at `0c7f60a` (11:37 AM), #271 live at `2173c86` (11:59 AM), #272 live at `60511e7` (12:56 PM), #273 live at `804acba` (1:23 PM) |
+| 23 December 2026 | 77 | 134 | #265 live at `eb5f9f4` (9:02 AM), #266 live at `1fa92b9` (9:44 AM), #267 live at `db976d6` (9:59 AM), #268 and #269 live at `fd6c76a` (10:49 AM), #270 (upkeep) live at `0c7f60a` (11:37 AM), #271 live at `2173c86` (11:59 AM), #272 live at `60511e7` (12:56 PM), #273 live at `804acba` (1:23 PM), #274 live at `4f5e960` (1:59 PM) |
 | 22 December 2026 | 0 | 0 | No builds; waiting on the first-load limit choice |
 | 21 December 2026 | 51 | 80 | #256 live at `5eaa1f2` (3:26 AM), #257 live at `22e2f9e` (3:49 AM), #258 live at `7ab93ca` (4:07 AM), #259 live at `dba35a3` (8:56 AM), #260 live at `369a856` (9:31 AM), #261 live at `461208f` (5:30 PM), #262 live at `c28ba0f` (5:59 PM), #263 live at `ec89375` (6:42 PM), #264 live at `99ed104` (7:14 PM) |
 | 17 to 20 December 2026 | 0 | 0 | No builds; paused on a usage limit |
@@ -22,6 +22,22 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 23 December 2026
+
+PR #274 (squash-merged as `4f5e960`, Pages `build-info.json` showed `gitSha` 4f5e960, built 1:59 PM Pacific).
+
+65. **Code Lab bug 238: document perplexities averaged instead of pooled** · M · 2 · learning · PR #274
+66. **Code Lab bug 239: accuracy averaged across uneven ranks** · M · 2 · learning · PR #274
+67. **Code Lab bug 240: a feed-forward block with no activation** · M · 2 · learning · PR #274
+68. **Code Lab bug 241: attention dropout on the masked scores** · M · 2 · learning · PR #274
+69. **Code Lab bug 242: a resume that skips the scheduler** · M · 2 · learning · PR #274
+70. **Code Lab bug 243: GRPO loss averaged per answer** · M · 2 · learning · PR #274
+71. **Code Lab bug 244: a NaN-skip step that never clears its gradients** · M · 2 · learning · PR #274
+72. **Realism audit: seven grounded cards for bugs 238 to 244** · S · 1 · learning · PR #274
+73. **Topic chips on the phone bug list** · M · 2 · learning · PR #274
+74. **A Next unfixed jump on the phone bug list** · S · 1 · learning · PR #274
+75. **A pick from the full list scrolls to the bug's brief** · S · 1 · learning · PR #274
+76. **Judge order accepts any names for its two scores** · S · 1 · learning · PR #274
+77. **A ship that trails Helix names the score that passes it** · S · 1 · game · PR #274
 
 PR #273 (squash-merged as `804acba`, Pages `build-info.json` showed `gitSha` 804acba, built 1:23 PM Pacific).
 
