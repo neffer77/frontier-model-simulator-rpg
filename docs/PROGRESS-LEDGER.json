@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "fd6c76a0bd1e9914b3f96338ee464abfd462447f",
+  "main_sha": "2173c869fa3a70b08b8766036a16f84e344ad5f2",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "fd6c76a0bd1e9914b3f96338ee464abfd462447f",
+  "latest_deployed_sha": "2173c869fa3a70b08b8766036a16f84e344ad5f2",
   "items": [
     {
       "id": "P5.0",
@@ -1160,6 +1160,28 @@
         "PR #269: Code Lab line notes for bugs 189+ in code-lab-bugs-2.js; run panel shows the right-call streak and best",
         "All checks green; screenshot check took 5 min 19 s of its 5.5-minute limit",
         "Live on Pages at fd6c76a (23 Dec 2026 18:49 UTC build, 10:49 AM Pacific)"
+      ]
+    },
+    {
+      "id": "UPKEEP.batch-270",
+      "status": "verified",
+      "verified_sha": "0c7f60ab358390fabac805e4d0e72c2603840da5",
+      "blockers": [],
+      "evidence": [
+        "PR #270: screenshot gate timeout 330 s to 480 s (owner's choice), repo log for #268 and #269",
+        "All checks green; screenshot check took 339 s",
+        "Live on Pages at 0c7f60a (23 Dec 2026 19:37 UTC build, 11:37 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.batch-271",
+      "status": "verified",
+      "verified_sha": "2173c869fa3a70b08b8766036a16f84e344ad5f2",
+      "blockers": [],
+      "evidence": [
+        "PR #271: Code Lab bugs DROPKEEP, RESIDINIT, FINALNORM, EOTMASK, TPBIAS, FEWSHOTLEAK, JUDGEORDER with concepts and realism cards; lineage summary",
+        "10 captures reviewed by Claude before accepting them",
+        "Live on Pages at 2173c86 (23 Dec 2026 19:59 UTC build, 11:59 AM Pacific)"
       ]
     }
   ]
