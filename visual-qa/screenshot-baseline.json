@@ -7,14 +7,14 @@
   "responsiveMatrixVersion": 1,
   "playwrightVersion": "1.54.2",
   "expectedCaptureCount": 255,
-  "generatedAt": "2026-12-23T16:49:47Z",
-  "promotedAt": "2026-12-23T16:49:47.000Z",
+  "generatedAt": "2026-12-23T16:56:23Z",
+  "promotedAt": "2026-12-23T16:56:23.000Z",
   "promotion": {
     "item": "13.17",
     "reviewed": true,
-    "reviewedBy": "Claude (10 changed Code Lab and realism-audit captures reviewed: Code Lab shows 195 bugs and 39 to Debugger, the audit count grows by seven; no overlap or cut-off text at phone size)",
+    "reviewedBy": "Claude (phone realism-audit capture reviewed in its first-screen and card crops: about 2,185 px taller for seven new cards in the same card layout, in line with earlier seven-card batches; no overlap or cut-off text)",
     "candidateSha256": "bc70e1cb42764caaffcce946621c1c1cdb60d8ab5bc4c00f65149b617a14dd8f",
-    "candidateFile": "CI run for f917585 (screenshot regression)"
+    "candidateFile": "CI run for 67d8d6b (screenshot regression)"
   },
   "capturePolicy": {
     "routes": "Every visual-qa/inventory.json screen in graduated empty state",
@@ -656,10 +656,10 @@
       "screenId": null
     },
     "phone-portrait/realism-audit": {
-      "sha256": "46ffecc54290fca5ee9eff97a29defac197d6c5cf250e82d70e7bae70100ab0d",
+      "sha256": "bf1a708751e9c1ccc2b53bedd15676ab4b9b4cf6d7d6cda2fab23e45c10714f3",
       "width": 390,
-      "height": 65374,
-      "bytes": 7045461,
+      "height": 67559,
+      "bytes": 7045198,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
