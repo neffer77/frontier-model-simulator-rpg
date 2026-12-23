@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 23 December 2026 | 19 | 33 | #265 live at `eb5f9f4` (9:02 AM), #266 live at `1fa92b9` (9:44 AM), #267 live at `db976d6` (9:59 AM) |
+| 23 December 2026 | 28 | 49 | #265 live at `eb5f9f4` (9:02 AM), #266 live at `1fa92b9` (9:44 AM), #267 live at `db976d6` (9:59 AM), #268 and #269 live at `fd6c76a` (10:49 AM) |
 | 22 December 2026 | 0 | 0 | No builds; waiting on the first-load limit choice |
 | 21 December 2026 | 51 | 80 | #256 live at `5eaa1f2` (3:26 AM), #257 live at `22e2f9e` (3:49 AM), #258 live at `7ab93ca` (4:07 AM), #259 live at `dba35a3` (8:56 AM), #260 live at `369a856` (9:31 AM), #261 live at `461208f` (5:30 PM), #262 live at `c28ba0f` (5:59 PM), #263 live at `ec89375` (6:42 PM), #264 live at `99ed104` (7:14 PM) |
 | 17 to 20 December 2026 | 0 | 0 | No builds; paused on a usage limit |
@@ -22,6 +22,21 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 23 December 2026
+
+PR #269 (squash-merged as `fd6c76a`, Pages `build-info.json` showed `gitSha` fd6c76a, built 10:49 AM Pacific). Upkeep, not counted: Code Lab line notes for bugs 189 onward moved to `code-lab-bugs-2.js` so `command-adapters.js` stays under the per-asset budget.
+
+28. **The run panel shows your right-call streak and best** · S · 1 · game · PR #269
+
+PR #268 (squash-merged as `0ede994`; its own Pages deploy stopped when the screenshot check passed its 5.5-minute limit, so it went live with #269 at `fd6c76a`, 10:49 AM Pacific).
+
+20. **Code Lab bug 203: warmup counted in micro-batches under gradient accumulation** · M · 2 · learning · PR #268
+21. **Code Lab bug 204: an answer pattern that catches the A in "Answer"** · M · 2 · learning · PR #268
+22. **Code Lab bug 205: chat truncation that drops the newest turn** · M · 2 · learning · PR #268
+23. **Code Lab bug 206: a stop string checked one token at a time** · M · 2 · learning · PR #268
+24. **Code Lab bug 207: a data mixture weighted by documents, not tokens** · M · 2 · learning · PR #268
+25. **Code Lab bug 208: a DPO reference that is the policy itself** · M · 2 · learning · PR #268
+26. **Code Lab bug 209: a logged loss that is the all-reduce sum** · M · 2 · learning · PR #268
+27. **Realism audit: seven grounded cards for bugs 203 to 209** · S · 1 · learning · PR #268
 
 PR #267 (squash-merged as `db976d6`, Pages `build-info.json` showed `gitSha` db976d6, built 9:59 AM Pacific).
 
