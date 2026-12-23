@@ -109,7 +109,11 @@ console.log('rival race and self-play checks passed');
 console.log('week close and overtake checks passed');
 
 // A ship that takes you past Helix says so, and later Helix news can call the overtake again.
-{assert(lab.includes('if(rv!==null&&prevBest<rv&&m.score>=rv){if(state.rivalNews)state.rivalNews.ahead=true;log(`🚀 ${m.name} ${m.score>rv?`passes Helix by ${m.score-rv}`:"draws level with Helix"} at capability ${m.score}.`)}'),'passing Helix is logged on the ship')}
+{assert(lab.includes('if(rv!==null&&prevBest<rv&&m.score>=rv&&state.rivalNews)state.rivalNews.ahead=true;const race=shipRaceText(m.name,m.score,prevBest,rv);if(race)log(race);'),'the ship logs its place in the Helix race');
+  const race=new Function(`${grab(lab,'shipRaceText')};return shipRaceText`)();
+  assert.equal(race('Atlas-3',64,58,61),'🚀 Atlas-3 passes Helix by 3 at capability 64.');assert.equal(race('Atlas-3',61,58,61),'🚀 Atlas-3 draws level with Helix at capability 61.');
+  assert.equal(race('Atlas-2',55,50,61),'🎯 Helix still leads at 61. Your next model needs 62 to pass it.','a ship that still trails names the score that passes Helix');
+  assert.equal(race('Atlas-4',70,66,61),'','no race line once you are already ahead');assert.equal(race('Atlas-1',40,0,null),'','no race line before Helix exists')}
 console.log('pass Helix check passed');
 
 // The goals card keeps your best streak and shows it once the current streak falls below it.
