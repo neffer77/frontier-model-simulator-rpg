@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "5b8acb83f6a39b6894d8e48172344c6ee550759d",
+  "main_sha": "f2994ada994d398b53d0a18b422362d4ab2cfb78",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "5b8acb83f6a39b6894d8e48172344c6ee550759d",
+  "latest_deployed_sha": "f2994ada994d398b53d0a18b422362d4ab2cfb78",
   "items": [
     {
       "id": "P5.0",
@@ -1336,6 +1336,17 @@
         "PR #285: Code Lab bugs 294 to 300 (SyncBatchNorm, cosine past its end, raw-logit log-probs, ROUGE on characters, steps per rank, shuffle buffer, rollout temperature) with seven realism cards and four new sources; better-models streak and lineage gain lines",
         "CI caught a phone-landscape label overflow and two Data done-card checks at 12 bugs; fixed, and Claude reviewed and accepted the ten changed captures",
         "Live on Pages at 5b8acb8 (24 Dec 2026 16:11 UTC build, 8:11 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-301-307",
+      "status": "verified",
+      "verified_sha": "f2994ada994d398b53d0a18b422362d4ab2cfb78",
+      "blockers": [],
+      "evidence": [
+        "PR #286: Code Lab bugs 301 to 307 (eval without no_grad, spent parameter generator, LoRA under checkpointing, node-local sampler, global-rank device, mixed-scale average, missing-EOS reward) with seven realism cards; research-tree insight and progress lines",
+        "First CI run changed only the ten expected captures; Claude reviewed and accepted them and the second run passed",
+        "Live on Pages at f2994ad (24 Dec 2026 22:05 UTC build, 2:05 PM Pacific)"
       ]
     }
   ]
