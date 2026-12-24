@@ -36,7 +36,9 @@ for(const d of devices){
   const ctx=await browser.newContext({viewport:d.viewport,isMobile:d.isMobile,hasTouch:d.hasTouch});
   const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e?.stack||e)));
   await page.goto(url,{waitUntil:'networkidle'});await page.evaluate(()=>localStorage.clear());await page.reload({waitUntil:'networkidle'});
-  assert.equal(await page.evaluate(()=>document.documentElement.dataset.flCompanyDashboard),'1',`${d.name}: Company/Home dashboard organizer did not initialize`);
+  // The organizer runs after the first render; give it a moment after networkidle, and name any page errors if it never starts.
+  await page.waitForFunction(()=>document.documentElement.dataset.flCompanyDashboard==='1',null,{timeout:5000}).catch(()=>{});
+  assert.equal(await page.evaluate(()=>document.documentElement.dataset.flCompanyDashboard),'1',`${d.name}: Company/Home dashboard organizer did not initialize${errors.length?`; page errors: ${errors.join(' | ')}`:''}`);
 
   const found=page.getByRole('button',{name:/found the lab/i});assert(await found.count(),`${d.name}: founder CTA missing`);await found.click();await settle(page);await dismissTransient(page);
   await page.evaluate(()=>window.frontierCompanyDashboardSync?.());await settle(page);
