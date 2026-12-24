@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "d79c1ee8236e0482d961b7c2564d30b733f7a197",
+  "main_sha": "5b8acb83f6a39b6894d8e48172344c6ee550759d",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "d79c1ee8236e0482d961b7c2564d30b733f7a197",
+  "latest_deployed_sha": "5b8acb83f6a39b6894d8e48172344c6ee550759d",
   "items": [
     {
       "id": "P5.0",
@@ -1325,6 +1325,17 @@
         "PR #284: Code Lab bugs 287 to 293 (GradScaler per step, accumulation remainder, attention scaled by model width, KL against itself, aliased all_gather list, FSDP clipping, many comparisons) with seven realism cards; first-model-at-a-multiple-of-ten and incident-count ship lines",
         "First CI run changed exactly the ten expected captures; Claude reviewed the seven new realism cards and the phone Code Lab capture at 293 bugs and accepted them; the second run passed",
         "Live on Pages at d79c1ee (24 Dec 2026 15:39 UTC build, 7:39 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-294-300",
+      "status": "verified",
+      "verified_sha": "5b8acb83f6a39b6894d8e48172344c6ee550759d",
+      "blockers": [],
+      "evidence": [
+        "PR #285: Code Lab bugs 294 to 300 (SyncBatchNorm, cosine past its end, raw-logit log-probs, ROUGE on characters, steps per rank, shuffle buffer, rollout temperature) with seven realism cards and four new sources; better-models streak and lineage gain lines",
+        "CI caught a phone-landscape label overflow and two Data done-card checks at 12 bugs; fixed, and Claude reviewed and accepted the ten changed captures",
+        "Live on Pages at 5b8acb8 (24 Dec 2026 16:11 UTC build, 8:11 AM Pacific)"
       ]
     }
   ]
