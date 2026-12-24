@@ -1,0 +1,30 @@
+// Code Lab tests must accept the common equivalent ways a player writes the right fix.
+// Each entry turns a bug's starter into a correct fix written another way; every test for that bug must pass on it.
+// Alternates come from play-test reports (B9 GradScaler, B18 judge order, B20 explicit ReduceOp.SUM) and forms that mean the same call.
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const src=fs.readFileSync('code-lab.js','utf8');const ctx={window:{}};vm.createContext(ctx);
+vm.runInContext(fs.readFileSync('code-lab-scenarios-2.js','utf8'),ctx,{filename:'code-lab-scenarios-2.js'});
+const si=src.indexOf('const CODE_SCENARIOS=');const se=src.indexOf('\n};',si)+3;assert(si>=0&&se>si,'code-lab.js defines CODE_SCENARIOS');
+vm.runInContext(src.slice(si,se).replace('const CODE_SCENARIOS=','var CODE_SCENARIOS=')+';Object.assign(CODE_SCENARIOS,window.FRONTIER_CODE_SCENARIOS_MORE.scenarios);',ctx,{filename:'code-lab.js'});
+const S=ctx.CODE_SCENARIOS;
+const SUM='op=dist.ReduceOp.SUM';
+const ALT=[
+  ['amp','    loss.backward()\n    optimizer.step()','    scaler.scale(loss).backward()\n    scaler.step(optimizer)\n    scaler.update()','GradScaler keeps FP16 (B9)'],
+  ['amp','dtype=torch.float16','dtype=torch.bfloat16','bf16 autocast'],
+  ['judgeorder',"    return judge(q, first=a, second=b) == 'first'","    ab = judge(q, first=a, second=b) == 'first'\n    ba = judge(q, first=b, second=a) == 'second'\n    return (ab + ba) / 2.0",'own names and / 2.0 (B18)'],
+  ['losslog','    dist.all_reduce(t)\n    return t.item()',`    dist.all_reduce(t, ${SUM})\n    return t.item() / world_size`,'explicit SUM'],
+  ['tpbias','    y = x_shard @ w_shard.T + bias\n    dist.all_reduce(y)\n    return y',`    y = x_shard @ w_shard.T\n    dist.all_reduce(y, ${SUM})\n    return y + bias`,'explicit SUM'],
+  ['rank0collective','    if rank == 0:\n        dist.all_reduce(loss)\n        print',`    dist.all_reduce(loss, ${SUM})\n    if rank == 0:\n        print`,'explicit SUM'],
+  ['rankmean',"    acc = torch.tensor(correct / total, device='cuda')\n    dist.all_reduce(acc)\n    return acc.item() / dist.get_world_size()",`    t = torch.tensor([correct, total], device='cuda', dtype=torch.float64)\n    dist.all_reduce(t, ${SUM})\n    return (t[0] / t[1]).item()`,'explicit SUM'],
+  ['nccldevice','    t = torch.tensor(n_local)\n    dist.all_reduce(t)',`    t = torch.tensor(n_local, device='cuda')\n    dist.all_reduce(t, ${SUM})`,'explicit SUM'],
+  ['reducedst','    dist.reduce(t, dst=0)',`    dist.all_reduce(t, ${SUM})`,'explicit SUM (B20)'],
+  ['reducedst','    dist.reduce(t, dst=0)','    dist.all_reduce(t, op=ReduceOp.SUM)','imported ReduceOp'],
+  ['asyncwait','    dist.all_reduce(t, async_op=True)','    work = dist.all_reduce(t, async_op=True)\n    work.wait()','work handle on its own line'],
+  ['asyncwait','    dist.all_reduce(t, async_op=True)',`    dist.all_reduce(t, ${SUM})`,'blocking call with explicit SUM'],
+  ['asyncwait','    dist.all_reduce(t, async_op=True)',`    dist.all_reduce(t, ${SUM}, async_op=True).wait()`,'explicit SUM, then wait'],
+];
+const pass=(test,code)=>typeof test==='function'?!!test(code):test.test(code);
+for(const [id,from,to,why] of ALT){const s=S[id];assert(s,`unknown Code Lab bug ${id}`);assert(s.starter.includes(from),`${id}: the starter no longer contains the line this alternate replaces`);
+  const code=s.starter.replace(from,to);assert(!s.tests.every(([,t])=>pass(t,s.starter)),`${id}: the starter should still fail`);
+  const fails=[...s.tests].filter(([,t])=>!pass(t,code)).map(([n])=>n);assert.deepEqual(fails,[],`${id} rejects a correct fix (${why}):\n${code}`)}
+console.log(`code lab alternate fixes accepted: ${ALT.length} across ${new Set(ALT.map(a=>a[0])).size} bugs`);
