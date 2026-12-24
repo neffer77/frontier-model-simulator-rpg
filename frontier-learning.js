@@ -463,6 +463,13 @@
     LIB.c.ALIASGATHER,
     LIB.c.FSDPCLIP,
     LIB.c.MANYCOMP,
+    LIB.c.SYNCBN,
+    LIB.c.COSEND,
+    LIB.c.SEQLOGP,
+    LIB.c.ROUGETOK,
+    LIB.c.STEPWORLD,
+    LIB.c.SHUFBUF,
+    LIB.c.ROLLTEMP,
     LIB.c.DDP,
   ].filter(Boolean).map(Object.freeze));
   const BY_ID=new Map(CONCEPTS.map(c=>[c.id,c])),BY_TERM=new Map(CONCEPTS.map(c=>[c.term,c]));
@@ -818,6 +825,13 @@
     ALIASGATHER:LIB.r.ALIASGATHER,
     FSDPCLIP:LIB.r.FSDPCLIP,
     MANYCOMP:LIB.r.MANYCOMP,
+    SYNCBN:LIB.r.SYNCBN,
+    COSEND:LIB.r.COSEND,
+    SEQLOGP:LIB.r.SEQLOGP,
+    ROUGETOK:LIB.r.ROUGETOK,
+    STEPWORLD:LIB.r.STEPWORLD,
+    SHUFBUF:LIB.r.SHUFBUF,
+    ROLLTEMP:LIB.r.ROLLTEMP,
     DEDUP:[
       {id:'dedup-shard',prompt:'Dedup runs separately on each of 512 shards. Which duplicates can it never remove?',
         options:[['cross','Copies that sit in different shards'],['exact','Exact copies in the same shard'],['near','Near copies in the same shard']],answer:'cross',
