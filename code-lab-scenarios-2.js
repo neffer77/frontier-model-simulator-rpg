@@ -127,7 +127,7 @@ scenarios:{
     # each rank reads len(dataset) // world samples per epoch
     return epochs * len(dataset) // batch
 `,tests:[['divides by the global batch',/\/\/ \((?:batch \* world|world \* batch)\)/],['keeps the epochs',/return epochs \* len\(dataset\)/],['keeps the sharding note',/# each rank reads len\(dataset\) \/\/ world samples per epoch/]],fault:'steps_no_world'},
-  shufbuf:{id:'shufbuf',label:'Tiny shuffle buffer',title:'Shuffle across more than a few documents',brief:'The corpus streams from 2,048 shards sorted by source, and the shuffle buffer holds 8 examples. Each batch comes almost entirely from one source, so the loss swings by 0.4 whenever the stream reaches a new source. Fix the buffer, then launch a validation job.',file:'stream.py',starter:`def train_stream(files):
+  shufbuf:{id:'shufbuf',label:'Shuffle buffer',title:'Shuffle across more than a few documents',brief:'The corpus streams from 2,048 shards sorted by source, and the shuffle buffer holds 8 examples. Each batch comes almost entirely from one source, so the loss swings by 0.4 whenever the stream reaches a new source. Fix the buffer, then launch a validation job.',file:'stream.py',starter:`def train_stream(files):
     ds = load_dataset('json', data_files=files, split='train', streaming=True)
     return ds.shuffle(seed=0, buffer_size=8)
 `,tests:[['buffers thousands of examples',/buffer_size=(?:[1-9]\d{4,}|[1-9]\d{1,2}(?:_\d{3})+)\)/],['keeps a seed',/seed=0/],['streams the data',/streaming=True/]],fault:'tiny_buffer'},
