@@ -1,5 +1,5 @@
 // Code Lab bug notes, part 2: line notes, symptoms and fix choices for bugs 189 onward.
-// Loaded just before command-adapters.js, which merges these entries into CODE_BUGS.
+// Downloaded the first time Code Lab renders (codeBugsEnsure in command-adapters.js), which merges these entries into CODE_BUGS.
 // Data only; nothing here reads or writes state.
 (function(){
   'use strict';

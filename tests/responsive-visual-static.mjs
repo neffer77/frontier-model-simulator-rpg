@@ -81,7 +81,7 @@ r.progress=30;r.callsDone=[];r.callAt=null;w.advanceRun();const id=r.call;assert
 assert.match(w.runCallHtml(r),/data-run-call-streak="0">Your streak of 2 right calls ended<\/span>/,'a costly call says the streak ended');
 const css=read('run-monitor-frontieros.css');assert(/\.rc-result \.rc-streak\{[^}]*font-size:12px/.test(css),'the streak line reads at 12px');assert(/\.rc-result\.is-wrong \.rc-streak\{color:#f5c56b\}/.test(css),'an ended streak reads in amber')}
 // Play-test idea 0: the done card names another valid fix where the tests accept one.
-{const ca=read('command-adapters.js'),cc=read('code-lab.css');const also=[...ca.matchAll(/\n    ([a-z0-9]+):\{concept:'[A-Z0-9]+',also:'/g)].map(m=>m[1]);
+{const ca=read('command-adapters.js'),cc=read('code-lab.css'),notes=read('code-lab-bugs-1.js')+read('code-lab-bugs-2.js');const also=[...notes.matchAll(/\n    ([a-z0-9]+):\{concept:'[A-Z0-9]+',also:'/g)].map(m=>m[1]);
 assert.deepEqual(also.sort(),['argmax','contig','cossim','gnorm','klest','lion','logsm','majvote','mup','nodecay','nosync','orpo','tpsplit'],'thirteen bugs name another valid fix');
 assert(/\$\{b\.also\?`<p class="cb-also" data-c-bug-also><b>Also valid:<\/b> \$\{esc\(b\.also\)\}<\/p>`:''\}/.test(ca),'the done card shows Also valid after the fix');
 assert(/\.cb-also\{[^}]*font-size:14px/.test(cc),'Also valid reads at 14px');}
