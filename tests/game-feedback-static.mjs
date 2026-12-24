@@ -174,6 +174,8 @@ console.log('tier projection checks passed');
   assert(lab.includes('${runEtaHtml(r)}${runShipHtml(r)}</div>'),'the run panel shows the ship projection under the estimate');
   assert(lab.includes('steps · score ${m.score}${i?scoreDeltaText(m.score-(Number(state.models[i-1].score)||0)):""}</small>'),'later lineage nodes show their gain');
   assert(lab.includes('Every later model ships about 1.5 capability higher.'),'a breakthrough names its ship bonus');
+  assert(lab.includes('const opened=MODEL_TIERS.filter(t=>t.minInfra===state.infra).map(t=>t.name);log(`🏗️ Expanded to ${infraName()}.${opened.length?` This opens the ${opened.join(" and ")} tier.`:""}`);'),'an expansion names the model tier it opens');
+  assert(lab.includes('const incNow=INCIDENTS.find(i=>i.id===r.incident);log(`🔴 ${r.name}: engineering incident requires intervention.${incNow?` ${incNow.title}.`:""}`)'),'an incident alert names the incident');
   assert(lab.includes('Every later model ships about 1.5 capability higher. ${state.tech.length} of ${TECH_TREE.length} researched.'),'a breakthrough counts how much of the tree is done');
   assert(lab.includes('log(`Need ${t.cost} research insight; you have ${state.research}.`)'),'a research you cannot afford says how much insight you have');
   assert(/\.run-progress \.run-ship\{[^}]*font-size:12px/.test(css),'the run projection reads at 12px')}
