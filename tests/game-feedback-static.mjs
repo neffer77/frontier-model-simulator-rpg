@@ -34,7 +34,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
   t.markWeekGoal('incident');assert.match(t.state.feed[0],/\+1 research insight\. Just in time\. 1 goal left this week\.$/,'a goal done on the last day is called just in time');t.markWeekGoal('research');assert(!t.state.feed.some(m=>/0 goals left/.test(m)),'the last goal names no count');assert.equal(t.state.research,4,'all three goals pay a bonus insight');assert.match(t.weekGoalsHtml(),/All done · next week in 1 day/,'a finished week says when the next one starts');t.state.day=3;assert.match(t.weekGoalsHtml(),/All done · next week in 5 days/);t.state.day=7;assert.equal(t.state.weekGoals.streak,1);
   assert.match(t.weekGoalsHtml(),/data-week-goals="3"/);assert.match(t.weekGoalsHtml(),/All done · next week in 1 day · 1-week streak/);assert.match(t.state.feed[0],/All three week 1 goals done\. \+1 bonus insight\. Week 2 starts in 1 day\.$/,'the bonus line says when the next week starts');
   t.state.day=9;assert.match(t.weekGoalsHtml(),/Week 2 goals · 0\/3/);assert.equal(t.state.weekGoals.streak,1,'a full week keeps the streak into the next week');
-  ['ship','incident','research'].forEach(t.markWeekGoal);assert.equal(t.state.weekGoals.streak,2);assert.match(t.state.feed[0],/a 2-week streak/);
+  ['ship','incident','research'].forEach(t.markWeekGoal);assert.equal(t.state.weekGoals.streak,2);assert.match(t.state.feed[0],/a 2-week streak, your best yet\./,'a record streak is called out');
   t.state.day=30;t.weekGoals();assert.equal(t.state.weekGoals.streak,0,'a skipped week resets the streak');
   const u=make();u.markWeekGoal('ship');u.state.day=8;u.weekGoals();assert.equal(u.state.weekGoals.streak,0,'an unfinished week resets the streak');assert.deepEqual(u.state.weekGoals.done,{});
   assert(lab.includes('markWeekGoal("research");save();render()}')&&lab.includes('markWeekGoal("ship");save();render()}')&&lab.includes('state.reputation+=2;markWeekGoal("incident");'),'research, ship and right incident calls tick their goals');
@@ -117,7 +117,7 @@ console.log('week close and overtake checks passed');
   assert(lab.includes('if(!state.models.slice(0,-1).some(x=>x.tier===m.tier))log(`🆕 Your first ${m.tier} model shipped.`);'),'the first ship of each tier is called out');
   assert(lab.includes('if(state.models.length>=5&&state.models.length%5===0)log(`🏛 ${state.models.length} models shipped so far.`);'),'every fifth ship is a lineage milestone');
   assert.equal(race('Atlas-2',55,50,61),'🎯 Helix still leads at 61. Your next model needs 62 to pass it.','a ship that still trails names the score that passes Helix');
-  assert.equal(race('Atlas-4',70,66,61),'','no race line once you are already ahead');assert.equal(race('Atlas-1',40,0,null),'','no race line before Helix exists')}
+  assert.equal(race('Atlas-4',70,66,61),'🛡 Your lead over Helix grows to 9.','a new best while ahead says how big the lead is');assert.equal(race('Atlas-5',64,66,61),'','no race line for a ship that is not a new best while ahead');assert.equal(race('Atlas-1',40,0,null),'','no race line before Helix exists')}
 console.log('pass Helix check passed');
 
 // The goals card keeps your best streak and shows it once the current streak falls below it.
