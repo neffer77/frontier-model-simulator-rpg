@@ -80,6 +80,12 @@ console.log('run estimate checks passed');
   u.api.rivalNews();u.set(55);u.api.rivalNews();assert.match(u.state.feed[0],/Helix-2 at capability 55\. You have not shipped a model yet\. Helix-3 is about 32 days out\./);
   const w=make([{score:58}]);w.api.rivalNews();w.set(55);w.api.rivalNews();assert.match(w.state.feed[0],/Your best model scores 58, 3 ahead\. Helix is close behind\. Helix-3 is about/,'a narrow lead is flagged');
   w.set(60);w.api.rivalNews();assert.doesNotMatch(w.state.feed[0],/close behind/,'no warning once Helix has passed');
+  {const src2=['bestModelScore','raceGapText','rivalNews','helixDaysText'].map(n=>grab(lab,n)).join('\n');let proj=null,score=52;const st={day:1,models:[{score:70}],feed:[]};const api=new Function('state','log','rivalScore','activeRunProjection',`${src2};return {rivalNews}`)(st,m=>st.feed.unshift(m),()=>score,()=>proj);
+    api.rivalNews();score=56;proj={name:'NOVA-3',score:58};api.rivalNews();assert.match(st.feed[0],/out\. Your NOVA-3 run projects about 58, enough to pass Helix\.$/,'a run in progress is measured against the new Helix');
+    score=61;proj={name:'NOVA-3',score:61};api.rivalNews();assert.match(st.feed[0],/Your NOVA-3 run projects about 61, level with Helix\.$/);
+    score=66;proj={name:'NOVA-3',score:62};api.rivalNews();assert.match(st.feed[0],/Your NOVA-3 run projects about 62, 4 short of Helix\.$/);
+    score=71;proj=null;api.rivalNews();assert.match(st.feed[0],/out\.$/,'no run, no projection');}
+  assert(lab.includes('function activeRunProjection(){const r=state.activeRun;if(!r||typeof projectedScore!=="function"'),'the projection reads the active run');
   assert(lab.includes('state.day+=Math.max(1,Math.round(inc/3));if(weekNumber(state.day)!==wk0)weekClosedNews(wk0);rivalNews();'),'each training press can close the week and bring Helix news');
   assert(lab.includes('Larger runs require infrastructure and research—not just money.</p>${raceLineHtml()}'),'the launch panel shows the race line');
   assert(css.includes('.race-line{'),'the race line has a style')}
