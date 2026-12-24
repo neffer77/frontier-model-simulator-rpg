@@ -78,6 +78,8 @@ console.log('run estimate checks passed');
   assert.match(t.api.raceLineHtml(),/^<p class="race-line" data-race-line>Helix is at 72\. Your best model scores 61, 11 behind\. Helix ships its next model at 75, in about 19 days\.<\/p>$/);
   const u=make([]);assert.equal(u.api.bestModelScore(),0);assert.match(u.api.raceLineHtml(),/Helix is at 52\. Your first model sets your pace\. Helix ships its next model at 55, in about 19 days\./);
   u.api.rivalNews();u.set(55);u.api.rivalNews();assert.match(u.state.feed[0],/Helix-2 at capability 55\. You have not shipped a model yet\. Helix-3 is about 32 days out\./);
+  const w=make([{score:58}]);w.api.rivalNews();w.set(55);w.api.rivalNews();assert.match(w.state.feed[0],/Your best model scores 58, 3 ahead\. Helix is close behind\. Helix-3 is about/,'a narrow lead is flagged');
+  w.set(60);w.api.rivalNews();assert.doesNotMatch(w.state.feed[0],/close behind/,'no warning once Helix has passed');
   assert(lab.includes('state.day+=Math.max(1,Math.round(inc/3));if(weekNumber(state.day)!==wk0)weekClosedNews(wk0);rivalNews();'),'each training press can close the week and bring Helix news');
   assert(lab.includes('Larger runs require infrastructure and research—not just money.</p>${raceLineHtml()}'),'the launch panel shows the race line');
   assert(css.includes('.race-line{'),'the race line has a style')}
@@ -116,6 +118,7 @@ console.log('week close and overtake checks passed');
   assert(lab.includes('It is now permanent company history. ${shipEarnedText(earned)}'),'the ship line says what it paid');
   assert(lab.includes('if(!state.models.slice(0,-1).some(x=>x.tier===m.tier))log(`🆕 Your first ${m.tier} model shipped.`);'),'the first ship of each tier is called out');
   assert(lab.includes('if(state.models.length>=5&&state.models.length%5===0)log(`🏛 ${state.models.length} models shipped so far.`);'),'every fifth ship is a lineage milestone');
+  assert(lab.includes('if(prevBest&&m.score<prevBest)log(`📉 ${m.name} lands ${prevBest-m.score} below your best of ${prevBest}.`);'),'a ship below your best says how far short it fell');
   assert.equal(race('Atlas-2',55,50,61),'🎯 Helix still leads at 61. Your next model needs 62 to pass it.','a ship that still trails names the score that passes Helix');
   assert.equal(race('Atlas-4',70,66,61),'🛡 Your lead over Helix grows to 9.','a new best while ahead says how big the lead is');assert.equal(race('Atlas-5',64,66,61),'','no race line for a ship that is not a new best while ahead');assert.equal(race('Atlas-1',40,0,null),'','no race line before Helix exists')}
 console.log('pass Helix check passed');
