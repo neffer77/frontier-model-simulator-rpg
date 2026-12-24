@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 24 December 2026 | 11 | 18 | #283 live at `34cdbe3` (7:14 AM), #284 live at `d79c1ee` (7:39 AM) |
+| 24 December 2026 | 21 | 35 | #283 live at `34cdbe3` (7:14 AM), #284 live at `d79c1ee` (7:39 AM), #285 live at `5b8acb8` (8:11 AM) |
 | 23 December 2026 | 144 | 244 | #265 live at `eb5f9f4` (9:02 AM), #266 live at `1fa92b9` (9:44 AM), #267 live at `db976d6` (9:59 AM), #268 and #269 live at `fd6c76a` (10:49 AM), #270 (upkeep) live at `0c7f60a` (11:37 AM), #271 live at `2173c86` (11:59 AM), #272 live at `60511e7` (12:56 PM), #273 live at `804acba` (1:23 PM), #274 live at `4f5e960` (1:59 PM), #275 live at `61d46a3` (2:30 PM), #276 live at `dba330b` (2:57 PM), #277 live at `4319a21` (3:24 PM), #278 live at `1cf85f6` (3:51 PM), #279 live at `7e30aec` (4:19 PM), #280 live at `63b9fee` (4:51 PM), #281 live at `4dcac38` (5:08 PM), #282 live at `493d6fa` (5:32 PM) |
 | 22 December 2026 | 0 | 0 | No builds; waiting on the first-load limit choice |
 | 21 December 2026 | 51 | 80 | #256 live at `5eaa1f2` (3:26 AM), #257 live at `22e2f9e` (3:49 AM), #258 live at `7ab93ca` (4:07 AM), #259 live at `dba35a3` (8:56 AM), #260 live at `369a856` (9:31 AM), #261 live at `461208f` (5:30 PM), #262 live at `c28ba0f` (5:59 PM), #263 live at `ec89375` (6:42 PM), #264 live at `99ed104` (7:14 PM) |
@@ -23,6 +23,19 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 24 December 2026
+
+PR #285 (squash-merged as `5b8acb8`, Pages `build-info.json` showed `gitSha` 5b8acb8, built 8:11 AM Pacific). The first CI runs caught a bug label too wide on phone landscape and two Data done-card checks still counting 12 bugs; both were fixed before the merge.
+
+12. **Code Lab bug 294: batch norm statistics from 2 images per GPU** · M · 2 · learning · PR #285
+13. **Code Lab bug 295: a cosine schedule that rises past its end** · M · 2 · learning · PR #285
+14. **Code Lab bug 296: DPO log-probs summed from raw logits** · M · 2 · learning · PR #285
+15. **Code Lab bug 297: ROUGE-L on characters** · M · 2 · learning · PR #285
+16. **Code Lab bug 298: a step count without the world size** · M · 2 · learning · PR #285
+17. **Code Lab bug 299: a streaming shuffle buffer of 8** · M · 2 · learning · PR #285
+18. **Code Lab bug 300: rollouts scored at the wrong temperature** · M · 2 · learning · PR #285
+19. **Realism audit: seven grounded cards for bugs 294 to 300** · S · 1 · learning · PR #285
+20. **Three or more better models in a row are called out** · S · 1 · game · PR #285
+21. **Every fifth ship says how far you are above your first model** · S · 1 · game · PR #285
 
 PR #284 (squash-merged as `d79c1ee`, Pages `build-info.json` showed `gitSha` d79c1ee, built 7:39 AM Pacific).
 
