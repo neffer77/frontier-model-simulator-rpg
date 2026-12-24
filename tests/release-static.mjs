@@ -17,6 +17,9 @@ const runtime=[...new Set(refs.map(clean))];
 const runtimeSet=new Set(runtime);
 const scripts=[...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>clean(m[1]));
 const styles=[...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(m=>clean(m[1]));
+// On-demand scripts: non-running <script type="text/plain" data-frontier-lazy> tags that a feature fetches when it opens.
+// They stay out of the first-load JavaScript budget but keep the per-asset cap, the syntax check and PWA precaching.
+const lazyScripts=[...html.matchAll(/<script type="text\/plain" data-frontier-lazy src="([^"]+)"><\/script>/g)].map(m=>clean(m[1]));
 
 assert(runtime.length>0,'index.html should reference local runtime assets');
 assert(runtime.length<=budgets.runtime.maxRuntimeAssets,`runtime asset count ${runtime.length} exceeds budget ${budgets.runtime.maxRuntimeAssets}`);
@@ -29,7 +32,9 @@ const jsBytes=scripts.reduce((n,f)=>n+bytes(f),0);
 const cssBytes=styles.reduce((n,f)=>n+bytes(f),0);
 assert(jsBytes<=budgets.runtime.maxJavaScriptBytes,`JavaScript ${jsBytes}B exceeds ${budgets.runtime.maxJavaScriptBytes}B release budget`);
 assert(cssBytes<=budgets.runtime.maxCssBytes,`CSS ${cssBytes}B exceeds ${budgets.runtime.maxCssBytes}B release budget`);
-for(const file of [...scripts,...styles])assert(bytes(file)<=budgets.runtime.maxSingleRuntimeAssetBytes,`${file} is ${bytes(file)}B; split it before exceeding ${budgets.runtime.maxSingleRuntimeAssetBytes}B`);
+for(const file of lazyScripts){assert(!scripts.includes(file),`${file} is both loaded up front and on demand`);assert(/^\(function\(\)\{\n  'use strict';\n  window\.FRONTIER_[A-Z0-9_]+=\{/m.test(read(file)),`${file} must only define its data global`)}
+const lazyBytes=lazyScripts.reduce((n,f)=>n+bytes(f),0);
+for(const file of [...scripts,...styles,...lazyScripts])assert(bytes(file)<=budgets.runtime.maxSingleRuntimeAssetBytes,`${file} is ${bytes(file)}B; split it before exceeding ${budgets.runtime.maxSingleRuntimeAssetBytes}B`);
 
 // Every browser/runtime/test script must parse. The Scriptable launcher intentionally uses
 // top-level await, so validate it with module grammar by checking a temporary .mjs copy.
@@ -68,6 +73,7 @@ const launcher=read('Frontier Model Simulator.js');
 function launcherList(name){const m=launcher.match(new RegExp(`const ${name}\\s*=\\s*\\[([\\s\\S]*?)\\];`));assert(m,`Scriptable launcher missing ${name}`);return [...m[1].matchAll(/"([^"]+)"/g)].map(x=>x[1])}
 assert.deepEqual(launcherList('STYLE_FILES'),styles,'Scriptable STYLE_FILES must exactly match index stylesheet order');
 assert.deepEqual(launcherList('SCRIPT_FILES'),scripts,'Scriptable SCRIPT_FILES must exactly match index script order');
+assert.deepEqual(launcherList('LAZY_SCRIPT_FILES'),lazyScripts,'Scriptable LAZY_SCRIPT_FILES must exactly match the on-demand scripts in index.html');
 assert(/const BRANCH = "main";/.test(launcher),'Scriptable release launcher must fetch from main');
 
 const pkg=JSON.parse(read('package.json'));
@@ -79,5 +85,5 @@ assert(pkg.scripts?.['test:rc'],'package.json must expose test:rc');
 
 console.log(JSON.stringify({
   releaseStatic:'pass',runtimeAssets:runtime.length,cachedAssets:cached.size,scripts:scripts.length,styles:styles.length,
-  javascriptBytes:jsBytes,cssBytes,budgetVersion:budgets.version
+  javascriptBytes:jsBytes,onDemandJavascriptBytes:lazyBytes,onDemandScripts:lazyScripts.length,cssBytes,budgetVersion:budgets.version
 },null,2));

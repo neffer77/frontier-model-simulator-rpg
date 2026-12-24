@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "4dcac38048ba7fc932f8f72ba26c1062c4a886aa",
+  "main_sha": "493d6fa80c76d38c17081bc29c7dcb5d1e149aa0",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "4dcac38048ba7fc932f8f72ba26c1062c4a886aa",
+  "latest_deployed_sha": "493d6fa80c76d38c17081bc29c7dcb5d1e149aa0",
   "items": [
     {
       "id": "P5.0",
@@ -1292,6 +1292,17 @@
         "PR #281: each ship logs its training days, a fastest build of that size and a clean run; models record days",
         "No screenshots changed; all checks green on the first run",
         "Live on Pages at 4dcac38 (24 Dec 2026 01:08 UTC build, 5:08 PM Pacific 23 Dec)"
+      ]
+    },
+    {
+      "id": "CODELAB.alternates-282",
+      "status": "verified",
+      "verified_sha": "493d6fa80c76d38c17081bc29c7dcb5d1e149aa0",
+      "blockers": [],
+      "evidence": [
+        "PR #282: six distributed bugs accept an explicit ReduceOp.SUM (play-test B20); tests/code-lab-alternates-static.mjs runs 13 correct alternate fixes; Helix news measures the active run",
+        "First run failed the desktop company-dashboard check right after networkidle; the check now waits up to 5 s and names page errors, and the next run passed",
+        "Live on Pages at 493d6fa (24 Dec 2026 01:32 UTC build, 5:32 PM Pacific 23 Dec)"
       ]
     }
   ]

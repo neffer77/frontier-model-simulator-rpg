@@ -39,6 +39,8 @@ function acceptedHashes(expected){if(!expected)return[];const hashes=Array.isArr
 function matchesExpected(expected,digest,dims){return !!expected&&acceptedHashes(expected).includes(digest)&&Number(expected.width)===dims.width&&Number(expected.height)===dims.height}
 async function settle(page,ms=80){await page.waitForTimeout(ms);await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))}
 async function sync(page){
+  // Code Lab fetches its bug notes the first time it renders; wait for any fetch in flight so the capture is the loaded page.
+  await page.evaluate(()=>window.frontierCodeBugsPending?.()||null);
   // Company launchers are jointly organized by the dashboard and locked-state
   // systems. Drive both synchronously in a fixed order so screenshot capture is
   // independent of their MutationObserver scheduling order.
