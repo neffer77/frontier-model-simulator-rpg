@@ -442,6 +442,13 @@
     LIB.c.PREFTIES,
     LIB.c.PASSKGREEDY,
     LIB.c.UNUSEDPARAMS,
+    LIB.c.SEEDSTEP,
+    LIB.c.ACCUMZERO,
+    LIB.c.ROPEQK,
+    LIB.c.KTRANSPOSE,
+    LIB.c.RFTFILTER,
+    LIB.c.FEWSHOTPOS,
+    LIB.c.REDUCEDST,
     LIB.c.DDP,
   ].filter(Boolean).map(Object.freeze));
   const BY_ID=new Map(CONCEPTS.map(c=>[c.id,c])),BY_TERM=new Map(CONCEPTS.map(c=>[c.term,c]));
@@ -776,6 +783,13 @@
     PREFTIES:LIB.r.PREFTIES,
     PASSKGREEDY:LIB.r.PASSKGREEDY,
     UNUSEDPARAMS:LIB.r.UNUSEDPARAMS,
+    SEEDSTEP:LIB.r.SEEDSTEP,
+    ACCUMZERO:LIB.r.ACCUMZERO,
+    ROPEQK:LIB.r.ROPEQK,
+    KTRANSPOSE:LIB.r.KTRANSPOSE,
+    RFTFILTER:LIB.r.RFTFILTER,
+    FEWSHOTPOS:LIB.r.FEWSHOTPOS,
+    REDUCEDST:LIB.r.REDUCEDST,
     DEDUP:[
       {id:'dedup-shard',prompt:'Dedup runs separately on each of 512 shards. Which duplicates can it never remove?',
         options:[['cross','Copies that sit in different shards'],['exact','Exact copies in the same shard'],['near','Near copies in the same shard']],answer:'cross',

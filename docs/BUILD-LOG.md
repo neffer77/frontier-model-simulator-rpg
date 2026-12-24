@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 23 December 2026 | 107 | 185 | #265 live at `eb5f9f4` (9:02 AM), #266 live at `1fa92b9` (9:44 AM), #267 live at `db976d6` (9:59 AM), #268 and #269 live at `fd6c76a` (10:49 AM), #270 (upkeep) live at `0c7f60a` (11:37 AM), #271 live at `2173c86` (11:59 AM), #272 live at `60511e7` (12:56 PM), #273 live at `804acba` (1:23 PM), #274 live at `4f5e960` (1:59 PM), #275 live at `61d46a3` (2:30 PM), #276 live at `dba330b` (2:57 PM), #277 live at `4319a21` (3:24 PM) |
+| 23 December 2026 | 117 | 202 | #265 live at `eb5f9f4` (9:02 AM), #266 live at `1fa92b9` (9:44 AM), #267 live at `db976d6` (9:59 AM), #268 and #269 live at `fd6c76a` (10:49 AM), #270 (upkeep) live at `0c7f60a` (11:37 AM), #271 live at `2173c86` (11:59 AM), #272 live at `60511e7` (12:56 PM), #273 live at `804acba` (1:23 PM), #274 live at `4f5e960` (1:59 PM), #275 live at `61d46a3` (2:30 PM), #276 live at `dba330b` (2:57 PM), #277 live at `4319a21` (3:24 PM), #278 live at `1cf85f6` (3:51 PM) |
 | 22 December 2026 | 0 | 0 | No builds; waiting on the first-load limit choice |
 | 21 December 2026 | 51 | 80 | #256 live at `5eaa1f2` (3:26 AM), #257 live at `22e2f9e` (3:49 AM), #258 live at `7ab93ca` (4:07 AM), #259 live at `dba35a3` (8:56 AM), #260 live at `369a856` (9:31 AM), #261 live at `461208f` (5:30 PM), #262 live at `c28ba0f` (5:59 PM), #263 live at `ec89375` (6:42 PM), #264 live at `99ed104` (7:14 PM) |
 | 17 to 20 December 2026 | 0 | 0 | No builds; paused on a usage limit |
@@ -22,6 +22,19 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 23 December 2026
+
+PR #278 (squash-merged as `1cf85f6`, Pages `build-info.json` showed `gitSha` 1cf85f6, built 3:51 PM Pacific).
+
+108. **Code Lab bug 266: a validation loader that drops a random partial batch** · M · 2 · learning · PR #278
+109. **Code Lab bug 267: a freeze that stops every parameter** · M · 2 · learning · PR #278
+110. **Code Lab bug 268: attention that mixes keys instead of values** · M · 2 · learning · PR #278
+111. **Code Lab bug 269: a padding mask on the query axis** · M · 2 · learning · PR #278
+112. **Code Lab bug 270: tied preference pairs kept with a winner** · M · 2 · learning · PR #278
+113. **Code Lab bug 271: pass@k from greedy samples** · M · 2 · learning · PR #278
+114. **Code Lab bug 272: DDP waiting on parameters that sat out** · M · 2 · learning · PR #278
+115. **Realism audit: seven grounded cards for bugs 266 to 272** · S · 1 · learning · PR #278
+116. **An overtake by Helix names the score that retakes the lead** · S · 1 · game · PR #278
+117. **Your first model of each size gets its own log line** · S · 1 · game · PR #278
 
 PR #277 (squash-merged as `4319a21`, Pages `build-info.json` showed `gitSha` 4319a21, built 3:24 PM Pacific).
 
