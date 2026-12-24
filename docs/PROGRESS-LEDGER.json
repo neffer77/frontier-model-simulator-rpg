@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "34cdbe3c47546a65847c2a10bb66c1970cca6c3e",
+  "main_sha": "d79c1ee8236e0482d961b7c2564d30b733f7a197",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "34cdbe3c47546a65847c2a10bb66c1970cca6c3e",
+  "latest_deployed_sha": "d79c1ee8236e0482d961b7c2564d30b733f7a197",
   "items": [
     {
       "id": "P5.0",
@@ -1314,6 +1314,17 @@
         "PR #283: Code Lab bug notes moved to code-lab-bugs-1.js and code-lab-bugs-2.js, fetched the first time Code Lab renders; first-load JavaScript 2,492,829 to 2,170,835 bytes",
         "release-static checks the on-demand files are data only, under the per-asset cap and listed in the Scriptable launcher; the knowledge-engineering browser test checks nothing loads before Code Lab opens",
         "Live on Pages at 34cdbe3 (24 Dec 2026 15:14 UTC build, 7:14 AM Pacific); Code Lab on the live site showed 286 bugs and bug 1's notes after opening"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-287-293",
+      "status": "verified",
+      "verified_sha": "d79c1ee8236e0482d961b7c2564d30b733f7a197",
+      "blockers": [],
+      "evidence": [
+        "PR #284: Code Lab bugs 287 to 293 (GradScaler per step, accumulation remainder, attention scaled by model width, KL against itself, aliased all_gather list, FSDP clipping, many comparisons) with seven realism cards; first-model-at-a-multiple-of-ten and incident-count ship lines",
+        "First CI run changed exactly the ten expected captures; Claude reviewed the seven new realism cards and the phone Code Lab capture at 293 bugs and accepted them; the second run passed",
+        "Live on Pages at d79c1ee (24 Dec 2026 15:39 UTC build, 7:39 AM Pacific)"
       ]
     }
   ]
