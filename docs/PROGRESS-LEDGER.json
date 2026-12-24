@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "repo": "neffer77/frontier-model-simulator-rpg",
   "status_note": "Live ledger. Status changes only with evidence: a merged PR, green CI on its head, and the Pages build-info SHA. Pacific dates.",
   "status_values": [
@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "493d6fa80c76d38c17081bc29c7dcb5d1e149aa0",
+  "main_sha": "34cdbe3c47546a65847c2a10bb66c1970cca6c3e",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "493d6fa80c76d38c17081bc29c7dcb5d1e149aa0",
+  "latest_deployed_sha": "34cdbe3c47546a65847c2a10bb66c1970cca6c3e",
   "items": [
     {
       "id": "P5.0",
@@ -1303,6 +1303,17 @@
         "PR #282: six distributed bugs accept an explicit ReduceOp.SUM (play-test B20); tests/code-lab-alternates-static.mjs runs 13 correct alternate fixes; Helix news measures the active run",
         "First run failed the desktop company-dashboard check right after networkidle; the check now waits up to 5 s and names page errors, and the next run passed",
         "Live on Pages at 493d6fa (24 Dec 2026 01:32 UTC build, 5:32 PM Pacific 23 Dec)"
+      ]
+    },
+    {
+      "id": "PERF.lazy-bug-notes-283",
+      "status": "verified",
+      "verified_sha": "34cdbe3c47546a65847c2a10bb66c1970cca6c3e",
+      "blockers": [],
+      "evidence": [
+        "PR #283: Code Lab bug notes moved to code-lab-bugs-1.js and code-lab-bugs-2.js, fetched the first time Code Lab renders; first-load JavaScript 2,492,829 to 2,170,835 bytes",
+        "release-static checks the on-demand files are data only, under the per-asset cap and listed in the Scriptable launcher; the knowledge-engineering browser test checks nothing loads before Code Lab opens",
+        "Live on Pages at 34cdbe3 (24 Dec 2026 15:14 UTC build, 7:14 AM Pacific); Code Lab on the live site showed 286 bugs and bug 1's notes after opening"
       ]
     }
   ]

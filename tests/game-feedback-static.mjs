@@ -126,10 +126,11 @@ console.log('week close and overtake checks passed');
   assert(lab.includes('if(state.models.length>=5&&state.models.length%5===0)log(`🏛 ${state.models.length} models shipped so far.`);'),'every fifth ship is a lineage milestone');
   assert(lab.includes('if(prevBest&&m.score<prevBest)log(`📉 ${m.name} lands ${prevBest-m.score} below your best of ${prevBest}.`);'),'a ship below your best says how far short it fell');
   assert(lab.includes('day:state.day,days:Math.max(0,state.day-(Number(r.startedDay)||state.day)),'),'each shipped model records how many days it trained');
+  assert(lab.includes('if(prevBest&&Math.floor(m.score/10)>Math.floor(prevBest/10))log(`🎯 ${m.name} is your first model at ${Math.floor(m.score/10)*10} or above.`);'),'crossing a multiple of ten is a milestone');
   {const days=(models,m)=>{const out=[];const state={models:[...models,m]};const log=x=>out.push(x);new Function('state','m','log',lab.match(/const sameDays=[^;]*;if\(m\.days>0\)log\([^;]*;/)[0])(state,m,log);return out[0]};
   assert.equal(days([],{name:'Atlas-1',tier:'1.3B Dense',days:9,incidents:1}),'⏱ Atlas-1 took 9 days to train.');
   assert.equal(days([{tier:'1.3B Dense',days:9}],{name:'Atlas-2',tier:'1.3B Dense',days:6,incidents:0}),'⏱ Atlas-2 took 6 days to train. Your fastest 1.3B Dense build yet. No incidents on the way.');
-  assert.equal(days([{tier:'1.3B Dense',days:9},{tier:'7B Dense',days:3}],{name:'Atlas-3',tier:'7B Dense',days:12,incidents:2}),'⏱ Atlas-3 took 12 days to train.','a slower build of a size says nothing extra');
+  assert.equal(days([{tier:'1.3B Dense',days:9},{tier:'7B Dense',days:3}],{name:'Atlas-3',tier:'7B Dense',days:12,incidents:2}),'⏱ Atlas-3 took 12 days to train. 2 incidents on the way.','a slower build of a size is not called fastest, and a rough run counts its incidents');
   assert.equal(days([],{name:'Atlas-4',tier:'350M Dense',days:1,incidents:0}),'⏱ Atlas-4 took 1 day to train. No incidents on the way.');
   assert.equal(days([],{name:'Atlas-5',tier:'350M Dense',days:0,incidents:0}),undefined,'a same-day ship skips the line');}
   assert.equal(race('Atlas-2',55,50,61),'🎯 Helix still leads at 61. Your next model needs 62 to pass it.','a ship that still trails names the score that passes Helix');
