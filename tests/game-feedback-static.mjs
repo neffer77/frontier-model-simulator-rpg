@@ -226,6 +226,8 @@ console.log('helix eta and last-day checks passed');
   assert(lab.includes('${runShipHtml(r)}</div>${callStreakHtml()}<div class="telemetry-grid">'),'the run panel shows the call streak under the projection');
   assert(/\.run-streak\{[^}]*font-size:12px/.test(css),'the streak line reads at 12px')}
 assert.match(read('family-forks.js'), /Family fork requires \$\$\{cost\.toFixed\(2\)\}M\. You have \$\$\{\(state\.cashM\|\|0\)\.toFixed\(2\)\}M\./, 'fork cost line says how much cash you have');
+assert.match(read('workstation.js'), /did not address the dominant cause\. It cost a day\. Check the evidence and try another action\./, 'rejected action says what it cost and what to do next');
+assert.match(read('command-adapters.js'), /Code Lab: new rank, \$\{rank1\.label\}\.\$\{\(\(\)=>\{try\{const ids=Object\.keys\(codeScenarios\(\)\),n=codeRankNext\(/, 'rank-up line names the fixes to the next rank');
 console.log('run call streak checks passed');
 
 
