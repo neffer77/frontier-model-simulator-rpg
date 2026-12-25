@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "fcfd3422e83c7000c2d3abcf644f186674335f7d",
+  "main_sha": "28b11fa80a0ffb4cf68c42705ad2c396663d972a",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "fcfd3422e83c7000c2d3abcf644f186674335f7d",
+  "latest_deployed_sha": "28b11fa80a0ffb4cf68c42705ad2c396663d972a",
   "items": [
     {
       "id": "P5.0",
@@ -1501,6 +1501,17 @@
         "PR #300: Code Lab bugs 399 to 405 (total steps, special tokens from text, detached ratio, late adapters, rank-0 resume, corpus BLEU, lost minus sign) with seven realism cards and two new sources; play-test B26 fixed (the reward line names the bug and the fixed count); experiment-plan and idea-approval lines",
         "First CI run flagged only the ten expected realism and Code Lab captures; Claude reviewed and accepted them, and the second run passed",
         "Live on Pages at fcfd342 (25 Dec 2026 21:35 UTC build, 1:35 PM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-406-412",
+      "status": "verified",
+      "verified_sha": "28b11fa80a0ffb4cf68c42705ad2c396663d972a",
+      "blockers": [],
+      "evidence": [
+        "PR #301: Code Lab bugs 406 to 412 (compounded LR, plateau signal, masked specials, earlier turns, reduce op, raw votes, stale cache) with seven realism cards and one new source; play-test B21 fixed (the jobs view explains a bug fixed in the editor); migration and canary cash lines",
+        "First CI run: the domain-progress check expected 33 Inference bugs (now 34, updated); Claude reviewed and accepted the ten realism and Code Lab captures, and the second run passed",
+        "Live on Pages at 28b11fa (25 Dec 2026 22:33 UTC build, 2:33 PM Pacific)"
       ]
     }
   ]
