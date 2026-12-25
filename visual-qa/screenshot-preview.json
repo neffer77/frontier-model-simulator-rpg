@@ -1,15 +1,4 @@
 {
-  "keys": [
-    "phone-portrait/realism-audit",
-    "phone-portrait/route-code-lab"
-  ],
-  "focus": [
-    ".realism-grid>.realism-card:nth-child(381)",
-    ".realism-grid>.realism-card:nth-child(382)",
-    ".realism-grid>.realism-card:nth-child(383)",
-    ".realism-grid>.realism-card:nth-child(384)",
-    ".realism-grid>.realism-card:nth-child(385)",
-    ".realism-grid>.realism-card:nth-child(386)",
-    ".realism-grid>.realism-card:nth-child(387)"
-  ]
+  "keys": ["phone-landscape/route-code-lab", "tablet/route-code-lab", "desktop/route-code-lab"],
+  "focus": ["[data-c-scenario=\"prepacktrunc\"]"]
 }
