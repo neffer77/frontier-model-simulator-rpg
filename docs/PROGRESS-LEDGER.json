@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "0653a3c4e65944b253c993ac4e84c97f98a774f8",
+  "main_sha": "219984e633cd1c841ebaf4723ccbb3446e02a22a",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "0653a3c4e65944b253c993ac4e84c97f98a774f8",
+  "latest_deployed_sha": "219984e633cd1c841ebaf4723ccbb3446e02a22a",
   "items": [
     {
       "id": "P5.0",
@@ -1402,6 +1402,17 @@
         "PR #291: Code Lab bugs 336 to 342 (NaN equality, second optimizer, LoRA merge scale, max_length budget, always no_sync, unseeded subset, pass@k with n < k) with seven realism cards; active-run and race-entry lines",
         "First CI run changed only the ten expected captures; Claude reviewed and accepted them and the second run passed",
         "Live on Pages at 0653a3c (25 Dec 2026 17:51 UTC build, 9:51 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-343-349",
+      "status": "verified",
+      "verified_sha": "219984e633cd1c841ebaf4723ccbb3446e02a22a",
+      "blockers": [],
+      "evidence": [
+        "PR #292: Code Lab bugs 343 to 349 (last-token loss, data resume, zero_grad order, autocast flag, best per prompt, float16 pre-divide, cutoff filter) with seven realism cards; incident-cost and missed-goal lines",
+        "First CI run changed only the ten expected captures; Claude reviewed and accepted them and the second run passed",
+        "Live on Pages at 219984e (25 Dec 2026 18:13 UTC build, 10:13 AM Pacific)"
       ]
     }
   ]
