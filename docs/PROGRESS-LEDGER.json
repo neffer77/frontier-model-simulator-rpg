@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "4b34969f6c640423c7cf76b1d286170ecc7b40c9",
+  "main_sha": "685068e5e1d58f44e274f8d159acbc10f1ab8b20",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "4b34969f6c640423c7cf76b1d286170ecc7b40c9",
+  "latest_deployed_sha": "685068e5e1d58f44e274f8d159acbc10f1ab8b20",
   "items": [
     {
       "id": "P5.0",
@@ -1380,6 +1380,17 @@
         "PR #289: Code Lab bugs 322 to 328 (two backwards, compiled state-dict prefix, checkpoint RNG, pad as EOS, world size, per-test pass rate, None votes) with seven realism cards; role-incident and weaker-model lines",
         "First CI run changed only the ten expected captures; Claude reviewed and accepted them and the second run passed",
         "Live on Pages at 4b34969 (25 Dec 2026 17:05 UTC build, 9:05 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-329-335",
+      "status": "verified",
+      "verified_sha": "685068e5e1d58f44e274f8d159acbc10f1ab8b20",
+      "blockers": [],
+      "evidence": [
+        "PR #290: Code Lab bugs 329 to 335 (None gradients, stuck in eval mode, context overflow, DPO beta divided, bypassed DDP, unmoved gold index, self pairs) with seven realism cards; research-prerequisite and size-count lines",
+        "First CI run changed only the ten expected captures; Claude reviewed and accepted them and the second run passed",
+        "Live on Pages at 685068e (25 Dec 2026 17:28 UTC build, 9:28 AM Pacific)"
       ]
     }
   ]
