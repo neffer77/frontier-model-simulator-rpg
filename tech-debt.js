@@ -39,7 +39,7 @@ function techDebtAdd(key,source='decision',modelId=null){
   const item={id:state.techDebt.nextId++,key,title:def.title,domain:def.domain,severity:def.severity,description:def.description,status:'open',createdDay:state.day||1,source,modelId:modelId||state.models?.at(-1)?.id||null,age:0,interest:0,lastPaidDay:null};
   state.techDebt.items.push(item);if(item.modelId){const m=state.models?.find(x=>x.id===item.modelId);if(m&&!m.technicalDebt.includes(item.id))m.technicalDebt.push(item.id)}
   state.techDebt.history.push({day:state.day||1,type:'created',id:item.id,key});
-  if(typeof log==='function')log(`⚠ Technical debt added: ${def.title}.`);return item;
+  if(typeof log==='function')log(`⚠ Technical debt added: ${def.title} (${def.severity} severity). Pay it down on the Technical Debt Board.`);return item;
 }
 function techDebtOpen(){ensureTechDebtState();state.view='techDebt';save();render()}
 function techDebtClose(){state.view='company';save();render()}

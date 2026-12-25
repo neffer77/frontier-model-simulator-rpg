@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 25 December 2026 | 156 | 262 | #288 and #289 live together at `4b34969` (9:05 AM), #290 live at `685068e` (9:28 AM), #291 live at `0653a3c` (9:51 AM), #292 live at `219984e` (10:13 AM), #293 live at `14269dd` (10:37 AM), #294 live at `5ab9df6` (11:02 AM), #295 live at `abafd05` (11:23 AM), #296 live at `1ce4e8b` (11:47 AM), #297 live at `0d12143` (12:09 PM), #298 live at `23d600a` (12:40 PM), #299 live at `211a262` (1:05 PM), #300 live at `fcfd342` (1:35 PM), #301 live at `28b11fa` (2:33 PM), #302 live at `0581b70` (3:21 PM) |
+| 25 December 2026 | 166 | 279 | #288 and #289 live together at `4b34969` (9:05 AM), #290 live at `685068e` (9:28 AM), #291 live at `0653a3c` (9:51 AM), #292 live at `219984e` (10:13 AM), #293 live at `14269dd` (10:37 AM), #294 live at `5ab9df6` (11:02 AM), #295 live at `abafd05` (11:23 AM), #296 live at `1ce4e8b` (11:47 AM), #297 live at `0d12143` (12:09 PM), #298 live at `23d600a` (12:40 PM), #299 live at `211a262` (1:05 PM), #300 live at `fcfd342` (1:35 PM), #301 live at `28b11fa` (2:33 PM), #302 live at `0581b70` (3:21 PM), #303 live at `b9cef4a` (3:43 PM) |
 | 24 December 2026 | 41 | 69 | #283 live at `34cdbe3` (7:14 AM), #284 live at `d79c1ee` (7:39 AM), #285 live at `5b8acb8` (8:11 AM), #286 live at `f2994ad` (2:05 PM), #287 live at `5ec17da` (2:32 PM) |
 | 23 December 2026 | 144 | 244 | #265 live at `eb5f9f4` (9:02 AM), #266 live at `1fa92b9` (9:44 AM), #267 live at `db976d6` (9:59 AM), #268 and #269 live at `fd6c76a` (10:49 AM), #270 (upkeep) live at `0c7f60a` (11:37 AM), #271 live at `2173c86` (11:59 AM), #272 live at `60511e7` (12:56 PM), #273 live at `804acba` (1:23 PM), #274 live at `4f5e960` (1:59 PM), #275 live at `61d46a3` (2:30 PM), #276 live at `dba330b` (2:57 PM), #277 live at `4319a21` (3:24 PM), #278 live at `1cf85f6` (3:51 PM), #279 live at `7e30aec` (4:19 PM), #280 live at `63b9fee` (4:51 PM), #281 live at `4dcac38` (5:08 PM), #282 live at `493d6fa` (5:32 PM) |
 | 22 December 2026 | 0 | 0 | No builds; waiting on the first-load limit choice |
@@ -24,6 +24,19 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 25 December 2026
+
+PR #303 (squash-merged as `b9cef4a`, Pages `build-info.json` showed `gitSha` b9cef4a, built 3:43 PM Pacific).
+
+157. **Code Lab bug 420: a GradScaler left out of the checkpoint** · M · 2 · learning · PR #303
+158. **Code Lab bug 421: length-sorted batches that are never shuffled** · M · 2 · learning · PR #303
+159. **Code Lab bug 422: test items that also appear in training** · M · 2 · learning · PR #303
+160. **Code Lab bug 423: a PPO value loss averaged over padding** · M · 2 · learning · PR #303
+161. **Code Lab bug 424: MASTER_ADDR overwritten with localhost** · M · 2 · learning · PR #303
+162. **Code Lab bug 425: an LLM judge sampled at temperature 1.0** · M · 2 · learning · PR #303
+163. **Code Lab bug 426: the next token taken from the first position's logits** · M · 2 · learning · PR #303
+164. **Realism audit: seven grounded cards for bugs 420 to 426** · S · 1 · learning · PR #303
+165. **An architecture review says what to do next: run a canary, or raise compatibility to 55% first** · S · 1 · game · PR #303
+166. **A canary result says whether to promote or roll back** · S · 1 · game · PR #303
 
 PR #302 (squash-merged as `0581b70`, Pages `build-info.json` showed `gitSha` 0581b70, built 3:21 PM Pacific).
 
