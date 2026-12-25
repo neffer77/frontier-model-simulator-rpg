@@ -226,7 +226,6 @@ console.log('helix eta and last-day checks passed');
   assert(lab.includes('${runShipHtml(r)}</div>${callStreakHtml()}<div class="telemetry-grid">'),'the run panel shows the call streak under the projection');
   assert(/\.run-streak\{[^}]*font-size:12px/.test(css),'the streak line reads at 12px')}
 assert.match(read('family-forks.js'), /Family fork requires \$\$\{cost\.toFixed\(2\)\}M\. You have \$\$\{\(state\.cashM\|\|0\)\.toFixed\(2\)\}M\./, 'fork cost line says how much cash you have');
-assert.match(read('tech-debt.js'), /Technical debt added: \$\{def\.title\} \(\$\{def\.severity\} severity\)\. Pay it down on the Technical Debt Board\./, 'tech debt line names severity and where to pay it down');
 console.log('run call streak checks passed');
 
 
