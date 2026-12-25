@@ -36,7 +36,9 @@ assert(prereq.some(x=>x.startsWith('Lab prerequisite:')),'research-tree dependen
 assert(await page.locator('.realism-launch').isVisible(),'realism audit launcher should be visible');
 await page.locator('.realism-launch').click();await page.waitForTimeout(80);
 assert(await page.getByRole('heading',{name:'Technical Realism Audit'}).isVisible(),'realism audit page should open');
-assert((await page.locator('.realism-card').count())>=19,'realism page should show expanded audit cards');
+await page.evaluate(()=>window.frontierRealismPending?.()||null);
+assert((await page.locator('.realism-card').count())>=390,'realism page should show the Code Lab bug cards once they load on open');
+assert.equal(await page.locator('.realism-loading').count(),0,'the loading note should clear once the Code Lab cards arrive');
 assert((await page.locator('.realism-card a').count())>=12,'grounded/approximate claims should link primary sources');
 assert.equal(await page.locator('.realism-card.gap').count(),1,'realism page should show one explicit live-runtime coverage gap');
 

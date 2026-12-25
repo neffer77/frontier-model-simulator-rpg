@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "abafd052fdb2988434837daf2de2b7af78f975ba",
+  "main_sha": "1ce4e8b89bfa4185f237e63b46db670807da0f56",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "abafd052fdb2988434837daf2de2b7af78f975ba",
+  "latest_deployed_sha": "1ce4e8b89bfa4185f237e63b46db670807da0f56",
   "items": [
     {
       "id": "P5.0",
@@ -1446,6 +1446,17 @@
         "PR #295: Code Lab bugs 364 to 370 (masked mean, padding_idx, retained graph, split halves, KL target, sampler seed, precision@k) with seven realism cards; research and run shortfall lines",
         "First CI run changed only the ten expected captures; Claude reviewed and accepted them and the second run passed, including the steadied EvalBench check",
         "Live on Pages at abafd05 (25 Dec 2026 19:23 UTC build, 11:23 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-371-377",
+      "status": "verified",
+      "verified_sha": "1ce4e8b89bfa4185f237e63b46db670807da0f56",
+      "blockers": [],
+      "evidence": [
+        "PR #296: Code Lab bugs 371 to 377 (LR attribute, reentrant checkpoint, lowercased text, KL sign, download barrier, duplicate hits, score parsing) with seven realism cards; play-test B25 (zero_grad(set_to_none=True) accepted); team-size lines on hires and departures; concept pages split into frontier-learning-library-4.js",
+        "First CI run changed only the ten expected captures; Claude reviewed and accepted them and the second run passed",
+        "Live on Pages at 1ce4e8b (25 Dec 2026 19:47 UTC build, 11:47 AM Pacific)"
       ]
     }
   ]

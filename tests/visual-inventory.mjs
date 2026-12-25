@@ -280,7 +280,7 @@ for(const device of inventory.viewports){
     await page.evaluate(()=>document.querySelector('.campaign-priority')?.remove());await settle(page,20);
   }
   if(await page.evaluate(()=>typeof window.realismOpen==='function')){
-    await page.evaluate(()=>window.realismOpen());await settle(page,80);
+    await page.evaluate(()=>window.realismOpen());await settle(page,80);await page.evaluate(()=>window.frontierRealismPending?.()||null);await settle(page,40);
     await capture(page,deviceDir,deviceReport,'realism-audit','Technical Realism Audit',['populated'],{entrypoint:'realismOpen'});
   }
   await goHome(page);
