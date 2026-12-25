@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 25 December 2026 | 30 | 51 | #288 and #289 live together at `4b34969` (9:05 AM), #290 live at `685068e` (9:28 AM) |
+| 25 December 2026 | 40 | 68 | #288 and #289 live together at `4b34969` (9:05 AM), #290 live at `685068e` (9:28 AM), #291 live at `0653a3c` (9:51 AM) |
 | 24 December 2026 | 41 | 69 | #283 live at `34cdbe3` (7:14 AM), #284 live at `d79c1ee` (7:39 AM), #285 live at `5b8acb8` (8:11 AM), #286 live at `f2994ad` (2:05 PM), #287 live at `5ec17da` (2:32 PM) |
 | 23 December 2026 | 144 | 244 | #265 live at `eb5f9f4` (9:02 AM), #266 live at `1fa92b9` (9:44 AM), #267 live at `db976d6` (9:59 AM), #268 and #269 live at `fd6c76a` (10:49 AM), #270 (upkeep) live at `0c7f60a` (11:37 AM), #271 live at `2173c86` (11:59 AM), #272 live at `60511e7` (12:56 PM), #273 live at `804acba` (1:23 PM), #274 live at `4f5e960` (1:59 PM), #275 live at `61d46a3` (2:30 PM), #276 live at `dba330b` (2:57 PM), #277 live at `4319a21` (3:24 PM), #278 live at `1cf85f6` (3:51 PM), #279 live at `7e30aec` (4:19 PM), #280 live at `63b9fee` (4:51 PM), #281 live at `4dcac38` (5:08 PM), #282 live at `493d6fa` (5:32 PM) |
 | 22 December 2026 | 0 | 0 | No builds; waiting on the first-load limit choice |
@@ -24,6 +24,19 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 25 December 2026
+
+PR #291 (squash-merged as `0653a3c`, Pages `build-info.json` showed `gitSha` 0653a3c, built 9:51 AM Pacific).
+
+31. **Code Lab bug 336: a NaN guard that compares with ==** · M · 2 · learning · PR #291
+32. **Code Lab bug 337: a second optimizer that never clears its gradients** · M · 2 · learning · PR #291
+33. **Code Lab bug 338: a LoRA merge without its scale** · M · 2 · learning · PR #291
+34. **Code Lab bug 339: rollouts budgeted with max_length** · M · 2 · learning · PR #291
+35. **Code Lab bug 340: accumulation that never syncs** · M · 2 · learning · PR #291
+36. **Code Lab bug 341: an unseeded eval subset** · M · 2 · learning · PR #291
+37. **Code Lab bug 342: pass@10 from 5 samples** · M · 2 · learning · PR #291
+38. **Realism audit: seven grounded cards for bugs 336 to 342** · S · 1 · learning · PR #291
+39. **A blocked launch names the running model and its progress** · S · 1 · game · PR #291
+40. **Early Helix news says to launch a run to enter the race** · S · 1 · game · PR #291
 
 PR #290 (squash-merged as `685068e`, Pages `build-info.json` showed `gitSha` 685068e, built 9:28 AM Pacific).
 
