@@ -93,7 +93,7 @@ function modelLabDecideExperiment(id,decision){
   e.decision=decision;
   const m=state.models.find(x=>x.id===e.modelId);
   if(decision==="adopt"&&m){m.discoveries.push({day:state.day,experiment:id,text:`Adopted finding from ${e.title}: ${e.delta}.`});state.research++;}
-  log(`Experiment #${id} decision: ${decision}.`);save();render();
+  log(`Experiment #${id} decision: ${decision}.${decision==="adopt"&&m?` +1 research insight, and the finding joins ${m.name}'s discoveries.`:""}`);save();render();
 }
 
 function labScoreRows(scores={}){return Object.entries(scores).map(([k,v])=>`<div class="lab-score"><span>${esc(k.replace(/([A-Z])/g," $1"))}</span><b>${v}</b><i><em style="width:${Math.min(100,v)}%"></em></i></div>`).join("")}

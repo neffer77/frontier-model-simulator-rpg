@@ -1,6 +1,7 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      lmeval:{title:'Gao et al. (2021): A Framework for Few-Shot Language Model Evaluation (lm-evaluation-harness)',url:'https://github.com/EleutherAI/lm-evaluation-harness'},
       r1:{title:'DeepSeek-AI (2025): DeepSeek-R1, Incentivizing Reasoning Capability in LLMs via Reinforcement Learning',url:'https://arxiv.org/abs/2501.12948'},
       clipnorm:{title:'PyTorch torch.nn.utils.clip_grad_norm_',url:'https://docs.pytorch.org/docs/stable/generated/torch.nn.utils.clip_grad_norm_.html'},
       zerograd:{title:'PyTorch torch.optim.Optimizer.zero_grad',url:'https://docs.pytorch.org/docs/stable/generated/torch.optim.Optimizer.zero_grad.html'},
@@ -562,6 +563,13 @@
       {domain:'Integer average',status:'grounded',claim:'all_reduce keeps a tensor’s dtype, so counts summed as integers floor-divide unless converted.',note:'The accuracy in the Code Lab bug is illustrative.',sources:['ptallreduce']},
       {domain:'Any gold answer',status:'grounded',claim:'SQuAD-style exact match takes the best score over all listed ground-truth answers.',note:'The scores in the Code Lab bug are illustrative.',sources:['squad']},
       {domain:'Head of the file',status:'grounded',claim:'A subsample estimates the full-set score only if it is drawn at random.',note:'The accuracies in the Code Lab bug are illustrative.',sources:['errorbars']},
+      {domain:'Label layout',status:'grounded',claim:'cross_entropy on flattened logits pairs each row with the label at the same flattened index.',note:'The loss values in the Code Lab bug are illustrative.',sources:['xent']},
+      {domain:'Additive mask',status:'grounded',claim:'scaled_dot_product_attention adds a float attention mask to the scores and uses a boolean mask to select positions.',note:'The attention shares in the Code Lab bug are illustrative.',sources:['ptsdpa']},
+      {domain:'Unzeroed value head',status:'grounded',claim:'PyTorch accumulates gradients until zero_grad clears them, separately for each optimizer’s parameters.',note:'The loss trend in the Code Lab bug is illustrative.',sources:['zerograd','ppo']},
+      {domain:'Cached reference',status:'grounded',claim:'DPO uses reference-model log-probabilities for each preference pair, which trainers can precompute.',note:'The accuracy in the Code Lab bug is illustrative.',sources:['dpo','trldpo']},
+      {domain:'Step on rank 0',status:'grounded',claim:'DistributedDataParallel keeps replicas in sync by having every rank apply the same averaged update.',note:'The rank count in the Code Lab bug is illustrative.',sources:['ptddp']},
+      {domain:'Misaligned answers',status:'grounded',claim:'Evaluation harnesses join responses to references by document id.',note:'The accuracies in the Code Lab bug are illustrative.',sources:['lmeval']},
+      {domain:'Last batch',status:'grounded',claim:'A DataLoader without drop_last yields a smaller final batch.',note:'The batch sizes in the Code Lab bug are illustrative.',sources:['ptdataloader']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
