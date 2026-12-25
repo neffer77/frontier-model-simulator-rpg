@@ -8,6 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
+| 25 December 2026 | 20 | 34 | #288 and #289 live together at `4b34969` (9:05 AM) |
 | 24 December 2026 | 41 | 69 | #283 live at `34cdbe3` (7:14 AM), #284 live at `d79c1ee` (7:39 AM), #285 live at `5b8acb8` (8:11 AM), #286 live at `f2994ad` (2:05 PM), #287 live at `5ec17da` (2:32 PM) |
 | 23 December 2026 | 144 | 244 | #265 live at `eb5f9f4` (9:02 AM), #266 live at `1fa92b9` (9:44 AM), #267 live at `db976d6` (9:59 AM), #268 and #269 live at `fd6c76a` (10:49 AM), #270 (upkeep) live at `0c7f60a` (11:37 AM), #271 live at `2173c86` (11:59 AM), #272 live at `60511e7` (12:56 PM), #273 live at `804acba` (1:23 PM), #274 live at `4f5e960` (1:59 PM), #275 live at `61d46a3` (2:30 PM), #276 live at `dba330b` (2:57 PM), #277 live at `4319a21` (3:24 PM), #278 live at `1cf85f6` (3:51 PM), #279 live at `7e30aec` (4:19 PM), #280 live at `63b9fee` (4:51 PM), #281 live at `4dcac38` (5:08 PM), #282 live at `493d6fa` (5:32 PM) |
 | 22 December 2026 | 0 | 0 | No builds; waiting on the first-load limit choice |
@@ -21,6 +22,34 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 7 December 2026 | 14 | 17 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM), #169 and #170 (upkeep) at `d6a1625` (9:19 AM), #171 at `2077122` (9:45 AM), #172 at `9630152` (10:09 AM), #173 at `873386e` (10:21 AM), #174 at `ccbcaed` (10:47 AM), #176 at `ef487cc` (11:09 AM), #178 and #179 (upkeep) at `1bf10a6` (2:38 PM), #181 and #183 with #185 (upkeep) at `32ff9a3` (4:57 PM), #187 at `0985a64` (5:48 PM), #189 at `205c338` (6:43 PM), #191 at `bb00a9b` (11:53 PM) |
 | 1 December 2026 | 17 | 25 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM), #150 and #151 at `39678cb` (2:14 AM), #152 at `f8c454c` (2:32 AM), #153 and #154 at `a5b7817` (3:09 AM), #155 at `ba36573` (3:25 AM), #156 and #157 at `76a490a` (8:22 AM), #158 at `a91674a` (9:00 AM), #161 at `d9bdc91` (9:59 AM), #159 at `bd6fa69` (10:12 AM), #162 at `747191a` (10:23 AM), #163 at `ecbcaa2` (10:38 AM), #160 and #164 at `480845f` (11:10 AM) |
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
+
+## 25 December 2026
+
+PR #289 (squash-merged as `4b34969`, Pages `build-info.json` showed `gitSha` 4b34969, built 9:05 AM Pacific).
+
+11. **Code Lab bug 322: two backward calls on one graph** · M · 2 · learning · PR #289
+12. **Code Lab bug 323: a compiled wrapper's prefixed state dict** · M · 2 · learning · PR #289
+13. **Code Lab bug 324: checkpointing that redraws dropout masks** · M · 2 · learning · PR #289
+14. **Code Lab bug 325: EOS masked as padding** · M · 2 · learning · PR #289
+15. **Code Lab bug 326: a world size counted from one node** · M · 2 · learning · PR #289
+16. **Code Lab bug 327: a coding pass rate pooled over tests** · M · 2 · learning · PR #289
+17. **Code Lab bug 328: unparsed answers voting None** · M · 2 · learning · PR #289
+18. **Realism audit: seven grounded cards for bugs 322 to 328** · S · 1 · learning · PR #289
+19. **A role switch says how many incident types it brings** · S · 1 · game · PR #289
+20. **A weaker model says how to lift the next one** · S · 1 · game · PR #289
+
+PR #288 (squash-merged as `029d464` at 8:43 AM Pacific). It was built and green the night before but waited for a working turn to merge. Its own Pages deploy stopped on one EvalBench browser check (`ensureDataEvals` undefined) that had passed on its PR and passed again on #289's PR, so it went live with #289.
+
+1. **Code Lab bug 315: a whole model pickled with torch.save** · M · 2 · learning · PR #288
+2. **Code Lab bug 316: an RMSNorm eps that float16 rounds to zero** · M · 2 · learning · PR #288
+3. **Code Lab bug 317: rollouts sampled with dropout on** · M · 2 · learning · PR #288
+4. **Code Lab bug 318: SyncBatchNorm converted after DDP** · M · 2 · learning · PR #288
+5. **Code Lab bug 319: eval loss with label smoothing** · M · 2 · learning · PR #288
+6. **Code Lab bug 320: a LambdaLR that returns a rate** · M · 2 · learning · PR #288
+7. **Code Lab bug 321: set_epoch on rank 0 only** · M · 2 · learning · PR #288
+8. **Realism audit: seven grounded cards for bugs 315 to 321** · S · 1 · learning · PR #288
+9. **A short expansion says how much cash you have** · S · 1 · game · PR #288
+10. **A right incident call says it paid an insight** · S · 1 · game · PR #288
 
 ## 24 December 2026
 
