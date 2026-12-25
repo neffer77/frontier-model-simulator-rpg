@@ -561,6 +561,13 @@
     LIB.c.INTAVG,
     LIB.c.ANYGOLD,
     LIB.c.EVALHEAD,
+    LIB.c.LABELLAYOUT,
+    LIB.c.ADDITIVEMASK,
+    LIB.c.VALUEZERO,
+    LIB.c.REFCACHE,
+    LIB.c.RANK0STEP,
+    LIB.c.MISALIGNED,
+    LIB.c.EVALDEN,
     LIB.c.DDP,
   ].filter(Boolean).map(Object.freeze));
   const BY_ID=new Map(CONCEPTS.map(c=>[c.id,c])),BY_TERM=new Map(CONCEPTS.map(c=>[c.term,c]));
@@ -1014,6 +1021,13 @@
     INTAVG:LIB.r.INTAVG,
     ANYGOLD:LIB.r.ANYGOLD,
     EVALHEAD:LIB.r.EVALHEAD,
+    LABELLAYOUT:LIB.r.LABELLAYOUT,
+    ADDITIVEMASK:LIB.r.ADDITIVEMASK,
+    VALUEZERO:LIB.r.VALUEZERO,
+    REFCACHE:LIB.r.REFCACHE,
+    RANK0STEP:LIB.r.RANK0STEP,
+    MISALIGNED:LIB.r.MISALIGNED,
+    EVALDEN:LIB.r.EVALDEN,
     DEDUP:[
       {id:'dedup-shard',prompt:'Dedup runs separately on each of 512 shards. Which duplicates can it never remove?',
         options:[['cross','Copies that sit in different shards'],['exact','Exact copies in the same shard'],['near','Near copies in the same shard']],answer:'cross',

@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "0d121435b2f23bcb71ff272d542008a096de73df",
+  "main_sha": "23d600a92d8dd09447694f7e9045e39fc97c1b7b",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "0d121435b2f23bcb71ff272d542008a096de73df",
+  "latest_deployed_sha": "23d600a92d8dd09447694f7e9045e39fc97c1b7b",
   "items": [
     {
       "id": "P5.0",
@@ -1468,6 +1468,17 @@
         "PR #297: Code Lab bugs 378 to 384 (step zero, accumulation boundary, double scale, format reward, same-seed group, collective order, shared items) with seven realism cards; the realism audit's Code Lab cards and their sources moved to on-demand technical-realism-codelab.js; workstation compute line",
         "First CI run: the knowledge check expected two on-demand scripts (updated to three); a debt-board log line moved 65 seeded captures and was dropped; Claude reviewed and accepted the ten realism and Code Lab captures, and the second run passed",
         "Live on Pages at 0d12143 (25 Dec 2026 20:09 UTC build, 12:09 PM Pacific); runtime files now 192 of the 192 limit"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-385-391",
+      "status": "verified",
+      "verified_sha": "23d600a92d8dd09447694f7e9045e39fc97c1b7b",
+      "blockers": [],
+      "evidence": [
+        "PR #298: Code Lab bugs 385 to 391 (detached aux loss, token counter, pack truncation, beta scope, integer average, any gold answer, head of the file) with seven realism cards; promotion and corrective-action lines",
+        "First CI run: the phone picker check found bug 387's label on three lines; shortened to Pack truncation. Claude reviewed and accepted the realism and Code Lab captures over two runs, and the third run passed",
+        "Live on Pages at 23d600a (25 Dec 2026 20:40 UTC build, 12:40 PM Pacific)"
       ]
     }
   ]
