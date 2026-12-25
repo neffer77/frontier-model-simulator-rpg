@@ -108,7 +108,7 @@ console.log('rival race and self-play checks passed');
 // Crossing into a new week closes the old one in the log with its goal count and streak.
 {const wg=lab.slice(lab.indexOf('const WEEK_GOALS='),lab.indexOf('\n',lab.indexOf('const WEEK_GOALS=')));
   const make=g=>{const state={weekGoals:g,feed:[]};const fn=new Function('state','log',`${wg}\n${grab(lab,'weekClosedNews')};return weekClosedNews`)(state,m=>state.feed.unshift(m));return {state,fn}};
-  let t=make({week:2,done:{ship:true,research:true},streak:0,bonus:false});t.fn(2);assert.equal(t.state.feed[0],"📅 Week 2 closed with 2 of 3 goals. Week 3's goals are up.");
+  let t=make({week:2,done:{ship:true,research:true},streak:0,bonus:false});t.fn(2);assert.equal(t.state.feed[0],"📅 Week 2 closed with 2 of 3 goals. Missed: Make a right incident call. Week 3's goals are up.");
   t=make({week:3,done:{ship:true,incident:true,research:true},streak:2,bonus:true});t.fn(3);assert.equal(t.state.feed[0],"📅 Week 3 closed with all 3 goals. Your streak is 2 weeks. Week 4's goals are up.");
   t=make({week:1,done:{ship:true,incident:true,research:true},streak:1,bonus:true});t.fn(1);assert.match(t.state.feed[0],/Your streak is 1 week\. /);
   t=make({week:5,done:{ship:true},streak:0,bonus:false});t.fn(4);assert.equal(t.state.feed[0],"📅 Week 4 closed with 0 of 3 goals. Week 5's goals are up.",'a week the card never tracked closes at zero');
@@ -177,12 +177,13 @@ console.log('tier projection checks passed');
   assert(lab.includes('const opened=MODEL_TIERS.filter(t=>t.minInfra===state.infra).map(t=>t.name);log(`🏗️ Expanded to ${infraName()}.${opened.length?` This opens the ${opened.join(" and ")} tier.`:""}`);'),'an expansion names the model tier it opens');
   assert(lab.includes('const incNow=INCIDENTS.find(i=>i.id===r.incident);log(`🔴 ${r.name}: engineering incident requires intervention.${incNow?` ${incNow.title}.`:""}`)'),'an incident alert names the incident');
   assert(lab.includes('log(`Infrastructure expansion requires ${money(cost)}. You have ${money(state.cashM)}.`)'),'a short expansion says how much cash you have');
-  assert(lab.includes('log(`${ok?"✅":"⚠️"} ${inc.title}: ${c[2]}${ok?" +1 research insight.":""}`)'),'a right incident call says it paid an insight');
+  assert(lab.includes('log(`${ok?"✅":"⚠️"} ${inc.title}: ${c[2]}${ok?" +1 research insight, +2 reputation.":state.activeRun?" One day lost, and the run slips 2%.":" One day lost."}`)'),'a right incident call says it paid an insight');
   assert(lab.includes('const pool=INCIDENTS.filter(i=>r==="Full-Stack Frontier Engineer"||i.role===r||i.id==="nan").length;log(`Role switched to ${r}. ${pool} incident type${pool===1?"":"s"} can come up in this role.`)'),'a role switch says how many incident types it brings');
   assert(lab.includes('below your best of ${prevBest}. A breakthrough or a bigger tier lifts the next one.`)'),'a weaker model says how to lift the next one');
   assert(lab.includes('log(`Prerequisite research is incomplete.${miss.length?` Research ${miss.join(" and ")} first.`:""}`)'),'a locked research names what to research first');
   assert(lab.includes('log(`🆕 Your first ${m.tier} model shipped. ${new Set(state.models.map(x=>x.tier)).size} of ${MODEL_TIERS.length} sizes shipped.`)'),'a first model of a size counts the sizes shipped');
   assert(lab.includes('log(`Finish the active run first: ${state.activeRun.name} is ${Math.round(state.activeRun.progress)}% done.`)'),'a blocked launch says how far the active run is');
+  assert(lab.includes('state.activeRun?" One day lost, and the run slips 2%.":" One day lost."'),'a wrong incident call says what it cost');
   assert(lab.includes('Every later model ships about 1.5 capability higher. ${state.tech.length} of ${TECH_TREE.length} researched.'),'a breakthrough counts how much of the tree is done');
   assert(lab.includes('log(`Need ${t.cost} research insight; you have ${state.research}.`)'),'a research you cannot afford says how much insight you have');
   assert(/\.run-progress \.run-ship\{[^}]*font-size:12px/.test(css),'the run projection reads at 12px')}
