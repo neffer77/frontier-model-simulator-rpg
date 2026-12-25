@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "1ce4e8b89bfa4185f237e63b46db670807da0f56",
+  "main_sha": "0d121435b2f23bcb71ff272d542008a096de73df",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "1ce4e8b89bfa4185f237e63b46db670807da0f56",
+  "latest_deployed_sha": "0d121435b2f23bcb71ff272d542008a096de73df",
   "items": [
     {
       "id": "P5.0",
@@ -1457,6 +1457,17 @@
         "PR #296: Code Lab bugs 371 to 377 (LR attribute, reentrant checkpoint, lowercased text, KL sign, download barrier, duplicate hits, score parsing) with seven realism cards; play-test B25 (zero_grad(set_to_none=True) accepted); team-size lines on hires and departures; concept pages split into frontier-learning-library-4.js",
         "First CI run changed only the ten expected captures; Claude reviewed and accepted them and the second run passed",
         "Live on Pages at 1ce4e8b (25 Dec 2026 19:47 UTC build, 11:47 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-378-384",
+      "status": "verified",
+      "verified_sha": "0d121435b2f23bcb71ff272d542008a096de73df",
+      "blockers": [],
+      "evidence": [
+        "PR #297: Code Lab bugs 378 to 384 (step zero, accumulation boundary, double scale, format reward, same-seed group, collective order, shared items) with seven realism cards; the realism audit's Code Lab cards and their sources moved to on-demand technical-realism-codelab.js; workstation compute line",
+        "First CI run: the knowledge check expected two on-demand scripts (updated to three); a debt-board log line moved 65 seeded captures and was dropped; Claude reviewed and accepted the ten realism and Code Lab captures, and the second run passed",
+        "Live on Pages at 0d12143 (25 Dec 2026 20:09 UTC build, 12:09 PM Pacific); runtime files now 192 of the 192 limit"
       ]
     }
   ]
