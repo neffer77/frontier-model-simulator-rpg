@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "211a262a029270b19d49b9a0eb54259e9cc468d0",
+  "main_sha": "fcfd3422e83c7000c2d3abcf644f186674335f7d",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "211a262a029270b19d49b9a0eb54259e9cc468d0",
+  "latest_deployed_sha": "fcfd3422e83c7000c2d3abcf644f186674335f7d",
   "items": [
     {
       "id": "P5.0",
@@ -1490,6 +1490,17 @@
         "PR #299: Code Lab bugs 392 to 398 (label layout, additive mask, unzeroed value head, cached reference, step on rank 0, misaligned answers, padded denominator) with seven realism cards; experiment-adoption and artifact-grade lines",
         "First CI run flagged only the ten expected realism and Code Lab captures; Claude reviewed and accepted them, and the second run passed",
         "Live on Pages at 211a262 (25 Dec 2026 21:05 UTC build, 1:05 PM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-399-405",
+      "status": "verified",
+      "verified_sha": "fcfd3422e83c7000c2d3abcf644f186674335f7d",
+      "blockers": [],
+      "evidence": [
+        "PR #300: Code Lab bugs 399 to 405 (total steps, special tokens from text, detached ratio, late adapters, rank-0 resume, corpus BLEU, lost minus sign) with seven realism cards and two new sources; play-test B26 fixed (the reward line names the bug and the fixed count); experiment-plan and idea-approval lines",
+        "First CI run flagged only the ten expected realism and Code Lab captures; Claude reviewed and accepted them, and the second run passed",
+        "Live on Pages at fcfd342 (25 Dec 2026 21:35 UTC build, 1:35 PM Pacific)"
       ]
     }
   ]

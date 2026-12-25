@@ -1,6 +1,7 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      bert:{title:'Devlin et al. (2019): BERT, Pre-training of Deep Bidirectional Transformers for Language Understanding',url:'https://arxiv.org/abs/1810.04805'},
       tiktoken:{title:'OpenAI tiktoken: special tokens and encode_ordinary',url:'https://github.com/openai/tiktoken'},
       sacrebleu:{title:'Post (2018): A Call for Clarity in Reporting BLEU Scores',url:'https://arxiv.org/abs/1804.08771'},
       lmeval:{title:'Gao et al. (2021): A Framework for Few-Shot Language Model Evaluation (lm-evaluation-harness)',url:'https://github.com/EleutherAI/lm-evaluation-harness'},
@@ -579,6 +580,13 @@
       {domain:'Rank-0 resume',status:'grounded',claim:'Each data-parallel rank keeps its own optimizer state, which must be restored on every rank.',note:'The loss spike in the Code Lab bug is illustrative.',sources:['ptddp','adam']},
       {domain:'Corpus BLEU',status:'grounded',claim:'BLEU is computed from n-gram counts summed over the corpus, which is what standard implementations report.',note:'The scores in the Code Lab bug are illustrative.',sources:['bleu','sacrebleu']},
       {domain:'Lost minus sign',status:'grounded',claim:'Math benchmarks grade final numeric answers, so normalization must keep a number’s sign.',note:'The accuracy gap in the Code Lab bug is illustrative.',sources:['gsm8k']},
+      {domain:'Compounded LR',status:'grounded',claim:'Cosine and lambda schedules set the learning rate as the initial rate times a factor of the step.',note:'The rates in the Code Lab bug are computed for a 10,000-step cosine.',sources:['lrsched','sgdr']},
+      {domain:'Plateau signal',status:'grounded',claim:'ReduceLROnPlateau cuts the learning rate when the metric passed to step stops improving, and is normally given a validation metric.',note:'The epochs in the Code Lab bug are illustrative.',sources:['lrsched']},
+      {domain:'Masked specials',status:'grounded',claim:'BERT’s masked language modelling masks 15% of text tokens, and implementations exclude special tokens from masking.',note:'The padding share in the Code Lab bug is illustrative.',sources:['bert']},
+      {domain:'Earlier turns',status:'grounded',claim:'Chat templates mark each turn, so SFT can label every assistant reply and mask user turns.',note:'The token share in the Code Lab bug is illustrative.',sources:['chattmpl','instructgpt']},
+      {domain:'Reduce op',status:'grounded',claim:'torch.distributed.all_reduce combines tensors with a reduction operator, SUM by default, across all ranks.',note:'The accuracies in the Code Lab bug are illustrative.',sources:['ptallreduce']},
+      {domain:'Raw votes',status:'grounded',claim:'Self-consistency picks the most common final answer, so equal answers must be compared after normalization.',note:'The accuracy drop in the Code Lab bug is illustrative.',sources:['selfconsistency']},
+      {domain:'Stale cache',status:'grounded',claim:'A KV cache stores one sequence’s keys and values, and serving systems keep a separate cache for each request.',note:'The overflow in the Code Lab bug is illustrative.',sources:['vllm','hfgenerate']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
