@@ -77,7 +77,7 @@ console.log('run estimate checks passed');
   t.set(72);t.api.rivalNews();assert.equal(t.state.feed[0],'📰 Helix shipped Helix-4 at capability 72. Your best model scores 61, 11 behind. Helix-5 is about 19 days out.','the overtake is called out once');assert.equal(t.state.rivalNews.last,70);
   assert.match(t.api.raceLineHtml(),/^<p class="race-line" data-race-line>Helix is at 72\. Your best model scores 61, 11 behind\. Helix ships its next model at 75, in about 19 days\.<\/p>$/);
   const u=make([]);assert.equal(u.api.bestModelScore(),0);assert.match(u.api.raceLineHtml(),/Helix is at 52\. Your first model sets your pace\. Helix ships its next model at 55, in about 19 days\./);
-  u.api.rivalNews();u.set(55);u.api.rivalNews();assert.match(u.state.feed[0],/Helix-2 at capability 55\. You have not shipped a model yet\. Helix-3 is about 32 days out\./);
+  u.api.rivalNews();u.set(55);u.api.rivalNews();assert.match(u.state.feed[0],/Helix-2 at capability 55\. You have not shipped a model yet; launch a run to enter the race\. Helix-3 is about 32 days out\./);
   const w=make([{score:58}]);w.api.rivalNews();w.set(55);w.api.rivalNews();assert.match(w.state.feed[0],/Your best model scores 58, 3 ahead\. Helix is close behind\. Helix-3 is about/,'a narrow lead is flagged');
   w.set(60);w.api.rivalNews();assert.doesNotMatch(w.state.feed[0],/close behind/,'no warning once Helix has passed');
   {const src2=['bestModelScore','raceGapText','rivalNews','helixDaysText'].map(n=>grab(lab,n)).join('\n');let proj=null,score=52;const st={day:1,models:[{score:70}],feed:[]};const api=new Function('state','log','rivalScore','activeRunProjection',`${src2};return {rivalNews}`)(st,m=>st.feed.unshift(m),()=>score,()=>proj);
@@ -182,6 +182,7 @@ console.log('tier projection checks passed');
   assert(lab.includes('below your best of ${prevBest}. A breakthrough or a bigger tier lifts the next one.`)'),'a weaker model says how to lift the next one');
   assert(lab.includes('log(`Prerequisite research is incomplete.${miss.length?` Research ${miss.join(" and ")} first.`:""}`)'),'a locked research names what to research first');
   assert(lab.includes('log(`🆕 Your first ${m.tier} model shipped. ${new Set(state.models.map(x=>x.tier)).size} of ${MODEL_TIERS.length} sizes shipped.`)'),'a first model of a size counts the sizes shipped');
+  assert(lab.includes('log(`Finish the active run first: ${state.activeRun.name} is ${Math.round(state.activeRun.progress)}% done.`)'),'a blocked launch says how far the active run is');
   assert(lab.includes('Every later model ships about 1.5 capability higher. ${state.tech.length} of ${TECH_TREE.length} researched.'),'a breakthrough counts how much of the tree is done');
   assert(lab.includes('log(`Need ${t.cost} research insight; you have ${state.research}.`)'),'a research you cannot afford says how much insight you have');
   assert(/\.run-progress \.run-ship\{[^}]*font-size:12px/.test(css),'the run projection reads at 12px')}
