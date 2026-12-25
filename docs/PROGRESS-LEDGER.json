@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "f2994ada994d398b53d0a18b422362d4ab2cfb78",
+  "main_sha": "5ec17dada1a30671a319791b8f784f78268c6136",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "f2994ada994d398b53d0a18b422362d4ab2cfb78",
+  "latest_deployed_sha": "5ec17dada1a30671a319791b8f784f78268c6136",
   "items": [
     {
       "id": "P5.0",
@@ -1347,6 +1347,17 @@
         "PR #286: Code Lab bugs 301 to 307 (eval without no_grad, spent parameter generator, LoRA under checkpointing, node-local sampler, global-rank device, mixed-scale average, missing-EOS reward) with seven realism cards; research-tree insight and progress lines",
         "First CI run changed only the ten expected captures; Claude reviewed and accepted them and the second run passed",
         "Live on Pages at f2994ad (24 Dec 2026 22:05 UTC build, 2:05 PM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-308-314",
+      "status": "verified",
+      "verified_sha": "5ec17dada1a30671a319791b8f784f78268c6136",
+      "blockers": [],
+      "evidence": [
+        "PR #287: Code Lab bugs 308 to 314 (static torch.compile recompiles, double label shift, swapped KL arguments, unconsolidated ZeRO save, double DDP averaging, self-matching retrieval, batch of one) with seven realism cards; tier-opening expansion and named incident lines",
+        "First CI run changed only the expected captures; Claude reviewed and accepted them and the second run passed",
+        "Live on Pages at 5ec17da (24 Dec 2026 22:32 UTC build, 2:32 PM Pacific)"
       ]
     }
   ]
