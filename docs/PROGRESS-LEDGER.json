@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "28b11fa80a0ffb4cf68c42705ad2c396663d972a",
+  "main_sha": "0581b7054f96a78fffec2dc157e426c6a13a3e35",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "28b11fa80a0ffb4cf68c42705ad2c396663d972a",
+  "latest_deployed_sha": "0581b7054f96a78fffec2dc157e426c6a13a3e35",
   "items": [
     {
       "id": "P5.0",
@@ -1512,6 +1512,18 @@
         "PR #301: Code Lab bugs 406 to 412 (compounded LR, plateau signal, masked specials, earlier turns, reduce op, raw votes, stale cache) with seven realism cards and one new source; play-test B21 fixed (the jobs view explains a bug fixed in the editor); migration and canary cash lines",
         "First CI run: the domain-progress check expected 33 Inference bugs (now 34, updated); Claude reviewed and accepted the ten realism and Code Lab captures, and the second run passed",
         "Live on Pages at 28b11fa (25 Dec 2026 22:33 UTC build, 2:33 PM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-413-419",
+      "status": "verified",
+      "verified_sha": "0581b7054f96a78fffec2dc157e426c6a13a3e35",
+      "blockers": [],
+      "evidence": [
+        "PR #302: Code Lab bugs 413 to 419 (EMA buffers, reinit after load, token shuffle, group size, vocab shard, thresholded AUC, zero point) with seven realism cards and one new source; migration-start and fork-created lines",
+        "The phone-landscape sweep found bug 416's tile 40px wide in a 129px column: shared-control-system classed any button whose aria-label contained 'more' as a 44px icon. Icons now need a label that starts with Close, Dismiss, Menu or More, or is three words or fewer; static check added",
+        "Claude reviewed and accepted the ten realism and Code Lab captures; the final run passed",
+        "Live on Pages at 0581b70 (25 Dec 2026 23:21 UTC build, 3:21 PM Pacific)"
       ]
     }
   ]
