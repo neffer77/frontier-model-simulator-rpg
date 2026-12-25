@@ -22,6 +22,7 @@ button.cb-fix.is-right{border-color:#4cc2a0;box-shadow:inset 0 0 0 1px #4cc2a0;c
 button.cb-fix:disabled{cursor:default}
 .cb-done{margin:8px 0 0;color:#78e7bb;font-weight:600}
 .cb-also{margin:6px 0 0;font-size:14px;line-height:1.45;color:#c9d6e8}.cb-also b{color:#78e7bb}
+.cb-explain{margin:8px 0 4px;padding:8px 10px;border-left:2px solid #78e7bb;border-radius:4px;background:rgba(120,231,187,.06)}.cb-explain .cb-done{margin:0;font-weight:400;font-size:14px;line-height:1.45;color:#c9d6e8}.cb-explain .cb-done b{color:#78e7bb}
 .code-note{margin:8px 0 0;font-size:12px;color:#7f909d}
 button.cb-line:focus-visible,button.cb-fix:focus-visible{outline:2px solid #7fe7ff;outline-offset:-2px}
 .cb-once{margin:6px 0 0;font-size:12.5px;color:#a5bdca}

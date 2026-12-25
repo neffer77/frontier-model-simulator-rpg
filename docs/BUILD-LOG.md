@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 25 December 2026 | 40 | 68 | #288 and #289 live together at `4b34969` (9:05 AM), #290 live at `685068e` (9:28 AM), #291 live at `0653a3c` (9:51 AM) |
+| 25 December 2026 | 50 | 85 | #288 and #289 live together at `4b34969` (9:05 AM), #290 live at `685068e` (9:28 AM), #291 live at `0653a3c` (9:51 AM), #292 live at `219984e` (10:13 AM) |
 | 24 December 2026 | 41 | 69 | #283 live at `34cdbe3` (7:14 AM), #284 live at `d79c1ee` (7:39 AM), #285 live at `5b8acb8` (8:11 AM), #286 live at `f2994ad` (2:05 PM), #287 live at `5ec17da` (2:32 PM) |
 | 23 December 2026 | 144 | 244 | #265 live at `eb5f9f4` (9:02 AM), #266 live at `1fa92b9` (9:44 AM), #267 live at `db976d6` (9:59 AM), #268 and #269 live at `fd6c76a` (10:49 AM), #270 (upkeep) live at `0c7f60a` (11:37 AM), #271 live at `2173c86` (11:59 AM), #272 live at `60511e7` (12:56 PM), #273 live at `804acba` (1:23 PM), #274 live at `4f5e960` (1:59 PM), #275 live at `61d46a3` (2:30 PM), #276 live at `dba330b` (2:57 PM), #277 live at `4319a21` (3:24 PM), #278 live at `1cf85f6` (3:51 PM), #279 live at `7e30aec` (4:19 PM), #280 live at `63b9fee` (4:51 PM), #281 live at `4dcac38` (5:08 PM), #282 live at `493d6fa` (5:32 PM) |
 | 22 December 2026 | 0 | 0 | No builds; waiting on the first-load limit choice |
@@ -24,6 +24,19 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 25 December 2026
+
+PR #292 (squash-merged as `219984e`, Pages `build-info.json` showed `gitSha` 219984e, built 10:13 AM Pacific).
+
+41. **Code Lab bug 343: a loss on the last token only** · M · 2 · learning · PR #292
+42. **Code Lab bug 344: a resume that restarts the data stream** · M · 2 · learning · PR #292
+43. **Code Lab bug 345: zero_grad between backward and step** · M · 2 · learning · PR #292
+44. **Code Lab bug 346: an inverted autocast flag** · M · 2 · learning · PR #292
+45. **Code Lab bug 347: rejection sampling that keeps the last sample** · M · 2 · learning · PR #292
+46. **Code Lab bug 348: a float16 all-reduce summed before dividing** · M · 2 · learning · PR #292
+47. **Code Lab bug 349: a contamination filter that keeps pre-cutoff questions** · M · 2 · learning · PR #292
+48. **Realism audit: seven grounded cards for bugs 343 to 349** · S · 1 · learning · PR #292
+49. **Incident calls say what they paid or cost** · S · 1 · game · PR #292
+50. **A closed week names the goals you missed** · S · 1 · game · PR #292
 
 PR #291 (squash-merged as `0653a3c`, Pages `build-info.json` showed `gitSha` 0653a3c, built 9:51 AM Pacific).
 

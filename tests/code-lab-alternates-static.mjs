@@ -22,9 +22,21 @@ const ALT=[
   ['asyncwait','    dist.all_reduce(t, async_op=True)','    work = dist.all_reduce(t, async_op=True)\n    work.wait()','work handle on its own line'],
   ['asyncwait','    dist.all_reduce(t, async_op=True)',`    dist.all_reduce(t, ${SUM})`,'blocking call with explicit SUM'],
   ['asyncwait','    dist.all_reduce(t, async_op=True)',`    dist.all_reduce(t, ${SUM}, async_op=True).wait()`,'explicit SUM, then wait'],
+  ['localrank',"    dist.init_process_group('nccl')\n    torch.cuda.set_device(int(os.environ['RANK']))",'    local_rank = int(os.environ["LOCAL_RANK"])\n    torch.cuda.set_device(local_rank)\n    dist.init_process_group(backend="nccl")','local_rank variable, double quotes, backend keyword (B22)'],
+  ['localrank',"    torch.cuda.set_device(int(os.environ['RANK']))",'    torch.cuda.set_device(int(os.environ["LOCAL_RANK"]))','double quotes (B22)'],
+  ['klargs',"    return F.kl_div(t, s, reduction='batchmean')",'    return F.kl_div(s, t, reduction="batchmean")','double quotes (B24)'],
 ];
-const pass=(test,code)=>typeof test==='function'?!!test(code):test.test(code);
+// Mirrors codeQuoteForms in code-lab.js: double quotes are also tried as single quotes.
+const forms=code=>code.includes('"')?[code,code.replace(/"/g,"'")]:[code];
+const pass=(test,code)=>forms(code).some(v=>typeof test==='function'?!!test(v):test.test(v));
+assert(src.includes('function codeQuoteForms(code)')&&src.includes('forms.some(v=>rule.test(v))')&&src.includes('codeQuoteForms(c.code).some(v=>fx[0].test(v))'),'tests and fault checks accept double-quoted strings');
 for(const [id,from,to,why] of ALT){const s=S[id];assert(s,`unknown Code Lab bug ${id}`);assert(s.starter.includes(from),`${id}: the starter no longer contains the line this alternate replaces`);
   const code=s.starter.replace(from,to);assert(!s.tests.every(([,t])=>pass(t,s.starter)),`${id}: the starter should still fail`);
   const fails=[...s.tests].filter(([,t])=>!pass(t,code)).map(([n])=>n);assert.deepEqual(fails,[],`${id} rejects a correct fix (${why}):\n${code}`)}
 console.log(`code lab alternate fixes accepted: ${ALT.length} across ${new Set(ALT.map(a=>a[0])).size} bugs`);
+
+// Play-test B21 and B23: a bug fixed straight in the editor still gets its explanation, and a new pick starts with a clear job panel.
+{const ca=fs.readFileSync('command-adapters.js','utf8');
+  assert(ca.includes('function codeBugEditorFix(st,id){if(st.fix)return false;')&&ca.includes('data-c-bug-explain')&&ca.includes('<b>Fixed in the editor.</b> ${codeBugRange(b)} the bug. ${esc(b.why)}'),'an editor fix that passes its job shows the bug explanation (B21)');
+  assert(src.includes('mine=c.jobs.filter(j=>!id||j.scenarioId===id)'),'the job panel shows only jobs for the open bug (B23)');
+  console.log('editor-fix explanation and per-bug job panel checks passed');}
