@@ -1,6 +1,8 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      tiktoken:{title:'OpenAI tiktoken: special tokens and encode_ordinary',url:'https://github.com/openai/tiktoken'},
+      sacrebleu:{title:'Post (2018): A Call for Clarity in Reporting BLEU Scores',url:'https://arxiv.org/abs/1804.08771'},
       lmeval:{title:'Gao et al. (2021): A Framework for Few-Shot Language Model Evaluation (lm-evaluation-harness)',url:'https://github.com/EleutherAI/lm-evaluation-harness'},
       r1:{title:'DeepSeek-AI (2025): DeepSeek-R1, Incentivizing Reasoning Capability in LLMs via Reinforcement Learning',url:'https://arxiv.org/abs/2501.12948'},
       clipnorm:{title:'PyTorch torch.nn.utils.clip_grad_norm_',url:'https://docs.pytorch.org/docs/stable/generated/torch.nn.utils.clip_grad_norm_.html'},
@@ -570,6 +572,13 @@
       {domain:'Step on rank 0',status:'grounded',claim:'DistributedDataParallel keeps replicas in sync by having every rank apply the same averaged update.',note:'The rank count in the Code Lab bug is illustrative.',sources:['ptddp']},
       {domain:'Misaligned answers',status:'grounded',claim:'Evaluation harnesses join responses to references by document id.',note:'The accuracies in the Code Lab bug are illustrative.',sources:['lmeval']},
       {domain:'Last batch',status:'grounded',claim:'A DataLoader without drop_last yields a smaller final batch.',note:'The batch sizes in the Code Lab bug are illustrative.',sources:['ptdataloader']},
+      {domain:'Total steps',status:'grounded',claim:'Learning-rate schedules run over optimizer steps, and one step consumes the global batch across GPUs and accumulation steps.',note:'The step ratio in the Code Lab bug is illustrative.',sources:['lrsched','goyal']},
+      {domain:'Special in text',status:'grounded',claim:'tiktoken refuses special-token strings in text unless allowed, and encode_ordinary encodes them as plain text.',note:'The injection in the Code Lab bug is illustrative.',sources:['tiktoken','gpt2']},
+      {domain:'Detached ratio',status:'grounded',claim:'PPO’s clipped objective differentiates through the new policy’s log-probabilities in the ratio.',note:'The reward trend in the Code Lab bug is illustrative.',sources:['ppo','ptautograd']},
+      {domain:'Late adapters',status:'grounded',claim:'An optimizer updates only the parameters it was given when it was created, so adapters added later are not trained.',note:'The loss trend in the Code Lab bug is illustrative.',sources:['peftlora','ptoptim']},
+      {domain:'Rank-0 resume',status:'grounded',claim:'Each data-parallel rank keeps its own optimizer state, which must be restored on every rank.',note:'The loss spike in the Code Lab bug is illustrative.',sources:['ptddp','adam']},
+      {domain:'Corpus BLEU',status:'grounded',claim:'BLEU is computed from n-gram counts summed over the corpus, which is what standard implementations report.',note:'The scores in the Code Lab bug are illustrative.',sources:['bleu','sacrebleu']},
+      {domain:'Lost minus sign',status:'grounded',claim:'Math benchmarks grade final numeric answers, so normalization must keep a number’s sign.',note:'The accuracy gap in the Code Lab bug is illustrative.',sources:['gsm8k']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
