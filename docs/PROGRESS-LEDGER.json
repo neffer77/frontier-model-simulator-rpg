@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "219984e633cd1c841ebaf4723ccbb3446e02a22a",
+  "main_sha": "14269dd52b5fe91af9f635c98645db7fad2303c9",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "219984e633cd1c841ebaf4723ccbb3446e02a22a",
+  "latest_deployed_sha": "14269dd52b5fe91af9f635c98645db7fad2303c9",
   "items": [
     {
       "id": "P5.0",
@@ -1413,6 +1413,17 @@
         "PR #292: Code Lab bugs 343 to 349 (last-token loss, data resume, zero_grad order, autocast flag, best per prompt, float16 pre-divide, cutoff filter) with seven realism cards; incident-cost and missed-goal lines",
         "First CI run changed only the ten expected captures; Claude reviewed and accepted them and the second run passed",
         "Live on Pages at 219984e (25 Dec 2026 18:13 UTC build, 10:13 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-350-356",
+      "status": "verified",
+      "verified_sha": "14269dd52b5fe91af9f635c98645db7fad2303c9",
+      "blockers": [],
+      "evidence": [
+        "PR #293: Code Lab bugs 350 to 356 (norm-gain init, off-by-one chunk, scaled loss log, ties counted right, past EOS, NCCL timeout, type mismatch) with seven realism cards; play-test fixes B21 (editor-fix explanation), B22 and B24 (double-quoted strings, local_rank variable), B23 (per-bug job panel)",
+        "First CI run changed only the ten expected captures; Claude reviewed and accepted them and the second run passed",
+        "Live on Pages at 14269dd (25 Dec 2026 18:37 UTC build, 10:37 AM Pacific)"
       ]
     }
   ]
