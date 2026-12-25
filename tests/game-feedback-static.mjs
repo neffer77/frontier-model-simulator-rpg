@@ -176,6 +176,8 @@ console.log('tier projection checks passed');
   assert(lab.includes('Every later model ships about 1.5 capability higher.'),'a breakthrough names its ship bonus');
   assert(lab.includes('const opened=MODEL_TIERS.filter(t=>t.minInfra===state.infra).map(t=>t.name);log(`🏗️ Expanded to ${infraName()}.${opened.length?` This opens the ${opened.join(" and ")} tier.`:""}`);'),'an expansion names the model tier it opens');
   assert(lab.includes('const incNow=INCIDENTS.find(i=>i.id===r.incident);log(`🔴 ${r.name}: engineering incident requires intervention.${incNow?` ${incNow.title}.`:""}`)'),'an incident alert names the incident');
+  assert(lab.includes('log(`Infrastructure expansion requires ${money(cost)}. You have ${money(state.cashM)}.`)'),'a short expansion says how much cash you have');
+  assert(lab.includes('log(`${ok?"✅":"⚠️"} ${inc.title}: ${c[2]}${ok?" +1 research insight.":""}`)'),'a right incident call says it paid an insight');
   assert(lab.includes('Every later model ships about 1.5 capability higher. ${state.tech.length} of ${TECH_TREE.length} researched.'),'a breakthrough counts how much of the tree is done');
   assert(lab.includes('log(`Need ${t.cost} research insight; you have ${state.research}.`)'),'a research you cannot afford says how much insight you have');
   assert(/\.run-progress \.run-ship\{[^}]*font-size:12px/.test(css),'the run projection reads at 12px')}
