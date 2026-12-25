@@ -102,7 +102,7 @@ function npcIdeaFor(e){
   const x=ideas[domain]||ideas.systems;return {employeeId:e.id,modelId:m?.id||null,title:x[0],pitch:x[1],kind:x[2]};
 }
 function npcGenerateIdea(id){const e=npcById(id);if(!e)return;e.ideasGenerated++;state.npcTeam.idea=npcIdeaFor(e);npcRemember(e,`I proposed: ${state.npcTeam.idea.title}.`,"idea");save();render()}
-function npcAcceptIdea(){const idea=state.npcTeam.idea;if(!idea)return;const e=npcById(idea.employeeId);if(idea.modelId&&typeof modelLabStartExperiment==="function")modelLabStartExperiment(idea.modelId,idea.kind);if(e){e.respect=Math.min(100,e.respect+2);npcRemember(e,`You approved my ${idea.title} proposal.`,"idea")};state.npcTeam.idea=null;state.view="company";save();render()}
+function npcAcceptIdea(){const idea=state.npcTeam.idea;if(!idea)return;const e=npcById(idea.employeeId);if(idea.modelId&&typeof modelLabStartExperiment==="function")modelLabStartExperiment(idea.modelId,idea.kind);if(e){e.respect=Math.min(100,e.respect+2);npcRemember(e,`You approved my ${idea.title} proposal.`,"idea");log(`💡 You approved ${e.name}'s ${idea.title} proposal. Their respect rises to ${e.respect}.`)};state.npcTeam.idea=null;state.view="company";save();render()}
 function npcDismissIdea(){const idea=state.npcTeam.idea;if(idea){const e=npcById(idea.employeeId);npcRemember(e,`You saved my ${idea.title} proposal for later.`,"idea")};state.npcTeam.idea=null;save();render()}
 
 function npcSkillBars(e){return Object.entries(e.skills).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>`<div class="npc-skill"><span>${esc(k)}</span><i><em style="width:${v*10}%"></em></i><b>${v}</b></div>`).join("")}

@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "23d600a92d8dd09447694f7e9045e39fc97c1b7b",
+  "main_sha": "211a262a029270b19d49b9a0eb54259e9cc468d0",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "23d600a92d8dd09447694f7e9045e39fc97c1b7b",
+  "latest_deployed_sha": "211a262a029270b19d49b9a0eb54259e9cc468d0",
   "items": [
     {
       "id": "P5.0",
@@ -1479,6 +1479,17 @@
         "PR #298: Code Lab bugs 385 to 391 (detached aux loss, token counter, pack truncation, beta scope, integer average, any gold answer, head of the file) with seven realism cards; promotion and corrective-action lines",
         "First CI run: the phone picker check found bug 387's label on three lines; shortened to Pack truncation. Claude reviewed and accepted the realism and Code Lab captures over two runs, and the third run passed",
         "Live on Pages at 23d600a (25 Dec 2026 20:40 UTC build, 12:40 PM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-392-398",
+      "status": "verified",
+      "verified_sha": "211a262a029270b19d49b9a0eb54259e9cc468d0",
+      "blockers": [],
+      "evidence": [
+        "PR #299: Code Lab bugs 392 to 398 (label layout, additive mask, unzeroed value head, cached reference, step on rank 0, misaligned answers, padded denominator) with seven realism cards; experiment-adoption and artifact-grade lines",
+        "First CI run flagged only the ten expected realism and Code Lab captures; Claude reviewed and accepted them, and the second run passed",
+        "Live on Pages at 211a262 (25 Dec 2026 21:05 UTC build, 1:05 PM Pacific)"
       ]
     }
   ]

@@ -74,7 +74,7 @@ function modelLabStartExperiment(modelId,kind="throughput"){
   const t=templates[kind]||templates.throughput;
   const id=state.modelLab.nextExperimentId++;
   const e={id,modelId,day:state.day,title:t[0],question:t[1],metric:t[2],status:"planned",result:null,decision:null};
-  state.modelLab.experiments.push(e);m.experiments.push(id);log(`🧪 Experiment #${id} planned for ${m.name}: ${e.title}.`);save();render();
+  state.modelLab.experiments.push(e);m.experiments.push(id);log(`🧪 Experiment #${id} planned for ${m.name}: ${e.title}. It measures ${e.metric}.`);save();render();
 }
 
 function modelLabRunExperiment(id){
