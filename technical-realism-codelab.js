@@ -1,6 +1,7 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      bottou10:{title:'Bottou (2010): Large-Scale Machine Learning with Stochastic Gradient Descent',url:'https://leon.bottou.org/publications/pdf/compstat-2010.pdf'},
       jacob18:{title:'Jacob et al. (2018): Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference',url:'https://arxiv.org/abs/1712.05877'},
       bert:{title:'Devlin et al. (2019): BERT, Pre-training of Deep Bidirectional Transformers for Language Understanding',url:'https://arxiv.org/abs/1810.04805'},
       tiktoken:{title:'OpenAI tiktoken: special tokens and encode_ordinary',url:'https://github.com/openai/tiktoken'},
@@ -595,6 +596,13 @@
       {domain:'Vocab shard',status:'grounded',claim:'Megatron-LM’s vocab-parallel embedding masks ids outside each rank’s slice before the all-reduce.',note:'The losses in the Code Lab bug are illustrative.',sources:['megatronlm','megatron']},
       {domain:'Thresholded AUC',status:'grounded',claim:'AUROC sweeps every threshold over continuous scores and equals the chance a positive outranks a negative.',note:'The AUROC values in the Code Lab bug are illustrative.',sources:['fawcett06','hanley82']},
       {domain:'Zero point',status:'grounded',claim:'Asymmetric quantization dequantizes as scale times the code minus the zero point.',note:'The perplexities in the Code Lab bug are illustrative.',sources:['jacob18','gptq']},
+      {domain:'Scaler resume',status:'grounded',claim:'GradScaler keeps its loss scale in a state_dict that is saved and loaded with checkpoints.',note:'The skipped steps in the Code Lab bug are illustrative.',sources:['ptampclip','ckptrecipe']},
+      {domain:'Sorted batches',status:'grounded',claim:'Transformer training batches examples by approximate length to cut padding, and data loaders shuffle the batch order.',note:'The loss trend in the Code Lab bug is illustrative.',sources:['vaswani','bottou10','ptdataloader']},
+      {domain:'Split dedup',status:'grounded',claim:'Deduplication should also remove test items that appear in training, which otherwise inflate scores.',note:'The overlap and score gap in the Code Lab bug are illustrative.',sources:['dedup','gpt3']},
+      {domain:'Value padding',status:'grounded',claim:'PPO implementations mask padded positions out of the value loss as well as the policy loss.',note:'The value drift in the Code Lab bug is illustrative.',sources:['ppo','ppo37']},
+      {domain:'Master address',status:'grounded',claim:'torchrun sets MASTER_ADDR and MASTER_PORT so every node joins the same rendezvous.',note:'The timeout in the Code Lab bug is illustrative.',sources:['torchrun','ptallreduce']},
+      {domain:'Judge temp',status:'grounded',claim:'LLM-as-a-judge setups decode greedily, because sampled verdicts vary from run to run.',note:'The win-rate swing in the Code Lab bug is illustrative.',sources:['mtbench','fairjudge23']},
+      {domain:'First position',status:'grounded',claim:'A causal LM’s output at each position predicts the following token, so decoding reads the last position.',note:'The repeated first word in the Code Lab bug is illustrative.',sources:['gpt2','holtzman']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
