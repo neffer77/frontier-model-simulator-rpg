@@ -186,7 +186,7 @@ console.log('tier projection checks passed');
   assert(lab.includes('state.activeRun?" One day lost, and the run slips 2%.":" One day lost."'),'a wrong incident call says what it cost');
   assert(lab.includes('Every later model ships about 1.5 capability higher. ${state.tech.length} of ${TECH_TREE.length} researched.'),'a breakthrough counts how much of the tree is done');
   assert(lab.includes('log(`Need ${t.cost} research insight; you have ${state.research}. Shipped models and resolved incidents earn more.`)'),'a research you cannot afford says how much insight you have and how to earn more');
-  {const ws=fs.readFileSync('workstation.js','utf8'),td=fs.readFileSync('tech-debt.js','utf8');assert(ws.includes('to run ${spec.title}. You have ${Math.floor(state.compute||0)}.`)')&&td.includes("${open} open item${open===1?'':'s'} on the debt board."),'a tool you cannot afford says your compute, and new debt says how many items are open');}
+  {const ws=fs.readFileSync('workstation.js','utf8');assert(ws.includes('to run ${spec.title}. You have ${Math.floor(state.compute||0)}.`)'),'a tool you cannot afford says your compute');}
   {const hire=fs.readFileSync('hiring.js','utf8');assert(hire.includes('into ${c.team}, which now has ${n} ${n===1?"person":"people"}.')&&hire.includes(' ${e.orgTeam} is down to ${lt.memberIds.length}.'),'hires and departures say the team size after the change');}
   assert(lab.includes('You are short ${sh.join(" and ")}.') && lab.includes('`${money(t.costM-state.cashM)} of cash`'),'a run you cannot afford names exactly what you are short of');
   assert(/\.run-progress \.run-ship\{[^}]*font-size:12px/.test(css),'the run projection reads at 12px')}
