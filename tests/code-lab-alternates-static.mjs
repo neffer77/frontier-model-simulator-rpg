@@ -42,3 +42,14 @@ console.log(`code lab alternate fixes accepted: ${ALT.length} across ${new Set(A
   assert(ca.includes('function codeBugEditorFix(st,id){if(st.fix)return false;')&&ca.includes('data-c-bug-explain')&&ca.includes('<b>Fixed in the editor.</b> ${codeBugRange(b)} the bug. ${esc(b.why)}'),'an editor fix that passes its job shows the bug explanation (B21)');
   assert(src.includes('mine=c.jobs.filter(j=>!id||j.scenarioId===id)'),'the job panel shows only jobs for the open bug (B23)');
   console.log('editor-fix explanation and per-bug job panel checks passed');}
+
+// The realism audit's Code Lab cards load on open from technical-realism-codelab.js; every card's sources must resolve across both files.
+{const main=fs.readFileSync('technical-realism.js','utf8'),part=fs.readFileSync('technical-realism-codelab.js','utf8');
+  const srcKeys=new Set([...main.matchAll(/^    ([A-Za-z0-9_]+):\{title:/gm),...part.matchAll(/^      ([A-Za-z0-9_]+):\{title:/gm)].map(m=>m[1]));
+  const cards=[...main.matchAll(/^    \{domain:'[^\n]*$/gm),...part.matchAll(/^      \{domain:'[^\n]*$/gm)].map(m=>m[0]);
+  const bad=cards.flatMap(c=>[...((c.match(/sources:\[([^\]]*)\]/)||[])[1]||'').matchAll(/'([^']+)'/g)].map(m=>m[1]).filter(k=>!srcKeys.has(k)));
+  assert.deepEqual(bad,[],'every realism card source key resolves');
+  assert(cards.length>=390,`realism cards: ${cards.length}`);
+  assert(part.split('\n').filter(l=>l.startsWith("      {domain:'")).every(l=>l.includes('Code Lab')),'only Code Lab bug cards load on open');
+  assert(main.includes("g.realismOpen=()=>{state.view='realism';save();render();codeLabEnsure()}")&&main.includes('g.frontierRealismPending=()=>codeLabLoad'),'opening the audit fetches its Code Lab cards, and tests can wait for them');
+  console.log(`realism audit: ${cards.length} cards, ${srcKeys.size} sources, Code Lab cards load on open`);}

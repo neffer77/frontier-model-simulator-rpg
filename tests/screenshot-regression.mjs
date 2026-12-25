@@ -41,6 +41,8 @@ async function settle(page,ms=80){await page.waitForTimeout(ms);await page.evalu
 async function sync(page){
   // Code Lab fetches its bug notes the first time it renders; wait for any fetch in flight so the capture is the loaded page.
   await page.evaluate(()=>window.frontierCodeBugsPending?.()||null);
+  // The realism audit fetches its Code Lab cards the first time it opens; wait for that too.
+  await page.evaluate(()=>window.frontierRealismPending?.()||null);
   // Company launchers are jointly organized by the dashboard and locked-state
   // systems. Drive both synchronously in a fixed order so screenshot capture is
   // independent of their MutationObserver scheduling order.
