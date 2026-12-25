@@ -31,7 +31,7 @@ function requestArchitectureReview(forkId){
 }
 function startMigrationCanary(forkId){
   ensureFamilyForkState();const fork=state.familyForks.forks.find(x=>x.id===forkId);if(!fork||fork.status==='promoted')return;const review=state.familyForks.reviews.find(x=>x.id===fork.reviewId);if(review?.verdict==='block'){log('Architecture review blocks this canary.');save();render();return}
-  const risk=Math.max(.08,Number((1-fork.compatibilityScore+.08).toFixed(2))),cost=Number((.35+risk*.8).toFixed(2));if((state.cashM||0)<cost){log(`Canary requires $${cost.toFixed(2)}M.`);save();render();return}
+  const risk=Math.max(.08,Number((1-fork.compatibilityScore+.08).toFixed(2))),cost=Number((.35+risk*.8).toFixed(2));if((state.cashM||0)<cost){log(`Canary requires $${cost.toFixed(2)}M. You have $${(state.cashM||0).toFixed(2)}M.`);save();render();return}
   state.cashM-=cost;state.day=(state.day||1)+1;const id=`CAN-${String(state.familyForks.nextCanaryId++).padStart(3,'0')}`;const roll=Math.random();const result=roll>risk?'pass':'fail';const canary={id,forkId,status:result,day:state.day,risk,costM:cost,metrics:result==='pass'?{lossDelta:.01,throughputDelta:.08,errorRateDelta:-.01}:{lossDelta:.11,throughputDelta:-.07,errorRateDelta:.09}};state.familyForks.canaries.push(canary);fork.canaryId=id;fork.status=result==='pass'?'canary_passed':'canary_failed';state.familyForks.history.push({day:state.day,type:'canary.'+result,forkId,id});log(`${result==='pass'?'✅':'⚠️'} Canary ${result}: ${fork.id}.`);save();render();
 }
 function promoteFamilyFork(forkId){
