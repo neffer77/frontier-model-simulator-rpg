@@ -7,12 +7,12 @@
   "responsiveMatrixVersion": 1,
   "playwrightVersion": "1.54.2",
   "expectedCaptureCount": 255,
-  "generatedAt": "2026-12-25T20:25:04Z",
-  "promotedAt": "2026-12-25T20:25:04.000Z",
+  "generatedAt": "2026-12-25T20:33:01Z",
+  "promotedAt": "2026-12-25T20:33:01.000Z",
   "promotion": {
     "item": "13.17",
     "reviewed": true,
-    "reviewedBy": "Claude (realism-audit and Code Lab captures at 391 bugs: all seven new cards reviewed in phone-size crops and the phone Code Lab capture in full, no overflow or cut text)",
+    "reviewedBy": "Claude (realism-audit and Code Lab captures at 321 bugs: all seven new cards reviewed in phone-size crops and the phone Code Lab capture in full, no overflow or cut text)",
     "candidateSha256": "bc70e1cb42764caaffcce946621c1c1cdb60d8ab5bc4c00f65149b617a14dd8f",
     "candidateFile": "CI run for x (screenshot regression)"
   },
@@ -820,10 +820,10 @@
       "screenId": "workstation"
     },
     "phone-landscape/route-code-lab": {
-      "sha256": "c62890266fc5a0baf19a9f42b8a424bf7ef2c4a5defcde8edd95061ef76fdecf",
+      "sha256": "097e9285903b9f32f414077608fa2905d0f4cd217fd3a39047e9aa0ed0f76e56",
       "width": 844,
-      "height": 8653,
-      "bytes": 1404790,
+      "height": 8868,
+      "bytes": 1430743,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -1476,10 +1476,10 @@
       "screenId": "workstation"
     },
     "tablet/route-code-lab": {
-      "sha256": "3616fbbc9b3fcf906fdf03d09269a210a164f53ea1c3e0077d034ca92685ef98",
+      "sha256": "ddd8c7c52dc8bf595ff053647c32af73c59d350f3b415cc85c82ee88f7ee0241",
       "width": 834,
-      "height": 8978,
-      "bytes": 1406217,
+      "height": 9194,
+      "bytes": 1447568,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -2132,10 +2132,10 @@
       "screenId": "workstation"
     },
     "desktop/route-code-lab": {
-      "sha256": "7fab11cf34b410b34d59fedfbb784f71d74cf299ba0cd03971fcead82a86b4c1",
+      "sha256": "07bf65138f1ce361fb4d7936862e02a0ab324ad173a3ca0dba136cf544e3feac",
       "width": 1440,
-      "height": 7741,
-      "bytes": 1535373,
+      "height": 7933,
+      "bytes": 1570030,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
@@ -2788,10 +2788,10 @@
       "screenId": "workstation"
     },
     "wide/route-code-lab": {
-      "sha256": "b70cfc6f92451f3cb8cbe36e9c9619a30fdcfcd1909d9f866944c836058c0222",
+      "sha256": "6866e0561d4b230daf1721bc7d8515c075b981c2aaff4ab30e44e6af48613bf0",
       "width": 1920,
-      "height": 7741,
-      "bytes": 1923852,
+      "height": 7933,
+      "bytes": 1908767,
       "label": "Code Lab",
       "stateClasses": [
         "unlocked",
