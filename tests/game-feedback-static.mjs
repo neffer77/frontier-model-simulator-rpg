@@ -124,7 +124,7 @@ console.log('week close and overtake checks passed');
   assert(lab.includes('It is now permanent company history. ${shipEarnedText(earned)}'),'the ship line says what it paid');
   assert(lab.includes('if(!state.models.slice(0,-1).some(x=>x.tier===m.tier))log(`🆕 Your first ${m.tier} model shipped.`);'),'the first ship of each tier is called out');
   assert(lab.includes('if(state.models.length>=5&&state.models.length%5===0){const gain='),'every fifth ship is a lineage milestone');
-  assert(lab.includes('if(prevBest&&m.score<prevBest)log(`📉 ${m.name} lands ${prevBest-m.score} below your best of ${prevBest}.`);'),'a ship below your best says how far short it fell');
+  assert(lab.includes('if(prevBest&&m.score<prevBest)log(`📉 ${m.name} lands ${prevBest-m.score} below your best of ${prevBest}. A breakthrough or a bigger tier lifts the next one.`);'),'a ship below your best says how far short it fell');
   assert(lab.includes('day:state.day,days:Math.max(0,state.day-(Number(r.startedDay)||state.day)),'),'each shipped model records how many days it trained');
   assert(lab.includes('if(prevBest&&Math.floor(m.score/10)>Math.floor(prevBest/10))log(`🎯 ${m.name} is your first model at ${Math.floor(m.score/10)*10} or above.`);'),'crossing a multiple of ten is a milestone');
   assert(lab.includes('let upRun=0;for(let i=state.models.length-1;i>0&&state.models[i].score>state.models[i-1].score;i--)upRun++;if(upRun>=2)log(`📈 ${upRun+1} better models in a row.`);'),'three or more better models in a row is called out');
@@ -178,6 +178,8 @@ console.log('tier projection checks passed');
   assert(lab.includes('const incNow=INCIDENTS.find(i=>i.id===r.incident);log(`🔴 ${r.name}: engineering incident requires intervention.${incNow?` ${incNow.title}.`:""}`)'),'an incident alert names the incident');
   assert(lab.includes('log(`Infrastructure expansion requires ${money(cost)}. You have ${money(state.cashM)}.`)'),'a short expansion says how much cash you have');
   assert(lab.includes('log(`${ok?"✅":"⚠️"} ${inc.title}: ${c[2]}${ok?" +1 research insight.":""}`)'),'a right incident call says it paid an insight');
+  assert(lab.includes('const pool=INCIDENTS.filter(i=>r==="Full-Stack Frontier Engineer"||i.role===r||i.id==="nan").length;log(`Role switched to ${r}. ${pool} incident type${pool===1?"":"s"} can come up in this role.`)'),'a role switch says how many incident types it brings');
+  assert(lab.includes('below your best of ${prevBest}. A breakthrough or a bigger tier lifts the next one.`)'),'a weaker model says how to lift the next one');
   assert(lab.includes('Every later model ships about 1.5 capability higher. ${state.tech.length} of ${TECH_TREE.length} researched.'),'a breakthrough counts how much of the tree is done');
   assert(lab.includes('log(`Need ${t.cost} research insight; you have ${state.research}.`)'),'a research you cannot afford says how much insight you have');
   assert(/\.run-progress \.run-ship\{[^}]*font-size:12px/.test(css),'the run projection reads at 12px')}
