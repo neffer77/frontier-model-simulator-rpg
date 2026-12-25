@@ -28,4 +28,6 @@ for(const file of ['shared-control-system.css','shared-control-system.js']){
   assert(sw.includes(`'./${file}'`),`service worker must cache ${file}`);
 }
 assert(/frontier-lab-v\d+/.test(sw),'service worker cache must remain versioned after Item 13.6');
+// A long aria-label that only mentions "more" (a Code Lab bug tile) is not an icon button; short Close/Menu/More labels still are.
+{const js=fs.readFileSync(new URL('../shared-control-system.js',import.meta.url),'utf8');assert(js.includes("/^(close|dismiss|menu|more)\\b/.test(label)||(/\\b(close|dismiss|menu|more)\\b/.test(label)&&label.split(/\\s+/).length<=3)"),'icon buttons are matched by short labels only')}
 console.log(JSON.stringify({sharedControlStatic:'pass',variants:7},null,2));

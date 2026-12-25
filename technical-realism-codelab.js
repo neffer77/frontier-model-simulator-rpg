@@ -1,6 +1,7 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      jacob18:{title:'Jacob et al. (2018): Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference',url:'https://arxiv.org/abs/1712.05877'},
       bert:{title:'Devlin et al. (2019): BERT, Pre-training of Deep Bidirectional Transformers for Language Understanding',url:'https://arxiv.org/abs/1810.04805'},
       tiktoken:{title:'OpenAI tiktoken: special tokens and encode_ordinary',url:'https://github.com/openai/tiktoken'},
       sacrebleu:{title:'Post (2018): A Call for Clarity in Reporting BLEU Scores',url:'https://arxiv.org/abs/1804.08771'},
@@ -587,6 +588,13 @@
       {domain:'Reduce op',status:'grounded',claim:'torch.distributed.all_reduce combines tensors with a reduction operator, SUM by default, across all ranks.',note:'The accuracies in the Code Lab bug are illustrative.',sources:['ptallreduce']},
       {domain:'Raw votes',status:'grounded',claim:'Self-consistency picks the most common final answer, so equal answers must be compared after normalization.',note:'The accuracy drop in the Code Lab bug is illustrative.',sources:['selfconsistency']},
       {domain:'Stale cache',status:'grounded',claim:'A KV cache stores one sequence’s keys and values, and serving systems keep a separate cache for each request.',note:'The overflow in the Code Lab bug is illustrative.',sources:['vllm','hfgenerate']},
+      {domain:'EMA buffers',status:'grounded',claim:'Batch norm keeps running statistics as buffers, not parameters, so an EMA copy of a model must copy or track them separately.',note:'The accuracies in the Code Lab bug are illustrative.',sources:['ioffe15','meanteacher']},
+      {domain:'Reinit after load',status:'grounded',claim:'load_state_dict copies saved tensors into a model, and any initialization run afterwards overwrites them.',note:'The step-0 loss in the Code Lab bug is ln(32,000), a uniform guess.',sources:['ckptrecipe','ptmoduletrain']},
+      {domain:'Token shuffle',status:'grounded',claim:'Language models predict each token from the ones before it, so pretraining shuffles whole sequences, never the tokens within them.',note:'The loss floor in the Code Lab bug is illustrative.',sources:['gpt2','ptdataloader']},
+      {domain:'Group size',status:'grounded',claim:'GRPO computes advantages relative to a group of completions for the same prompt, so a group of one gives zero advantage.',note:'The step count in the Code Lab bug is illustrative.',sources:['grpo','drgrpo']},
+      {domain:'Vocab shard',status:'grounded',claim:'Megatron-LM’s vocab-parallel embedding masks ids outside each rank’s slice before the all-reduce.',note:'The losses in the Code Lab bug are illustrative.',sources:['megatronlm','megatron']},
+      {domain:'Thresholded AUC',status:'grounded',claim:'AUROC sweeps every threshold over continuous scores and equals the chance a positive outranks a negative.',note:'The AUROC values in the Code Lab bug are illustrative.',sources:['fawcett06','hanley82']},
+      {domain:'Zero point',status:'grounded',claim:'Asymmetric quantization dequantizes as scale times the code minus the zero point.',note:'The perplexities in the Code Lab bug are illustrative.',sources:['jacob18','gptq']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},

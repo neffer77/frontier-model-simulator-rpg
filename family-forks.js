@@ -20,7 +20,7 @@ function createFamilyFork(sourceFamilyId,targetArch){
   const compat=compatibilityFor(source.architecture,targetArch),score=compatibilityScore(compat),econ=familyEconomics(sourceFamilyId),cost=Number((1.1*econ.migrationFriction*(1+(1-score))).toFixed(2));
   if((state.cashM||0)<cost){log(`Family fork requires $${cost.toFixed(2)}M.`);save();render();return}
   state.cashM-=cost;const id=`FORK-${String(state.familyForks.nextForkId++).padStart(3,'0')}`;
-  const fork={id,sourceFamilyId,targetArch,status:'candidate',createdDay:state.day||1,compatibility:compat,compatibilityScore:score,costM:cost,canaryId:null,reviewId:null};state.familyForks.forks.push(fork);state.familyForks.history.push({day:state.day||1,type:'fork.created',id,sourceFamilyId,targetArch});log(`🌿 Created ${ARCH_CHOICES[targetArch].name} fork from ${familyRootName(sourceFamilyId)}.`);save();render();
+  const fork={id,sourceFamilyId,targetArch,status:'candidate',createdDay:state.day||1,compatibility:compat,compatibilityScore:score,costM:cost,canaryId:null,reviewId:null};state.familyForks.forks.push(fork);state.familyForks.history.push({day:state.day||1,type:'fork.created',id,sourceFamilyId,targetArch});log(`🌿 Created ${ARCH_CHOICES[targetArch].name} fork from ${familyRootName(sourceFamilyId)}. Run an architecture review next.`);save();render();
 }
 function requestArchitectureReview(forkId){
   ensureFamilyForkState();const fork=state.familyForks.forks.find(x=>x.id===forkId);if(!fork)return;
