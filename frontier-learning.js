@@ -533,6 +533,13 @@
     LIB.c.SHAREDLOG,
     LIB.c.INDEXBASE,
     LIB.c.NAMEDJUDGE,
+    LIB.c.MASKEDMEAN,
+    LIB.c.PADIDX,
+    LIB.c.RETAINGRAPH,
+    LIB.c.SPLITHALVES,
+    LIB.c.KLTARGET,
+    LIB.c.SAMPLERSEED,
+    LIB.c.PRECISIONK,
     LIB.c.DDP,
   ].filter(Boolean).map(Object.freeze));
   const BY_ID=new Map(CONCEPTS.map(c=>[c.id,c])),BY_TERM=new Map(CONCEPTS.map(c=>[c.term,c]));
@@ -958,6 +965,13 @@
     SHAREDLOG:LIB.r.SHAREDLOG,
     INDEXBASE:LIB.r.INDEXBASE,
     NAMEDJUDGE:LIB.r.NAMEDJUDGE,
+    MASKEDMEAN:LIB.r.MASKEDMEAN,
+    PADIDX:LIB.r.PADIDX,
+    RETAINGRAPH:LIB.r.RETAINGRAPH,
+    SPLITHALVES:LIB.r.SPLITHALVES,
+    KLTARGET:LIB.r.KLTARGET,
+    SAMPLERSEED:LIB.r.SAMPLERSEED,
+    PRECISIONK:LIB.r.PRECISIONK,
     DEDUP:[
       {id:'dedup-shard',prompt:'Dedup runs separately on each of 512 shards. Which duplicates can it never remove?',
         options:[['cross','Copies that sit in different shards'],['exact','Exact copies in the same shard'],['near','Near copies in the same shard']],answer:'cross',

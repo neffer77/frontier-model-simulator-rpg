@@ -185,7 +185,8 @@ console.log('tier projection checks passed');
   assert(lab.includes('log(`Finish the active run first: ${state.activeRun.name} is ${Math.round(state.activeRun.progress)}% done.`)'),'a blocked launch says how far the active run is');
   assert(lab.includes('state.activeRun?" One day lost, and the run slips 2%.":" One day lost."'),'a wrong incident call says what it cost');
   assert(lab.includes('Every later model ships about 1.5 capability higher. ${state.tech.length} of ${TECH_TREE.length} researched.'),'a breakthrough counts how much of the tree is done');
-  assert(lab.includes('log(`Need ${t.cost} research insight; you have ${state.research}.`)'),'a research you cannot afford says how much insight you have');
+  assert(lab.includes('log(`Need ${t.cost} research insight; you have ${state.research}. Shipped models and resolved incidents earn more.`)'),'a research you cannot afford says how much insight you have and how to earn more');
+  assert(lab.includes('You are short ${sh.join(" and ")}.') && lab.includes('`${money(t.costM-state.cashM)} of cash`'),'a run you cannot afford names exactly what you are short of');
   assert(/\.run-progress \.run-ship\{[^}]*font-size:12px/.test(css),'the run projection reads at 12px')}
 console.log('run projection and lineage checks passed');
 {const api=new Function(`${grab(lab,'bestModelIndex')};return bestModelIndex`)();
