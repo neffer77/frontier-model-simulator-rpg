@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "5ab9df6a42c98f466dfeb4f33b50893bc6e5370a",
+  "main_sha": "abafd052fdb2988434837daf2de2b7af78f975ba",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "5ab9df6a42c98f466dfeb4f33b50893bc6e5370a",
+  "latest_deployed_sha": "abafd052fdb2988434837daf2de2b7af78f975ba",
   "items": [
     {
       "id": "P5.0",
@@ -1435,6 +1435,17 @@
         "PR #294: Code Lab bugs 357 to 363 (double optimizer step, clamped loss, collapsed whitespace, prompt-free reward, shared log file, index base, named judge) with seven realism cards; milestone and expansion lines; EvalBench browser check waits for its scripts before seeding",
         "First CI run changed only the ten expected captures and hit the EvalBench load race; Claude reviewed and accepted the captures, fixed the race, and the second run passed",
         "Live on Pages at 5ab9df6 (25 Dec 2026 19:02 UTC build, 11:02 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-364-370",
+      "status": "verified",
+      "verified_sha": "abafd052fdb2988434837daf2de2b7af78f975ba",
+      "blockers": [],
+      "evidence": [
+        "PR #295: Code Lab bugs 364 to 370 (masked mean, padding_idx, retained graph, split halves, KL target, sampler seed, precision@k) with seven realism cards; research and run shortfall lines",
+        "First CI run changed only the ten expected captures; Claude reviewed and accepted them and the second run passed, including the steadied EvalBench check",
+        "Live on Pages at abafd05 (25 Dec 2026 19:23 UTC build, 11:23 AM Pacific)"
       ]
     }
   ]

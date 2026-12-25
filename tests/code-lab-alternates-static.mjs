@@ -24,10 +24,12 @@ const ALT=[
   ['asyncwait','    dist.all_reduce(t, async_op=True)',`    dist.all_reduce(t, ${SUM}, async_op=True).wait()`,'explicit SUM, then wait'],
   ['localrank',"    dist.init_process_group('nccl')\n    torch.cuda.set_device(int(os.environ['RANK']))",'    local_rank = int(os.environ["LOCAL_RANK"])\n    torch.cuda.set_device(local_rank)\n    dist.init_process_group(backend="nccl")','local_rank variable, double quotes, backend keyword (B22)'],
   ['localrank',"    torch.cuda.set_device(int(os.environ['RANK']))",'    torch.cuda.set_device(int(os.environ["LOCAL_RANK"]))','double quotes (B22)'],
+  ['zerolate','    loss = model(batch).loss\n    loss.backward()\n    opt.zero_grad()\n    opt.step()','    opt.zero_grad(set_to_none=True)\n    loss = model(batch).loss\n    loss.backward()\n    opt.step()','set_to_none=True, the PyTorch 2 default (B25)'],
+  ['accumzero','    for mb in micro_batches:\n        opt.zero_grad()\n','    opt.zero_grad(set_to_none=True)\n    for mb in micro_batches:\n','set_to_none=True before the loop'],
   ['klargs',"    return F.kl_div(t, s, reduction='batchmean')",'    return F.kl_div(s, t, reduction="batchmean")','double quotes (B24)'],
 ];
-// Mirrors codeQuoteForms in code-lab.js: double quotes are also tried as single quotes.
-const forms=code=>code.includes('"')?[code,code.replace(/"/g,"'")]:[code];
+// Mirrors codeQuoteForms in code-lab.js: double quotes are also tried as single quotes, and zero_grad(set_to_none=True) as zero_grad().
+const forms=code=>{const out=[code],add=v=>{if(!out.includes(v))out.push(v)};if(code.includes('"'))add(code.replace(/"/g,"'"));for(const v of [...out])if(v.includes('zero_grad(set_to_none=True)'))add(v.split('zero_grad(set_to_none=True)').join('zero_grad()'));return out};
 const pass=(test,code)=>forms(code).some(v=>typeof test==='function'?!!test(v):test.test(v));
 assert(src.includes('function codeQuoteForms(code)')&&src.includes('forms.some(v=>rule.test(v))')&&src.includes('codeQuoteForms(c.code).some(v=>fx[0].test(v))'),'tests and fault checks accept double-quoted strings');
 for(const [id,from,to,why] of ALT){const s=S[id];assert(s,`unknown Code Lab bug ${id}`);assert(s.starter.includes(from),`${id}: the starter no longer contains the line this alternate replaces`);
