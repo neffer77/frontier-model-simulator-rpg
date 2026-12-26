@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "fe71bd00a40e342cab8b3070c252fe88f412b99a",
+  "main_sha": "691af26ec935c5a643b05e88ecce525e9f196083",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "fe71bd00a40e342cab8b3070c252fe88f412b99a",
+  "latest_deployed_sha": "691af26ec935c5a643b05e88ecce525e9f196083",
   "items": [
     {
       "id": "P5.0",
@@ -1806,6 +1806,17 @@
         "PR #327: Code Lab bugs 588 to 594 (EMA half-life, 1 - sqrt cooldown, RFT dedup, pipeline traffic, unpaired error bars, SmoothQuant, alphabetic words) with seven realism cards and two new sources; executive action and leadership transition log lines",
         "Claude reviewed all seven new realism cards in phone-size crops and the picker at 594 bugs, and accepted the ten changed captures",
         "Live on Pages at fe71bd0 (deploy finished 26 Dec 2026 16:09 UTC, 8:09 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-595-601",
+      "status": "verified",
+      "verified_sha": "691af26ec935c5a643b05e88ecce525e9f196083",
+      "blockers": [],
+      "evidence": [
+        "PR #328: Code Lab bugs 595 to 601 (Muon RMS scale, mixture epochs, overlong penalty, overlapped step time, temperature scaling, speculative yield, URL normalization) with seven realism cards; retention and upkeep-budget log lines",
+        "Claude reviewed all seven new realism cards in phone-size crops and the picker at 601 bugs, and accepted the ten changed captures",
+        "Live on Pages at 691af26 (deploy finished 26 Dec 2026 16:38 UTC, 8:38 AM Pacific)"
       ]
     }
   ]
