@@ -230,6 +230,8 @@ assert.match(read('workstation.js'), /did not address the dominant cause\. It co
 assert.match(read('command-adapters.js'), /Code Lab: new rank, \$\{rank1\.label\}\.\$\{\(\(\)=>\{try\{const ids=Object\.keys\(codeScenarios\(\)\),n=codeRankNext\(/, 'rank-up line names the fixes to the next rank');
 assert.match(read('architecture-migrations.js'), /Architecture migration requires \$\$\{c\.cashM\.toFixed\(2\)\}M\. You have \$\$\{\(state\.cashM\|\|0\)\.toFixed\(2\)\}M\./, 'architecture migration cost line says how much cash you have');
 assert(read('code-lab.js').includes("far=Math.abs(m.getBoundingClientRect().top)>2*(window.innerHeight||800);m.scrollIntoView({block:'start',behavior:calm||far?'auto':'smooth'})"), 'a bug picked from far down the list jumps straight to its brief');
+assert.match(read('architecture-migrations.js'), /Migration \$\{p\.title\}: \$\{p\.daysRemaining\} day\$\{p\.daysRemaining===1\?'':'s'\} left\./, 'migration progress spells out the days left');
+assert.match(read('family-forks.js'), /Rolled back \$\{fork\.id\}\. The source family stays primary, and you can fork it again\./, 'rollback line says what you can do next');
 console.log('run call streak checks passed');
 
 

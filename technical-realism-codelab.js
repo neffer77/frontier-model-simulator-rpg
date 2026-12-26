@@ -1,6 +1,12 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      neox22:{title:'Black et al. (2022): GPT-NeoX-20B, An Open-Source Autoregressive Language Model',url:'https://arxiv.org/abs/2204.06745'},
+      lightman23:{title:'Lightman et al. (2023): Let’s Verify Step by Step',url:'https://arxiv.org/abs/2305.20050'},
+      uesato22:{title:'Uesato et al. (2022): Solving math word problems with process- and outcome-based feedback',url:'https://arxiv.org/abs/2211.14275'},
+      sokolova09:{title:'Sokolova and Lapalme (2009): A systematic analysis of performance measures for classification tasks',url:'https://doi.org/10.1016/j.ipm.2009.03.002'},
+      orca22:{title:'Yu et al. (2022): Orca, A Distributed Serving System for Transformer-Based Generative Models',url:'https://www.usenix.org/conference/osdi22/presentation/yu'},
+      pineau21:{title:'Pineau et al. (2021): Improving Reproducibility in Machine Learning Research',url:'https://arxiv.org/abs/2003.12206'},
       muennighoff23:{title:'Muennighoff et al. (2023): Scaling Data-Constrained Language Models',url:'https://arxiv.org/abs/2305.16264'},
       kudo18:{title:'Kudo and Richardson (2018): SentencePiece, A simple and language independent subword tokenizer and detokenizer',url:'https://arxiv.org/abs/1808.06226'},
       pezeshkpour23:{title:'Pezeshkpour and Hruschka (2023): Large Language Models Sensitivity to The Order of Options in Multiple-Choice Questions',url:'https://arxiv.org/abs/2308.11483'},
@@ -632,6 +638,13 @@
       {domain:'One-sided norm',status:'grounded',claim:'Exact-match graders apply the same normalization to prediction and gold answer.',note:'The share of impossible items in the Code Lab bug is illustrative.',sources:['squad','lmeval']},
       {domain:'Per-token decode',status:'grounded',claim:'Byte-level BPE tokens can hold part of a UTF-8 character, so text is decoded from whole sequences.',note:'The garbled share in the Code Lab bug is illustrative.',sources:['gpt2','sennrich']},
       {domain:'Tokenizer sample',status:'grounded',claim:'Subword tokenizers learn from the frequencies in their training sample, which should represent the whole corpus.',note:'The extra token cost in the Code Lab bug is illustrative.',sources:['sennrich','kudo18']},
+      {domain:'NaN in where',status:'grounded',claim:'Autograd differentiates both branches of torch.where, so an infinite masked branch gives NaN gradients.',note:'The batch in the Code Lab bug is illustrative.',sources:['ptautograd','dlbook']},
+      {domain:'Partial rotary',status:'grounded',claim:'Some models, such as GPT-NeoX, apply rotary embeddings to only part of each attention head.',note:'The loss values in the Code Lab bug are illustrative.',sources:['rope','neox22']},
+      {domain:'PRM sum',status:'grounded',claim:'Process reward models score each step, and solutions are ranked by the product or minimum of step scores.',note:'The error rate in the Code Lab bug is illustrative.',sources:['lightman23','uesato22']},
+      {domain:'fp16 all-reduce',status:'grounded',claim:'fp16 has a narrow range, so gradient sums across many ranks are done in fp32 or bf16.',note:'The skip rate in the Code Lab bug is illustrative.',sources:['micikevicius','ptallreduce']},
+      {domain:'Empty category',status:'grounded',claim:'Macro averages weigh each category equally and are defined only over categories with items.',note:'The empty category in the Code Lab bug is illustrative.',sources:['sokolova09','lmeval']},
+      {domain:'Block leak',status:'grounded',claim:'Paged KV caches allocate fixed blocks per request, and continuous batching reuses them as requests finish.',note:'The six-hour figure in the Code Lab bug is illustrative.',sources:['vllm','orca22']},
+      {domain:'Unseeded split',status:'grounded',claim:'Data splits are a large source of variance, so they must be fixed by a seed and reported.',note:'The loss drop in the Code Lab bug is illustrative.',sources:['bouthillier21','pineau21']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
