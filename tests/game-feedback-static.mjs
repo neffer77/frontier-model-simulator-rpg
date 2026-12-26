@@ -268,6 +268,8 @@ assert(read('ecosystem-strategy.js').includes('standard for $${cost/1e6}M'), 'co
 assert(read('policy-regulatory.js').includes('Access policy is now'), 'an access policy says what it changes');
 assert(read('ecosystem-strategy.js').includes('Platform is now a'), 'choosing platform openness says what it changes');
 assert(read('executive-politics.js').includes('as successor: readiness is now'), 'naming a successor says how ready they are');
+assert(read('executive-politics.js').includes('are now allies: both gain loyalty'), 'an executive alliance says what it changes');
+assert(read('executive-politics.js').includes('are now rivals: both are likelier to leave'), 'an executive rivalry says what it costs');
 console.log('run call streak checks passed');
 
 

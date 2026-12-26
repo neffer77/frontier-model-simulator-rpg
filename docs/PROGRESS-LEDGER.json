@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "7cf5adc3d8c7f052e1367aeb421916c9e67ec6eb",
+  "main_sha": "2d6ac05807019fc33d25217a1cf92fc777fd2077",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "7cf5adc3d8c7f052e1367aeb421916c9e67ec6eb",
+  "latest_deployed_sha": "2d6ac05807019fc33d25217a1cf92fc777fd2077",
   "items": [
     {
       "id": "P5.0",
@@ -1773,6 +1773,17 @@
         "PR #324: Code Lab bugs 567 to 573 (Nesterov, repeated data, reward-model ensemble, activation memory, Kendall's tau, contrastive search, Bloom filter) with seven realism cards; standards and access-policy log lines",
         "Claude reviewed all seven new realism cards in phone-size crops and the picker at 573 bugs, and accepted the ten changed captures",
         "Live on Pages at 7cf5adc (deploy finished 26 Dec 2026 14:17 UTC, 6:17 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-574-580",
+      "status": "verified",
+      "verified_sha": "2d6ac05807019fc33d25217a1cf92fc777fd2077",
+      "blockers": [],
+      "evidence": [
+        "PR #325: Code Lab bugs 574 to 580 (stochastic depth, fertility, DPO plus NLL, all-gather volume, micro F1, eta sampling, domain blocklist) with seven realism cards and six new sources; openness and successor log lines; bug notes from 574 on moved to code-lab-bugs-3.js",
+        "Claude reviewed all seven new realism cards in phone-size crops and the picker at 580 bugs, and accepted the ten changed captures",
+        "Live on Pages at 2d6ac05 (deploy finished 26 Dec 2026 15:11 UTC, 7:11 AM Pacific)"
       ]
     }
   ]

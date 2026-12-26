@@ -3,9 +3,9 @@
 // Alternates come from play-test reports (B9 GradScaler, B18 judge order, B20 explicit ReduceOp.SUM) and forms that mean the same call.
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
 const src=fs.readFileSync('code-lab.js','utf8');const ctx={window:{}};vm.createContext(ctx);
-vm.runInContext(fs.readFileSync('code-lab-scenarios-2.js','utf8'),ctx,{filename:'code-lab-scenarios-2.js'});
+for(const f of ['code-lab-scenarios-2.js','code-lab-scenarios-3.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f});
 const si=src.indexOf('const CODE_SCENARIOS=');const se=src.indexOf('\n};',si)+3;assert(si>=0&&se>si,'code-lab.js defines CODE_SCENARIOS');
-vm.runInContext(src.slice(si,se).replace('const CODE_SCENARIOS=','var CODE_SCENARIOS=')+';Object.assign(CODE_SCENARIOS,window.FRONTIER_CODE_SCENARIOS_MORE.scenarios);',ctx,{filename:'code-lab.js'});
+vm.runInContext(src.slice(si,se).replace('const CODE_SCENARIOS=','var CODE_SCENARIOS=')+';Object.assign(CODE_SCENARIOS,window.FRONTIER_CODE_SCENARIOS_MORE.scenarios,window.FRONTIER_CODE_SCENARIOS_3.scenarios);',ctx,{filename:'code-lab.js'});
 const S=ctx.CODE_SCENARIOS;
 const SUM='op=dist.ReduceOp.SUM';
 const ALT=[

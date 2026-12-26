@@ -1,6 +1,13 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      ash20:{title:'Ash and Adams (2020): On Warm-Starting Neural Network Training',url:'https://arxiv.org/abs/1910.08475'},
+      singh24:{title:'Singh and Strouse (2024): Tokenization counts, the impact of tokenization on arithmetic in frontier LLMs',url:'https://arxiv.org/abs/2402.14903'},
+      slichf23:{title:'Zhao et al. (2023): SLiC-HF, Sequence Likelihood Calibration with Human Feedback',url:'https://arxiv.org/abs/2305.10425'},
+      zero20:{title:'Rajbhandari et al. (2020): ZeRO, Memory Optimizations Toward Training Trillion Parameter Models',url:'https://arxiv.org/abs/1910.02054'},
+      lakens13:{title:'Lakens (2013): Calculating and reporting effect sizes to facilitate cumulative science',url:'https://doi.org/10.3389/fpsyg.2013.00863'},
+      dsv2:{title:'DeepSeek-AI (2024): DeepSeek-V2, A Strong, Economical, and Efficient Mixture-of-Experts Language Model',url:'https://arxiv.org/abs/2405.04434'},
+      shazeer19:{title:'Shazeer (2019): Fast Transformer Decoding, One Write-Head is All You Need',url:'https://arxiv.org/abs/1911.02150'},
       huang16sd:{title:'Huang et al. (2016): Deep Networks with Stochastic Depth',url:'https://arxiv.org/abs/1603.09382'},
       deit21:{title:'Touvron et al. (2021): Training data-efficient image transformers and distillation through attention',url:'https://arxiv.org/abs/2012.12877'},
       rust21:{title:'Rust et al. (2021): How Good is Your Tokenizer? On the Monolingual Performance of Multilingual Language Models',url:'https://arxiv.org/abs/2012.15613'},
@@ -880,6 +887,13 @@
       {domain:'Micro F1',status:'grounded',claim:'Micro F1 pools true positives, false positives and false negatives across classes before computing one score.',note:'The intent counts in the Code Lab bug are illustrative.',sources:['sokolova09','sklearnprec']},
       {domain:'Eta sampling',status:'grounded',claim:'Eta sampling truncates below min(ε, √ε·e^(−H)), lowering the floor for high-entropy distributions.',note:'The diversity figure in the Code Lab bug is illustrative.',sources:['hewitt22','holtzman20']},
       {domain:'Domain blocklist',status:'grounded',claim:'Web pretraining pipelines filter URLs against domain blocklists before processing text.',note:'The drop rate in the Code Lab bug is illustrative.',sources:['penedo23','fineweb24']},
+      {domain:'Shrink and perturb',status:'grounded',claim:'Shrinking warm-started weights and adding small noise closes the generalization gap of warm-starting.',note:'The accuracy gap in the Code Lab bug is illustrative.',sources:['ash20','adamw19']},
+      {domain:'Digit splitting',status:'grounded',claim:'LLaMA splits numbers into individual digits before BPE, and digit grouping affects arithmetic accuracy.',note:'The accuracy figure in the Code Lab bug is illustrative.',sources:['llama1','singh24']},
+      {domain:'SLiC hinge',status:'grounded',claim:'SLiC-HF calibrates sequence likelihoods with a hinge rank loss on preferred and dispreferred answers.',note:'The rater preference in the Code Lab bug is illustrative.',sources:['slichf23','dpo']},
+      {domain:'ZeRO-2 memory',status:'grounded',claim:'ZeRO stage 2 shards gradients and optimizer state, needing 2Ψ + 14Ψ/N bytes per GPU with mixed-precision Adam.',note:'The cluster figures in the Code Lab bug are illustrative.',sources:['zero20','fsdp23']},
+      {domain:'Cohen’s d',status:'grounded',claim:'Cohen’s d divides the difference in means by the pooled standard deviation.',note:'The effect sizes in the Code Lab bug are illustrative.',sources:['cohen88','lakens13']},
+      {domain:'MLA cache',status:'grounded',claim:'Multi-head latent attention caches a compressed latent and a decoupled RoPE key instead of full keys and values.',note:'The batch sizes in the Code Lab bug are illustrative.',sources:['dsv2','shazeer19']},
+      {domain:'Ellipsis rule',status:'grounded',claim:'Gopher’s quality filters drop documents where more than 30% of lines end with an ellipsis.',note:'The share of previews in the Code Lab bug is illustrative.',sources:['gopher21','fineweb24']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
