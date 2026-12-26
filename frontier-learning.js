@@ -673,6 +673,13 @@
     LIB.c.PARSEFAIL,
     LIB.c.CACHEADAPTER,
     LIB.c.DEDUPORDER,
+    LIB.c.BNMOMENTUM,
+    LIB.c.ROPEFP32,
+    LIB.c.REFTOKENS,
+    LIB.c.ERRFEEDBACK,
+    LIB.c.ZCRIT,
+    LIB.c.MULTIEOS,
+    LIB.c.MOJIBAKE,
     LIB.c.DDP,
   ].filter(Boolean).map(Object.freeze));
   const BY_ID=new Map(CONCEPTS.map(c=>[c.id,c])),BY_TERM=new Map(CONCEPTS.map(c=>[c.term,c]));
@@ -1238,6 +1245,13 @@
     PARSEFAIL:LIB.r.PARSEFAIL,
     CACHEADAPTER:LIB.r.CACHEADAPTER,
     DEDUPORDER:LIB.r.DEDUPORDER,
+    BNMOMENTUM:LIB.r.BNMOMENTUM,
+    ROPEFP32:LIB.r.ROPEFP32,
+    REFTOKENS:LIB.r.REFTOKENS,
+    ERRFEEDBACK:LIB.r.ERRFEEDBACK,
+    ZCRIT:LIB.r.ZCRIT,
+    MULTIEOS:LIB.r.MULTIEOS,
+    MOJIBAKE:LIB.r.MOJIBAKE,
     DEDUP:[
       {id:'dedup-shard',prompt:'Dedup runs separately on each of 512 shards. Which duplicates can it never remove?',
         options:[['cross','Copies that sit in different shards'],['exact','Exact copies in the same shard'],['near','Near copies in the same shard']],answer:'cross',
