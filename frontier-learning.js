@@ -617,6 +617,13 @@
     LIB.c.ONESIDENORM,
     LIB.c.TOKDECODE,
     LIB.c.TOKSAMPLE,
+    LIB.c.WHERENAN,
+    LIB.c.PARTROT,
+    LIB.c.PRMAGG,
+    LIB.c.FP16REDUCE,
+    LIB.c.EMPTYCAT,
+    LIB.c.BLOCKLEAK,
+    LIB.c.SEEDSPLIT,
     LIB.c.DDP,
   ].filter(Boolean).map(Object.freeze));
   const BY_ID=new Map(CONCEPTS.map(c=>[c.id,c])),BY_TERM=new Map(CONCEPTS.map(c=>[c.term,c]));
@@ -1126,6 +1133,13 @@
     ONESIDENORM:LIB.r.ONESIDENORM,
     TOKDECODE:LIB.r.TOKDECODE,
     TOKSAMPLE:LIB.r.TOKSAMPLE,
+    WHERENAN:LIB.r.WHERENAN,
+    PARTROT:LIB.r.PARTROT,
+    PRMAGG:LIB.r.PRMAGG,
+    FP16REDUCE:LIB.r.FP16REDUCE,
+    EMPTYCAT:LIB.r.EMPTYCAT,
+    BLOCKLEAK:LIB.r.BLOCKLEAK,
+    SEEDSPLIT:LIB.r.SEEDSPLIT,
     DEDUP:[
       {id:'dedup-shard',prompt:'Dedup runs separately on each of 512 shards. Which duplicates can it never remove?',
         options:[['cross','Copies that sit in different shards'],['exact','Exact copies in the same shard'],['near','Near copies in the same shard']],answer:'cross',
