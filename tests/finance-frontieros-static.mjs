@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 const read=file=>fs.readFileSync(file,'utf8');
 const runtime=read('finance-frontieros.js');
 const bridge=read('finance-dom-bridge.js');
-const command=read('finance-command.js');
+const command=read('finance-dom-bridge.js');
 const catalog=read('finance-catalog.js');
 const registry=read('frontier-app-registry.js');
 const html=read('index.html');
@@ -63,8 +63,7 @@ for(const asset of [
   'finance-frontieros.css',
   'finance-catalog.js',
   'finance-frontieros.js',
-  'finance-dom-bridge.js',
-  'finance-command.js'
+  'finance-dom-bridge.js'
 ]){
   assert(html.includes(asset),`browser delivery missing ${asset}`);
   assert(sw.includes(`./${asset}`),`PWA delivery missing ${asset}`);

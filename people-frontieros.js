@@ -30,3 +30,6 @@
   window.frontierPeopleOpen=open;window.frontierPeopleSetView=setView;window.frontierPeopleSelect=select;window.frontierPeopleGenerateIdea=generate;window.frontierPeopleSnapshot=snapshot;
   window.frontierEmitEvent?.('people.ready',{schemaVersion:1,views:VIEWS},{source:'people-frontieros'});
 })();
+// Folded in from people-command.js so it no longer needs its own runtime file.
+// P5.2.8 — Native People command
+(function(){'use strict';if(typeof window.frontierRegisterCommand!=='function')return;frontierRegisterCommand('people.open',(payload={})=>window.frontierPeopleOpen?.(payload),{source:'people-frontieros',description:'Open native FrontierOS People',replayable:true,idempotent:true});})();

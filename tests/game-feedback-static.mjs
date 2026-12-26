@@ -258,6 +258,8 @@ assert(read('slo-reliability.js').includes('minutes of downtime allowed per 30 d
 assert(read('slo-reliability.js').includes('now pages on the ${ESCALATION_PRESETS[policy].name.toLowerCase()} policy.'), 'changing escalation says what it does');
 assert(read('policy-regulatory.js').includes('Its compliance load is gone, and so is its market.'), 'leaving a market says what it changes');
 assert(read('portfolio-strategy.js').includes('initiatives count most.'), 'a new strategy theme says what it favours');
+assert(read('governance-board.js').includes('Fiduciary priority is the mission'), 'a fiduciary priority says what it changes');
+assert(read('employee-talent-memory.js').includes('Retention program funded for'), 'funding retention says what it buys');
 console.log('run call streak checks passed');
 
 
