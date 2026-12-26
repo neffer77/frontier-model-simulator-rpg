@@ -191,7 +191,7 @@ assert(read('architecture-migrations.js').includes("It takes ${def.days} day${de
 assert(read('architecture-migrations.js').includes('log(`Migration requires $${def.cashM.toFixed(1)}M. You have $${(state.cashM||0).toFixed(1)}M.`)')&&read('family-forks.js').includes('log(`Canary requires $${cost.toFixed(2)}M. You have $${(state.cashM||0).toFixed(2)}M.`)'));
 assert(ml.includes('planned for ${m.name}: ${e.title}. It measures ${e.metric}.`)')&&fs.readFileSync(new URL('../npc-team.js',import.meta.url),'utf8').includes("log(`💡 You approved ${e.name}'s ${idea.title} proposal. Their respect rises to ${e.respect}.`)")&&ml.includes("+1 research insight, and the finding joins ${m.name}'s discoveries.")&&ea.includes("{D:[58,'C'],C:[70,'B'],B:[82,'A'],A:[92,'S']}[grade]"),'adopted experiments and graded artifacts say what they earned and what is next');}
   {const cr=fs.readFileSync('career.js','utf8'),pm=fs.readFileSync('postmortems.js','utf8');assert(cr.includes('promoted from ${old} to ${p.next}. Respect and autonomy +5.`)')&&pm.includes("${e?` ${e.name}'s workload drops by 3.`:''}"),'promotions and finished corrective actions say what changed');}
-  {const ws=fs.readFileSync('workstation.js','utf8');assert(ws.includes('to run ${spec.title}. You have ${Math.floor(state.compute||0)}.`)'),'a tool you cannot afford says your compute');}
+  {const ws=fs.readFileSync('workstation.js','utf8');assert(ws.includes('to run ${spec.title}. You have ${Math.floor(state.compute||0)}. A funding round adds compute.`)'),'a tool you cannot afford says your compute');}
   {const hire=fs.readFileSync('hiring.js','utf8');assert(hire.includes('into ${c.team}, which now has ${n} ${n===1?"person":"people"}.')&&hire.includes(' ${e.orgTeam} is down to ${lt.memberIds.length}.'),'hires and departures say the team size after the change');}
   assert(lab.includes('You are short ${sh.join(" and ")}.') && lab.includes('`${money(t.costM-state.cashM)} of cash`'),'a run you cannot afford names exactly what you are short of');
   assert(/\.run-progress \.run-ship\{[^}]*font-size:12px/.test(css),'the run projection reads at 12px')}
@@ -234,6 +234,8 @@ assert.match(read('architecture-migrations.js'), /Migration \$\{p\.title\}: \$\{
 assert.match(read('family-forks.js'), /Rolled back \$\{fork\.id\}\. The source family stays primary, and you can fork it again\./, 'rollback line says what you can do next');
 assert.match(read('game.js'), /A focused lab costs \$100 and you have \$\$\{Math\.max\(0,Math\.floor\(state\.cash\)\)\}\. Complete a project first\./, 'study without budget says the cost and what you have');
 assert.match(read('family-forks.js'), /Architecture review blocks this canary\. Raise the fork’s compatibility to 55% or more, then review it again\./, 'blocked canary says how to unblock it');
+assert(read('command-adapters.js').includes("+1 research insight. ${Object.keys(c.domainDone).length} topic${Object.keys(c.domainDone).length===1?'':'s'} complete so far."), 'topic completion says how many topics are done');
+assert(read('workstation.js').includes('You have ${Math.floor(state.compute||0)}. A funding round adds compute.'), 'a tool you cannot afford says where compute comes from');
 console.log('run call streak checks passed');
 
 

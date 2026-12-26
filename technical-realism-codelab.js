@@ -1,6 +1,8 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      muller19:{title:'Müller, Kornblith and Hinton (2019): When Does Label Smoothing Help?',url:'https://arxiv.org/abs/1906.02629'},
+      penedo23:{title:'Penedo et al. (2023): The RefinedWeb Dataset for Falcon LLM',url:'https://arxiv.org/abs/2306.01116'},
       bengio12:{title:'Bengio (2012): Practical Recommendations for Gradient-Based Training of Deep Architectures',url:'https://arxiv.org/abs/1206.5533'},
       crosby03:{title:'Crosby and Wallach (2003): Denial of Service via Algorithmic Complexity Attacks',url:'https://www.usenix.org/conference/12th-usenix-security-symposium/denial-service-algorithmic-complexity-attacks'},
       pyhash:{title:'Python documentation: object.__hash__ and PYTHONHASHSEED',url:'https://docs.python.org/3/reference/datamodel.html#object.__hash__'},
@@ -655,6 +657,13 @@
       {domain:'Thousands commas',status:'grounded',claim:'Numeric graders normalize answer formats, such as removing commas, before comparing values.',note:'The failure rate in the Code Lab bug is illustrative.',sources:['gsm8k','lmeval']},
       {domain:'Per-rank sampling',status:'grounded',claim:'Tensor-parallel ranks must agree on every token, so one rank samples and the result is broadcast.',note:'The garbled share in the Code Lab bug is illustrative.',sources:['megatronlm','ptallgather']},
       {domain:'Salted hash',status:'grounded',claim:'Python salts str hashes per process, so stable shard assignment needs a digest such as MD5.',note:'The duplicate and missing shares in the Code Lab bug are illustrative.',sources:['pyhash','crosby03']},
+      {domain:'Double smoothing',status:'grounded',claim:'Label smoothing mixes the target with the uniform distribution once, and its strength affects calibration.',note:'The calibration shift in the Code Lab bug is illustrative.',sources:['szegedy','muller19']},
+      {domain:'Chunk length',status:'grounded',claim:'Next-token training offsets inputs and targets by one, so a full context needs one extra token.',note:'The quality drop in the Code Lab bug is illustrative.',sources:['gpt2','vaswani']},
+      {domain:'Top-p log-probs',status:'grounded',claim:'PPO ratios must use the distribution tokens were sampled from, and nucleus sampling renormalizes over the top-p tokens.',note:'The KL figure in the Code Lab bug is illustrative.',sources:['ppo37','holtzman']},
+      {domain:'Local expert counts',status:'grounded',claim:'The MoE load-balancing loss uses the fraction of all tokens routed to each expert.',note:'The expert share in the Code Lab bug is illustrative.',sources:['switch','gshard']},
+      {domain:'Substring match',status:'grounded',claim:'Exact match compares the normalized answer with the gold answer as a whole.',note:'The score inflation in the Code Lab bug is illustrative.',sources:['squad','lmeval']},
+      {domain:'Logit bias order',status:'grounded',claim:'Logit biases and bans are applied to scores before the softmax, keeping a valid distribution.',note:'The error rate in the Code Lab bug is illustrative.',sources:['hfgenerate','gpt2']},
+      {domain:'Drop every copy',status:'grounded',claim:'Deduplication keeps one copy of each repeated document.',note:'The corpus shares in the Code Lab bug are illustrative.',sources:['dedup','penedo23']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},

@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "193468098864746d3543a64f51103b89459dc946",
+  "main_sha": "782587000f7f31d59224178e99feef8c93b1d0b2",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "193468098864746d3543a64f51103b89459dc946",
+  "latest_deployed_sha": "782587000f7f31d59224178e99feef8c93b1d0b2",
   "items": [
     {
       "id": "P5.0",
@@ -1583,6 +1583,18 @@
         "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Unseeded split card) and accepted them; the second run passed",
         "JavaScript first load after this release: 2,494,791 of 2,500,000 bytes",
         "Live on Pages at 1934680 (26 Dec 2026 01:37 UTC build, 5:37 PM Pacific on 25 Dec)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-455-461",
+      "status": "verified",
+      "verified_sha": "782587000f7f31d59224178e99feef8c93b1d0b2",
+      "blockers": [],
+      "evidence": [
+        "PR #308: Code Lab bugs 455 to 461 (decay per step, MoE FLOPs, RM margin, send deadlock, thousands commas, per-rank sampling, salted hash) with seven realism cards and three new sources; study-budget and blocked-canary lines",
+        "Release budget v7: maxJavaScriptBytes 3,000,000 and maxInitialTransferBytes 3,500,000, Claude's call after the owner left build settings to Claude (25 Dec 2026, 6:02 PM PT)",
+        "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Salted hash card) and accepted them; the second run passed",
+        "Live on Pages at 7825870 (26 Dec 2026 02:20 UTC build, 6:20 PM Pacific on 25 Dec)"
       ]
     }
   ]
