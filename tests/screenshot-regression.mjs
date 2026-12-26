@@ -101,9 +101,10 @@ async function logCaptureEvidence(page,key,status,buffer){
     // Where the pixels differ: a hash per 32 horizontal bands of the exact capture, so a failing run and a
     // matching run can be compared band by band. Text and layout already match on the flaky captures.
     if(!previewAll){const bp=await page.context().newPage();
+      // Captures past the browser's image decode limit skip the band hashes, so the previews below still run.
       const bands=await bp.evaluate(async b64=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);
-        const n=32,bh=Math.ceil(img.height/n),out=[];for(let b=0;b<n;b++){const y=b*bh,h=Math.min(bh,img.height-y);if(h<=0)break;const d=new Uint32Array(g.getImageData(0,y,img.width,h).data.buffer);let x=0x811c9dc5;for(let i=0;i<d.length;i++){x^=d[i];x=Math.imul(x,0x01000193)>>>0}out.push(x.toString(16).padStart(8,'0').slice(0,6))}return {bh,w:img.width,h:img.height,out}},buffer.toString('base64'));
-      await bp.close();console.error(`BANDS ${key} ${status} ${bands.w}x${bands.h} band=${bands.bh} ${bands.out.join(',')}`)}
+        const n=32,bh=Math.ceil(img.height/n),out=[];for(let b=0;b<n;b++){const y=b*bh,h=Math.min(bh,img.height-y);if(h<=0)break;const d=new Uint32Array(g.getImageData(0,y,img.width,h).data.buffer);let x=0x811c9dc5;for(let i=0;i<d.length;i++){x^=d[i];x=Math.imul(x,0x01000193)>>>0}out.push(x.toString(16).padStart(8,'0').slice(0,6))}return {bh,w:img.width,h:img.height,out}},buffer.toString('base64')).catch(e=>({skip:String(e?.message||e).slice(0,80)}));
+      await bp.close();if(bands.skip)console.error(`BANDS ${key} ${status} skipped: ${bands.skip}`);else console.error(`BANDS ${key} ${status} ${bands.w}x${bands.h} band=${bands.bh} ${bands.out.join(',')}`)}
     // company-early flips between two exact images. Hash the same capture per 128px tile and per campus element,
     // so two runs show which element's pixels change, not only which rows.
     if(!previewAll&&key.endsWith('/company-early')){
