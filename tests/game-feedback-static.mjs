@@ -242,6 +242,8 @@ assert(read('command-adapters.js').includes('clean fixes in a row. +1 research i
 assert(read('career.js').includes('took on a stretch assignment: ${assignment.title}. Autonomy +4, workload +8.'), 'a stretch assignment says what it changed');
 assert(read('career.js').includes('mentored ${mentee.name}: +${xp} ${domain} experience.'), 'a mentoring session says what the mentee gained');
 assert(read('tech-debt.js').includes('${item.title} is back on the pay-down list.'), 'reconsidering a risk confirms it is back on the list');
+assert(read('career.js').includes('is now mentoring ${mentee.name}. Run a mentoring session to pass on experience.'), 'starting mentoring says what to do next');
+assert(read('career.js').includes('took ownership: autonomy +10, trust +3.'), 'a career choice says what it changed');
 console.log('run call streak checks passed');
 
 
