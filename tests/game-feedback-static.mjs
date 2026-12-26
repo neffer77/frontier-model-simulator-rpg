@@ -256,6 +256,8 @@ assert(read('program-learning.js').includes('program maturity now ${Math.round(s
 assert(read('workforce-planning.js').includes('easing its span of control.'), 'resolving span debt names the new manager');
 assert(read('slo-reliability.js').includes('minutes of downtime allowed per 30 days.'), 'setting an SLO says the downtime it allows');
 assert(read('slo-reliability.js').includes('now pages on the ${ESCALATION_PRESETS[policy].name.toLowerCase()} policy.'), 'changing escalation says what it does');
+assert(read('policy-regulatory.js').includes('Its compliance load is gone, and so is its market.'), 'leaving a market says what it changes');
+assert(read('portfolio-strategy.js').includes('initiatives count most.'), 'a new strategy theme says what it favours');
 console.log('run call streak checks passed');
 
 
