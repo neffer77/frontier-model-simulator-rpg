@@ -250,6 +250,8 @@ assert(read('workforce-planning.js').includes("skill${role.skills.length===1?'':
 assert(read('project-portfolio.js').includes('is off the project and free for other work.'), 'taking someone off a project says they are free');
 assert(read('slo-reliability.js').includes('starts a fresh error-budget window: 100% left.'), 'resetting an error budget says so');
 assert(read('workforce-planning.js').includes('more autonomy and closer to promotion.'), 'an internal move says what it changed');
+assert(read('maintenance-economics.js').includes('now owns upkeep for the ${familyRootName(familyId)} family.'), 'naming an upkeep owner says so');
+assert(read('hiring.js').includes("now manages ${teamName}: ${team.memberIds?.length||0} report"), 'naming a manager says how many reports');
 console.log('run call streak checks passed');
 
 
