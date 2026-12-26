@@ -260,6 +260,8 @@ assert(read('policy-regulatory.js').includes('Its compliance load is gone, and s
 assert(read('portfolio-strategy.js').includes('initiatives count most.'), 'a new strategy theme says what it favours');
 assert(read('governance-board.js').includes('Fiduciary priority is the mission'), 'a fiduciary priority says what it changes');
 assert(read('employee-talent-memory.js').includes('Retention program funded for'), 'funding retention says what it buys');
+assert(read('employee-talent-memory.js').includes('Knowledge systems funded for'), 'funding knowledge systems says what it bought');
+assert(read('employee-talent-memory.js').includes('Alumni outreach for'), 'alumni outreach says what it bought');
 console.log('run call streak checks passed');
 
 
