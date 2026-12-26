@@ -47,10 +47,10 @@
   // written into the editor so the deterministic tests judge it. Lines are always the starter's.
   // Bug notes for every scenario download when Code Lab first renders (codeBugsEnsure below), not with the first page.
   const CODE_BUGS={};
-  // Code Lab bug notes live in code-lab-bugs-1.js (bugs 1 to 226) and code-lab-bugs-2.js (227 onward), split near half each so both stay under the 300 KB per-file limit. index.html lists them
+  // Code Lab bug notes live in code-lab-bugs-1.js (bugs 1 to 226), code-lab-bugs-2.js (227 to 573) and code-lab-bugs-3.js (574 onward), so each stays under the 300 KB per-file limit. index.html lists them
   // as non-running <script type="text/plain" data-frontier-lazy> tags so the build versions their URLs and the service worker
   // precaches them; they download the first time Code Lab renders, which keeps them out of the first page load.
-  const CODE_BUG_PARTS=[['FRONTIER_CODE_BUGS_1','code-lab-bugs-1.js'],['FRONTIER_CODE_BUGS_MORE','code-lab-bugs-2.js']],codeBugsMerged=new Set();let codeBugsLoad=null,codeBugsFailed=false;
+  const CODE_BUG_PARTS=[['FRONTIER_CODE_BUGS_1','code-lab-bugs-1.js'],['FRONTIER_CODE_BUGS_MORE','code-lab-bugs-2.js'],['FRONTIER_CODE_BUGS_3','code-lab-bugs-3.js']],codeBugsMerged=new Set();let codeBugsLoad=null,codeBugsFailed=false;
   function codeBugsMerge(){for(const [k] of CODE_BUG_PARTS)if(window[k]){Object.assign(CODE_BUGS,window[k]);delete window[k];codeBugsMerged.add(k)}return codeBugsMerged.size===CODE_BUG_PARTS.length}
   function codeBugsSrc(file){const tag=[...document.querySelectorAll('script[data-frontier-lazy]')].find(t=>(t.getAttribute('src')||'').split(/[?#]/)[0].replace(/^\.\//,'')===file);return tag?tag.getAttribute('src'):file}
   function codeBugsFetch(file){return new Promise((ok,fail)=>{const el=document.createElement('script');el.src=codeBugsSrc(file);el.async=false;el.dataset.frontierLoaded=file;el.onload=()=>ok();el.onerror=()=>{el.remove();fail(new Error(`${file} did not load`))};document.head.appendChild(el)})}
