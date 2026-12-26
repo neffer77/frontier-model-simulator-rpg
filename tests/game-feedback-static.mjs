@@ -272,6 +272,8 @@ assert(read('executive-politics.js').includes('are now allies: both gain loyalty
 assert(read('executive-politics.js').includes('are now rivals: both are likelier to leave'), 'an executive rivalry says what it costs');
 assert(read('executive-politics.js').includes('loyalty is now ${Math.round(e.loyalty*100)}%, retention'), 'an executive action says where loyalty and retention stand');
 assert(read('executive-politics.js').includes('is now CEO: board confidence is'), 'a leadership transition names the new CEO and the board mood');
+assert(read('executive-politics.js').includes('has left: board confidence and leadership trust both fall'), 'a retention check says whether the executive stayed or left');
+assert(read('maintenance-economics.js').includes('Upkeep budget for'), 'setting an upkeep budget names the family and the new amount');
 console.log('run call streak checks passed');
 
 
