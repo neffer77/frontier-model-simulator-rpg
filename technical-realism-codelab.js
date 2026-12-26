@@ -1,6 +1,12 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      schedfree24:{title:'Defazio et al. (2024): The Road Less Scheduled',url:'https://arxiv.org/abs/2405.15682'},
+      lossfree24:{title:'Wang et al. (2024): Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts',url:'https://arxiv.org/abs/2408.15664'},
+      checkfreq21:{title:'Mohan et al. (2021): CheckFreq, Frequent, Fine-Grained DNN Checkpointing',url:'https://www.usenix.org/conference/fast21/presentation/mohan'},
+      ptdcpasync:{title:'PyTorch (2024): Asynchronous Saving with Distributed Checkpoint',url:'https://docs.pytorch.org/tutorials/recipes/distributed_async_checkpoint_recipe.html'},
+      holm79:{title:'Holm (1979): A Simple Sequentially Rejective Multiple Test Procedure',url:'https://www.jstor.org/stable/4615733'},
+      fineweb2:{title:'Penedo et al. (2025): FineWeb2, One Pipeline to Scale Them All',url:'https://arxiv.org/abs/2506.20920'},
       lookahead19:{title:'Zhang et al. (2019): Lookahead Optimizer, k steps forward, 1 step back',url:'https://arxiv.org/abs/1907.08610'},
       gptj21:{title:'Wang and Komatsuzaki (2021): GPT-J-6B, A 6 Billion Parameter Autoregressive Language Model',url:'https://github.com/kingoflolz/mesh-transformer-jax'},
       cai22:{title:'Bai et al. (2022): Constitutional AI, Harmlessness from AI Feedback',url:'https://arxiv.org/abs/2212.08073'},
@@ -782,6 +788,13 @@
       {domain:'Permutation p-value',status:'grounded',claim:'A permutation p-value counts the observed statistic, (b + 1)/(m + 1), so it is never zero.',note:'The paper claim in the Code Lab bug is illustrative.',sources:['phipson10','dror18']},
       {domain:'Per-channel scale',status:'grounded',claim:'Per-channel int8 quantization gives each output channel its own scale.',note:'The perplexities in the Code Lab bug are illustrative.',sources:['jacob18','llmint8']},
       {domain:'Perplexity filter',status:'grounded',claim:'CCNet-style filtering keeps documents with low perplexity under a reference language model.',note:'The spam share in the Code Lab bug is illustrative.',sources:['ccnet20','llama1']},
+      {domain:'Schedule-free eval',status:'grounded',claim:'Schedule-free optimizers take gradients at an interpolated point and evaluate the averaged iterate x.',note:'The loss gap in the Code Lab bug is illustrative.',sources:['schedfree24','polyak92']},
+      {domain:'Bias balancing',status:'grounded',claim:'Auxiliary-loss-free balancing raises routing biases for underloaded experts and lowers them for overloaded ones.',note:'The load figures in the Code Lab bug are illustrative.',sources:['lossfree24','dsv3']},
+      {domain:'Best per prompt',status:'grounded',claim:'Rejection-sampling fine-tuning keeps the best sample for each prompt.',note:'The coverage figure in the Code Lab bug is illustrative.',sources:['llama2','yuan23']},
+      {domain:'Async snapshot',status:'grounded',claim:'Asynchronous checkpointing copies tensors to separate memory before writing them in the background.',note:'The step range in the Code Lab bug is illustrative.',sources:['checkfreq21','ptdcpasync']},
+      {domain:'Holm correction',status:'grounded',claim:'Holm’s step-down procedure compares the smallest p-value with α/m and relaxes the threshold step by step.',note:'The report in the Code Lab bug is illustrative.',sources:['holm79','dror18']},
+      {domain:'Cache eviction',status:'grounded',claim:'Prefix caches evict least-recently-used blocks so shared prefixes stay resident.',note:'The hit rates in the Code Lab bug are illustrative.',sources:['sglang24','vllm23']},
+      {domain:'Token counts',status:'grounded',claim:'Whitespace word counts fail for scripts written without spaces, so multilingual filters adapt their length measures.',note:'The drop rate in the Code Lab bug is illustrative.',sources:['mt5','fineweb2']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
