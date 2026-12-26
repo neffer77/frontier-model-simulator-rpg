@@ -276,6 +276,8 @@ assert(read('executive-politics.js').includes('has left: board confidence and le
 assert(read('maintenance-economics.js').includes('Upkeep budget for'), 'setting an upkeep budget names the family and the new amount');
 assert(read('quarterly-board.js').includes('Quarter forecast set:'), 'setting a quarter forecast repeats the numbers back');
 assert(read('program-management.js').includes('is planned for day'), 'a new launch train says when it is due and what to do next');
+assert(read('operations-ownership.js').includes('primary on-call'), 'an on-call change names who now holds the role');
+assert(/save\(\);render\(\);codeShowJob\(\)\}/.test(read('code-lab.js'))&&read('code-lab.js').includes("prefers-reduced-motion: reduce)')?.matches;j.scrollIntoView"), 'a launched job scrolls into view and respects reduced motion');
 console.log('run call streak checks passed');
 
 
