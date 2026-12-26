@@ -1,6 +1,10 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      polyak92:{title:'Polyak and Juditsky (1992): Acceleration of Stochastic Approximation by Averaging',url:'https://doi.org/10.1137/0330046'},
+      openrlhf24:{title:'Hu et al. (2024): OpenRLHF, An Easy-to-use, Scalable and High-performance RLHF Framework',url:'https://arxiv.org/abs/2405.11143'},
+      mbpp21:{title:'Austin et al. (2021): Program Synthesis with Large Language Models',url:'https://arxiv.org/abs/2108.07732'},
+      meister23:{title:'Meister et al. (2023): Locally Typical Sampling',url:'https://arxiv.org/abs/2202.00666'},
       adamw19:{title:'Loshchilov and Hutter (2019): Decoupled Weight Decay Regularization',url:'https://arxiv.org/abs/1711.05101'},
       press17:{title:'Press and Wolf (2017): Using the Output Embedding to Improve Language Models',url:'https://arxiv.org/abs/1608.05859'},
       jain23:{title:'Jain et al. (2023): NEFTune, Noisy Embeddings Improve Instruction Finetuning',url:'https://arxiv.org/abs/2310.05914'},
@@ -706,6 +710,13 @@
       {domain:'Average precision',status:'grounded',claim:'Average precision divides summed precision at relevant hits by the number of relevant documents.',note:'The query in the Code Lab bug is illustrative.',sources:['iirbook','buckley04']},
       {domain:'Speculative tokens',status:'grounded',claim:'Each speculative decoding pass yields the accepted draft tokens plus one token from the target model.',note:'The acceptance rate in the Code Lab bug is illustrative.',sources:['specdec','chen23spec']},
       {domain:'Shard remainder',status:'grounded',claim:'Data sharding should place every example in exactly one shard.',note:'The crawl sizes in the Code Lab bug are illustrative.',sources:['mapreduce04','hfdatasets']},
+      {domain:'EMA start',status:'grounded',claim:'A weight EMA starts from a copy of the weights; a zero start leaves weight decay^t on zero after t steps.',note:'The score gap in the Code Lab bug is illustrative.',sources:['polyak92','meanteacher']},
+      {domain:'Spike check',status:'grounded',claim:'Large runs detect loss spikes against earlier losses and skip batches or roll back around them.',note:'The spike count in the Code Lab bug is illustrative.',sources:['palm','proxies']},
+      {domain:'Engine weights',status:'grounded',claim:'On-policy RL with a separate generation engine copies the updated policy weights into the engine every step.',note:'The clip fraction in the Code Lab bug is illustrative.',sources:['ppo','openrlhf24']},
+      {domain:'TP dropout seed',status:'grounded',claim:'Tensor-parallel training uses a separate random state so sharded regions get different dropout masks per rank.',note:'The loss gap in the Code Lab bug is illustrative.',sources:['megatronlm','narayanan21']},
+      {domain:'Run the tests',status:'grounded',claim:'Coding benchmarks grade generated programs by running unit tests, not by matching reference text.',note:'The scores in the Code Lab bug are illustrative.',sources:['codex','mbpp21']},
+      {domain:'Typical sampling',status:'grounded',claim:'Locally typical sampling keeps tokens whose surprisal is close to the entropy of the next-token distribution.',note:'The failure rate in the Code Lab bug is illustrative.',sources:['meister23','hfgenerate']},
+      {domain:'MinHash seed',status:'grounded',claim:'MinHash signatures are comparable only when built with the same hash functions, so dedup workers share them.',note:'The corpus shares in the Code Lab bug are illustrative.',sources:['broder','dedup']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
