@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "63d2c6b71e80688fe46ef261e7b4b5ea92a5e9a5",
+  "main_sha": "d6f75ebc2e96ad1a8a2587dd6c7d49043ff515d0",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "63d2c6b71e80688fe46ef261e7b4b5ea92a5e9a5",
+  "latest_deployed_sha": "d6f75ebc2e96ad1a8a2587dd6c7d49043ff515d0",
   "items": [
     {
       "id": "P5.0",
@@ -1674,6 +1674,17 @@
         "PR #315: Code Lab bugs 504 to 510 (BatchNorm momentum, RoPE precision, reference tokens, error feedback, 95% interval, end tokens, text encoding) with seven realism cards and four new sources; cross-train and unstaff log lines",
         "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Text encoding card and the picker at 510 bugs) and accepted them; the second run passed",
         "Live on Pages at 63d2c6b (26 Dec 2026 06:00 UTC build, 10:00 PM Pacific on 25 Dec)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-511-517",
+      "status": "verified",
+      "verified_sha": "d6f75ebc2e96ad1a8a2587dd6c7d49043ff515d0",
+      "blockers": [],
+      "evidence": [
+        "PR #316: Code Lab bugs 511 to 517 (Muon scaling, fill-in-the-middle, tool outputs, ring attention, sample spread, constrained decoding, Unicode forms) with seven realism cards and nine new sources; error-budget reset and internal move log lines",
+        "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Unicode forms card and the picker at 517 bugs) and accepted them; the second run passed after a source-year fix",
+        "Live on Pages at d6f75eb (26 Dec 2026 08:21 UTC build, 12:21 AM Pacific on 26 Dec)"
       ]
     }
   ]
