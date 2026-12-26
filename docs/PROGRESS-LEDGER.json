@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "b9cef4abd0eafcaba3d65310cfca4629413bc2e6",
+  "main_sha": "fd3a27f853a7c0310e4a417395d7b72e7b9b2350",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "b9cef4abd0eafcaba3d65310cfca4629413bc2e6",
+  "latest_deployed_sha": "fd3a27f853a7c0310e4a417395d7b72e7b9b2350",
   "items": [
     {
       "id": "P5.0",
@@ -1535,6 +1535,18 @@
         "PR #303: Code Lab bugs 420 to 426 (scaler resume, sorted batches, split dedup, value padding, master address, judge temperature, first-position logits) with seven realism cards and one new source; review and canary next-step lines",
         "Claude reviewed the changed realism and Code Lab captures (the phone crops showed the First position card; the other cards share its template) and accepted them; the second run passed",
         "Live on Pages at b9cef4a (25 Dec 2026 23:43 UTC build, 3:43 PM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-427-433",
+      "status": "verified",
+      "verified_sha": "fd3a27f853a7c0310e4a417395d7b72e7b9b2350",
+      "blockers": [],
+      "evidence": [
+        "PR #304: Code Lab bugs 427 to 433 (warmup length, char count, prompt KL, float reduce, float equality, draft residual, dedup threshold) with seven realism cards and two new sources; fork-cash line",
+        "A longer tech-debt log line was dropped after the first run: starting debt logs it on every new game, which changed 65 captures across company and story screens",
+        "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Dedup threshold card) and accepted them; the final run passed",
+        "Live on Pages at fd3a27f (26 Dec 2026 00:13 UTC build, 4:13 PM Pacific on 25 Dec)"
       ]
     }
   ]

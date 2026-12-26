@@ -1,6 +1,10 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      pezeshkpour23:{title:'Pezeshkpour and Hruschka (2023): Large Language Models Sensitivity to The Order of Options in Multiple-Choice Questions',url:'https://arxiv.org/abs/2308.11483'},
+      zheng24mc:{title:'Zheng et al. (2024): Large Language Models Are Not Robust Multiple Choice Selectors',url:'https://arxiv.org/abs/2309.03882'},
+      qlora:{title:'Dettmers et al. (2023): QLoRA, Efficient Finetuning of Quantized LLMs',url:'https://arxiv.org/abs/2305.14314'},
+      raffel20:{title:'Raffel et al. (2020): Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer',url:'https://arxiv.org/abs/1910.10683'},
       goldberg91:{title:'Goldberg (1991): What Every Computer Scientist Should Know About Floating-Point Arithmetic',url:'https://dl.acm.org/doi/10.1145/103162.103163'},
       chen23spec:{title:'Chen et al. (2023): Accelerating Large Language Model Decoding with Speculative Sampling',url:'https://arxiv.org/abs/2302.01318'},
       bottou10:{title:'Bottou (2010): Large-Scale Machine Learning with Stochastic Gradient Descent',url:'https://leon.bottou.org/publications/pdf/compstat-2010.pdf'},
@@ -612,6 +616,13 @@
       {domain:'Float equality',status:'grounded',claim:'Binary floating point represents most decimals approximately, so numeric graders compare within a tolerance.',note:'The failure rate in the Code Lab bug is illustrative.',sources:['goldberg91','gsm8k']},
       {domain:'Draft residual',status:'grounded',claim:'Speculative decoding resamples rejected positions from the normalized residual max(0, p − q) to stay exact.',note:'The bias in the Code Lab bug is illustrative.',sources:['specdec','chen23spec']},
       {domain:'Dedup threshold',status:'grounded',claim:'Near-duplicate filters drop documents whose estimated Jaccard similarity to a kept one is above a threshold.',note:'The drop rate in the Code Lab bug is illustrative.',sources:['broder','dedup']},
+      {domain:'Double sigmoid',status:'grounded',claim:'binary_cross_entropy_with_logits applies its own sigmoid, so it must receive raw logits.',note:'The loss floor in the Code Lab bug follows from σ(1) ≈ 0.73.',sources:['ptbce','dlbook']},
+      {domain:'Wrapped positions',status:'grounded',claim:'Learned absolute position embeddings cover only the lengths they were trained on.',note:'The loss gap in the Code Lab bug is illustrative.',sources:['vaswani','alibi']},
+      {domain:'RM in optimizer',status:'grounded',claim:'In RLHF the reward model is trained first and held fixed while PPO optimizes the policy against it.',note:'The reward and preference figures in the Code Lab bug are illustrative.',sources:['summarize','instructgpt']},
+      {domain:'All-to-all splits',status:'grounded',claim:'Mixture-of-experts dispatch uses all-to-all with per-rank split sizes because routing is uneven.',note:'The misrouted share in the Code Lab bug is illustrative.',sources:['gshard','switch']},
+      {domain:'Gold first',status:'grounded',claim:'LLM accuracy on multiple choice changes with option order, and models favour some answer letters.',note:'The scores in the Code Lab bug are illustrative.',sources:['pezeshkpour23','zheng24mc']},
+      {domain:'Nibble order',status:'grounded',claim:'4-bit weight formats pack two values per byte, and kernels must unpack them in packing order.',note:'The perplexity in the Code Lab bug is illustrative.',sources:['qlora','gptq']},
+      {domain:'Zip truncation',status:'grounded',claim:'Pretraining mixtures combine several sources, and Python’s zip stops at its shortest input.',note:'The stream sizes in the Code Lab bug are illustrative.',sources:['raffel20','pile']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},

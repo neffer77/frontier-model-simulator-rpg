@@ -603,6 +603,13 @@
     LIB.c.FLOATEQ,
     LIB.c.SPECRESID,
     LIB.c.DEDUPTHRESH,
+    LIB.c.BCELOGITS,
+    LIB.c.POSMOD,
+    LIB.c.RMOPTIM,
+    LIB.c.A2ASPLIT,
+    LIB.c.GOLDFIRST,
+    LIB.c.NIBBLE,
+    LIB.c.ZIPTRUNC,
     LIB.c.DDP,
   ].filter(Boolean).map(Object.freeze));
   const BY_ID=new Map(CONCEPTS.map(c=>[c.id,c])),BY_TERM=new Map(CONCEPTS.map(c=>[c.term,c]));
@@ -1098,6 +1105,13 @@
     FLOATEQ:LIB.r.FLOATEQ,
     SPECRESID:LIB.r.SPECRESID,
     DEDUPTHRESH:LIB.r.DEDUPTHRESH,
+    BCELOGITS:LIB.r.BCELOGITS,
+    POSMOD:LIB.r.POSMOD,
+    RMOPTIM:LIB.r.RMOPTIM,
+    A2ASPLIT:LIB.r.A2ASPLIT,
+    GOLDFIRST:LIB.r.GOLDFIRST,
+    NIBBLE:LIB.r.NIBBLE,
+    ZIPTRUNC:LIB.r.ZIPTRUNC,
     DEDUP:[
       {id:'dedup-shard',prompt:'Dedup runs separately on each of 512 shards. Which duplicates can it never remove?',
         options:[['cross','Copies that sit in different shards'],['exact','Exact copies in the same shard'],['near','Near copies in the same shard']],answer:'cross',
