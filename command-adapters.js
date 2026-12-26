@@ -47,7 +47,7 @@
   // written into the editor so the deterministic tests judge it. Lines are always the starter's.
   // Bug notes for every scenario download when Code Lab first renders (codeBugsEnsure below), not with the first page.
   const CODE_BUGS={};
-  // Code Lab bug notes live in code-lab-bugs-1.js (bugs 1 to 188) and code-lab-bugs-2.js (189 onward). index.html lists them
+  // Code Lab bug notes live in code-lab-bugs-1.js (bugs 1 to 226) and code-lab-bugs-2.js (227 onward), split near half each so both stay under the 300 KB per-file limit. index.html lists them
   // as non-running <script type="text/plain" data-frontier-lazy> tags so the build versions their URLs and the service worker
   // precaches them; they download the first time Code Lab renders, which keeps them out of the first page load.
   const CODE_BUG_PARTS=[['FRONTIER_CODE_BUGS_1','code-lab-bugs-1.js'],['FRONTIER_CODE_BUGS_MORE','code-lab-bugs-2.js']],codeBugsMerged=new Set();let codeBugsLoad=null,codeBugsFailed=false;
