@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "84b4b5e64ba92aeeab727cecda3ffbc61a36457d",
+  "main_sha": "63d2c6b71e80688fe46ef261e7b4b5ea92a5e9a5",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "84b4b5e64ba92aeeab727cecda3ffbc61a36457d",
+  "latest_deployed_sha": "63d2c6b71e80688fe46ef261e7b4b5ea92a5e9a5",
   "items": [
     {
       "id": "P5.0",
@@ -1663,6 +1663,17 @@
         "PR #314: Code Lab bugs 497 to 503 (trainable share, shifted mask, advantage shape, 1F1B memory, unparsed answers, adapter in cache key, dedup order) with seven realism cards and two new sources; pay and on-call lines",
         "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Dedup order card and the picker at 503 bugs) and accepted them; the second run passed",
         "Live on Pages at 84b4b5e (26 Dec 2026 05:36 UTC build, 9:36 PM Pacific on 25 Dec)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-504-510",
+      "status": "verified",
+      "verified_sha": "63d2c6b71e80688fe46ef261e7b4b5ea92a5e9a5",
+      "blockers": [],
+      "evidence": [
+        "PR #315: Code Lab bugs 504 to 510 (BatchNorm momentum, RoPE precision, reference tokens, error feedback, 95% interval, end tokens, text encoding) with seven realism cards and four new sources; cross-train and unstaff log lines",
+        "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Text encoding card and the picker at 510 bugs) and accepted them; the second run passed",
+        "Live on Pages at 63d2c6b (26 Dec 2026 06:00 UTC build, 10:00 PM Pacific on 25 Dec)"
       ]
     }
   ]
