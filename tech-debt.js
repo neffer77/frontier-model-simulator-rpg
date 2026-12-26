@@ -72,7 +72,7 @@ function techDebtPay(id,mode='fix'){
   }
   save();render();
 }
-function techDebtReopen(id){const item=state.techDebt.items.find(x=>x.id===id);if(!item||item.status!=='accepted')return;item.status='open';state.techDebt.history.push({day:state.day||1,type:'reopened',id});save();render()}
+function techDebtReopen(id){const item=state.techDebt.items.find(x=>x.id===id);if(!item||item.status!=='accepted')return;item.status='open';state.techDebt.history.push({day:state.day||1,type:'reopened',id});if(typeof log==='function')log(`↩ ${item.title} is back on the pay-down list.`);save();render()}
 function techDebtIncidentModifier(type){const i=techDebtImpact();return {riskMultiplier:Math.max(.5,1+(i.risk[type]||0)),detectionMultiplier:Math.max(.35,1+(i.detection[type]||0)),engineeringCostMultiplier:1+i.cost.engineering,computeCostMultiplier:1+i.cost.compute}}
 function techDebtMaybeSeedFromSystems(){
   ensureTechDebtState();

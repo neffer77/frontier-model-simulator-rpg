@@ -240,6 +240,8 @@ assert(read('tech-debt.js').includes("engineering day${engineeringDays===1?'':'s
 assert(read('tech-debt.js').includes('Accepted risk: ${item.title}. Press Reconsider to put it back on the pay-down list.'), 'accepting a risk says how to undo it');
 assert(read('command-adapters.js').includes('clean fixes in a row. +1 research insight. Three more clean fixes earn the next one.'), 'a clean-streak bonus says when the next one comes');
 assert(read('career.js').includes('took on a stretch assignment: ${assignment.title}. Autonomy +4, workload +8.'), 'a stretch assignment says what it changed');
+assert(read('career.js').includes('mentored ${mentee.name}: +${xp} ${domain} experience.'), 'a mentoring session says what the mentee gained');
+assert(read('tech-debt.js').includes('${item.title} is back on the pay-down list.'), 'reconsidering a risk confirms it is back on the list');
 console.log('run call streak checks passed');
 
 
