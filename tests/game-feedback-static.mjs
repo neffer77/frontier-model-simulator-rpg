@@ -238,6 +238,8 @@ assert(read('command-adapters.js').includes("+1 research insight. ${Object.keys(
 assert(read('workstation.js').includes('You have ${Math.floor(state.compute||0)}. A funding round adds compute.'), 'a tool you cannot afford says where compute comes from');
 assert(read('tech-debt.js').includes("engineering day${engineeringDays===1?'':'s'}${cashM>0&&typeof state.money==='number'?` and $${cashM.toFixed(2)}M`:''}).`"), 'retiring debt names the cash it cost');
 assert(read('tech-debt.js').includes('Accepted risk: ${item.title}. Press Reconsider to put it back on the pay-down list.'), 'accepting a risk says how to undo it');
+assert(read('command-adapters.js').includes('clean fixes in a row. +1 research insight. Three more clean fixes earn the next one.'), 'a clean-streak bonus says when the next one comes');
+assert(read('career.js').includes('took on a stretch assignment: ${assignment.title}. Autonomy +4, workload +8.'), 'a stretch assignment says what it changed');
 console.log('run call streak checks passed');
 
 

@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "00962e484a40cfb197ea54006ab14c23d92cf0bb",
+  "main_sha": "825d53ac3cf00cb1f9df85e3d840235edf188003",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "00962e484a40cfb197ea54006ab14c23d92cf0bb",
+  "latest_deployed_sha": "825d53ac3cf00cb1f9df85e3d840235edf188003",
   "items": [
     {
       "id": "P5.0",
@@ -1606,6 +1606,17 @@
         "PR #309: Code Lab bugs 462 to 468 (double smoothing, chunk length, top-p log-probs, local expert counts, substring match, logit bias order, drop every copy) with seven realism cards and two new sources; topic-progress and compute lines",
         "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Drop every copy card and the picker at 468 bugs) and accepted them; the second run passed",
         "Live on Pages at 00962e4 (26 Dec 2026 03:40 UTC build, 7:40 PM Pacific on 25 Dec)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-469-475",
+      "status": "verified",
+      "verified_sha": "825d53ac3cf00cb1f9df85e3d840235edf188003",
+      "blockers": [],
+      "evidence": [
+        "PR #310: Code Lab bugs 469 to 475 (Adam eps, cu_seqlens, KTO sign, data-parallel group, zero-failure bound, beam start, HTML entities) with seven realism cards and eight new sources; debt-retire cash and accepted-risk lines",
+        "Claude reviewed the ten changed realism and Code Lab captures (the phone picker at 475 bugs; the run captured no crops of the new cards, which were checked in source) and accepted them; the second run passed",
+        "Live on Pages at 825d53a (26 Dec 2026 04:05 UTC build, 8:05 PM Pacific on 25 Dec)"
       ]
     }
   ]
