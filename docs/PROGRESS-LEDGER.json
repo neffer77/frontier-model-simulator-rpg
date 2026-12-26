@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "b20bbe6c7628ff9c2c1ded13a7228f11e18738ba",
+  "main_sha": "e0d0f39cc0cb32a5eff0e2c1006936b2a8866a9d",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "b20bbe6c7628ff9c2c1ded13a7228f11e18738ba",
+  "latest_deployed_sha": "e0d0f39cc0cb32a5eff0e2c1006936b2a8866a9d",
   "items": [
     {
       "id": "P5.0",
@@ -1729,6 +1729,17 @@
         "PR #320: Code Lab bugs 539 to 545 (SWA batch norm, worker shards, QLoRA merge, HSDP mesh, macro F1, NTK scaling, LSH bands) with seven realism cards and six new sources; market and strategy-theme log lines",
         "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the LSH bands card and the picker at 545 bugs) and accepted them; the Code Lab browser test now waits for app scripts after two flaky start-ups",
         "Live on Pages at b20bbe6 (26 Dec 2026 10:10 UTC build, 2:21 AM Pacific on 26 Dec)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-546-552",
+      "status": "verified",
+      "verified_sha": "e0d0f39cc0cb32a5eff0e2c1006936b2a8866a9d",
+      "blockers": [],
+      "evidence": [
+        "PR #321: Code Lab bugs 546 to 552 (LAMB trust ratio, LR re-warming, clip-higher, elastic batch, MCC, presence penalty, duplicate lines) with seven realism cards and eight new sources; fiduciary-priority and retention log lines; concept library part 5; three command files folded (190 runtime files)",
+        "Claude reviewed all seven new realism cards in phone-size crops and the picker at 552 bugs, and accepted the ten changed captures",
+        "Live on Pages at e0d0f39 (26 Dec 2026 10:59 UTC build, 3:09 AM Pacific on 26 Dec)"
       ]
     }
   ]
