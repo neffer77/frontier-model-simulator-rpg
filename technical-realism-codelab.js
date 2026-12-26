@@ -1,6 +1,9 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      bengio12:{title:'Bengio (2012): Practical Recommendations for Gradient-Based Training of Deep Architectures',url:'https://arxiv.org/abs/1206.5533'},
+      crosby03:{title:'Crosby and Wallach (2003): Denial of Service via Algorithmic Complexity Attacks',url:'https://www.usenix.org/conference/12th-usenix-security-symposium/denial-service-algorithmic-complexity-attacks'},
+      pyhash:{title:'Python documentation: object.__hash__ and PYTHONHASHSEED',url:'https://docs.python.org/3/reference/datamodel.html#object.__hash__'},
       neox22:{title:'Black et al. (2022): GPT-NeoX-20B, An Open-Source Autoregressive Language Model',url:'https://arxiv.org/abs/2204.06745'},
       lightman23:{title:'Lightman et al. (2023): Let’s Verify Step by Step',url:'https://arxiv.org/abs/2305.20050'},
       uesato22:{title:'Uesato et al. (2022): Solving math word problems with process- and outcome-based feedback',url:'https://arxiv.org/abs/2211.14275'},
@@ -645,6 +648,13 @@
       {domain:'Empty category',status:'grounded',claim:'Macro averages weigh each category equally and are defined only over categories with items.',note:'The empty category in the Code Lab bug is illustrative.',sources:['sokolova09','lmeval']},
       {domain:'Block leak',status:'grounded',claim:'Paged KV caches allocate fixed blocks per request, and continuous batching reuses them as requests finish.',note:'The six-hour figure in the Code Lab bug is illustrative.',sources:['vllm','orca22']},
       {domain:'Unseeded split',status:'grounded',claim:'Data splits are a large source of variance, so they must be fixed by a seed and reported.',note:'The loss drop in the Code Lab bug is illustrative.',sources:['bouthillier21','pineau21']},
+      {domain:'Decay per step',status:'grounded',claim:'Step schedules lower the learning rate by a factor at set points, measured in the unit the scheduler is stepped in.',note:'The collapse in the Code Lab bug follows from 0.95 raised to the step number.',sources:['bengio12','lrsched']},
+      {domain:'MoE FLOPs',status:'grounded',claim:'Training compute is about 6 × parameters used per token × tokens, and MoE tokens use only their active experts.',note:'The expert counts in the Code Lab bug are illustrative.',sources:['kaplan','switch']},
+      {domain:'RM margin',status:'grounded',claim:'Llama 2 subtracts a preference-strength margin from the reward gap in its ranking loss.',note:'The accuracy figures in the Code Lab bug are illustrative.',sources:['llama2','instructgpt']},
+      {domain:'Send deadlock',status:'grounded',claim:'Blocking point-to-point sends on both ranks can deadlock; non-blocking isend or rank-ordered calls avoid it.',note:'The watchdog time in the Code Lab bug is illustrative.',sources:['ptallgather','ptdist20']},
+      {domain:'Thousands commas',status:'grounded',claim:'Numeric graders normalize answer formats, such as removing commas, before comparing values.',note:'The failure rate in the Code Lab bug is illustrative.',sources:['gsm8k','lmeval']},
+      {domain:'Per-rank sampling',status:'grounded',claim:'Tensor-parallel ranks must agree on every token, so one rank samples and the result is broadcast.',note:'The garbled share in the Code Lab bug is illustrative.',sources:['megatronlm','ptallgather']},
+      {domain:'Salted hash',status:'grounded',claim:'Python salts str hashes per process, so stable shard assignment needs a digest such as MD5.',note:'The duplicate and missing shares in the Code Lab bug are illustrative.',sources:['pyhash','crosby03']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},

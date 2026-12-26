@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "421ee64b8d6189241e19198d6b6a9b44593f5dd2",
+  "main_sha": "193468098864746d3543a64f51103b89459dc946",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "421ee64b8d6189241e19198d6b6a9b44593f5dd2",
+  "latest_deployed_sha": "193468098864746d3543a64f51103b89459dc946",
   "items": [
     {
       "id": "P5.0",
@@ -1571,6 +1571,18 @@
         "Third run: the npc-mail journey read the session entry before the run view recorded it; the test now waits for it, with the same assertion",
         "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Tokenizer sample card) and accepted them; the fourth run passed",
         "Live on Pages at 421ee64 (26 Dec 2026 01:14 UTC build, 5:14 PM Pacific on 25 Dec)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-448-454",
+      "status": "verified",
+      "verified_sha": "193468098864746d3543a64f51103b89459dc946",
+      "blockers": [],
+      "evidence": [
+        "PR #307: Code Lab bugs 448 to 454 (NaN in where, partial rotary, PRM sum, fp16 all-reduce, empty category, block leak, unseeded split) with seven realism cards and six new sources; migration-days and rollback lines",
+        "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Unseeded split card) and accepted them; the second run passed",
+        "JavaScript first load after this release: 2,494,791 of 2,500,000 bytes",
+        "Live on Pages at 1934680 (26 Dec 2026 01:37 UTC build, 5:37 PM Pacific on 25 Dec)"
       ]
     }
   ]

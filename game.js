@@ -45,7 +45,7 @@ function work(p){
   save();render();
 }
 function study(skill){
-  if(state.cash<100){log("Not enough learning budget. Complete a project first.");return}
+  if(state.cash<100){log(`A focused lab costs $100 and you have $${Math.max(0,Math.floor(state.cash))}. Complete a project first.`);return}
   state.cash-=100;state.skills[skill]++;log(`📚 You spent $100 on a focused ${skillLabel(skill)} lab. Skill increased to ${state.skills[skill]}.`);save();render();
 }
 function endDay(){state.day++;state.energy=5;state.cash-=25;log(`🌙 Day ${state.day} begins. Cloud, lab, and staffing burn cost $25. Your next goal is to deliberately work on a weak skill, not just the easiest project.`);save();render()}

@@ -232,6 +232,8 @@ assert.match(read('architecture-migrations.js'), /Architecture migration require
 assert(read('code-lab.js').includes("far=Math.abs(m.getBoundingClientRect().top)>2*(window.innerHeight||800);m.scrollIntoView({block:'start',behavior:calm||far?'auto':'smooth'})"), 'a bug picked from far down the list jumps straight to its brief');
 assert.match(read('architecture-migrations.js'), /Migration \$\{p\.title\}: \$\{p\.daysRemaining\} day\$\{p\.daysRemaining===1\?'':'s'\} left\./, 'migration progress spells out the days left');
 assert.match(read('family-forks.js'), /Rolled back \$\{fork\.id\}\. The source family stays primary, and you can fork it again\./, 'rollback line says what you can do next');
+assert.match(read('game.js'), /A focused lab costs \$100 and you have \$\$\{Math\.max\(0,Math\.floor\(state\.cash\)\)\}\. Complete a project first\./, 'study without budget says the cost and what you have');
+assert.match(read('family-forks.js'), /Architecture review blocks this canary\. Raise the fork’s compatibility to 55% or more, then review it again\./, 'blocked canary says how to unblock it');
 console.log('run call streak checks passed');
 
 
