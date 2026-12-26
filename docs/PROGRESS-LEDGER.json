@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "8f1926157f74825f55ab4094b1389139a406cb2f",
+  "main_sha": "84b4b5e64ba92aeeab727cecda3ffbc61a36457d",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "8f1926157f74825f55ab4094b1389139a406cb2f",
+  "latest_deployed_sha": "84b4b5e64ba92aeeab727cecda3ffbc61a36457d",
   "items": [
     {
       "id": "P5.0",
@@ -1652,6 +1652,17 @@
         "PR #313: Code Lab bugs 490 to 496 (EMA start, spike check, engine weights, TP dropout seed, run the tests, typical sampling, MinHash seed) with seven realism cards and four new sources; start-mentoring and career-choice lines",
         "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the MinHash seed card and the picker at 496 bugs) and accepted them; the second run passed",
         "Live on Pages at 8f19261 (26 Dec 2026 05:16 UTC build, 9:16 PM Pacific on 25 Dec)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-497-503",
+      "status": "verified",
+      "verified_sha": "84b4b5e64ba92aeeab727cecda3ffbc61a36457d",
+      "blockers": [],
+      "evidence": [
+        "PR #314: Code Lab bugs 497 to 503 (trainable share, shifted mask, advantage shape, 1F1B memory, unparsed answers, adapter in cache key, dedup order) with seven realism cards and two new sources; pay and on-call lines",
+        "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Dedup order card and the picker at 503 bugs) and accepted them; the second run passed",
+        "Live on Pages at 84b4b5e (26 Dec 2026 05:36 UTC build, 9:36 PM Pacific on 25 Dec)"
       ]
     }
   ]
