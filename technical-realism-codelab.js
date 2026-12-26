@@ -1,6 +1,11 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      lookahead19:{title:'Zhang et al. (2019): Lookahead Optimizer, k steps forward, 1 step back',url:'https://arxiv.org/abs/1907.08610'},
+      gptj21:{title:'Wang and Komatsuzaki (2021): GPT-J-6B, A 6 Billion Parameter Autoregressive Language Model',url:'https://github.com/kingoflolz/mesh-transformer-jax'},
+      cai22:{title:'Bai et al. (2022): Constitutional AI, Harmlessness from AI Feedback',url:'https://arxiv.org/abs/2212.08073'},
+      selfrefine23:{title:'Madaan et al. (2023): Self-Refine, Iterative Refinement with Self-Feedback',url:'https://arxiv.org/abs/2303.17651'},
+      phipson10:{title:'Phipson and Smyth (2010): Permutation P-values Should Never Be Zero',url:'https://doi.org/10.2202/1544-6115.1585'},
       sam21:{title:'Foret et al. (2021): Sharpness-Aware Minimization for Efficiently Improving Generalization',url:'https://arxiv.org/abs/2010.01412'},
       asam21:{title:'Kwon et al. (2021): ASAM, Adaptive Sharpness-Aware Minimization for Scale-Invariant Learning of Deep Neural Networks',url:'https://arxiv.org/abs/2102.11600'},
       ul2:{title:'Tay et al. (2023): UL2, Unifying Language Learning Paradigms',url:'https://arxiv.org/abs/2205.05131'},
@@ -770,6 +775,13 @@
       {domain:'McNemar test',status:'grounded',claim:'McNemar’s statistic uses only discordant pairs: (b − c)² / (b + c).',note:'The counts in the Code Lab bug are illustrative.',sources:['mcnemar47','dietterich98']},
       {domain:'FP8 scale',status:'grounded',claim:'FP8 E4M3 has a maximum of 448 and E5M2 of 57,344, and tensors are scaled to the chosen format’s maximum.',note:'The saturation rate in the Code Lab bug is illustrative.',sources:['fp8formats22','fp8']},
       {domain:'Word length',status:'grounded',claim:'Gopher’s quality rules keep documents with mean word length between 3 and 10 characters.',note:'The drop rate in the Code Lab bug is illustrative.',sources:['gopher21','fineweb24']},
+      {domain:'Lookahead sync',status:'grounded',claim:'Lookahead moves slow weights a fraction α toward the fast weights every k steps.',note:'The loss behaviour in the Code Lab bug is illustrative.',sources:['lookahead19','polyak92']},
+      {domain:'Parallel block',status:'grounded',claim:'Parallel transformer blocks feed attention and the MLP the same normed input and add both to the residual.',note:'The load loss in the Code Lab bug is illustrative.',sources:['gptj21','palm']},
+      {domain:'Critique revisions',status:'grounded',claim:'Constitutional AI chains critique-and-revise steps and fine-tunes on the final revision.',note:'The training run in the Code Lab bug is illustrative.',sources:['cai22','selfrefine23']},
+      {domain:'Process group',status:'grounded',claim:'Sequence-parallel LayerNorm gradients are reduced within the tensor-parallel group, not across every rank.',note:'The 16× figure in the Code Lab bug is illustrative.',sources:['korthikanti','megatronlm']},
+      {domain:'Permutation p-value',status:'grounded',claim:'A permutation p-value counts the observed statistic, (b + 1)/(m + 1), so it is never zero.',note:'The paper claim in the Code Lab bug is illustrative.',sources:['phipson10','dror18']},
+      {domain:'Per-channel scale',status:'grounded',claim:'Per-channel int8 quantization gives each output channel its own scale.',note:'The perplexities in the Code Lab bug are illustrative.',sources:['jacob18','llmint8']},
+      {domain:'Perplexity filter',status:'grounded',claim:'CCNet-style filtering keeps documents with low perplexity under a reference language model.',note:'The spam share in the Code Lab bug is illustrative.',sources:['ccnet20','llama1']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
