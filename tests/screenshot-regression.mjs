@@ -101,9 +101,10 @@ async function logCaptureEvidence(page,key,status,buffer){
     // Where the pixels differ: a hash per 32 horizontal bands of the exact capture, so a failing run and a
     // matching run can be compared band by band. Text and layout already match on the flaky captures.
     if(!previewAll){const bp=await page.context().newPage();
+      // Captures past the browser's image decode limit skip the band hashes, so the previews below still run.
       const bands=await bp.evaluate(async b64=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);
-        const n=32,bh=Math.ceil(img.height/n),out=[];for(let b=0;b<n;b++){const y=b*bh,h=Math.min(bh,img.height-y);if(h<=0)break;const d=new Uint32Array(g.getImageData(0,y,img.width,h).data.buffer);let x=0x811c9dc5;for(let i=0;i<d.length;i++){x^=d[i];x=Math.imul(x,0x01000193)>>>0}out.push(x.toString(16).padStart(8,'0').slice(0,6))}return {bh,w:img.width,h:img.height,out}},buffer.toString('base64'));
-      await bp.close();console.error(`BANDS ${key} ${status} ${bands.w}x${bands.h} band=${bands.bh} ${bands.out.join(',')}`)}
+        const n=32,bh=Math.ceil(img.height/n),out=[];for(let b=0;b<n;b++){const y=b*bh,h=Math.min(bh,img.height-y);if(h<=0)break;const d=new Uint32Array(g.getImageData(0,y,img.width,h).data.buffer);let x=0x811c9dc5;for(let i=0;i<d.length;i++){x^=d[i];x=Math.imul(x,0x01000193)>>>0}out.push(x.toString(16).padStart(8,'0').slice(0,6))}return {bh,w:img.width,h:img.height,out}},buffer.toString('base64')).catch(e=>({skip:String(e?.message||e).slice(0,80)}));
+      await bp.close();if(bands.skip)console.error(`BANDS ${key} ${status} skipped: ${bands.skip}`);else console.error(`BANDS ${key} ${status} ${bands.w}x${bands.h} band=${bands.bh} ${bands.out.join(',')}`)}
     // company-early flips between two exact images. Hash the same capture per 128px tile and per campus element,
     // so two runs show which element's pixels change, not only which rows.
     if(!previewAll&&key.endsWith('/company-early')){
@@ -136,13 +137,15 @@ async function logCaptureEvidence(page,key,status,buffer){
     const named=previewAll||previewKeys.includes(key);
     if(status==='mismatch'&&(named||(!previewKeys.length&&mismatchThumbs.size<1))){
       if(previewAll)thumbPage??=await browser.newPage();const tp=previewAll?thumbPage:await page.context().newPage(),vh=named?(page.viewportSize()?.height||0):0;
-      const jpeg=await tp.evaluate(async ([b64,vh])=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();const src=vh?Math.min(vh,img.height):img.height,w=360,h=Math.round(src*w/img.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,img.width,src,0,0,w,h);return c.toDataURL('image/jpeg',.6).split(',')[1]},[buffer.toString('base64'),vh]);
+      // A very tall full-page capture can pass the browser's image decode limit, so previews fall back to clipped screenshots of the live page.
+      const snap=async clip=>(await page.screenshot({type:'jpeg',quality:70,scale:'css',fullPage:true,clip})).toString('base64');
+      let jpeg;try{jpeg=await tp.evaluate(async ([b64,vh])=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();const src=vh?Math.min(vh,img.height):img.height,w=360,h=Math.round(src*w/img.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,img.width,src,0,0,w,h);return c.toDataURL('image/jpeg',.6).split(',')[1]},[buffer.toString('base64'),vh])}catch{jpeg=await snap({x:0,y:0,width:page.viewportSize()?.width||390,height:vh||900})}
       if(!previewAll)await tp.close();const t={jpeg,text:fp.text.replace(/\s+/g,' ').slice(0,1500),printed:named};mismatchThumbs.set(key,t);
       if(named)console.error(`MISMATCH-JPEG ${key} first-screen ${jpeg}`);
       if(named&&previewFocus.length){
         const boxes=await page.evaluate(sels=>sels.map(s=>{let e=null;try{e=[...document.querySelectorAll(s)].find(x=>{const r=x.getBoundingClientRect();return r.width>0&&r.height>0})}catch{}if(!e)return null;const r=e.getBoundingClientRect();return {s,x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height}}).filter(Boolean),previewFocus);
         if(boxes.length){const fpage=previewAll?thumbPage:await page.context().newPage();
-          for(const b of boxes){const crop=await fpage.evaluate(async ([b64,b])=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();const m=40,x=Math.max(0,Math.floor(b.x-m)),y=Math.max(0,Math.floor(b.y-m)),w=Math.min(img.width-x,Math.ceil(b.w+2*m)),h=Math.min(img.height-y,Math.ceil(b.h+2*m),900);if(w<=0||h<=0)return null;const s=Math.min(1,720/w),c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(img,x,y,w,h,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7).split(',')[1]},[buffer.toString('base64'),b]);
+          for(const b of boxes){let crop;try{crop=await fpage.evaluate(async ([b64,b])=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();const m=40,x=Math.max(0,Math.floor(b.x-m)),y=Math.max(0,Math.floor(b.y-m)),w=Math.min(img.width-x,Math.ceil(b.w+2*m)),h=Math.min(img.height-y,Math.ceil(b.h+2*m),900);if(w<=0||h<=0)return null;const s=Math.min(1,720/w),c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(img,x,y,w,h,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7).split(',')[1]},[buffer.toString('base64'),b])}catch{const x=Math.max(0,Math.floor(b.x-40)),y=Math.max(0,Math.floor(b.y-40));crop=await snap({x,y,width:Math.min(Math.ceil(b.w+80),(page.viewportSize()?.width||390)-x),height:Math.min(Math.ceil(b.h+80),900)})}
             if(crop)console.error(`MISMATCH-FOCUS ${key} ${b.s.replace(/\s+/g,'_')} ${crop}`)}
           if(!previewAll)await fpage.close()}
       }

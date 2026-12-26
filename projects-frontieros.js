@@ -31,3 +31,6 @@
   window.frontierProjectsOpen=open;window.frontierProjectsSetView=setView;window.frontierProjectsSelect=selectProject;window.frontierProjectsCreate=createProject;window.frontierProjectsSnapshot=snapshot;
   window.frontierEmitEvent?.('projects.ready',{schemaVersion:1,views:VIEWS},{source:'projects-frontieros'});
 })();
+// Folded in from projects-command.js so it no longer needs its own runtime file.
+// P5.2.9 — Native Projects command
+(function(){'use strict';if(typeof window.frontierRegisterCommand!=='function')return;frontierRegisterCommand('projects.open',(payload={})=>window.frontierProjectsOpen?.(payload),{source:'projects-frontieros',description:'Open native FrontierOS Projects',replayable:true,idempotent:true});})();

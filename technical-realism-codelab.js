@@ -1,6 +1,14 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      lamb19:{title:'You et al. (2019): Large Batch Optimization for Deep Learning, Training BERT in 76 minutes',url:'https://arxiv.org/abs/1904.00962'},
+      gupta23:{title:'Gupta et al. (2023): Continual Pre-Training of Large Language Models, How to (re)warm your model?',url:'https://arxiv.org/abs/2308.04014'},
+      ibrahim24:{title:'Ibrahim et al. (2024): Simple and Scalable Strategies to Continually Pre-train Large Language Models',url:'https://arxiv.org/abs/2403.08763'},
+      ptelastic:{title:'PyTorch (2024): torchrun (Elastic Launch)',url:'https://docs.pytorch.org/docs/stable/elastic/run.html'},
+      goyal17:{title:'Goyal et al. (2017): Accurate, Large Minibatch SGD, Training ImageNet in 1 Hour',url:'https://arxiv.org/abs/1706.02677'},
+      matthews75:{title:'Matthews (1975): Comparison of the predicted and observed secondary structure of T4 phage lysozyme',url:'https://doi.org/10.1016/0005-2795(75)90109-9'},
+      chicco20:{title:'Chicco and Jurman (2020): The advantages of the Matthews correlation coefficient over F1 score and accuracy',url:'https://doi.org/10.1186/s12864-019-6413-7'},
+      openaipenalty:{title:'OpenAI (2024): API reference, frequency_penalty and presence_penalty',url:'https://platform.openai.com/docs/api-reference/chat/create'},
       ptswa:{title:'PyTorch (2024): torch.optim.swa_utils, stochastic weight averaging',url:'https://docs.pytorch.org/docs/stable/optim.html#weight-averaging-swa-and-ema'},
       ptiterable:{title:'PyTorch (2024): torch.utils.data, IterableDataset and multi-process loading',url:'https://docs.pytorch.org/docs/stable/data.html#torch.utils.data.IterableDataset'},
       webdataset19:{title:'Aizman et al. (2019): High Performance I/O For Large Scale Deep Learning',url:'https://arxiv.org/abs/2001.01858'},
@@ -808,6 +816,13 @@
       {domain:'Macro F1',status:'grounded',claim:'The average of per-class F1 differs from the F1 of averaged precision and recall.',note:'The scores in the Code Lab bug are illustrative.',sources:['opitz19','sokolova09']},
       {domain:'NTK scaling',status:'grounded',claim:'NTK-aware RoPE scaling raises the base to b · s^(d/(d−2)).',note:'The perplexities in the Code Lab bug are illustrative.',sources:['yarn','posinterp']},
       {domain:'LSH bands',status:'grounded',claim:'Banded MinHash LSH with b bands of r rows has a similarity threshold near (1/b)^(1/r).',note:'The pipeline in the Code Lab bug is illustrative.',sources:['mmds14','broder']},
+      {domain:'LAMB trust ratio',status:'grounded',claim:'LAMB scales each layer’s update by the ratio of its weight norm to its update norm.',note:'The loss spike in the Code Lab bug is illustrative.',sources:['lamb19','adam']},
+      {domain:'LR re-warming',status:'grounded',claim:'Continued pretraining re-warms the learning rate before decaying it again, trading some forgetting for faster learning of new data.',note:'The eval gains in the Code Lab bug are illustrative.',sources:['gupta23','ibrahim24']},
+      {domain:'Clip-higher',status:'grounded',claim:'DAPO sets the upper clip bound above the lower one so low-probability tokens can grow and entropy does not collapse.',note:'The entropy figure in the Code Lab bug is illustrative.',sources:['dapo','ppo']},
+      {domain:'Elastic batch',status:'grounded',claim:'Elastic restarts can change the world size, so keeping the global batch means recomputing accumulation steps.',note:'The cluster sizes in the Code Lab bug are illustrative.',sources:['ptelastic','goyal17']},
+      {domain:'MCC',status:'grounded',claim:'The Matthews correlation coefficient divides by the square root of the four marginal products and stays informative on imbalanced classes.',note:'The scores in the Code Lab bug are illustrative.',sources:['matthews75','chicco20']},
+      {domain:'Presence penalty',status:'grounded',claim:'A frequency penalty grows with each repeat of a token, while a presence penalty applies once to any token already seen.',note:'The drift in the Code Lab bug is illustrative.',sources:['openaipenalty','ctrl']},
+      {domain:'Duplicate lines',status:'grounded',claim:'Gopher’s quality rules remove documents whose share of duplicate lines exceeds 30%.',note:'The crawl figures in the Code Lab bug are illustrative.',sources:['gopher21','fineweb24']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
