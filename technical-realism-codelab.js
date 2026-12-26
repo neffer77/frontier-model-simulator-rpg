@@ -1,6 +1,13 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      he15:{title:'He et al. (2015): Delving Deep into Rectifiers, Surpassing Human-Level Performance on ImageNet Classification',url:'https://arxiv.org/abs/1502.01852'},
+      hoffmann22:{title:'Hoffmann et al. (2022): Training Compute-Optimal Large Language Models',url:'https://arxiv.org/abs/2203.15556'},
+      mitchell23:{title:'Mitchell (2023): A Note on DPO with Noisy Preferences and Relationship to IPO',url:'https://ericmitchell.ai/cdpo.pdf'},
+      tau24:{title:'Yao et al. (2024): τ-bench, A Benchmark for Tool-Agent-User Interaction in Real-World Domains',url:'https://arxiv.org/abs/2406.12045'},
+      vllm23:{title:'Kwon et al. (2023): Efficient Memory Management for Large Language Model Serving with PagedAttention',url:'https://arxiv.org/abs/2309.06180'},
+      vitter85:{title:'Vitter (1985): Random Sampling with a Reservoir',url:'https://doi.org/10.1145/3147.3165'},
+      li94:{title:'Li (1994): Reservoir-Sampling Algorithms of Time Complexity O(n(1 + log(N/n)))',url:'https://doi.org/10.1145/198429.198435'},
       flash2:{title:'Dao (2023): FlashAttention-2, Faster Attention with Better Parallelism and Work Partitioning',url:'https://arxiv.org/abs/2307.08691'},
       kto24:{title:'Ethayarajh et al. (2024): KTO, Model Alignment as Prospect Theoretic Optimization',url:'https://arxiv.org/abs/2402.01306'},
       trlkto:{title:'Hugging Face TRL: KTO Trainer',url:'https://huggingface.co/docs/trl/kto_trainer'},
@@ -679,6 +686,13 @@
       {domain:'Zero-failure bound',status:'grounded',claim:'The Wilson interval gives a non-zero upper bound for a rate observed as zero, unlike the normal approximation.',note:'The red-team counts in the Code Lab bug are illustrative.',sources:['wilson27','browncai01']},
       {domain:'Beam start',status:'grounded',claim:'Beam search starts one beam at score 0 and the others very low, so the first step picks distinct tokens.',note:'The beam count in the Code Lab bug is illustrative.',sources:['seq2seq14','hfgenerate']},
       {domain:'HTML entities',status:'grounded',claim:'Web text extraction removes markup and decodes entities into the characters a reader sees.',note:'The document share in the Code Lab bug is illustrative.',sources:['trafilatura21','fineweb24']},
+      {domain:'He init',status:'grounded',claim:'He initialization uses weight variance 2 / fan_in so ReLU layers keep their activation variance.',note:'The depth and step counts in the Code Lab bug are illustrative.',sources:['he15','glorot']},
+      {domain:'Min LR ratio',status:'grounded',claim:'Cosine schedules decay to a minimum, often about a tenth of the peak learning rate.',note:'The divergence point in the Code Lab bug is illustrative.',sources:['sgdr','hoffmann22']},
+      {domain:'Conservative DPO',status:'grounded',claim:'Conservative DPO mixes the loss for the opposite preference with weight ε to allow for flipped labels.',note:'The noise rate in the Code Lab bug is illustrative.',sources:['mitchell23','trldpo']},
+      {domain:'TP all-reduces',status:'grounded',claim:'Megatron tensor parallelism needs two all-reduces per layer in the forward pass and two in the backward pass.',note:'The schedule slip in the Code Lab bug is illustrative.',sources:['megatronlm','narayanan21']},
+      {domain:'pass^k',status:'grounded',claim:'pass^k, the chance that all k trials succeed, is estimated from n trials as C(c, k) / C(n, k).',note:'The trial counts in the Code Lab bug are illustrative.',sources:['tau24','codex']},
+      {domain:'Decode speed',status:'grounded',claim:'Generation output includes the prompt, and serving benchmarks measure decode throughput on new tokens.',note:'The token counts in the Code Lab bug are illustrative.',sources:['hfgenerate','vllm23']},
+      {domain:'Reservoir sample',status:'grounded',claim:'Reservoir sampling keeps item i with probability k / (i + 1), giving a uniform sample in one pass.',note:'The stream size in the Code Lab bug is illustrative.',sources:['vitter85','li94']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
