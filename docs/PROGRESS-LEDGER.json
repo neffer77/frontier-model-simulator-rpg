@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "4e3b848c6fa2b3a0895a4de32afd89e35e9f7135",
+  "main_sha": "06b57f9937a7e962610ae7fcb0eca71a8aeaaf4a",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "4e3b848c6fa2b3a0895a4de32afd89e35e9f7135",
+  "latest_deployed_sha": "06b57f9937a7e962610ae7fcb0eca71a8aeaaf4a",
   "items": [
     {
       "id": "P5.0",
@@ -1751,6 +1751,17 @@
         "PR #322: Code Lab bugs 553 to 559 (Adafactor, DoReMi weights, Dr. GRPO, interleaved bubble, balanced accuracy, text guidance, terminal punctuation) with seven realism cards and six new sources; knowledge-systems and alumni log lines",
         "Claude reviewed all seven new realism cards in phone-size crops and the picker at 559 bugs, and accepted the ten changed captures",
         "Live on Pages at 4e3b848 (deploy finished 26 Dec 2026 11:27 UTC, 3:27 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-560-566",
+      "status": "verified",
+      "verified_sha": "06b57f9937a7e962610ae7fcb0eca71a8aeaaf4a",
+      "blockers": [],
+      "evidence": [
+        "PR #323: Code Lab bugs 560 to 566 (adaptive clipping, length warmup, best-of-n KL, straggler time, Benjamini-Hochberg, epsilon sampling, stop-word rule) with seven realism cards and eight new sources; alliance and quarter-plan log lines",
+        "Claude reviewed all seven new realism cards in phone-size crops and the picker at 566 bugs, and accepted the ten changed captures",
+        "Live on Pages at 06b57f9 (deploy finished 26 Dec 2026 13:47 UTC, 5:47 AM Pacific)"
       ]
     }
   ]
