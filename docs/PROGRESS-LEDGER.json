@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "782587000f7f31d59224178e99feef8c93b1d0b2",
+  "main_sha": "00962e484a40cfb197ea54006ab14c23d92cf0bb",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "782587000f7f31d59224178e99feef8c93b1d0b2",
+  "latest_deployed_sha": "00962e484a40cfb197ea54006ab14c23d92cf0bb",
   "items": [
     {
       "id": "P5.0",
@@ -1595,6 +1595,17 @@
         "Release budget v7: maxJavaScriptBytes 3,000,000 and maxInitialTransferBytes 3,500,000, Claude's call after the owner left build settings to Claude (25 Dec 2026, 6:02 PM PT)",
         "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Salted hash card) and accepted them; the second run passed",
         "Live on Pages at 7825870 (26 Dec 2026 02:20 UTC build, 6:20 PM Pacific on 25 Dec)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-462-468",
+      "status": "verified",
+      "verified_sha": "00962e484a40cfb197ea54006ab14c23d92cf0bb",
+      "blockers": [],
+      "evidence": [
+        "PR #309: Code Lab bugs 462 to 468 (double smoothing, chunk length, top-p log-probs, local expert counts, substring match, logit bias order, drop every copy) with seven realism cards and two new sources; topic-progress and compute lines",
+        "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Drop every copy card and the picker at 468 bugs) and accepted them; the second run passed",
+        "Live on Pages at 00962e4 (26 Dec 2026 03:40 UTC build, 7:40 PM Pacific on 25 Dec)"
       ]
     }
   ]
