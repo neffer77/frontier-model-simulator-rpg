@@ -1,6 +1,12 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      ptswa:{title:'PyTorch (2024): torch.optim.swa_utils, stochastic weight averaging',url:'https://docs.pytorch.org/docs/stable/optim.html#weight-averaging-swa-and-ema'},
+      ptiterable:{title:'PyTorch (2024): torch.utils.data, IterableDataset and multi-process loading',url:'https://docs.pytorch.org/docs/stable/data.html#torch.utils.data.IterableDataset'},
+      webdataset19:{title:'Aizman et al. (2019): High Performance I/O For Large Scale Deep Learning',url:'https://arxiv.org/abs/2001.01858'},
+      ptdevicemesh:{title:'PyTorch (2024): Getting Started with DeviceMesh',url:'https://docs.pytorch.org/tutorials/recipes/distributed_device_mesh.html'},
+      opitz19:{title:'Opitz and Burst (2019): Macro F1 and Macro F1',url:'https://arxiv.org/abs/1911.03347'},
+      mmds14:{title:'Leskovec, Rajaraman and Ullman (2014): Mining of Massive Datasets, chapter 3',url:'http://www.mmds.org/'},
       schedfree24:{title:'Defazio et al. (2024): The Road Less Scheduled',url:'https://arxiv.org/abs/2405.15682'},
       lossfree24:{title:'Wang et al. (2024): Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts',url:'https://arxiv.org/abs/2408.15664'},
       checkfreq21:{title:'Mohan et al. (2021): CheckFreq, Frequent, Fine-Grained DNN Checkpointing',url:'https://www.usenix.org/conference/fast21/presentation/mohan'},
@@ -795,6 +801,13 @@
       {domain:'Holm correction',status:'grounded',claim:'Holm’s step-down procedure compares the smallest p-value with α/m and relaxes the threshold step by step.',note:'The report in the Code Lab bug is illustrative.',sources:['holm79','dror18']},
       {domain:'Cache eviction',status:'grounded',claim:'Prefix caches evict least-recently-used blocks so shared prefixes stay resident.',note:'The hit rates in the Code Lab bug are illustrative.',sources:['sglang24','vllm23']},
       {domain:'Token counts',status:'grounded',claim:'Whitespace word counts fail for scripts written without spaces, so multilingual filters adapt their length measures.',note:'The drop rate in the Code Lab bug is illustrative.',sources:['mt5','fineweb2']},
+      {domain:'SWA batch norm',status:'grounded',claim:'Stochastic weight averaging recomputes BatchNorm statistics for the averaged weights.',note:'The accuracy figures in the Code Lab bug are illustrative.',sources:['swa18','ptswa']},
+      {domain:'Worker shards',status:'grounded',claim:'Each DataLoader worker gets a full replica of an IterableDataset, so shards must be split by worker id.',note:'The loss behaviour in the Code Lab bug is illustrative.',sources:['ptiterable','webdataset19']},
+      {domain:'QLoRA merge',status:'grounded',claim:'QLoRA stores the base in 4-bit codes, so merging an adapter needs dequantized weights.',note:'The output in the Code Lab bug is illustrative.',sources:['qlora','lora']},
+      {domain:'HSDP mesh',status:'grounded',claim:'Hybrid sharding shards parameters within a node and replicates across nodes, set by the device mesh order.',note:'The step time in the Code Lab bug is illustrative.',sources:['fsdp23','ptdevicemesh']},
+      {domain:'Macro F1',status:'grounded',claim:'The average of per-class F1 differs from the F1 of averaged precision and recall.',note:'The scores in the Code Lab bug are illustrative.',sources:['opitz19','sokolova09']},
+      {domain:'NTK scaling',status:'grounded',claim:'NTK-aware RoPE scaling raises the base to b · s^(d/(d−2)).',note:'The perplexities in the Code Lab bug are illustrative.',sources:['yarn','posinterp']},
+      {domain:'LSH bands',status:'grounded',claim:'Banded MinHash LSH with b bands of r rows has a similarity threshold near (1/b)^(1/r).',note:'The pipeline in the Code Lab bug is illustrative.',sources:['mmds14','broder']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
