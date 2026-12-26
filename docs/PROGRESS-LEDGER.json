@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "2d6ac05807019fc33d25217a1cf92fc777fd2077",
+  "main_sha": "fe71bd00a40e342cab8b3070c252fe88f412b99a",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "2d6ac05807019fc33d25217a1cf92fc777fd2077",
+  "latest_deployed_sha": "fe71bd00a40e342cab8b3070c252fe88f412b99a",
   "items": [
     {
       "id": "P5.0",
@@ -1784,6 +1784,28 @@
         "PR #325: Code Lab bugs 574 to 580 (stochastic depth, fertility, DPO plus NLL, all-gather volume, micro F1, eta sampling, domain blocklist) with seven realism cards and six new sources; openness and successor log lines; bug notes from 574 on moved to code-lab-bugs-3.js",
         "Claude reviewed all seven new realism cards in phone-size crops and the picker at 580 bugs, and accepted the ten changed captures",
         "Live on Pages at 2d6ac05 (deploy finished 26 Dec 2026 15:11 UTC, 7:11 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-581-587",
+      "status": "verified",
+      "verified_sha": "6d63209b44cdd734eba9c8a05f4729ff5cdbdc73",
+      "blockers": [],
+      "evidence": [
+        "PR #326: Code Lab bugs 581 to 587 (shrink and perturb, digit splitting, SLiC hinge, ZeRO-2 memory, Cohen's d, MLA cache, ellipsis rule) with seven realism cards and seven new sources; executive alliance and rivalry log lines; scenarios from 581 on start code-lab-scenarios-3.js",
+        "Claude reviewed all seven new realism cards in phone-size crops and the picker at 587 bugs, and accepted the ten changed captures",
+        "Live on Pages at 6d63209 (deploy finished 26 Dec 2026 15:51 UTC, 7:51 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-588-594",
+      "status": "verified",
+      "verified_sha": "fe71bd00a40e342cab8b3070c252fe88f412b99a",
+      "blockers": [],
+      "evidence": [
+        "PR #327: Code Lab bugs 588 to 594 (EMA half-life, 1 - sqrt cooldown, RFT dedup, pipeline traffic, unpaired error bars, SmoothQuant, alphabetic words) with seven realism cards and two new sources; executive action and leadership transition log lines",
+        "Claude reviewed all seven new realism cards in phone-size crops and the picker at 594 bugs, and accepted the ten changed captures",
+        "Live on Pages at fe71bd0 (deploy finished 26 Dec 2026 16:09 UTC, 8:09 AM Pacific)"
       ]
     }
   ]
