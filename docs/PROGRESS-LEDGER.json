@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "964fde21651e184143c84ce92e4b604bfb6c4dbb",
+  "main_sha": "97fb22099fd06de232ad1e8d50cd8a5e9656d62c",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "964fde21651e184143c84ce92e4b604bfb6c4dbb",
+  "latest_deployed_sha": "97fb22099fd06de232ad1e8d50cd8a5e9656d62c",
   "items": [
     {
       "id": "P5.0",
@@ -1696,6 +1696,17 @@
         "PR #317: Code Lab bugs 518 to 524 (SAM step, prefix LM, task vectors, outer gradient, McNemar test, FP8 scale, word length) with seven realism cards and ten new sources; upkeep owner and manager log lines",
         "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Word length card and the picker at 524 bugs) and accepted them; the second run passed",
         "Live on Pages at 964fde2 (26 Dec 2026 08:45 UTC build, 12:45 AM Pacific on 26 Dec)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-525-531",
+      "status": "verified",
+      "verified_sha": "97fb22099fd06de232ad1e8d50cd8a5e9656d62c",
+      "blockers": [],
+      "evidence": [
+        "PR #318: Code Lab bugs 525 to 531 (Lookahead sync, parallel block, critique revisions, process group, permutation p-value, per-channel scale, perplexity filter) with seven realism cards and five new sources; coaching and span-debt log lines; bug notes split evenly across two files to stay under the 300 KB per-file limit",
+        "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Perplexity filter card and the picker at 531 bugs) and accepted them; the third run passed",
+        "Live on Pages at 97fb220 (26 Dec 2026 09:15 UTC build, 1:15 AM Pacific on 26 Dec)"
       ]
     }
   ]
