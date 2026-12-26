@@ -254,6 +254,8 @@ assert(read('maintenance-economics.js').includes('now owns upkeep for the ${fami
 assert(read('hiring.js').includes("now manages ${teamName}: ${team.memberIds?.length||0} report"), 'naming a manager says how many reports');
 assert(read('program-learning.js').includes('program maturity now ${Math.round(state.programLearning.programMaturity*100)}%.'), 'coaching a program owner says what changed');
 assert(read('workforce-planning.js').includes('easing its span of control.'), 'resolving span debt names the new manager');
+assert(read('slo-reliability.js').includes('minutes of downtime allowed per 30 days.'), 'setting an SLO says the downtime it allows');
+assert(read('slo-reliability.js').includes('now pages on the ${ESCALATION_PRESETS[policy].name.toLowerCase()} policy.'), 'changing escalation says what it does');
 console.log('run call streak checks passed');
 
 
