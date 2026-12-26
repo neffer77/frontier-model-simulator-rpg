@@ -1,6 +1,10 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      ptbatchnorm:{title:'PyTorch: torch.nn.BatchNorm1d (momentum)',url:'https://pytorch.org/docs/stable/generated/torch.nn.BatchNorm1d.html'},
+      seide14:{title:'Seide et al. (2014): 1-Bit Stochastic Gradient Descent and its Application to Data-Parallel Distributed Training of Speech DNNs',url:'https://www.isca-archive.org/interspeech_2014/seide14_interspeech.html'},
+      onebitadam21:{title:'Tang et al. (2021): 1-bit Adam, Communication Efficient Large-Scale Training with Adam’s Convergence Speed',url:'https://arxiv.org/abs/2102.02888'},
+      ftfy19:{title:'Speer (2019): ftfy, Fixes Text For You',url:'https://doi.org/10.5281/zenodo.2591652'},
       houlsby19:{title:'Houlsby et al. (2019): Parameter-Efficient Transfer Learning for NLP',url:'https://arxiv.org/abs/1902.00751'},
       slora23:{title:'Sheng et al. (2023): S-LoRA, Serving Thousands of Concurrent LoRA Adapters',url:'https://arxiv.org/abs/2311.03285'},
       polyak92:{title:'Polyak and Juditsky (1992): Acceleration of Stochastic Approximation by Averaging',url:'https://doi.org/10.1137/0330046'},
@@ -726,6 +730,13 @@
       {domain:'Unparsed answers',status:'grounded',claim:'Evaluation harnesses count a reply with no extractable answer as incorrect.',note:'The rates in the Code Lab bug are illustrative.',sources:['lmeval','helm']},
       {domain:'Adapter in cache key',status:'grounded',claim:'KV caches reuse blocks only when contents match, and multi-adapter serving computes different KV per adapter.',note:'The drift rate in the Code Lab bug is illustrative.',sources:['vllm23','slora23']},
       {domain:'Dedup order',status:'grounded',claim:'Deduplication removes repeats, so deliberate upsampling of a source must come after it.',note:'The token shares in the Code Lab bug are illustrative.',sources:['dedup','muennighoff23']},
+      {domain:'BatchNorm momentum',status:'grounded',claim:'PyTorch BatchNorm momentum is the weight on the newest batch, the reverse of the Keras convention.',note:'The accuracy swing in the Code Lab bug is illustrative.',sources:['ioffe15','ptbatchnorm']},
+      {domain:'RoPE precision',status:'grounded',claim:'Rotary angles grow with position, and bfloat16 lacks the resolution to keep large positions distinct.',note:'The retrieval scores in the Code Lab bug are illustrative.',sources:['rope','bf16study']},
+      {domain:'Reference tokens',status:'grounded',claim:'DPO compares policy and reference log-probabilities on the same tokenized sequence.',note:'The initial log-ratio in the Code Lab bug is illustrative.',sources:['dpo','trldpo']},
+      {domain:'Error feedback',status:'grounded',claim:'Compressed-gradient training adds each step’s compression error to the next step’s gradient.',note:'The loss gap in the Code Lab bug is illustrative.',sources:['seide14','onebitadam21']},
+      {domain:'95% interval',status:'grounded',claim:'A two-sided 95% normal interval spans ±1.96 standard errors.',note:'The report figures in the Code Lab bug are illustrative.',sources:['errorbars','browncai01']},
+      {domain:'End tokens',status:'grounded',claim:'Chat models can use several end tokens, and generation stops on any of them.',note:'The runaway rate in the Code Lab bug is illustrative.',sources:['llama3','hfgenerate']},
+      {domain:'Text encoding',status:'grounded',claim:'Decoding UTF-8 bytes as Latin-1 produces mojibake without raising an error.',note:'The damage rate in the Code Lab bug is illustrative.',sources:['ftfy19','fineweb24']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},

@@ -246,6 +246,8 @@ assert(read('career.js').includes('is now mentoring ${mentee.name}. Run a mentor
 assert(read('career.js').includes('took ownership: autonomy +10, trust +3.'), 'a career choice says what it changed');
 assert(read('org-management.js').includes("pay is now $${e.compK}K, ${mode==='top'?'the top of':'market rate for'} their band."), 'a pay change says the new pay');
 assert(read('slo-reliability.js').includes("paging fatigue down by up to ${Math.round(days*6)} points per engineer."), 'resting on-call says how much fatigue went down');
+assert(read('workforce-planning.js').includes("skill${role.skills.length===1?'':'s'} up, workload +5."), 'cross-training says what it changed');
+assert(read('project-portfolio.js').includes('is off the project and free for other work.'), 'taking someone off a project says they are free');
 console.log('run call streak checks passed');
 
 
