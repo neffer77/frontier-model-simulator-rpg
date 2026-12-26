@@ -274,6 +274,8 @@ assert(read('executive-politics.js').includes('loyalty is now ${Math.round(e.loy
 assert(read('executive-politics.js').includes('is now CEO: board confidence is'), 'a leadership transition names the new CEO and the board mood');
 assert(read('executive-politics.js').includes('has left: board confidence and leadership trust both fall'), 'a retention check says whether the executive stayed or left');
 assert(read('maintenance-economics.js').includes('Upkeep budget for'), 'setting an upkeep budget names the family and the new amount');
+assert(read('quarterly-board.js').includes('Quarter forecast set:'), 'setting a quarter forecast repeats the numbers back');
+assert(read('program-management.js').includes('is planned for day'), 'a new launch train says when it is due and what to do next');
 console.log('run call streak checks passed');
 
 
