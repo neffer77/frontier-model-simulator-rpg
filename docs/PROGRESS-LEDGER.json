@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "0c17a91013667be7db245005f123d51cdbdab0fb",
+  "main_sha": "b20bbe6c7628ff9c2c1ded13a7228f11e18738ba",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "97fb22099fd06de232ad1e8d50cd8a5e9656d62c",
+  "latest_deployed_sha": "b20bbe6c7628ff9c2c1ded13a7228f11e18738ba",
   "items": [
     {
       "id": "P5.0",
@@ -1711,14 +1711,24 @@
     },
     {
       "id": "CODELAB.bugs-532-538",
-      "status": "merged",
+      "status": "verified",
       "verified_sha": "0c17a91013667be7db245005f123d51cdbdab0fb",
-      "blockers": [
-        "Pages deploy for 0c17a91 stopped on a flaky Code Lab browser test; goes live with PR #320"
-      ],
+      "blockers": [],
       "evidence": [
         "PR #319: Code Lab bugs 532 to 538 (schedule-free eval, bias balancing, best per prompt, async snapshot, Holm correction, cache eviction, token counts) with seven realism cards; SLO-target and escalation-policy log lines",
-        "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Token counts card and the picker at 538 bugs) and accepted them; the second run passed"
+        "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Token counts card and the picker at 538 bugs) and accepted them; the second run passed",
+        "Live on Pages with PR #320 at b20bbe6 (26 Dec 2026 10:10 UTC build, live 2:21 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-539-545",
+      "status": "verified",
+      "verified_sha": "b20bbe6c7628ff9c2c1ded13a7228f11e18738ba",
+      "blockers": [],
+      "evidence": [
+        "PR #320: Code Lab bugs 539 to 545 (SWA batch norm, worker shards, QLoRA merge, HSDP mesh, macro F1, NTK scaling, LSH bands) with seven realism cards and six new sources; market and strategy-theme log lines",
+        "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the LSH bands card and the picker at 545 bugs) and accepted them; the Code Lab browser test now waits for app scripts after two flaky start-ups",
+        "Live on Pages at b20bbe6 (26 Dec 2026 10:10 UTC build, 2:21 AM Pacific on 26 Dec)"
       ]
     }
   ]

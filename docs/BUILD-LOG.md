@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 26 December 2026 | 40 | 68 | #316 live at `d6f75eb` (12:21 AM), #317 live at `964fde2` (12:45 AM), #318 live at `97fb220` (1:15 AM), #319 merged as `0c17a91` (ships with #320) |
+| 26 December 2026 | 50 | 85 | #316 live at `d6f75eb` (12:21 AM), #317 live at `964fde2` (12:45 AM), #318 live at `97fb220` (1:15 AM), #319 and #320 live at `b20bbe6` (2:21 AM) |
 | 25 December 2026 | 287 | 485 | #288 and #289 live together at `4b34969` (9:05 AM), #290 live at `685068e` (9:28 AM), #291 live at `0653a3c` (9:51 AM), #292 live at `219984e` (10:13 AM), #293 live at `14269dd` (10:37 AM), #294 live at `5ab9df6` (11:02 AM), #295 live at `abafd05` (11:23 AM), #296 live at `1ce4e8b` (11:47 AM), #297 live at `0d12143` (12:09 PM), #298 live at `23d600a` (12:40 PM), #299 live at `211a262` (1:05 PM), #300 live at `fcfd342` (1:35 PM), #301 live at `28b11fa` (2:33 PM), #302 live at `0581b70` (3:21 PM), #303 live at `b9cef4a` (3:43 PM), #304 live at `fd3a27f` (4:13 PM), #305 live at `9531249` (4:36 PM), #306 live at `421ee64` (5:14 PM), #307 live at `1934680` (5:37 PM), #308 live at `7825870` (6:20 PM), #309 live at `00962e4` (7:40 PM), #310 live at `825d53a` (8:05 PM), #311 live at `65f6cda` (8:34 PM), #312 live at `da0f607` (8:55 PM), #313 live at `8f19261` (9:16 PM), #314 live at `84b4b5e` (9:36 PM), #315 live at `63d2c6b` (10:00 PM) |
 | 24 December 2026 | 41 | 69 | #283 live at `34cdbe3` (7:14 AM), #284 live at `d79c1ee` (7:39 AM), #285 live at `5b8acb8` (8:11 AM), #286 live at `f2994ad` (2:05 PM), #287 live at `5ec17da` (2:32 PM) |
 | 23 December 2026 | 144 | 244 | #265 live at `eb5f9f4` (9:02 AM), #266 live at `1fa92b9` (9:44 AM), #267 live at `db976d6` (9:59 AM), #268 and #269 live at `fd6c76a` (10:49 AM), #270 (upkeep) live at `0c7f60a` (11:37 AM), #271 live at `2173c86` (11:59 AM), #272 live at `60511e7` (12:56 PM), #273 live at `804acba` (1:23 PM), #274 live at `4f5e960` (1:59 PM), #275 live at `61d46a3` (2:30 PM), #276 live at `dba330b` (2:57 PM), #277 live at `4319a21` (3:24 PM), #278 live at `1cf85f6` (3:51 PM), #279 live at `7e30aec` (4:19 PM), #280 live at `63b9fee` (4:51 PM), #281 live at `4dcac38` (5:08 PM), #282 live at `493d6fa` (5:32 PM) |
@@ -25,6 +25,19 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 26 December 2026
+
+PR #320 (squash-merged as `b20bbe6`, Pages `build-info.json` showed `gitSha` b20bbe6, built 2:10 AM and live 2:21 AM Pacific), which also put #319 live. Upkeep, not counted: the Code Lab browser test now waits for the app's scripts after reloading and logs page navigations and failed requests.
+
+41. **Code Lab bug 539: an SWA model that keeps one checkpoint's BatchNorm statistics** · M · 2 · learning · PR #320
+42. **Code Lab bug 540: an IterableDataset whose workers all read every shard** · M · 2 · learning · PR #320
+43. **Code Lab bug 541: a QLoRA adapter merged onto 4-bit codes** · M · 2 · learning · PR #320
+44. **Code Lab bug 542: an HSDP mesh that shards across nodes** · M · 2 · learning · PR #320
+45. **Code Lab bug 543: macro F1 computed from averaged precision and recall** · M · 2 · learning · PR #320
+46. **Code Lab bug 544: NTK-aware RoPE scaling that multiplies the base by s alone** · M · 2 · learning · PR #320
+47. **Code Lab bug 545: an LSH threshold with bands and rows swapped** · M · 2 · learning · PR #320
+48. **Realism audit: seven grounded cards for bugs 539 to 545** · S · 1 · learning · PR #320
+49. **Entering or leaving a market logs what it changes** · S · 1 · game · PR #320
+50. **Changing the strategy theme names the initiatives it favours** · S · 1 · game · PR #320
 
 PR #319 (squash-merged as `0c17a91`). Its own Pages deploy stopped when the Code Lab browser test lost its page to a navigation mid-run (the same flake seen once on the PR); the next deploy, from PR #320, carries it live. PR #320 adds a log of every main-frame navigation in that test so the next occurrence shows its cause.
 
