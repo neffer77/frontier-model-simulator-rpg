@@ -229,6 +229,7 @@ assert.match(read('family-forks.js'), /Family fork requires \$\$\{cost\.toFixed\
 assert.match(read('workstation.js'), /did not address the dominant cause\. It cost a day\. Check the evidence and try another action\./, 'rejected action says what it cost and what to do next');
 assert.match(read('command-adapters.js'), /Code Lab: new rank, \$\{rank1\.label\}\.\$\{\(\(\)=>\{try\{const ids=Object\.keys\(codeScenarios\(\)\),n=codeRankNext\(/, 'rank-up line names the fixes to the next rank');
 assert.match(read('architecture-migrations.js'), /Architecture migration requires \$\$\{c\.cashM\.toFixed\(2\)\}M\. You have \$\$\{\(state\.cashM\|\|0\)\.toFixed\(2\)\}M\./, 'architecture migration cost line says how much cash you have');
+assert(read('code-lab.js').includes("far=Math.abs(m.getBoundingClientRect().top)>2*(window.innerHeight||800);m.scrollIntoView({block:'start',behavior:calm||far?'auto':'smooth'})"), 'a bug picked from far down the list jumps straight to its brief');
 console.log('run call streak checks passed');
 
 
