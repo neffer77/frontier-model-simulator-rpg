@@ -680,6 +680,13 @@
     LIB.c.ZCRIT,
     LIB.c.MULTIEOS,
     LIB.c.MOJIBAKE,
+    LIB.c.MUONNORM,
+    LIB.c.FIMORDER,
+    LIB.c.TOOLMASK,
+    LIB.c.RINGMERGE,
+    LIB.c.BESSEL,
+    LIB.c.GRAMMARMASK,
+    LIB.c.NFKC,
     LIB.c.DDP,
   ].filter(Boolean).map(Object.freeze));
   const BY_ID=new Map(CONCEPTS.map(c=>[c.id,c])),BY_TERM=new Map(CONCEPTS.map(c=>[c.term,c]));
@@ -1252,6 +1259,13 @@
     ZCRIT:LIB.r.ZCRIT,
     MULTIEOS:LIB.r.MULTIEOS,
     MOJIBAKE:LIB.r.MOJIBAKE,
+    MUONNORM:LIB.r.MUONNORM,
+    FIMORDER:LIB.r.FIMORDER,
+    TOOLMASK:LIB.r.TOOLMASK,
+    RINGMERGE:LIB.r.RINGMERGE,
+    BESSEL:LIB.r.BESSEL,
+    GRAMMARMASK:LIB.r.GRAMMARMASK,
+    NFKC:LIB.r.NFKC,
     DEDUP:[
       {id:'dedup-shard',prompt:'Dedup runs separately on each of 512 shards. Which duplicates can it never remove?',
         options:[['cross','Copies that sit in different shards'],['exact','Exact copies in the same shard'],['near','Near copies in the same shard']],answer:'cross',

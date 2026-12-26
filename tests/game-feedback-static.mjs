@@ -248,6 +248,8 @@ assert(read('org-management.js').includes("pay is now $${e.compK}K, ${mode==='to
 assert(read('slo-reliability.js').includes("paging fatigue down by up to ${Math.round(days*6)} points per engineer."), 'resting on-call says how much fatigue went down');
 assert(read('workforce-planning.js').includes("skill${role.skills.length===1?'':'s'} up, workload +5."), 'cross-training says what it changed');
 assert(read('project-portfolio.js').includes('is off the project and free for other work.'), 'taking someone off a project says they are free');
+assert(read('slo-reliability.js').includes('starts a fresh error-budget window: 100% left.'), 'resetting an error budget says so');
+assert(read('workforce-planning.js').includes('more autonomy and closer to promotion.'), 'an internal move says what it changed');
 console.log('run call streak checks passed');
 
 
