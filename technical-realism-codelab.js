@@ -1,6 +1,8 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      houlsby19:{title:'Houlsby et al. (2019): Parameter-Efficient Transfer Learning for NLP',url:'https://arxiv.org/abs/1902.00751'},
+      slora23:{title:'Sheng et al. (2023): S-LoRA, Serving Thousands of Concurrent LoRA Adapters',url:'https://arxiv.org/abs/2311.03285'},
       polyak92:{title:'Polyak and Juditsky (1992): Acceleration of Stochastic Approximation by Averaging',url:'https://doi.org/10.1137/0330046'},
       openrlhf24:{title:'Hu et al. (2024): OpenRLHF, An Easy-to-use, Scalable and High-performance RLHF Framework',url:'https://arxiv.org/abs/2405.11143'},
       mbpp21:{title:'Austin et al. (2021): Program Synthesis with Large Language Models',url:'https://arxiv.org/abs/2108.07732'},
@@ -717,6 +719,13 @@
       {domain:'Run the tests',status:'grounded',claim:'Coding benchmarks grade generated programs by running unit tests, not by matching reference text.',note:'The scores in the Code Lab bug are illustrative.',sources:['codex','mbpp21']},
       {domain:'Typical sampling',status:'grounded',claim:'Locally typical sampling keeps tokens whose surprisal is close to the entropy of the next-token distribution.',note:'The failure rate in the Code Lab bug is illustrative.',sources:['meister23','hfgenerate']},
       {domain:'MinHash seed',status:'grounded',claim:'MinHash signatures are comparable only when built with the same hash functions, so dedup workers share them.',note:'The corpus shares in the Code Lab bug are illustrative.',sources:['broder','dedup']},
+      {domain:'Trainable share',status:'grounded',claim:'Parameter-efficient fine-tuning trains a small set of parameters, so the trainable share counts only parameters that require gradients.',note:'The share in the Code Lab bug is illustrative.',sources:['lora','houlsby19']},
+      {domain:'Shifted mask',status:'grounded',claim:'Next-token loss is masked by the target positions after the labels are shifted.',note:'The pad rate in the Code Lab bug is illustrative.',sources:['hfgpt2','gpt2']},
+      {domain:'Advantage shape',status:'grounded',claim:'Per-sequence advantages are applied to every token of that sequence, which needs an explicit token axis under broadcasting.',note:'The batch shapes in the Code Lab bug are illustrative.',sources:['ppo37','ptbroadcast']},
+      {domain:'1F1B memory',status:'grounded',claim:'The 1F1B pipeline schedule keeps at most one micro-batch per stage in flight, unlike GPipe.',note:'The memory ratio in the Code Lab bug is illustrative.',sources:['gpipe','narayanan21']},
+      {domain:'Unparsed answers',status:'grounded',claim:'Evaluation harnesses count a reply with no extractable answer as incorrect.',note:'The rates in the Code Lab bug are illustrative.',sources:['lmeval','helm']},
+      {domain:'Adapter in cache key',status:'grounded',claim:'KV caches reuse blocks only when contents match, and multi-adapter serving computes different KV per adapter.',note:'The drift rate in the Code Lab bug is illustrative.',sources:['vllm23','slora23']},
+      {domain:'Dedup order',status:'grounded',claim:'Deduplication removes repeats, so deliberate upsampling of a source must come after it.',note:'The token shares in the Code Lab bug are illustrative.',sources:['dedup','muennighoff23']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},

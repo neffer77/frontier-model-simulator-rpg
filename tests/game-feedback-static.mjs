@@ -244,6 +244,8 @@ assert(read('career.js').includes('mentored ${mentee.name}: +${xp} ${domain} exp
 assert(read('tech-debt.js').includes('${item.title} is back on the pay-down list.'), 'reconsidering a risk confirms it is back on the list');
 assert(read('career.js').includes('is now mentoring ${mentee.name}. Run a mentoring session to pass on experience.'), 'starting mentoring says what to do next');
 assert(read('career.js').includes('took ownership: autonomy +10, trust +3.'), 'a career choice says what it changed');
+assert(read('org-management.js').includes("pay is now $${e.compK}K, ${mode==='top'?'the top of':'market rate for'} their band."), 'a pay change says the new pay');
+assert(read('slo-reliability.js').includes("paging fatigue down by up to ${Math.round(days*6)} points per engineer."), 'resting on-call says how much fatigue went down');
 console.log('run call streak checks passed');
 
 
