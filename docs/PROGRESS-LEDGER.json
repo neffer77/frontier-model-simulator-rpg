@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "fd3a27f853a7c0310e4a417395d7b72e7b9b2350",
+  "main_sha": "9531249f255949fb810c01f3faac3b407a90ad3e",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "fd3a27f853a7c0310e4a417395d7b72e7b9b2350",
+  "latest_deployed_sha": "9531249f255949fb810c01f3faac3b407a90ad3e",
   "items": [
     {
       "id": "P5.0",
@@ -1547,6 +1547,17 @@
         "A longer tech-debt log line was dropped after the first run: starting debt logs it on every new game, which changed 65 captures across company and story screens",
         "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Dedup threshold card) and accepted them; the final run passed",
         "Live on Pages at fd3a27f (26 Dec 2026 00:13 UTC build, 4:13 PM Pacific on 25 Dec)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-434-440",
+      "status": "verified",
+      "verified_sha": "9531249f255949fb810c01f3faac3b407a90ad3e",
+      "blockers": [],
+      "evidence": [
+        "PR #305: Code Lab bugs 434 to 440 (double sigmoid, wrapped positions, reward model in the optimizer, all-to-all splits, gold first, nibble order, zip truncation) with seven realism cards and four new sources; rank-up and rejected-action lines",
+        "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Zip truncation card) and accepted them; the second run passed",
+        "Live on Pages at 9531249 (26 Dec 2026 00:36 UTC build, 4:36 PM Pacific on 25 Dec)"
       ]
     }
   ]

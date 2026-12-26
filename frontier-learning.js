@@ -610,6 +610,13 @@
     LIB.c.GOLDFIRST,
     LIB.c.NIBBLE,
     LIB.c.ZIPTRUNC,
+    LIB.c.ARGMAXLOSS,
+    LIB.c.EPOCHCOUNT,
+    LIB.c.CUTOFFEOS,
+    LIB.c.RSOUTSIZE,
+    LIB.c.ONESIDENORM,
+    LIB.c.TOKDECODE,
+    LIB.c.TOKSAMPLE,
     LIB.c.DDP,
   ].filter(Boolean).map(Object.freeze));
   const BY_ID=new Map(CONCEPTS.map(c=>[c.id,c])),BY_TERM=new Map(CONCEPTS.map(c=>[c.term,c]));
@@ -1112,6 +1119,13 @@
     GOLDFIRST:LIB.r.GOLDFIRST,
     NIBBLE:LIB.r.NIBBLE,
     ZIPTRUNC:LIB.r.ZIPTRUNC,
+    ARGMAXLOSS:LIB.r.ARGMAXLOSS,
+    EPOCHCOUNT:LIB.r.EPOCHCOUNT,
+    CUTOFFEOS:LIB.r.CUTOFFEOS,
+    RSOUTSIZE:LIB.r.RSOUTSIZE,
+    ONESIDENORM:LIB.r.ONESIDENORM,
+    TOKDECODE:LIB.r.TOKDECODE,
+    TOKSAMPLE:LIB.r.TOKSAMPLE,
     DEDUP:[
       {id:'dedup-shard',prompt:'Dedup runs separately on each of 512 shards. Which duplicates can it never remove?',
         options:[['cross','Copies that sit in different shards'],['exact','Exact copies in the same shard'],['near','Near copies in the same shard']],answer:'cross',
