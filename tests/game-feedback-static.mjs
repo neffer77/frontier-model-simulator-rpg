@@ -127,7 +127,7 @@ console.log('week close and overtake checks passed');
   assert(lab.includes('if(prevBest&&m.score<prevBest)log(`📉 ${m.name} lands ${prevBest-m.score} below your best of ${prevBest}. A breakthrough or a bigger tier lifts the next one.`);'),'a ship below your best says how far short it fell');
   assert(lab.includes('day:state.day,days:Math.max(0,state.day-(Number(r.startedDay)||state.day)),'),'each shipped model records how many days it trained');
   assert(lab.includes('if(prevBest&&Math.floor(m.score/10)>Math.floor(prevBest/10))log(`🎯 ${m.name} is your first model at ${Math.floor(m.score/10)*10} or above. Next mark: ${Math.floor(m.score/10)*10+10}.`);'),'crossing a multiple of ten is a milestone');
-  assert(lab.includes('let upRun=0;for(let i=state.models.length-1;i>0&&state.models[i].score>state.models[i-1].score;i--)upRun++;if(upRun>=2)log(`📈 ${upRun+1} better models in a row.`);'),'three or more better models in a row is called out');
+  assert(lab.includes('let upRun=0;for(let i=state.models.length-1;i>0&&state.models[i].score>state.models[i-1].score;i--)upRun++;if(upRun>=2)log(`📈 ${upRun+1} better models in a row. Ship one above ${m.score} to extend it.`);'),'three or more better models in a row is called out');
   assert(lab.includes('const gain=m.score-state.models[0].score;log(`🏛 ${state.models.length} models shipped so far.${gain>0?` Up ${gain} on your first, ${state.models[0].name}.`:""}`)'),'the lineage milestone says how far you have come');
   {const days=(models,m)=>{const out=[];const state={models:[...models,m]};const log=x=>out.push(x);new Function('state','m','log',lab.match(/const sameDays=[^;]*;if\(m\.days>0\)log\([^;]*;/)[0])(state,m,log);return out[0]};
   assert.equal(days([],{name:'Atlas-1',tier:'1.3B Dense',days:9,incidents:1}),'⏱ Atlas-1 took 9 days to train.');
@@ -228,6 +228,8 @@ console.log('helix eta and last-day checks passed');
 assert.match(read('family-forks.js'), /Family fork requires \$\$\{cost\.toFixed\(2\)\}M\. You have \$\$\{\(state\.cashM\|\|0\)\.toFixed\(2\)\}M\./, 'fork cost line says how much cash you have');
 assert.match(read('workstation.js'), /did not address the dominant cause\. It cost a day\. Check the evidence and try another action\./, 'rejected action says what it cost and what to do next');
 assert.match(read('command-adapters.js'), /Code Lab: new rank, \$\{rank1\.label\}\.\$\{\(\(\)=>\{try\{const ids=Object\.keys\(codeScenarios\(\)\),n=codeRankNext\(/, 'rank-up line names the fixes to the next rank');
+assert.match(read('architecture-migrations.js'), /Architecture migration requires \$\$\{c\.cashM\.toFixed\(2\)\}M\. You have \$\$\{\(state\.cashM\|\|0\)\.toFixed\(2\)\}M\./, 'architecture migration cost line says how much cash you have');
+assert(read('code-lab.js').includes("far=Math.abs(m.getBoundingClientRect().top)>2*(window.innerHeight||800);m.scrollIntoView({block:'start',behavior:calm||far?'auto':'smooth'})"), 'a bug picked from far down the list jumps straight to its brief');
 console.log('run call streak checks passed');
 
 

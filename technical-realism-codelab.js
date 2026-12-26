@@ -1,6 +1,8 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      muennighoff23:{title:'Muennighoff et al. (2023): Scaling Data-Constrained Language Models',url:'https://arxiv.org/abs/2305.16264'},
+      kudo18:{title:'Kudo and Richardson (2018): SentencePiece, A simple and language independent subword tokenizer and detokenizer',url:'https://arxiv.org/abs/1808.06226'},
       pezeshkpour23:{title:'Pezeshkpour and Hruschka (2023): Large Language Models Sensitivity to The Order of Options in Multiple-Choice Questions',url:'https://arxiv.org/abs/2308.11483'},
       zheng24mc:{title:'Zheng et al. (2024): Large Language Models Are Not Robust Multiple Choice Selectors',url:'https://arxiv.org/abs/2309.03882'},
       qlora:{title:'Dettmers et al. (2023): QLoRA, Efficient Finetuning of Quantized LLMs',url:'https://arxiv.org/abs/2305.14314'},
@@ -623,6 +625,13 @@
       {domain:'Gold first',status:'grounded',claim:'LLM accuracy on multiple choice changes with option order, and models favour some answer letters.',note:'The scores in the Code Lab bug are illustrative.',sources:['pezeshkpour23','zheng24mc']},
       {domain:'Nibble order',status:'grounded',claim:'4-bit weight formats pack two values per byte, and kernels must unpack them in packing order.',note:'The perplexity in the Code Lab bug is illustrative.',sources:['qlora','gptq']},
       {domain:'Zip truncation',status:'grounded',claim:'Pretraining mixtures combine several sources, and Python’s zip stops at its shortest input.',note:'The stream sizes in the Code Lab bug are illustrative.',sources:['raffel20','pile']},
+      {domain:'Argmax in loss',status:'grounded',claim:'argmax has no useful gradient, so classification is trained with cross-entropy on logits.',note:'The flat loss in the Code Lab bug is illustrative.',sources:['dlbook','xent']},
+      {domain:'Epoch count',status:'grounded',claim:'Epochs are training tokens divided by unique tokens, and repeated data helps less after about four epochs.',note:'The run sizes in the Code Lab bug are illustrative.',sources:['chinchilla','muennighoff23']},
+      {domain:'Cut-off EOS',status:'grounded',claim:'Chat models learn when to stop from the end-of-turn token on complete demonstrations.',note:'The share of early stops in the Code Lab bug is illustrative.',sources:['instructgpt','llama2']},
+      {domain:'Reduce-scatter size',status:'grounded',claim:'Reduce-scatter gives each rank one shard of numel / world size, which ZeRO uses to partition gradients.',note:'The world size in the Code Lab bug is illustrative.',sources:['zeropaper','ptallgather']},
+      {domain:'One-sided norm',status:'grounded',claim:'Exact-match graders apply the same normalization to prediction and gold answer.',note:'The share of impossible items in the Code Lab bug is illustrative.',sources:['squad','lmeval']},
+      {domain:'Per-token decode',status:'grounded',claim:'Byte-level BPE tokens can hold part of a UTF-8 character, so text is decoded from whole sequences.',note:'The garbled share in the Code Lab bug is illustrative.',sources:['gpt2','sennrich']},
+      {domain:'Tokenizer sample',status:'grounded',claim:'Subword tokenizers learn from the frequencies in their training sample, which should represent the whole corpus.',note:'The extra token cost in the Code Lab bug is illustrative.',sources:['sennrich','kudo18']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
