@@ -264,6 +264,8 @@ assert(read('employee-talent-memory.js').includes('Knowledge systems funded for'
 assert(read('employee-talent-memory.js').includes('Alumni outreach for'), 'alumni outreach says what it bought');
 assert(read('ecosystem-strategy.js').includes('Formed the ${a.name}'), 'forming an alliance says what it bought');
 assert(read('quarterly-board.js').includes('Quarter plan set:'), 'a quarter plan says where the money goes');
+assert(read('ecosystem-strategy.js').includes('standard for $${cost/1e6}M'), 'contesting a standard says what it bought');
+assert(read('policy-regulatory.js').includes('Access policy is now'), 'an access policy says what it changes');
 console.log('run call streak checks passed');
 
 
