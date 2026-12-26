@@ -18,6 +18,7 @@ async function reloadRunAndReturn(page,threadId,folder,surface){
  assert.equal(searchBefore.query,'MaYa',`${surface}: search setup lost text`);
  await page.getByRole('button',{name:'Open Run'}).click();
  await page.locator('[data-frontieros-native-app="training"]').waitFor({state:'visible'});
+ await page.waitForFunction(()=>String(frontierOsSessionSnapshot()?.current?.detail||'').startsWith('nan/'),null,{timeout:5000}).catch(()=>{});
  const beforeTab=await page.evaluate(()=>frontierOsSessionSnapshot());
  assert.equal(beforeTab.current.detail,`nan/data/return/${threadId}/from/${folder}`);
  await page.getByRole('button',{name:'Metrics',exact:true}).click();
