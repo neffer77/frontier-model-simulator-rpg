@@ -262,6 +262,8 @@ assert(read('governance-board.js').includes('Fiduciary priority is the mission')
 assert(read('employee-talent-memory.js').includes('Retention program funded for'), 'funding retention says what it buys');
 assert(read('employee-talent-memory.js').includes('Knowledge systems funded for'), 'funding knowledge systems says what it bought');
 assert(read('employee-talent-memory.js').includes('Alumni outreach for'), 'alumni outreach says what it bought');
+assert(read('ecosystem-strategy.js').includes('Formed the ${a.name}'), 'forming an alliance says what it bought');
+assert(read('quarterly-board.js').includes('Quarter plan set:'), 'a quarter plan says where the money goes');
 console.log('run call streak checks passed');
 
 
