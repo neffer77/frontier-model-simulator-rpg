@@ -1,6 +1,11 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      abadi16:{title:'Abadi et al. (2016): Deep Learning with Differential Privacy',url:'https://arxiv.org/abs/1607.00133'},
+      peng19awr:{title:'Peng et al. (2019): Advantage-Weighted Regression, Simple and Scalable Off-Policy Reinforcement Learning',url:'https://arxiv.org/abs/1910.00177'},
+      spearman10:{title:'Spearman (1910): Correlation calculated from faulty data',url:'https://doi.org/10.1111/j.2044-8295.1910.tb00206.x'},
+      brown10:{title:'Brown (1910): Some experimental results in the correlation of mental abilities',url:'https://doi.org/10.1111/j.2044-8295.1910.tb00207.x'},
+      mirostat21:{title:'Basu et al. (2021): Mirostat, A Neural Text Decoding Algorithm that Directly Controls Perplexity',url:'https://arxiv.org/abs/2007.14966'},
       yong20:{title:'Yong et al. (2020): Gradient Centralization, A New Optimization Technique for Deep Neural Networks',url:'https://arxiv.org/abs/2004.01461'},
       wang24wd:{title:'Wang and Aitchison (2024): How to set AdamW’s weight decay as you scale model and dataset size',url:'https://arxiv.org/abs/2405.13698'},
       sanders09:{title:'Sanders, Speck and Träff (2009): Two-tree algorithms for full bandwidth broadcast, reduction and scan',url:'https://doi.org/10.1016/j.parco.2009.09.001'},
@@ -949,6 +954,13 @@
       {domain:'Fisher z interval',status:'grounded',claim:'Fisher’s z = atanh(r) is approximately normal with standard error 1/√(n − 3).',note:'The number of rated systems in the Code Lab bug is illustrative.',sources:['fisher21','kendall38']},
       {domain:'Requests in flight',status:'grounded',claim:'Little’s law: the average number of requests in a stable system equals the arrival rate times the average time each spends there.',note:'The load figures in the Code Lab bug are illustrative.',sources:['little61','vllm23']},
       {domain:'Bullet-line rule',status:'grounded',claim:'Gopher drops documents where more than 90% of lines start with a bullet point.',note:'The pages in the Code Lab bug are illustrative.',sources:['gopher21','fineweb24']},
+      {domain:'DP-SGD noise',status:'grounded',claim:'DP-SGD clips each per-example gradient to norm C and adds Gaussian noise with standard deviation σ·C to their sum.',note:'The σ and C in the Code Lab bug are illustrative.',sources:['abadi16','kaplan']},
+      {domain:'Scaling-law loss',status:'grounded',claim:'The Chinchilla fit predicts loss as E + A/N^α + B/D^β, with E about 1.69, α about 0.34 and β about 0.28.',note:'The two runs compared in the Code Lab bug are illustrative.',sources:['hoffmann22','kaplan']},
+      {domain:'AWR weights',status:'grounded',claim:'Advantage-weighted regression weights each sample by exp(A/β).',note:'The temperature in the Code Lab bug is illustrative.',sources:['peng19awr','dpo']},
+      {domain:'MFU vs HFU',status:'grounded',claim:'MFU counts the model’s own FLOPs per token, about 6N; with full activation recomputation the hardware does about 8N.',note:'The utilization figures in the Code Lab bug are illustrative.',sources:['palm','korthikanti']},
+      {domain:'Spearman–Brown',status:'grounded',claim:'A test lengthened k times has predicted reliability kρ / (1 + (k − 1)ρ).',note:'The benchmark reliability in the Code Lab bug is illustrative.',sources:['spearman10','brown10']},
+      {domain:'Mirostat target',status:'grounded',claim:'Mirostat updates its truncation cap with μ ← μ − η(s − τ) to keep surprise near a target τ.',note:'The divergence described in the Code Lab bug is illustrative.',sources:['mirostat21','holtzman20']},
+      {domain:'C4 word rule',status:'grounded',claim:'C4 keeps only lines with at least three words.',note:'The menu lines in the Code Lab bug are illustrative.',sources:['raffel20','fineweb24']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},

@@ -280,6 +280,8 @@ assert(read('operations-ownership.js').includes('primary on-call'), 'an on-call 
 assert(/save\(\);render\(\);codeShowJob\(\)\}/.test(read('code-lab.js'))&&read('code-lab.js').includes("prefers-reduced-motion: reduce)')?.matches;j.scrollIntoView"), 'a launched job scrolls into view and respects reduced motion');
 assert(read('portfolio-strategy.js').includes('from the portfolio budget.'), 'funding an initiative names its cost and people');
 assert(read('portfolio-strategy.js').includes('its people and budget are free again'), 'a kill, continue or pivot decision is logged');
+assert(read('project-portfolio.js').includes('Started ${t.name} (${id}): due in ${t.days} days.'), 'a new portfolio project is logged with its due date');
+assert(read('quarterly-board.js').includes('against the rival launch'), 'a response to a rival launch is logged');
 console.log('run call streak checks passed');
 
 
