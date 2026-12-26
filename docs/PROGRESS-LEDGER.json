@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "06b57f9937a7e962610ae7fcb0eca71a8aeaaf4a",
+  "main_sha": "7cf5adc3d8c7f052e1367aeb421916c9e67ec6eb",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "06b57f9937a7e962610ae7fcb0eca71a8aeaaf4a",
+  "latest_deployed_sha": "7cf5adc3d8c7f052e1367aeb421916c9e67ec6eb",
   "items": [
     {
       "id": "P5.0",
@@ -1762,6 +1762,17 @@
         "PR #323: Code Lab bugs 560 to 566 (adaptive clipping, length warmup, best-of-n KL, straggler time, Benjamini-Hochberg, epsilon sampling, stop-word rule) with seven realism cards and eight new sources; alliance and quarter-plan log lines",
         "Claude reviewed all seven new realism cards in phone-size crops and the picker at 566 bugs, and accepted the ten changed captures",
         "Live on Pages at 06b57f9 (deploy finished 26 Dec 2026 13:47 UTC, 5:47 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-567-573",
+      "status": "verified",
+      "verified_sha": "7cf5adc3d8c7f052e1367aeb421916c9e67ec6eb",
+      "blockers": [],
+      "evidence": [
+        "PR #324: Code Lab bugs 567 to 573 (Nesterov, repeated data, reward-model ensemble, activation memory, Kendall's tau, contrastive search, Bloom filter) with seven realism cards; standards and access-policy log lines",
+        "Claude reviewed all seven new realism cards in phone-size crops and the picker at 573 bugs, and accepted the ten changed captures",
+        "Live on Pages at 7cf5adc (deploy finished 26 Dec 2026 14:17 UTC, 6:17 AM Pacific)"
       ]
     }
   ]
