@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "e0d0f39cc0cb32a5eff0e2c1006936b2a8866a9d",
+  "main_sha": "4e3b848c6fa2b3a0895a4de32afd89e35e9f7135",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "e0d0f39cc0cb32a5eff0e2c1006936b2a8866a9d",
+  "latest_deployed_sha": "4e3b848c6fa2b3a0895a4de32afd89e35e9f7135",
   "items": [
     {
       "id": "P5.0",
@@ -1740,6 +1740,17 @@
         "PR #321: Code Lab bugs 546 to 552 (LAMB trust ratio, LR re-warming, clip-higher, elastic batch, MCC, presence penalty, duplicate lines) with seven realism cards and eight new sources; fiduciary-priority and retention log lines; concept library part 5; three command files folded (190 runtime files)",
         "Claude reviewed all seven new realism cards in phone-size crops and the picker at 552 bugs, and accepted the ten changed captures",
         "Live on Pages at e0d0f39 (26 Dec 2026 10:59 UTC build, 3:09 AM Pacific on 26 Dec)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-553-559",
+      "status": "verified",
+      "verified_sha": "4e3b848c6fa2b3a0895a4de32afd89e35e9f7135",
+      "blockers": [],
+      "evidence": [
+        "PR #322: Code Lab bugs 553 to 559 (Adafactor, DoReMi weights, Dr. GRPO, interleaved bubble, balanced accuracy, text guidance, terminal punctuation) with seven realism cards and six new sources; knowledge-systems and alumni log lines",
+        "Claude reviewed all seven new realism cards in phone-size crops and the picker at 559 bugs, and accepted the ten changed captures",
+        "Live on Pages at 4e3b848 (deploy finished 26 Dec 2026 11:27 UTC, 3:27 AM Pacific)"
       ]
     }
   ]
