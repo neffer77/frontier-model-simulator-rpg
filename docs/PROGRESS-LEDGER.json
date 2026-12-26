@@ -13,7 +13,7 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "97fb22099fd06de232ad1e8d50cd8a5e9656d62c",
+  "main_sha": "0c17a91013667be7db245005f123d51cdbdab0fb",
   "active_pr": null,
   "active_pr_head": null,
   "latest_deployed_sha": "97fb22099fd06de232ad1e8d50cd8a5e9656d62c",
@@ -1707,6 +1707,18 @@
         "PR #318: Code Lab bugs 525 to 531 (Lookahead sync, parallel block, critique revisions, process group, permutation p-value, per-channel scale, perplexity filter) with seven realism cards and five new sources; coaching and span-debt log lines; bug notes split evenly across two files to stay under the 300 KB per-file limit",
         "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Perplexity filter card and the picker at 531 bugs) and accepted them; the third run passed",
         "Live on Pages at 97fb220 (26 Dec 2026 09:15 UTC build, 1:15 AM Pacific on 26 Dec)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-532-538",
+      "status": "merged",
+      "verified_sha": "0c17a91013667be7db245005f123d51cdbdab0fb",
+      "blockers": [
+        "Pages deploy for 0c17a91 stopped on a flaky Code Lab browser test; goes live with PR #320"
+      ],
+      "evidence": [
+        "PR #319: Code Lab bugs 532 to 538 (schedule-free eval, bias balancing, best per prompt, async snapshot, Holm correction, cache eviction, token counts) with seven realism cards; SLO-target and escalation-policy log lines",
+        "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Token counts card and the picker at 538 bugs) and accepted them; the second run passed"
       ]
     }
   ]
