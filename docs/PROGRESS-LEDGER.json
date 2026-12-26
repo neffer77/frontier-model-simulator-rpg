@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "d6f75ebc2e96ad1a8a2587dd6c7d49043ff515d0",
+  "main_sha": "964fde21651e184143c84ce92e4b604bfb6c4dbb",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "d6f75ebc2e96ad1a8a2587dd6c7d49043ff515d0",
+  "latest_deployed_sha": "964fde21651e184143c84ce92e4b604bfb6c4dbb",
   "items": [
     {
       "id": "P5.0",
@@ -1685,6 +1685,17 @@
         "PR #316: Code Lab bugs 511 to 517 (Muon scaling, fill-in-the-middle, tool outputs, ring attention, sample spread, constrained decoding, Unicode forms) with seven realism cards and nine new sources; error-budget reset and internal move log lines",
         "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Unicode forms card and the picker at 517 bugs) and accepted them; the second run passed after a source-year fix",
         "Live on Pages at d6f75eb (26 Dec 2026 08:21 UTC build, 12:21 AM Pacific on 26 Dec)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-518-524",
+      "status": "verified",
+      "verified_sha": "964fde21651e184143c84ce92e4b604bfb6c4dbb",
+      "blockers": [],
+      "evidence": [
+        "PR #317: Code Lab bugs 518 to 524 (SAM step, prefix LM, task vectors, outer gradient, McNemar test, FP8 scale, word length) with seven realism cards and ten new sources; upkeep owner and manager log lines",
+        "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Word length card and the picker at 524 bugs) and accepted them; the second run passed",
+        "Live on Pages at 964fde2 (26 Dec 2026 08:45 UTC build, 12:45 AM Pacific on 26 Dec)"
       ]
     }
   ]
