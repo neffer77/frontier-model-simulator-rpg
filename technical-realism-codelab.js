@@ -1,6 +1,11 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      yong20:{title:'Yong et al. (2020): Gradient Centralization, A New Optimization Technique for Deep Neural Networks',url:'https://arxiv.org/abs/2004.01461'},
+      wang24wd:{title:'Wang and Aitchison (2024): How to set AdamW’s weight decay as you scale model and dataset size',url:'https://arxiv.org/abs/2405.13698'},
+      sanders09:{title:'Sanders, Speck and Träff (2009): Two-tree algorithms for full bandwidth broadcast, reduction and scan',url:'https://doi.org/10.1016/j.parco.2009.09.001'},
+      fisher21:{title:'Fisher (1921): On the probable error of a coefficient of correlation deduced from a small sample',url:'https://digital.library.adelaide.edu.au/dspace/handle/2440/15169'},
+      little61:{title:'Little (1961): A Proof for the Queuing Formula, L = λW',url:'https://doi.org/10.1287/opre.9.3.383'},
       neelakantan15:{title:'Neelakantan et al. (2015): Adding Gradient Noise Improves Learning for Very Deep Networks',url:'https://arxiv.org/abs/1511.06807'},
       sgld11:{title:'Welling and Teh (2011): Bayesian Learning via Stochastic Gradient Langevin Dynamics',url:'https://www.stats.ox.ac.uk/~teh/research/compstats/WelTeh2011a.pdf'},
       glm130b:{title:'Zeng et al. (2023): GLM-130B, An Open Bilingual Pre-trained Model',url:'https://arxiv.org/abs/2210.02414'},
@@ -937,6 +942,13 @@
       {domain:'Design effect',status:'grounded',claim:'Clustered samples have an effective size of n / (1 + (m − 1)ρ).',note:'The correlation in the Code Lab bug is illustrative.',sources:['kish65','errorbars']},
       {domain:'Sliding-window cache',status:'grounded',claim:'Sliding-window attention bounds the KV cache at the window size, as in Mistral 7B’s rolling buffer.',note:'The request counts in the Code Lab bug are illustrative.',sources:['mistral','longformer']},
       {domain:'Top 2-gram rule',status:'grounded',claim:'Gopher drops documents whose most common 2-gram covers more than 20% of characters.',note:'The spam example in the Code Lab bug is illustrative.',sources:['gopher21','fineweb24']},
+      {domain:'Gradient centralization',status:'grounded',claim:'Gradient centralization subtracts the mean of each weight vector’s gradient before the update.',note:'The training result in the Code Lab bug is illustrative.',sources:['yong20','adamw19']},
+      {domain:'AdamW timescale',status:'grounded',claim:'AdamW’s weights act as an exponential moving average of updates with a timescale of 1/(ηλ) steps.',note:'The run length in the Code Lab bug is illustrative.',sources:['wang24wd','adamw19']},
+      {domain:'Overoptimization curve',status:'grounded',claim:'Best-of-n gold reward is well fit by d(α − βd) with d the square root of KL from the initial policy.',note:'The coefficients in the Code Lab bug are illustrative.',sources:['gao23rm','coste24']},
+      {domain:'Tree latency',status:'grounded',claim:'Tree all-reduce pays latency in about 2 log₂ n steps, against 2(n − 1) for a ring.',note:'The latency and rank count in the Code Lab bug are illustrative.',sources:['thakur05','sanders09']},
+      {domain:'Fisher z interval',status:'grounded',claim:'Fisher’s z = atanh(r) is approximately normal with standard error 1/√(n − 3).',note:'The number of rated systems in the Code Lab bug is illustrative.',sources:['fisher21','kendall38']},
+      {domain:'Requests in flight',status:'grounded',claim:'Little’s law: the average number of requests in a stable system equals the arrival rate times the average time each spends there.',note:'The load figures in the Code Lab bug are illustrative.',sources:['little61','vllm23']},
+      {domain:'Bullet-line rule',status:'grounded',claim:'Gopher drops documents where more than 90% of lines start with a bullet point.',note:'The pages in the Code Lab bug are illustrative.',sources:['gopher21','fineweb24']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
