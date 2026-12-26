@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 25 December 2026 | 236 | 399 | #288 and #289 live together at `4b34969` (9:05 AM), #290 live at `685068e` (9:28 AM), #291 live at `0653a3c` (9:51 AM), #292 live at `219984e` (10:13 AM), #293 live at `14269dd` (10:37 AM), #294 live at `5ab9df6` (11:02 AM), #295 live at `abafd05` (11:23 AM), #296 live at `1ce4e8b` (11:47 AM), #297 live at `0d12143` (12:09 PM), #298 live at `23d600a` (12:40 PM), #299 live at `211a262` (1:05 PM), #300 live at `fcfd342` (1:35 PM), #301 live at `28b11fa` (2:33 PM), #302 live at `0581b70` (3:21 PM), #303 live at `b9cef4a` (3:43 PM), #304 live at `fd3a27f` (4:13 PM), #305 live at `9531249` (4:36 PM), #306 live at `421ee64` (5:14 PM), #307 live at `1934680` (5:37 PM), #308 live at `7825870` (6:20 PM), #309 live at `00962e4` (7:40 PM), #310 live at `825d53a` (8:05 PM) |
+| 25 December 2026 | 246 | 416 | #288 and #289 live together at `4b34969` (9:05 AM), #290 live at `685068e` (9:28 AM), #291 live at `0653a3c` (9:51 AM), #292 live at `219984e` (10:13 AM), #293 live at `14269dd` (10:37 AM), #294 live at `5ab9df6` (11:02 AM), #295 live at `abafd05` (11:23 AM), #296 live at `1ce4e8b` (11:47 AM), #297 live at `0d12143` (12:09 PM), #298 live at `23d600a` (12:40 PM), #299 live at `211a262` (1:05 PM), #300 live at `fcfd342` (1:35 PM), #301 live at `28b11fa` (2:33 PM), #302 live at `0581b70` (3:21 PM), #303 live at `b9cef4a` (3:43 PM), #304 live at `fd3a27f` (4:13 PM), #305 live at `9531249` (4:36 PM), #306 live at `421ee64` (5:14 PM), #307 live at `1934680` (5:37 PM), #308 live at `7825870` (6:20 PM), #309 live at `00962e4` (7:40 PM), #310 live at `825d53a` (8:05 PM), #311 live at `65f6cda` (8:34 PM) |
 | 24 December 2026 | 41 | 69 | #283 live at `34cdbe3` (7:14 AM), #284 live at `d79c1ee` (7:39 AM), #285 live at `5b8acb8` (8:11 AM), #286 live at `f2994ad` (2:05 PM), #287 live at `5ec17da` (2:32 PM) |
 | 23 December 2026 | 144 | 244 | #265 live at `eb5f9f4` (9:02 AM), #266 live at `1fa92b9` (9:44 AM), #267 live at `db976d6` (9:59 AM), #268 and #269 live at `fd6c76a` (10:49 AM), #270 (upkeep) live at `0c7f60a` (11:37 AM), #271 live at `2173c86` (11:59 AM), #272 live at `60511e7` (12:56 PM), #273 live at `804acba` (1:23 PM), #274 live at `4f5e960` (1:59 PM), #275 live at `61d46a3` (2:30 PM), #276 live at `dba330b` (2:57 PM), #277 live at `4319a21` (3:24 PM), #278 live at `1cf85f6` (3:51 PM), #279 live at `7e30aec` (4:19 PM), #280 live at `63b9fee` (4:51 PM), #281 live at `4dcac38` (5:08 PM), #282 live at `493d6fa` (5:32 PM) |
 | 22 December 2026 | 0 | 0 | No builds; waiting on the first-load limit choice |
@@ -24,6 +24,19 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 25 December 2026
+
+PR #311 (squash-merged as `65f6cda`, Pages `build-info.json` showed `gitSha` 65f6cda, built 8:34 PM Pacific).
+
+237. **Code Lab bug 476: ReLU layers initialized with variance 1 / fan_in** · M · 2 · learning · PR #311
+238. **Code Lab bug 477: a cosine floor set to the ratio instead of a fraction of the peak** · M · 2 · learning · PR #311
+239. **Code Lab bug 478: conservative DPO with both terms the same sign** · M · 2 · learning · PR #311
+240. **Code Lab bug 479: one tensor-parallel all-reduce per layer in the plan** · M · 2 · learning · PR #311
+241. **Code Lab bug 480: pass^k estimated as (c / n)^k** · M · 2 · learning · PR #311
+242. **Code Lab bug 481: decode throughput that counts the prompt** · M · 2 · learning · PR #311
+243. **Code Lab bug 482: reservoir sampling that always replaces** · M · 2 · learning · PR #311
+244. **Realism audit: seven grounded cards for bugs 476 to 482** · S · 1 · learning · PR #311
+245. **A clean-streak bonus says when the next one comes** · S · 1 · game · PR #311
+246. **A stretch assignment logs what it changed** · S · 1 · game · PR #311
 
 PR #310 (squash-merged as `825d53a`, Pages `build-info.json` showed `gitSha` 825d53a, built 8:05 PM Pacific).
 
