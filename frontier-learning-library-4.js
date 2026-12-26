@@ -1614,13 +1614,13 @@ NFKC:{id:'data.unicode-normalization',term:'NFKC',domain:'Data',title:'NFKC fold
 objective:'Normalize text with NFKC before building dedup keys.',
 prerequisites:['data.exact-dedup'],
 plain:'“ﬁ” and “fi” look the same to a reader and should to a dedup step.',
-technical:'Unicode defines four normalization forms; NFKC applies compatibility decomposition, folding fullwidth forms and ligatures, then canonical composition (Unicode Consortium, UAX #15); CCNet normalizes text before hashing paragraphs for dedup (Wenzek et al. 2020).',
+technical:'Unicode defines four normalization forms; NFKC applies compatibility decomposition, folding fullwidth forms and ligatures, then canonical composition (Unicode Consortium 2024); CCNet normalizes text before hashing paragraphs for dedup (Wenzek et al. 2020).',
 math:'NFKC(“ｆｉ”) = NFKC(“ﬁ”) = “fi”; NFC leaves them distinct.',
 misconception:'"NFC is enough." It only handles canonical equivalents.',
 check:{prompt:'Which form maps fullwidth “Ａ” to “A”?',
 options:[['a','NFKC'],['b','NFC'],['c','NFD']],answer:'a',
 why:'Only the compatibility forms fold it.'},
-sources:['Unicode Consortium, UAX #15: Unicode Normalization Forms','Wenzek et al. (2020), CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data']},
+sources:['Unicode Consortium (2024), UAX #15: Unicode Normalization Forms','Wenzek et al. (2020), CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data']},
 };
 const r={
 LRATTR:[

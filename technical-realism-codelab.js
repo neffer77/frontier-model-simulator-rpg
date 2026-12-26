@@ -9,7 +9,7 @@
       agenttuning23:{title:'Zeng et al. (2023): AgentTuning, Enabling Generalized Agent Abilities for LLMs',url:'https://arxiv.org/abs/2310.12823'},
       numpy20:{title:'Harris et al. (2020): Array programming with NumPy',url:'https://doi.org/10.1038/s41586-020-2649-2'},
       outlines23:{title:'Willard and Louf (2023): Efficient Guided Generation for Large Language Models',url:'https://arxiv.org/abs/2307.09702'},
-      uax15:{title:'Unicode Consortium: UAX #15, Unicode Normalization Forms',url:'https://unicode.org/reports/tr15/'},
+      uax15:{title:'Unicode Consortium (2024): UAX #15, Unicode Normalization Forms',url:'https://unicode.org/reports/tr15/'},
       ptbatchnorm:{title:'PyTorch: torch.nn.BatchNorm1d (momentum)',url:'https://pytorch.org/docs/stable/generated/torch.nn.BatchNorm1d.html'},
       seide14:{title:'Seide et al. (2014): 1-Bit Stochastic Gradient Descent and its Application to Data-Parallel Distributed Training of Speech DNNs',url:'https://www.isca-archive.org/interspeech_2014/seide14_interspeech.html'},
       onebitadam21:{title:'Tang et al. (2021): 1-bit Adam, Communication Efficient Large-Scale Training with Adam’s Convergence Speed',url:'https://arxiv.org/abs/2102.02888'},
