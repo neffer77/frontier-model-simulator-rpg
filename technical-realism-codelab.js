@@ -1,6 +1,14 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      brock21:{title:'Brock et al. (2021): High-Performance Large-Scale Image Recognition Without Normalization',url:'https://arxiv.org/abs/2102.06171'},
+      li22seq:{title:'Li, Zhang and He (2022): The Stability-Efficiency Dilemma, Investigating Sequence Length Warmup for Training GPT Models',url:'https://arxiv.org/abs/2108.06084'},
+      beirami24:{title:'Beirami et al. (2024): Theoretical guarantees on the best-of-n alignment policy',url:'https://arxiv.org/abs/2401.01879'},
+      chen16sync:{title:'Chen et al. (2016): Revisiting Distributed Synchronous SGD',url:'https://arxiv.org/abs/1604.00981'},
+      tailatscale13:{title:'Dean and Barroso (2013): The Tail at Scale',url:'https://doi.org/10.1145/2408776.2408794'},
+      bh95:{title:'Benjamini and Hochberg (1995): Controlling the False Discovery Rate',url:'https://doi.org/10.1111/j.2517-6161.1995.tb02031.x'},
+      hewitt22:{title:'Hewitt, Manning and Liang (2022): Truncation Sampling as Language Model Desmoothing',url:'https://arxiv.org/abs/2210.15191'},
+      holtzman20:{title:'Holtzman et al. (2020): The Curious Case of Neural Text Degeneration',url:'https://arxiv.org/abs/1904.09751'},
       shazeer18:{title:'Shazeer and Stern (2018): Adafactor, Adaptive Learning Rates with Sublinear Memory Cost',url:'https://arxiv.org/abs/1804.04235'},
       oren19:{title:'Oren et al. (2019): Distributionally Robust Language Modeling',url:'https://arxiv.org/abs/1909.02060'},
       brodersen10:{title:'Brodersen et al. (2010): The balanced accuracy and its posterior distribution',url:'https://doi.org/10.1109/ICPR.2010.764'},
@@ -836,6 +844,13 @@
       {domain:'Balanced accuracy',status:'grounded',claim:'Balanced accuracy is the mean of per-class recall.',note:'The scores in the Code Lab bug are illustrative.',sources:['brodersen10','sklearnprec']},
       {domain:'Text guidance',status:'grounded',claim:'Classifier-free guidance for language models extrapolates from unconditional toward conditional logits.',note:'The adherence figures in the Code Lab bug are illustrative.',sources:['sanchez23','cfg22']},
       {domain:'Terminal punctuation',status:'grounded',claim:'C4 kept only lines ending in a period, exclamation mark, question mark or end quotation mark.',note:'The drop rate in the Code Lab bug is illustrative.',sources:['raffel20','dodge21']},
+      {domain:'Adaptive clipping',status:'grounded',claim:'Adaptive gradient clipping scales a gradient by λ‖W‖/‖G‖ when the ratio ‖G‖/‖W‖ exceeds λ.',note:'The divergence step in the Code Lab bug is illustrative.',sources:['brock21','lamb19']},
+      {domain:'Length warmup',status:'grounded',claim:'Starting pretraining on short sequences and growing them reduces early instability.',note:'The spike count in the Code Lab bug is illustrative.',sources:['li22seq','shortformer']},
+      {domain:'Best-of-n KL',status:'grounded',claim:'The analytic best-of-n KL, log n − (n − 1)/n, is an upper bound on the true KL from the base policy.',note:'The comparison in the Code Lab bug is illustrative.',sources:['summarize','beirami24']},
+      {domain:'Straggler time',status:'grounded',claim:'Synchronous data-parallel steps wait for the slowest worker, and backup workers can trim that tail.',note:'The cluster timings in the Code Lab bug are illustrative.',sources:['chen16sync','tailatscale13']},
+      {domain:'Benjamini–Hochberg',status:'grounded',claim:'Benjamini–Hochberg compares the k-th smallest of m p-values with (k/m)·α to control the false discovery rate.',note:'The benchmark counts in the Code Lab bug are illustrative.',sources:['bh95','dror18']},
+      {domain:'Epsilon sampling',status:'grounded',claim:'Epsilon sampling keeps only tokens whose probability is at least ε before sampling.',note:'The ε value in the Code Lab bug is illustrative.',sources:['hewitt22','holtzman20']},
+      {domain:'Stop-word rule',status:'grounded',claim:'Gopher keeps a document only if it contains at least two of eight common English stop words.',note:'The drop rates in the Code Lab bug are illustrative.',sources:['gopher21','fineweb24']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
