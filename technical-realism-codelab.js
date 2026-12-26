@@ -1,6 +1,12 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      shazeer18:{title:'Shazeer and Stern (2018): Adafactor, Adaptive Learning Rates with Sublinear Memory Cost',url:'https://arxiv.org/abs/1804.04235'},
+      oren19:{title:'Oren et al. (2019): Distributionally Robust Language Modeling',url:'https://arxiv.org/abs/1909.02060'},
+      brodersen10:{title:'Brodersen et al. (2010): The balanced accuracy and its posterior distribution',url:'https://doi.org/10.1109/ICPR.2010.764'},
+      sanchez23:{title:'Sanchez et al. (2023): Stay on topic with Classifier-Free Guidance',url:'https://arxiv.org/abs/2306.17806'},
+      cfg22:{title:'Ho and Salimans (2022): Classifier-Free Diffusion Guidance',url:'https://arxiv.org/abs/2207.12598'},
+      dodge21:{title:'Dodge et al. (2021): Documenting Large Webtext Corpora, A Case Study on the Colossal Clean Crawled Corpus',url:'https://arxiv.org/abs/2104.08758'},
       lamb19:{title:'You et al. (2019): Large Batch Optimization for Deep Learning, Training BERT in 76 minutes',url:'https://arxiv.org/abs/1904.00962'},
       gupta23:{title:'Gupta et al. (2023): Continual Pre-Training of Large Language Models, How to (re)warm your model?',url:'https://arxiv.org/abs/2308.04014'},
       ibrahim24:{title:'Ibrahim et al. (2024): Simple and Scalable Strategies to Continually Pre-train Large Language Models',url:'https://arxiv.org/abs/2403.08763'},
@@ -823,6 +829,13 @@
       {domain:'MCC',status:'grounded',claim:'The Matthews correlation coefficient divides by the square root of the four marginal products and stays informative on imbalanced classes.',note:'The scores in the Code Lab bug are illustrative.',sources:['matthews75','chicco20']},
       {domain:'Presence penalty',status:'grounded',claim:'A frequency penalty grows with each repeat of a token, while a presence penalty applies once to any token already seen.',note:'The drift in the Code Lab bug is illustrative.',sources:['openaipenalty','ctrl']},
       {domain:'Duplicate lines',status:'grounded',claim:'Gopher’s quality rules remove documents whose share of duplicate lines exceeds 30%.',note:'The crawl figures in the Code Lab bug are illustrative.',sources:['gopher21','fineweb24']},
+      {domain:'Adafactor',status:'grounded',claim:'Adafactor estimates the second moment from row and column sums as R Cᵀ divided by the sum of R.',note:'The training curve in the Code Lab bug is illustrative.',sources:['shazeer18','adam']},
+      {domain:'DoReMi weights',status:'grounded',claim:'DoReMi up-weights domains by a proxy model’s loss in excess of a reference model’s, clipped at zero.',note:'The mixture shares in the Code Lab bug are illustrative.',sources:['doremi23','oren19']},
+      {domain:'Dr. GRPO',status:'grounded',claim:'Dr. GRPO keeps GRPO’s group-mean baseline but drops the division by the group’s standard deviation.',note:'The weights in the Code Lab bug are illustrative.',sources:['drgrpo','grpo']},
+      {domain:'Interleaved bubble',status:'grounded',claim:'Interleaving v model chunks per device cuts the 1F1B pipeline bubble from (p − 1)/m to (p − 1)/(v·m).',note:'The cluster plan in the Code Lab bug is illustrative.',sources:['narayanan21','megatronlm']},
+      {domain:'Balanced accuracy',status:'grounded',claim:'Balanced accuracy is the mean of per-class recall.',note:'The scores in the Code Lab bug are illustrative.',sources:['brodersen10','sklearnprec']},
+      {domain:'Text guidance',status:'grounded',claim:'Classifier-free guidance for language models extrapolates from unconditional toward conditional logits.',note:'The adherence figures in the Code Lab bug are illustrative.',sources:['sanchez23','cfg22']},
+      {domain:'Terminal punctuation',status:'grounded',claim:'C4 kept only lines ending in a period, exclamation mark, question mark or end quotation mark.',note:'The drop rate in the Code Lab bug is illustrative.',sources:['raffel20','dodge21']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
