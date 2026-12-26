@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "da0f607300841dcb7b0125af3c583c5966ef7edd",
+  "main_sha": "8f1926157f74825f55ab4094b1389139a406cb2f",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "da0f607300841dcb7b0125af3c583c5966ef7edd",
+  "latest_deployed_sha": "8f1926157f74825f55ab4094b1389139a406cb2f",
   "items": [
     {
       "id": "P5.0",
@@ -1641,6 +1641,17 @@
         "Bug 463 (Chunk length) repeated bug 351 (Off-by-one chunk); it is now Tied parameters, a new lesson on counting tied weights once",
         "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Shard remainder card and the picker at 489 bugs) and accepted them; the second run passed",
         "Live on Pages at da0f607 (26 Dec 2026 04:55 UTC build, 8:55 PM Pacific on 25 Dec)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-490-496",
+      "status": "verified",
+      "verified_sha": "8f1926157f74825f55ab4094b1389139a406cb2f",
+      "blockers": [],
+      "evidence": [
+        "PR #313: Code Lab bugs 490 to 496 (EMA start, spike check, engine weights, TP dropout seed, run the tests, typical sampling, MinHash seed) with seven realism cards and four new sources; start-mentoring and career-choice lines",
+        "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the MinHash seed card and the picker at 496 bugs) and accepted them; the second run passed",
+        "Live on Pages at 8f19261 (26 Dec 2026 05:16 UTC build, 9:16 PM Pacific on 25 Dec)"
       ]
     }
   ]
