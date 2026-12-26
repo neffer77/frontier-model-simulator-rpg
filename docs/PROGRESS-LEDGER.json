@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "65f6cdaad114a1c9ebfcd7bf102a7a9f4eeac889",
+  "main_sha": "da0f607300841dcb7b0125af3c583c5966ef7edd",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "65f6cdaad114a1c9ebfcd7bf102a7a9f4eeac889",
+  "latest_deployed_sha": "da0f607300841dcb7b0125af3c583c5966ef7edd",
   "items": [
     {
       "id": "P5.0",
@@ -1629,6 +1629,18 @@
         "First run failed the rank-up test, which needs one seeded fix fewer than the Debugger cut; added the missing seed",
         "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Reservoir sample card and the picker at 482 bugs) and accepted them; the next run passed",
         "Live on Pages at 65f6cda (26 Dec 2026 04:34 UTC build, 8:34 PM Pacific on 25 Dec)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-483-489",
+      "status": "verified",
+      "verified_sha": "da0f607300841dcb7b0125af3c583c5966ef7edd",
+      "blockers": [],
+      "evidence": [
+        "PR #312: Code Lab bugs 483 to 489 (AdamW decay times LR, attention FLOPs, NEFTune scale, context-parallel split, average precision, speculative tokens, shard remainder) with seven realism cards and six new sources; mentoring and debt-reopen lines",
+        "Bug 463 (Chunk length) repeated bug 351 (Off-by-one chunk); it is now Tied parameters, a new lesson on counting tied weights once",
+        "Claude reviewed the ten changed realism and Code Lab captures (the phone crops showed the Shard remainder card and the picker at 489 bugs) and accepted them; the second run passed",
+        "Live on Pages at da0f607 (26 Dec 2026 04:55 UTC build, 8:55 PM Pacific on 25 Dec)"
       ]
     }
   ]
