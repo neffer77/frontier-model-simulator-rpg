@@ -266,6 +266,8 @@ assert(read('ecosystem-strategy.js').includes('Formed the ${a.name}'), 'forming 
 assert(read('quarterly-board.js').includes('Quarter plan set:'), 'a quarter plan says where the money goes');
 assert(read('ecosystem-strategy.js').includes('standard for $${cost/1e6}M'), 'contesting a standard says what it bought');
 assert(read('policy-regulatory.js').includes('Access policy is now'), 'an access policy says what it changes');
+assert(read('ecosystem-strategy.js').includes('Platform is now a'), 'choosing platform openness says what it changes');
+assert(read('executive-politics.js').includes('as successor: readiness is now'), 'naming a successor says how ready they are');
 console.log('run call streak checks passed');
 
 

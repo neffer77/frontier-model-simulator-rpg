@@ -1,6 +1,12 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      huang16sd:{title:'Huang et al. (2016): Deep Networks with Stochastic Depth',url:'https://arxiv.org/abs/1603.09382'},
+      deit21:{title:'Touvron et al. (2021): Training data-efficient image transformers and distillation through attention',url:'https://arxiv.org/abs/2012.12877'},
+      rust21:{title:'Rust et al. (2021): How Good is Your Tokenizer? On the Monolingual Performance of Multilingual Language Models',url:'https://arxiv.org/abs/2012.15613'},
+      ali24tok:{title:'Ali et al. (2024): Tokenizer Choice For LLM Training, Negligible or Crucial?',url:'https://arxiv.org/abs/2310.08754'},
+      pang24:{title:'Pang et al. (2024): Iterative Reasoning Preference Optimization',url:'https://arxiv.org/abs/2404.19733'},
+      thakur05:{title:'Thakur, Rabenseifner and Gropp (2005): Optimization of Collective Communication Operations in MPICH',url:'https://doi.org/10.1177/1094342005051521'},
       sutskever13:{title:'Sutskever et al. (2013): On the importance of initialization and momentum in deep learning',url:'https://proceedings.mlr.press/v28/sutskever13.html'},
       ptsgd:{title:'PyTorch (2024): torch.optim.SGD',url:'https://docs.pytorch.org/docs/stable/generated/torch.optim.SGD.html'},
       coste24:{title:'Coste et al. (2024): Reward Model Ensembles Help Mitigate Overoptimization',url:'https://arxiv.org/abs/2310.02743'},
@@ -867,6 +873,13 @@
       {domain:'Kendall’s tau',status:'grounded',claim:'Kendall’s τ is concordant minus discordant pairs divided by n(n − 1)/2.',note:'The metric scores in the Code Lab bug are illustrative.',sources:['kendall38','scipy20']},
       {domain:'Contrastive search',status:'grounded',claim:'Contrastive search scores each top-k token by (1 − α)·p minus α times its maximum similarity to earlier context.',note:'The loop length in the Code Lab bug is illustrative.',sources:['su22','holtzman20']},
       {domain:'Bloom filter',status:'grounded',claim:'A Bloom filter’s false-positive rate is about (1 − e^(−kn/m))^k.',note:'The memory figures in the Code Lab bug are illustrative.',sources:['bloom70','dolma24']},
+      {domain:'Stochastic depth',status:'grounded',claim:'Stochastic depth randomly drops residual blocks during training, and inverted implementations rescale kept blocks by the keep probability.',note:'The loss jump in the Code Lab bug is illustrative.',sources:['huang16sd','deit21']},
+      {domain:'Fertility',status:'grounded',claim:'Tokenizer fertility, tokens per word, varies widely across languages and affects model quality.',note:'The fertility values in the Code Lab bug are illustrative.',sources:['rust21','ali24tok']},
+      {domain:'DPO plus NLL',status:'grounded',claim:'Iterative reasoning preference optimization adds an NLL term on the chosen answer to the DPO loss.',note:'The accuracy drop in the Code Lab bug is illustrative.',sources:['pang24','dpo']},
+      {domain:'All-gather volume',status:'grounded',claim:'In a ring all-gather each rank moves (n − 1)/n of the total tensor.',note:'The cluster size in the Code Lab bug is illustrative.',sources:['thakur05','nccltests']},
+      {domain:'Micro F1',status:'grounded',claim:'Micro F1 pools true positives, false positives and false negatives across classes before computing one score.',note:'The intent counts in the Code Lab bug are illustrative.',sources:['sokolova09','sklearnprec']},
+      {domain:'Eta sampling',status:'grounded',claim:'Eta sampling truncates below min(ε, √ε·e^(−H)), lowering the floor for high-entropy distributions.',note:'The diversity figure in the Code Lab bug is illustrative.',sources:['hewitt22','holtzman20']},
+      {domain:'Domain blocklist',status:'grounded',claim:'Web pretraining pipelines filter URLs against domain blocklists before processing text.',note:'The drop rate in the Code Lab bug is illustrative.',sources:['penedo23','fineweb24']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
