@@ -1,6 +1,14 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      flash2:{title:'Dao (2023): FlashAttention-2, Faster Attention with Better Parallelism and Work Partitioning',url:'https://arxiv.org/abs/2307.08691'},
+      kto24:{title:'Ethayarajh et al. (2024): KTO, Model Alignment as Prospect Theoretic Optimization',url:'https://arxiv.org/abs/2402.01306'},
+      trlkto:{title:'Hugging Face TRL: KTO Trainer',url:'https://huggingface.co/docs/trl/kto_trainer'},
+      narayanan21:{title:'Narayanan et al. (2021): Efficient Large-Scale Language Model Training on GPU Clusters Using Megatron-LM',url:'https://arxiv.org/abs/2104.04473'},
+      wilson27:{title:'Wilson (1927): Probable Inference, the Law of Succession, and Statistical Inference',url:'https://doi.org/10.1080/01621459.1927.10502953'},
+      browncai01:{title:'Brown, Cai and DasGupta (2001): Interval Estimation for a Binomial Proportion',url:'https://doi.org/10.1214/ss/1009213286'},
+      trafilatura21:{title:'Barbaresi (2021): Trafilatura, A Web Scraping Library and Command-Line Tool for Text Discovery and Extraction',url:'https://aclanthology.org/2021.acl-demo.15/'},
+      fineweb24:{title:'Penedo et al. (2024): The FineWeb Datasets, Decanting the Web for the Finest Text Data at Scale',url:'https://arxiv.org/abs/2406.17557'},
       muller19:{title:'Müller, Kornblith and Hinton (2019): When Does Label Smoothing Help?',url:'https://arxiv.org/abs/1906.02629'},
       penedo23:{title:'Penedo et al. (2023): The RefinedWeb Dataset for Falcon LLM',url:'https://arxiv.org/abs/2306.01116'},
       bengio12:{title:'Bengio (2012): Practical Recommendations for Gradient-Based Training of Deep Architectures',url:'https://arxiv.org/abs/1206.5533'},
@@ -664,6 +672,13 @@
       {domain:'Substring match',status:'grounded',claim:'Exact match compares the normalized answer with the gold answer as a whole.',note:'The score inflation in the Code Lab bug is illustrative.',sources:['squad','lmeval']},
       {domain:'Logit bias order',status:'grounded',claim:'Logit biases and bans are applied to scores before the softmax, keeping a valid distribution.',note:'The error rate in the Code Lab bug is illustrative.',sources:['hfgenerate','gpt2']},
       {domain:'Drop every copy',status:'grounded',claim:'Deduplication keeps one copy of each repeated document.',note:'The corpus shares in the Code Lab bug are illustrative.',sources:['dedup','penedo23']},
+      {domain:'Adam eps',status:'grounded',claim:'Adam adds ε to the square root of the second moment in the denominator of each step.',note:'The step size and divergence in the Code Lab bug are illustrative.',sources:['adam','ptoptim']},
+      {domain:'cu_seqlens',status:'grounded',claim:'Variable-length attention takes document boundaries as cumulative lengths that start at 0.',note:'The token share in the Code Lab bug is illustrative.',sources:['flash2','krell21']},
+      {domain:'KTO sign',status:'grounded',claim:'KTO raises desirable answers above a reference point and lowers undesirable answers below it.',note:'The rejection-rate change in the Code Lab bug is illustrative.',sources:['kto24','trlkto']},
+      {domain:'Data-parallel group',status:'grounded',claim:'With tensor parallelism, gradients are averaged only among ranks that hold the same weight shard.',note:'The plateau step in the Code Lab bug is illustrative.',sources:['megatronlm','narayanan21']},
+      {domain:'Zero-failure bound',status:'grounded',claim:'The Wilson interval gives a non-zero upper bound for a rate observed as zero, unlike the normal approximation.',note:'The red-team counts in the Code Lab bug are illustrative.',sources:['wilson27','browncai01']},
+      {domain:'Beam start',status:'grounded',claim:'Beam search starts one beam at score 0 and the others very low, so the first step picks distinct tokens.',note:'The beam count in the Code Lab bug is illustrative.',sources:['seq2seq14','hfgenerate']},
+      {domain:'HTML entities',status:'grounded',claim:'Web text extraction removes markup and decodes entities into the characters a reader sees.',note:'The document share in the Code Lab bug is illustrative.',sources:['trafilatura21','fineweb24']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},

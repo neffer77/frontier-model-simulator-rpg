@@ -236,6 +236,8 @@ assert.match(read('game.js'), /A focused lab costs \$100 and you have \$\$\{Math
 assert.match(read('family-forks.js'), /Architecture review blocks this canary\. Raise the fork’s compatibility to 55% or more, then review it again\./, 'blocked canary says how to unblock it');
 assert(read('command-adapters.js').includes("+1 research insight. ${Object.keys(c.domainDone).length} topic${Object.keys(c.domainDone).length===1?'':'s'} complete so far."), 'topic completion says how many topics are done');
 assert(read('workstation.js').includes('You have ${Math.floor(state.compute||0)}. A funding round adds compute.'), 'a tool you cannot afford says where compute comes from');
+assert(read('tech-debt.js').includes("engineering day${engineeringDays===1?'':'s'}${cashM>0&&typeof state.money==='number'?` and $${cashM.toFixed(2)}M`:''}).`"), 'retiring debt names the cash it cost');
+assert(read('tech-debt.js').includes('Accepted risk: ${item.title}. Press Reconsider to put it back on the pay-down list.'), 'accepting a risk says how to undo it');
 console.log('run call streak checks passed');
 
 

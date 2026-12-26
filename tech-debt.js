@@ -66,9 +66,9 @@ function techDebtPay(id,mode='fix'){
     if(typeof state.money==='number')state.money=Math.max(0,state.money-cashM);
     state.techDebt.history.push({day:state.day,type:'resolved',id:item.id,engineeringDays,cashM});
     const m=item.modelId&&state.models?.find(x=>x.id===item.modelId);if(m){m.discoveries ||= [];m.discoveries.push({day:state.day,text:`Retired technical debt: ${item.title}.`})}
-    if(typeof log==='function')log(`🧹 Retired ${item.title} (${engineeringDays} engineering day${engineeringDays===1?'':'s'}).`);
+    if(typeof log==='function')log(`🧹 Retired ${item.title} (${engineeringDays} engineering day${engineeringDays===1?'':'s'}${cashM>0&&typeof state.money==='number'?` and $${cashM.toFixed(2)}M`:''}).`);
   }else{
-    item.status='accepted';item.acceptedDay=state.day||1;state.techDebt.history.push({day:state.day,type:'accepted',id:item.id});if(typeof log==='function')log(`📌 Accepted risk: ${item.title}.`)
+    item.status='accepted';item.acceptedDay=state.day||1;state.techDebt.history.push({day:state.day,type:'accepted',id:item.id});if(typeof log==='function')log(`📌 Accepted risk: ${item.title}. Press Reconsider to put it back on the pay-down list.`)
   }
   save();render();
 }
