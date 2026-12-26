@@ -1,6 +1,9 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      singhal23:{title:'Singhal et al. (2023): A Long Way to Go, Investigating Length Correlations in RLHF',url:'https://arxiv.org/abs/2310.03716'},
+      kadavath22:{title:'Kadavath et al. (2022): Language Models (Mostly) Know What They Know',url:'https://arxiv.org/abs/2207.05221'},
+      rfc3986:{title:'Berners-Lee, Fielding and Masinter (2005): RFC 3986, Uniform Resource Identifier (URI), Generic Syntax',url:'https://www.rfc-editor.org/rfc/rfc3986'},
       morales24:{title:'Morales-Brotons, Vogels and Hendrikx (2024): Exponential Moving Average of Weights in Deep Learning, Dynamics and Benefits',url:'https://arxiv.org/abs/2411.18704'},
       smoothquant23:{title:'Xiao et al. (2023): SmoothQuant, Accurate and Efficient Post-Training Quantization for Large Language Models',url:'https://arxiv.org/abs/2211.10438'},
       ash20:{title:'Ash and Adams (2020): On Warm-Starting Neural Network Training',url:'https://arxiv.org/abs/1910.08475'},
@@ -903,6 +906,13 @@
       {domain:'Unpaired error bars',status:'grounded',claim:'For independent samples, the standard error of a gap is the square root of the summed squared errors.',note:'The scores in the Code Lab bug are illustrative.',sources:['errorbars','dror18']},
       {domain:'SmoothQuant scale',status:'grounded',claim:'SmoothQuant moves activation outliers into the weights with per-channel scales max|X|^α / max|W|^(1−α).',note:'The perplexities in the Code Lab bug are illustrative.',sources:['smoothquant23','llmint8']},
       {domain:'Alphabetic words',status:'grounded',claim:'Gopher’s filters keep documents only if 80% of words contain an alphabetic character.',note:'The drop rate in the Code Lab bug is illustrative.',sources:['gopher21','penedo23']},
+      {domain:'Muon RMS scale',status:'grounded',claim:'Scaling Muon updates by 0.2·√max(A, B) matches AdamW’s update RMS at scale.',note:'The divergence step in the Code Lab bug is illustrative.',sources:['muon24','moonlight25']},
+      {domain:'Mixture epochs',status:'grounded',claim:'Repeated data keeps most of its value for about four epochs, so mixture weights that repeat small sources more often waste compute.',note:'The source sizes in the Code Lab bug are illustrative.',sources:['muennighoff23','doremi23']},
+      {domain:'Overlong penalty',status:'grounded',claim:'DAPO adds a soft penalty that grows linearly as answers approach the length limit.',note:'The length growth in the Code Lab bug is illustrative.',sources:['dapo','singhal23']},
+      {domain:'Overlapped step time',status:'grounded',claim:'PyTorch DDP overlaps gradient all-reduce with the backward pass.',note:'The step times in the Code Lab bug are illustrative.',sources:['ptdist20','narayanan21']},
+      {domain:'Temperature scaling',status:'grounded',claim:'Dividing logits by a single fitted temperature recalibrates overconfident networks without changing accuracy.',note:'The calibration errors in the Code Lab bug are illustrative.',sources:['calibration','kadavath22']},
+      {domain:'Speculative yield',status:'grounded',claim:'Speculative decoding yields (1 − α^(γ+1)) / (1 − α) tokens per step in expectation.',note:'The acceptance rates in the Code Lab bug are illustrative.',sources:['specdec','chen23spec']},
+      {domain:'URL normalization',status:'grounded',claim:'URL schemes and hosts are case-insensitive while paths and queries are case-sensitive.',note:'The false-duplicate rate in the Code Lab bug is illustrative.',sources:['rfc3986','penedo23']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
