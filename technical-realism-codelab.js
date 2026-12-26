@@ -1,6 +1,8 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      morales24:{title:'Morales-Brotons, Vogels and Hendrikx (2024): Exponential Moving Average of Weights in Deep Learning, Dynamics and Benefits',url:'https://arxiv.org/abs/2411.18704'},
+      smoothquant23:{title:'Xiao et al. (2023): SmoothQuant, Accurate and Efficient Post-Training Quantization for Large Language Models',url:'https://arxiv.org/abs/2211.10438'},
       ash20:{title:'Ash and Adams (2020): On Warm-Starting Neural Network Training',url:'https://arxiv.org/abs/1910.08475'},
       singh24:{title:'Singh and Strouse (2024): Tokenization counts, the impact of tokenization on arithmetic in frontier LLMs',url:'https://arxiv.org/abs/2402.14903'},
       slichf23:{title:'Zhao et al. (2023): SLiC-HF, Sequence Likelihood Calibration with Human Feedback',url:'https://arxiv.org/abs/2305.10425'},
@@ -894,6 +896,13 @@
       {domain:'Cohen’s d',status:'grounded',claim:'Cohen’s d divides the difference in means by the pooled standard deviation.',note:'The effect sizes in the Code Lab bug are illustrative.',sources:['cohen88','lakens13']},
       {domain:'MLA cache',status:'grounded',claim:'Multi-head latent attention caches a compressed latent and a decoupled RoPE key instead of full keys and values.',note:'The batch sizes in the Code Lab bug are illustrative.',sources:['dsv2','shazeer19']},
       {domain:'Ellipsis rule',status:'grounded',claim:'Gopher’s quality filters drop documents where more than 30% of lines end with an ellipsis.',note:'The share of previews in the Code Lab bug is illustrative.',sources:['gopher21','fineweb24']},
+      {domain:'EMA half-life',status:'grounded',claim:'Averaging weights reduces optimization noise, and an EMA with decay β has a half-life of log 0.5 / log β steps.',note:'The eval swing in the Code Lab bug is illustrative.',sources:['polyak92','morales24']},
+      {domain:'1 − sqrt cooldown',status:'grounded',claim:'A constant learning rate with a short 1 − sqrt cooldown matches or beats cosine schedules.',note:'The loss spike in the Code Lab bug is illustrative.',sources:['hagele','minicpm']},
+      {domain:'RFT dedup',status:'grounded',claim:'Rejection-sampling fine-tuning improves with more distinct correct reasoning paths.',note:'The duplicate counts in the Code Lab bug are illustrative.',sources:['yuan23','star22']},
+      {domain:'Pipeline traffic',status:'grounded',claim:'Pipeline parallelism sends activations forward and gradients backward across each stage boundary per micro-batch.',note:'The stall figure in the Code Lab bug is illustrative.',sources:['narayanan21','gpipe']},
+      {domain:'Unpaired error bars',status:'grounded',claim:'For independent samples, the standard error of a gap is the square root of the summed squared errors.',note:'The scores in the Code Lab bug are illustrative.',sources:['errorbars','dror18']},
+      {domain:'SmoothQuant scale',status:'grounded',claim:'SmoothQuant moves activation outliers into the weights with per-channel scales max|X|^α / max|W|^(1−α).',note:'The perplexities in the Code Lab bug are illustrative.',sources:['smoothquant23','llmint8']},
+      {domain:'Alphabetic words',status:'grounded',claim:'Gopher’s filters keep documents only if 80% of words contain an alphabetic character.',note:'The drop rate in the Code Lab bug is illustrative.',sources:['gopher21','penedo23']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},

@@ -270,6 +270,8 @@ assert(read('ecosystem-strategy.js').includes('Platform is now a'), 'choosing pl
 assert(read('executive-politics.js').includes('as successor: readiness is now'), 'naming a successor says how ready they are');
 assert(read('executive-politics.js').includes('are now allies: both gain loyalty'), 'an executive alliance says what it changes');
 assert(read('executive-politics.js').includes('are now rivals: both are likelier to leave'), 'an executive rivalry says what it costs');
+assert(read('executive-politics.js').includes('loyalty is now ${Math.round(e.loyalty*100)}%, retention'), 'an executive action says where loyalty and retention stand');
+assert(read('executive-politics.js').includes('is now CEO: board confidence is'), 'a leadership transition names the new CEO and the board mood');
 console.log('run call streak checks passed');
 
 
