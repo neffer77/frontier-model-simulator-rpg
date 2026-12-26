@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "0581b7054f96a78fffec2dc157e426c6a13a3e35",
+  "main_sha": "b9cef4abd0eafcaba3d65310cfca4629413bc2e6",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "0581b7054f96a78fffec2dc157e426c6a13a3e35",
+  "latest_deployed_sha": "b9cef4abd0eafcaba3d65310cfca4629413bc2e6",
   "items": [
     {
       "id": "P5.0",
@@ -1524,6 +1524,17 @@
         "The phone-landscape sweep found bug 416's tile 40px wide in a 129px column: shared-control-system classed any button whose aria-label contained 'more' as a 44px icon. Icons now need a label that starts with Close, Dismiss, Menu or More, or is three words or fewer; static check added",
         "Claude reviewed and accepted the ten realism and Code Lab captures; the final run passed",
         "Live on Pages at 0581b70 (25 Dec 2026 23:21 UTC build, 3:21 PM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-420-426",
+      "status": "verified",
+      "verified_sha": "b9cef4abd0eafcaba3d65310cfca4629413bc2e6",
+      "blockers": [],
+      "evidence": [
+        "PR #303: Code Lab bugs 420 to 426 (scaler resume, sorted batches, split dedup, value padding, master address, judge temperature, first-position logits) with seven realism cards and one new source; review and canary next-step lines",
+        "Claude reviewed the changed realism and Code Lab captures (the phone crops showed the First position card; the other cards share its template) and accepted them; the second run passed",
+        "Live on Pages at b9cef4a (25 Dec 2026 23:43 UTC build, 3:43 PM Pacific)"
       ]
     }
   ]

@@ -1,6 +1,8 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      goldberg91:{title:'Goldberg (1991): What Every Computer Scientist Should Know About Floating-Point Arithmetic',url:'https://dl.acm.org/doi/10.1145/103162.103163'},
+      chen23spec:{title:'Chen et al. (2023): Accelerating Large Language Model Decoding with Speculative Sampling',url:'https://arxiv.org/abs/2302.01318'},
       bottou10:{title:'Bottou (2010): Large-Scale Machine Learning with Stochastic Gradient Descent',url:'https://leon.bottou.org/publications/pdf/compstat-2010.pdf'},
       jacob18:{title:'Jacob et al. (2018): Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference',url:'https://arxiv.org/abs/1712.05877'},
       bert:{title:'Devlin et al. (2019): BERT, Pre-training of Deep Bidirectional Transformers for Language Understanding',url:'https://arxiv.org/abs/1810.04805'},
@@ -603,6 +605,13 @@
       {domain:'Master address',status:'grounded',claim:'torchrun sets MASTER_ADDR and MASTER_PORT so every node joins the same rendezvous.',note:'The timeout in the Code Lab bug is illustrative.',sources:['torchrun','ptallreduce']},
       {domain:'Judge temp',status:'grounded',claim:'LLM-as-a-judge setups decode greedily, because sampled verdicts vary from run to run.',note:'The win-rate swing in the Code Lab bug is illustrative.',sources:['mtbench','fairjudge23']},
       {domain:'First position',status:'grounded',claim:'A causal LM’s output at each position predicts the following token, so decoding reads the last position.',note:'The repeated first word in the Code Lab bug is illustrative.',sources:['gpt2','holtzman']},
+      {domain:'Warmup length',status:'grounded',claim:'Warmup is a short ramp at the start of training, a small fraction of the total steps.',note:'The step counts in the Code Lab bug are illustrative.',sources:['goyal','lrsched']},
+      {domain:'Char count',status:'grounded',claim:'Compute-optimal budgets are stated in tokens, and English text averages several characters per token.',note:'The fourfold ratio in the Code Lab bug is approximate.',sources:['chinchilla','kaplan']},
+      {domain:'Prompt KL',status:'grounded',claim:'RLHF penalizes the KL between policy and reference over generated response tokens, with prompt tokens masked out.',note:'The penalty size in the Code Lab bug is illustrative.',sources:['instructgpt','ppo37']},
+      {domain:'Float reduce',status:'grounded',claim:'torch.distributed collectives operate in place on tensors, so a Python number cannot be all-reduced.',note:'The hidden error in the Code Lab bug is illustrative.',sources:['ptallreduce']},
+      {domain:'Float equality',status:'grounded',claim:'Binary floating point represents most decimals approximately, so numeric graders compare within a tolerance.',note:'The failure rate in the Code Lab bug is illustrative.',sources:['goldberg91','gsm8k']},
+      {domain:'Draft residual',status:'grounded',claim:'Speculative decoding resamples rejected positions from the normalized residual max(0, p − q) to stay exact.',note:'The bias in the Code Lab bug is illustrative.',sources:['specdec','chen23spec']},
+      {domain:'Dedup threshold',status:'grounded',claim:'Near-duplicate filters drop documents whose estimated Jaccard similarity to a kept one is above a threshold.',note:'The drop rate in the Code Lab bug is illustrative.',sources:['broder','dedup']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
