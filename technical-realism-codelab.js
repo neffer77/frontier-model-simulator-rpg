@@ -1,6 +1,10 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      zerooffload21:{title:'Ren et al. (2021): ZeRO-Offload, Democratizing Billion-Scale Model Training',url:'https://arxiv.org/abs/2101.06840'},
+      zeroinf21:{title:'Rajbhandari et al. (2021): ZeRO-Infinity, Breaking the GPU Memory Wall for Extreme Scale Deep Learning',url:'https://arxiv.org/abs/2104.07857'},
+      krell21:{title:'Krell et al. (2021): Efficient Sequence Packing without Cross-contamination',url:'https://arxiv.org/abs/2107.02027'},
+      bradley52:{title:'Bradley and Terry (1952): Rank Analysis of Incomplete Block Designs, I. The Method of Paired Comparisons',url:'https://doi.org/10.2307/2334029'},
       kahan65:{title:'Kahan (1965): Further remarks on reducing truncation errors',url:'https://doi.org/10.1145/363707.363723'},
       zamirai20:{title:'Zamirai et al. (2020): Revisiting BFloat16 Training',url:'https://arxiv.org/abs/2010.06192'},
       everett24:{title:'Everett et al. (2024): Scaling Exponents Across Parameterizations and Optimizers',url:'https://arxiv.org/abs/2407.05872'},
@@ -1078,6 +1082,13 @@
       {domain:'Fleiss kappa',status:'grounded',claim:'Fleiss’ kappa corrects observed agreement among many raters by the chance agreement Σ p_j² from the label shares.',note:'The annotation numbers in the Code Lab bug are illustrative.',sources:['fleiss71','landis77']},
       {domain:'Bits per weight',status:'grounded',claim:'Group-wise weight quantization stores one scale per group, so an fp16 scale adds 16/g bits per weight.',note:'The deployment in the Code Lab bug is illustrative.',sources:['gptq','awq23']},
       {domain:'Three-sentence spans',status:'grounded',claim:'C4 kept only one copy of any three-sentence span that occurred more than once in the corpus.',note:'The pages in the Code Lab bug are illustrative.',sources:['raffel20','dedup']},
+      {domain:'Clip coefficient',status:'grounded',claim:'Gradient-norm clipping multiplies gradients by min(1, max_norm/‖g‖), so it never scales a small gradient up.',note:'The gradient sizes in the Code Lab bug are illustrative.',sources:['ptclipnorm','pascanu']},
+      {domain:'Padding waste',status:'grounded',claim:'Padding variable-length sequences to the batch maximum wastes 1 − Σ len / (batch × max len) of the compute, which sequence packing recovers.',note:'The batch in the Code Lab bug is illustrative.',sources:['krell21','raffel20']},
+      {domain:'Best-of-n win rate',status:'grounded',claim:'Under the reward model, the best of n samples beats one more sample with probability n/(n + 1).',note:'The reranker in the Code Lab bug is illustrative.',sources:['beirami24','gao23rm']},
+      {domain:'Offload time',status:'grounded',claim:'CPU offload moves state over PCIe, and the transfer is hidden when bytes / bandwidth fits under the compute it overlaps.',note:'The link in the Code Lab bug is illustrative.',sources:['zerooffload21','zeroinf21']},
+      {domain:'Arena rating scale',status:'grounded',claim:'Chatbot Arena fits Bradley–Terry strengths and reports them on an Elo scale as 1000 + 400·β / ln 10.',note:'The models in the Code Lab bug are illustrative.',sources:['bradley52','arena24']},
+      {domain:'Prefill time',status:'grounded',claim:'A forward pass costs about 2N FLOPs per token, so prefill takes about 2·N·tokens divided by achieved FLOP/s.',note:'The serving plan in the Code Lab bug is illustrative.',sources:['kaplan','pope23']},
+      {domain:'C4 page rules',status:'grounded',claim:'C4 dropped any page containing “lorem ipsum” and any page with a curly bracket.',note:'The pages in the Code Lab bug are illustrative.',sources:['raffel20','dodge21']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
