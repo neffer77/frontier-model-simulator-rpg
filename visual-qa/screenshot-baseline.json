@@ -19,7 +19,7 @@
   "capturePolicy": {
     "routes": "Every visual-qa/inventory.json screen in graduated empty state",
     "specials": "Every non-manual visual-qa/inventory.json special capture",
-    "screenshot": "Full-page PNG, deviceScaleFactor 1, animations disabled, caret hidden",
+    "screenshot": "Full-page PNG, deviceScaleFactor 1, animations disabled, caret hidden; pages taller than 16,384 px are hashed in 4,000 px clipped bands",
     "deterministicRuntime": "UTC timezone, en-US locale, dark color scheme, reduced motion, fixed Date/build identity, seeded Math.random, deterministic randomUUID, and transient-overlay cleanup",
     "comparison": "Exact SHA-256 plus PNG dimensions under the pinned Playwright/Chromium toolchain"
   },
