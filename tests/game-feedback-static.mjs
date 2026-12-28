@@ -301,14 +301,14 @@ assert(read('debt-consequences.js').includes('Withdrew the accepted technical-de
   const src=['ensureHonors','honorStat','honorStatus','claimHonor','honorRow','honorsPanel','honorOverlay'].map(n=>grab(mom,n)).join('\n');
   const make=()=>{const state={day:4,research:0,reputation:0,models:[],tech:[],infra:1,employees:5,codeLab:{rewarded:{}},weekGoals:{best:0,streak:0},feed:[],momentum:{milestones:[]}};let renders=0;
     const api=new Function('state','log','esc','save','render','ensureMomentum','addMilestone',`${list}\n${src};return {LAB_HONORS,honorStatus,claimHonor,honorsPanel,honorOverlay}`)(state,m=>state.feed.unshift(m),esc,()=>{},()=>{renders++},()=>{},(t,x)=>state.momentum.milestones.unshift({t,x}));return {state,api,renders:()=>renders}};
-  const t=make();assert.equal(t.api.LAB_HONORS.length,12,'twelve honors');assert.equal(new Set(t.api.LAB_HONORS.map(h=>h.id)).size,12,'honor ids are unique');assert.equal(t.api.LAB_HONORS.find(h=>h.id==='program').need,(lab.match(/TECH_TREE=\[(.*?)\];/)[1].match(/\{id:/g)||[]).length,'the research honor asks for the whole tree, no more');
-  let html=t.api.honorsPanel();assert.match(html,/data-honors="0" data-honors-ready="0"/);assert.match(html,/<h3>Next honors<\/h3>/);assert.match(html,/0\/12/);assert.doesNotMatch(html,/data-testid="claim-honor"/,'nothing to claim on a new run');
+  const t=make();assert.equal(t.api.LAB_HONORS.length,15,'fifteen honors');assert.equal(new Set(t.api.LAB_HONORS.map(h=>h.id)).size,15,'honor ids are unique');assert.equal(t.api.LAB_HONORS.find(h=>h.id==='program').need,(lab.match(/TECH_TREE=\[(.*?)\];/)[1].match(/\{id:/g)||[]).length,'the research honor asks for the whole tree, no more');
+  let html=t.api.honorsPanel();assert.match(html,/data-honors="0" data-honors-ready="0"/);assert.match(html,/<h3>Next honors<\/h3>/);assert.match(html,/0\/15/);assert.doesNotMatch(html,/data-testid="claim-honor"/,'nothing to claim on a new run');
   t.api.claimHonor('first-model');assert.equal(t.state.research,0,'an unearned honor cannot be claimed');assert.equal(t.state.feed.length,0);
   t.state.models.push({score:50});html=t.api.honorsPanel();assert.match(html,/data-honors-ready="1"/);assert.match(html,/<h3>1 honor to claim<\/h3>/);assert.match(html,/onclick="claimHonor\('first-model'\)">Claim \+2<\/button>/);
-  t.api.claimHonor('first-model');assert.equal(t.state.research,2);assert.equal(t.state.reputation,2);assert.match(t.state.feed[0],/^🏅 Honor claimed: First light\. \+2 research insight, \+2 reputation\. 1 of 12 honors\.$/);
-  assert.deepEqual(t.state.momentum.overlay,{kind:'honor',name:'First light',goal:'Ship your first model',insight:2,rep:2,done:1,total:12});assert.match(t.api.honorOverlay(t.state.momentum.overlay),/LAB HONOR · 1 OF 12/);
+  t.api.claimHonor('first-model');assert.equal(t.state.research,2);assert.equal(t.state.reputation,2);assert.match(t.state.feed[0],/^🏅 Honor claimed: First light\. \+2 research insight, \+2 reputation\. 1 of 15 honors\.$/);
+  assert.deepEqual(t.state.momentum.overlay,{kind:'honor',name:'First light',goal:'Ship your first model',insight:2,rep:2,done:1,total:15});assert.match(t.api.honorOverlay(t.state.momentum.overlay),/LAB HONOR · 1 OF 15/);
   t.api.claimHonor('first-model');assert.equal(t.state.research,2,'an honor pays once');assert.equal(t.state.feed.length,1);
-  html=t.api.honorsPanel();assert.match(html,/data-honors="1" data-honors-ready="0"/);assert.match(html,/1\/12/);assert.match(html,/Ship your first model · claimed/);
+  html=t.api.honorsPanel();assert.match(html,/data-honors="1" data-honors-ready="0"/);assert.match(html,/1\/15/);assert.match(html,/Ship your first model · claimed/);
   for(let i=0;i<10;i++)t.state.codeLab.rewarded['b'+i]=1;t.state.tech.push('a','b','c');html=t.api.honorsPanel();assert.match(html,/<h3>2 honors to claim<\/h3>/,'bugs and research honors are ready together');
   t.state.models.push({score:40,rival:52},{score:61,rival:55});assert.equal(t.api.honorStatus(t.api.LAB_HONORS.find(h=>h.id==='overtake')).ready,true,'beating Helix with a shipped model earns Overtake Helix');
   const u=make();u.state.models.push({score:40,rival:52});assert.equal(u.api.honorStatus(u.api.LAB_HONORS.find(h=>h.id==='overtake')).ready,false,'a model behind Helix does not');
@@ -346,6 +346,26 @@ assert(read('debt-consequences.js').includes('Withdrew the accepted technical-de
   assert(mom.includes("state.launchChoice={model:m.name,rep:t?t.rep:2,costM:t?t.costM:.2}"),'shipping a model opens its launch choice');assert(mom.includes("host.insertAdjacentHTML('afterend',launchPlanHtml())"),'the launch choice sits under the week goals');assert(/\.launch-plan \.lp-opts button\{min-height:52px/.test(mcss),'launch buttons are large tap targets')}
 assert(read('critical-path.js').includes('milestone: progress now'), 'completing a milestone is logged');
 assert(read('public-communications.js').includes('Prepared testimony for'), 'preparing testimony is logged');
+// Batch 122: eight mid-run decisions, a failing node that can crash later, launch badges in the lineage and honors for the new systems.
+{const mom=read('momentum.js'),mcss=read('momentum.css');const block=mom.slice(mom.indexOf('const RUN_DILEMMAS=['),mom.indexOf('const dilemmaRender=render;'));
+  const make=(id,progress=60)=>{const state={day:5,cashM:2,reputation:0,research:0,employees:5,feed:[],dilemmasAnswered:0,activeRun:{name:'NOVA-3',progress,dilemma:id}};let steps=[];const base=()=>{state.activeRun.progress+=steps.shift()??4};
+    const api=new Function('state','log','esc','save','render','advanceRun',`${block};return {RUN_DILEMMAS,runDilemmaHtml,answerRunDilemma,advance:advanceRun}`)(state,m=>state.feed.unshift(m),esc,()=>{},()=>{},base);return {state,api,steps:x=>{steps=x}}};
+  const t=make('node');assert.equal(t.api.RUN_DILEMMAS.length,8,'eight decisions rotate');assert.equal(new Set(t.api.RUN_DILEMMAS.map(d=>d.id)).size,8);
+  t.api.answerRunDilemma('ride');const r=t.state.activeRun;assert.equal(r.progress,62);assert.equal(r.riskyNode,true);assert.equal(t.state.dilemmasAnswered,1,'answers are counted');
+  t.steps([10]);t.api.advance();assert.equal(r.progress,72,'no crash before 80%');t.steps([10]);t.api.advance();assert.equal(r.progress,78,'the failing node crashes at 80% and costs 4%');assert.equal(r.riskyNode,false);assert.match(t.state.feed[0],/^💥 NOVA-3: the node with memory errors crashed\. The run restarts from its last checkpoint and loses 4%\.$/);
+  t.steps([10]);t.api.advance();assert.equal(r.progress,88,'it crashes once');
+  const d=make('node');d.api.answerRunDilemma('drain');assert.deepEqual([d.state.day,d.state.reputation,d.state.activeRun.riskyNode],[6,1,undefined]);
+  const q=make('press');q.api.answerRunDilemma('quote');assert.equal(q.state.reputation,2);const q2=make('press');q2.api.answerRunDilemma('decline');assert.equal(q2.state.research,1);
+  const a=make('ablation');assert.match(a.api.runDilemmaHtml(a.state.activeRun),/Fund the side run for \$0\.10M<\/b><small>\+2 research insight/);a.api.answerRunDilemma('run');assert.deepEqual([+a.state.cashM.toFixed(2),a.state.research],[1.9,2]);
+  const p=make('ablation');p.state.cashM=.05;assert.match(p.api.runDilemmaHtml(p.state.activeRun),/answerRunDilemma\('run'\)" disabled>/);p.api.answerRunDilemma('run');assert.equal(p.state.research,0,'an unaffordable side run cannot be funded');
+  const c=make('cluster');c.api.answerRunDilemma('commit');assert.deepEqual([+c.state.cashM.toFixed(2),c.state.reputation],[2.2,1]);const f=make('cluster');f.api.answerRunDilemma('flex');assert.match(f.state.feed[0],/kept the capacity flexible\.$/);
+  const list=mom.slice(mom.indexOf('const LAUNCH_PLANS='),mom.indexOf('\n',mom.indexOf('const LAUNCH_PLANS=')));const lsrc=['launchPlanReward','chooseLaunchPlan'].map(n=>grab(mom,n)).join('\n');
+  const ls={cashM:1,reputation:0,research:0,rivalBoost:0,feed:[],models:[{name:'NOVA-1'},{name:'NOVA-2'}],launchChoice:{model:'NOVA-2',rep:9,costM:1.8}};new Function('state','log','money','save','render',`${list}\n${lsrc};return chooseLaunchPlan`)(ls,m=>ls.feed.unshift(m),n=>`$${n}M`,()=>{},()=>{})('open');
+  assert.equal(ls.models[1].launch,'open','the shipped model remembers how it launched');assert.equal(ls.models[0].launch,undefined);
+  assert(mom.includes("const LAUNCH_BADGE={open:'Open weights',api:'Paid API',preview:'Research preview'};"),'lineage badges name each launch');assert(mcss.includes('.model-node .model-launch.launch-api{'),'launch badges have their own colours');
+  const hl=mom.slice(mom.indexOf('const LAB_HONORS=['),mom.indexOf('\n];',mom.indexOf('const LAB_HONORS=['))+3);const hs=['ensureHonors','honorStat','honorStatus'].map(n=>grab(mom,n)).join('\n');const hst={launchPlans:{open:2,api:1},dilemmasAnswered:5,models:[]};
+  const h=new Function('state',`${hl}\n${hs};return {LAB_HONORS,honorStatus}`)(hst);const st=id=>h.honorStatus(h.LAB_HONORS.find(x=>x.id===id));
+  assert.equal(st('open-book').ready,true,'two open-weight launches earn Open book');assert.equal(st('customers').ready,false,'one paid API launch is not enough');assert.equal(st('decisive').ready,true,'five answered decisions earn Decisive')}
 console.log('run call streak checks passed');
 
 
