@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "fa90949863387088264524b6df090e1e28ea4e91",
+  "main_sha": "8bfe78755ae63001372428c281d9f374235aca36",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "fa90949863387088264524b6df090e1e28ea4e91",
+  "latest_deployed_sha": "8bfe78755ae63001372428c281d9f374235aca36",
   "items": [
     {
       "id": "P5.0",
@@ -1872,6 +1872,17 @@
         "PR #333: Code Lab bugs 630 to 636 (Glorot init, non-embedding N, ReMax, Young's interval, Elo update, TTFT and TPOT, SimHash) with seven realism cards; news-cycle and board-vote log lines",
         "Claude reviewed all seven new realism cards in phone-size crops and the picker at 636 bugs, and accepted the ten changed captures",
         "Live on Pages at fa90949 (deploy finished 14:00 UTC, 6:00 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-637-643",
+      "status": "verified",
+      "verified_sha": "8bfe78755ae63001372428c281d9f374235aca36",
+      "blockers": [],
+      "evidence": [
+        "PR #334: Code Lab bugs 637 to 643 (rsLoRA, YaRN temperature, dynamic sampling, expert-parallel traffic, bootstrap percentiles, KIVI, language ID) with seven realism cards; launch-train recovery and export-response log lines",
+        "Claude reviewed all seven new realism cards in phone-size crops and the picker at 643 bugs, and accepted the ten changed captures",
+        "Live on Pages at 8bfe787 (deploy finished 14:25 UTC, 6:25 AM Pacific)"
       ]
     }
   ]
