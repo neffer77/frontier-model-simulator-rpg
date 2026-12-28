@@ -141,7 +141,7 @@ function approveDebtPlan(tierId){
   state.techDebt.history.push({day:state.day,type:'planning-risk-accepted',tierId,debtIds:snap.relevant.map(x=>x.id)});
   log?.(`📌 Accepted technical-debt risk for ${MODEL_TIERS.find(x=>x.id===tierId)?.name||tierId}. The decision is now auditable.`);save();render();
 }
-function clearDebtPlanOverride(tierId){ensureDebtConsequenceState();delete state.techDebt.consequences.planningOverrides[tierId];save();render()}
+function clearDebtPlanOverride(tierId){ensureDebtConsequenceState();const had=!!state.techDebt.consequences.planningOverrides[tierId];delete state.techDebt.consequences.planningOverrides[tierId];if(had)log?.(`↩️ Withdrew the accepted technical-debt risk for ${MODEL_TIERS.find(x=>x.id===tierId)?.name||tierId}; the plan review applies again.`);save();render()}
 
 const debtAwareLaunchTier=launchTier;
 launchTier=function(id){

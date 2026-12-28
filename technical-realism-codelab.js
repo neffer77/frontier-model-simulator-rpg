@@ -1,6 +1,12 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      ademamix24:{title:'Pagliardini, Ablin and Grangier (2024): The AdEMAMix Optimizer, Better, Faster, Older',url:'https://arxiv.org/abs/2409.03137'},
+      gkd24:{title:'Agarwal et al. (2024): On-Policy Distillation of Language Models, Learning from Self-Generated Mistakes',url:'https://arxiv.org/abs/2306.13649'},
+      li16distinct:{title:'Li et al. (2016): A Diversity-Promoting Objective Function for Neural Conversation Models',url:'https://arxiv.org/abs/1510.03055'},
+      texygen18:{title:'Zhu et al. (2018): Texygen, A Benchmarking Platform for Text Generation Models',url:'https://arxiv.org/abs/1802.01886'},
+      calm22:{title:'Schuster et al. (2022): Confident Adaptive Language Modeling',url:'https://arxiv.org/abs/2207.07061'},
+      layerskip24:{title:'Elhoushi et al. (2024): LayerSkip, Enabling Early Exit Inference and Self-Speculative Decoding',url:'https://arxiv.org/abs/2404.16710'},
       gupta15:{title:'Gupta et al. (2015): Deep Learning with Limited Numerical Precision',url:'https://arxiv.org/abs/1502.02551'},
       depthmup23:{title:'Yang et al. (2023): Tensor Programs VI, Feature Learning in Infinite-Depth Neural Networks',url:'https://arxiv.org/abs/2310.02244'},
       bordelon23:{title:'Bordelon et al. (2023): Depthwise Hyperparameter Transfer in Residual Networks, Dynamics and Scaling Limit',url:'https://arxiv.org/abs/2309.16620'},
@@ -1039,6 +1045,13 @@
       {domain:'Cohen’s h',status:'grounded',claim:'Cohen’s h is the difference of 2·asin(√p) between two proportions.',note:'The pass rates in the Code Lab bug are illustrative.',sources:['cohen88','browncai01']},
       {domain:'Top-n-sigma sampling',status:'grounded',claim:'Top-nσ sampling keeps tokens whose logits are within n standard deviations of the maximum logit.',note:'The output described in the Code Lab bug is illustrative.',sources:['topnsigma24','minp']},
       {domain:'Gopher word count',status:'grounded',claim:'Gopher keeps documents with between 50 and 100,000 words.',note:'The dropped documents in the Code Lab bug are illustrative.',sources:['gopher21','fineweb24']},
+      {domain:'AdEMAMix mix',status:'grounded',claim:'AdEMAMix updates along (m₁ + α·m₂)/(√v + ε), mixing a fast and a slow EMA of gradients.',note:'The training behaviour in the Code Lab bug is illustrative.',sources:['ademamix24','adam']},
+      {domain:'Critical batch',status:'grounded',claim:'Kaplan et al. estimate the critical batch size as B*/L^(1/α_B) with B* ≈ 2·10⁸ tokens and α_B ≈ 0.21.',note:'The planned batch in the Code Lab bug is illustrative.',sources:['kaplan','mccandlish']},
+      {domain:'On-policy distill',status:'grounded',claim:'Generalized knowledge distillation trains on sequences sampled from the student, with the teacher’s token distributions as targets.',note:'The drift described in the Code Lab bug is illustrative.',sources:['gkd24','distill']},
+      {domain:'FSDP no_sync',status:'grounded',claim:'Under FSDP no_sync, gradients are accumulated unsharded on each rank, which uses more memory.',note:'The shard count in the Code Lab bug is illustrative.',sources:['fsdp23','zero20']},
+      {domain:'Distinct-n',status:'grounded',claim:'Distinct-n is the number of unique n-grams divided by the total number of generated n-grams.',note:'The decoding change in the Code Lab bug is illustrative.',sources:['li16distinct','texygen18']},
+      {domain:'Early exit',status:'grounded',claim:'CALM exits at an intermediate layer when a confidence measure exceeds a calibrated threshold.',note:'The latency in the Code Lab bug is illustrative.',sources:['calm22','layerskip24']},
+      {domain:'Duplicate n-grams',status:'grounded',claim:'Gopher limits the fraction of characters in duplicated n-grams to 0.15 for n = 5, falling to 0.10 for n = 10.',note:'The documents in the Code Lab bug are illustrative.',sources:['gopher21','fineweb24']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},

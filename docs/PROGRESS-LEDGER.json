@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "cb0707473090d7e7ebf1f9f9d252cb2074596b87",
+  "main_sha": "e9269d2f1133a1c6be76a16d427b25bae5dc5393",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "cb0707473090d7e7ebf1f9f9d252cb2074596b87",
+  "latest_deployed_sha": "e9269d2f1133a1c6be76a16d427b25bae5dc5393",
   "items": [
     {
       "id": "P5.0",
@@ -1916,6 +1916,17 @@
         "PR #337: Code Lab bugs 658 to 664 (cautious mask, Kaplan N law, TTRL vote reward, PowerSGD ratio, ROUGE-L recall, H2O eviction, C4 sentences) with seven realism cards; restructuring and accepted-acquisition log lines",
         "Claude reviewed all seven new realism cards in phone-size crops and the picker at 664 bugs, and accepted the ten changed captures",
         "Live on Pages at cb07074 (deploy finished 16:35 UTC, 8:35 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-665-671",
+      "status": "verified",
+      "verified_sha": "e9269d2f1133a1c6be76a16d427b25bae5dc5393",
+      "blockers": [],
+      "evidence": [
+        "PR #338: Code Lab bugs 665 to 671 (stochastic rounding, depth-muP, best-worst pairs, TP within node, Cohen's h, top-n-sigma, Gopher word count) with seven realism cards; program owner and train launch log lines",
+        "Claude reviewed all seven new realism cards in phone-size crops and the picker at 671 bugs, and accepted the ten changed captures",
+        "Live on Pages at e9269d2 (deploy finished 17:34 UTC, 9:34 AM Pacific)"
       ]
     }
   ]

@@ -294,6 +294,8 @@ assert(read('macro-restructuring.js').includes('Restructured: debt cut from'), '
 assert(read('macro-restructuring.js').includes('the company is acquired for'), 'an accepted acquisition is logged');
 assert(read('program-learning.js').includes("now owns ${t.name||trainId}"), 'a program owner assignment is logged');
 assert(read('program-management.js').includes('% readiness.`'), 'a launch-train launch is logged');
+assert(read('policy-regulatory.js').includes('regulators: relationship now'), 'a jurisdiction action is logged');
+assert(read('debt-consequences.js').includes('Withdrew the accepted technical-debt risk'), 'withdrawing accepted debt risk is logged');
 console.log('run call streak checks passed');
 
 
