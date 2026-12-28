@@ -418,6 +418,19 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
   state.paperChoice={model:'NOVA-2'};api.submitPaper('bogus');assert(state.paperChoice,'an unknown venue changes nothing');api.submitPaper('workshop');assert.deepEqual([state.reputation,state.papers.accepted],[7,2]);
   state.paperChoice={model:'NOVA-2'};api.submitPaper('skip');assert.equal(state.reputation,7);assert.match(state.feed[0],/^🗂️ No paper for NOVA-2/);
   assert(mom.includes("state.paperChoice={model:c.model}"),'choosing a launch opens the paper choice');assert(/\.paper-choice \.pc-opts button\{min-height:52px/.test(mcss),'paper buttons are large tap targets')}
+// From week 2, one lab event a week asks for a choice with a cost and a payoff.
+{const mom=read('momentum.js'),mcss=read('momentum.css');const a=mom.indexOf('const LAB_EVENTS=['),b=mom.indexOf('\n',mom.indexOf('const EVENT_WORDS='));const list=mom.slice(a,b);const src=['eventFor','eventPhrase','canAfford','offerLabEvent','labEventHtml','answerLabEvent'].map(n=>grab(mom,n)).join('\n');
+  const state={day:3,cashM:1,compute:1000,research:0,reputation:0,employees:10,feed:[]};const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;
+  const api=new Function('state','log','save','render','money','fmt','weekNumber',`${list}\n${src};return {LAB_EVENTS,eventFor,offerLabEvent,labEventHtml,answerLabEvent}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},v=>'$'+Number(v).toFixed(2)+'M',v=>Number(v).toLocaleString('en-US'),weekNumber);
+  assert.equal(api.LAB_EVENTS.length,6);assert.equal(new Set(api.LAB_EVENTS.map(e=>e.id)).size,6,'event ids are unique');
+  assert.equal(api.offerLabEvent(),false,'no event in week 1');state.day=8;assert.equal(api.offerLabEvent(),true);assert.deepEqual(state.labEvent,{id:'vendor',week:2});assert.equal(api.offerLabEvent(),false,'one event at a time');
+  let html=api.labEventHtml();assert.match(html,/WEEK 2 EVENT<\/span><b>A GPU vendor offers a discount/);assert.match(html,/Buy 3,000 H100h for \$0\.30M<\/b><small>\+3,000 H100h/);
+  api.answerLabEvent('bogus');assert(state.labEvent,'an unknown answer changes nothing');api.answerLabEvent('take');assert.deepEqual([state.cashM,state.compute,state.labEvent,state.eventsAnswered],[.7,4000,null,1]);assert.match(state.feed[0],/^📣 A GPU vendor offers a discount: buy 3,000 H100h for \$0\.30M\. \+3,000 H100h\.$/);
+  assert.equal(api.offerLabEvent(),false,'the same week offers no second event');state.day=15;api.offerLabEvent();assert.equal(state.labEvent.id,'star');state.cashM=.2;assert.match(api.labEventHtml(),/disabled[^>]*><b>Hire them[\s\S]*You can’t cover it right now/);api.answerLabEvent('take');assert(state.labEvent,'an event you cannot afford cannot be taken');
+  api.answerLabEvent('pass');assert.equal(state.labEvent,null);assert.match(state.feed[0],/^📣 A star researcher is on the market: you passed\.$/);
+  state.day=36;api.offerLabEvent();assert.equal(state.labEvent.id,'leak');assert.match(api.labEventHtml(),/<b>Pass<\/b><small>−1 reputation/);state.reputation=3;api.answerLabEvent('pass');assert.equal(state.reputation,2,'passing on a leak costs reputation');
+  state.day=43;api.offerLabEvent();assert.equal(state.labEvent.id,'license','events cycle through the list');
+  assert(/\.lab-event \.le-opts button\{min-height:52px/.test(mcss),'event buttons are large tap targets')}
 console.log('run call streak checks passed');
 
 

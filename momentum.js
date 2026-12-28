@@ -144,4 +144,22 @@ const paperLaunch=chooseLaunchPlan;
 chooseLaunchPlan=function(plan){const c=state.launchChoice;paperLaunch(plan);if(c&&!state.launchChoice&&(state.models||[]).some(m=>m.name===c.model)){state.paperChoice={model:c.model};save();render()}};
 const paperRender=render;
 render=function(){paperRender();if(!state.started||!state.paperChoice||state.activeRun)return;const goals=document.querySelector('.game-shell .week-goals');if(goals&&!document.querySelector('.game-shell .paper-choice'))goals.insertAdjacentHTML('afterend',paperHtml())};
+
+// Lab events: from week 2, one outside event a week asks for a choice with a cost and a payoff.
+const LAB_EVENTS=[
+  {id:'vendor',title:'A GPU vendor offers a discount',take:'Buy 3,000 H100h for $0.30M',cost:{cashM:.3},gain:{compute:3000}},
+  {id:'star',title:'A star researcher is on the market',take:'Hire them for $0.50M',cost:{cashM:.5},gain:{research:3,employees:1}},
+  {id:'outage',title:'A cloud outage hits a neighbouring lab',take:'Lend 2,000 H100h',cost:{compute:2000},gain:{reputation:3}},
+  {id:'grant',title:'A public compute grant opens',take:'Apply with 1 insight',cost:{research:1},gain:{compute:5000}},
+  {id:'leak',title:'A benchmark you report on leaked online',take:'Audit your scores for 1 insight',cost:{research:1},gain:{reputation:2},skip:{reputation:-1}},
+  {id:'license',title:'A publisher offers a data license',take:'License it for $0.25M',cost:{cashM:.25},gain:{research:2}}];
+const EVENT_WORDS={cashM:v=>money(v),compute:v=>`${fmt(v,0)} H100h`,research:v=>`${v} insight`,reputation:v=>`${v} reputation`,employees:v=>`${v} ${v===1?'person':'people'}`};
+function eventFor(week){return LAB_EVENTS[(Math.max(2,week)-2)%LAB_EVENTS.length]}
+function eventPhrase(o,sign){return Object.entries(o||{}).map(([k,v])=>`${sign}${EVENT_WORDS[k](Math.abs(v))}`).join(', ')}
+function canAfford(o){return Object.entries(o||{}).every(([k,v])=>(Number(state[k])||0)>=v)}
+function offerLabEvent(){const w=weekNumber(state.day);if(w<2||state.labEvent||(Number(state.lastEventWeek)||0)>=w)return false;state.labEvent={id:eventFor(w).id,week:w};state.lastEventWeek=w;return true}
+function labEventHtml(){const e=state.labEvent&&LAB_EVENTS.find(x=>x.id===state.labEvent.id);if(!e)return '';const ok=canAfford(e.cost);return `<div class="lab-event" data-lab-event="${e.id}"><div class="le-head"><span>WEEK ${state.labEvent.week} EVENT</span><b>${e.title}</b></div><div class="le-opts"><button data-testid="event-take" onclick="answerLabEvent('take')"${ok?'':' disabled'}><b>${e.take}</b><small>${ok?eventPhrase(e.gain,'+'):'You can’t cover it right now'}</small></button><button data-testid="event-pass" onclick="answerLabEvent('pass')"><b>Pass</b><small>${e.skip?eventPhrase(e.skip,'−'):'Nothing changes'}</small></button></div></div>`}
+function answerLabEvent(c){const e=state.labEvent&&LAB_EVENTS.find(x=>x.id===state.labEvent.id);if(!e||(c!=='take'&&c!=='pass'))return;if(c==='take'){if(!canAfford(e.cost))return;for(const [k,v] of Object.entries(e.cost))state[k]=(Number(state[k])||0)-v;for(const [k,v] of Object.entries(e.gain))state[k]=(Number(state[k])||0)+v;state.cashM=Math.round(state.cashM*100)/100;log(`📣 ${e.title}: ${e.take.charAt(0).toLowerCase()+e.take.slice(1)}. ${eventPhrase(e.gain,'+')}.`)}else{for(const [k,v] of Object.entries(e.skip||{}))state[k]=(Number(state[k])||0)+v;log(`📣 ${e.title}: you passed.${e.skip?' '+eventPhrase(e.skip,'−')+'.':''}`)}state.labEvent=null;state.eventsAnswered=(Number(state.eventsAnswered)||0)+1;save();render()}
+const eventRender=render;
+render=function(){if(state.started&&offerLabEvent())save();eventRender();if(!state.started||!state.labEvent)return;const goals=document.querySelector('.game-shell .week-goals');if(goals&&!document.querySelector('.game-shell .lab-event'))goals.insertAdjacentHTML('afterend',labEventHtml())};
 ensureMomentum();save();render();
