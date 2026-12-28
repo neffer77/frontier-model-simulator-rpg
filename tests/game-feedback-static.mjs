@@ -451,6 +451,7 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
   state.models.push({name:'NOVA-3',launch:'api'});state.day=22;api.payApiRevenue();assert.equal(state.cashM,1.25,'two weeks of two models');assert.match(state.feed[0],/\+\$0\.20M from 2 paid models\. \$0\.25M so far\./);
   state.models=[];state.day=29;assert.equal(api.payApiRevenue(),false,'no paid models pay nothing');assert.equal(state.revenueWeek,5);
   assert(mom.includes("cash, then ${money(.05)} a week"),'the launch choice says a paid API keeps paying')}
+{const mcss=read('momentum.css');assert(mcss.includes('.insight-trades .it-opts button b{font-size:14px')||mcss.includes(',.insight-trades .it-opts button b{font-size:14px;line-height:1.3}'),'choice-card labels share one size')}
 console.log('run call streak checks passed');
 
 
