@@ -1,6 +1,8 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      duchi11:{title:'Duchi, Hazan and Singer (2011): Adaptive Subgradient Methods for Online Learning and Stochastic Optimization',url:'https://jmlr.org/papers/v12/duchi11a.html'},
+      gorbatovski24:{title:'Gorbatovski et al. (2024): Learn Your Reference Model for Real Good Alignment',url:'https://arxiv.org/abs/2404.09656'},
       megascale24:{title:'Jiang et al. (2024): MegaScale, Scaling Large Language Model Training to More Than 10,000 GPUs',url:'https://arxiv.org/abs/2402.15627'},
       palm22:{title:'Chowdhery et al. (2022): PaLM, Scaling Language Modeling with Pathways',url:'https://arxiv.org/abs/2204.02311'},
       korbak22:{title:'Korbak et al. (2022): RL with KL penalties is better viewed as Bayesian inference',url:'https://arxiv.org/abs/2205.11275'},
@@ -1109,6 +1111,13 @@
       {domain:'Contamination n-grams',status:'grounded',claim:'GPT-3 flagged evaluation items that shared a 13-gram with the training data.',note:'The checker in the Code Lab bug is illustrative.',sources:['gpt3','palm22']},
       {domain:'Acceptance rate',status:'grounded',claim:'Speculative sampling accepts draft tokens at an expected rate of Σ min(p, q).',note:'The estimator in the Code Lab bug is illustrative.',sources:['specdec','chen23spec']},
       {domain:'Email redaction',status:'grounded',claim:'Pretraining pipelines mask every email address in a document with a placeholder.',note:'The page in the Code Lab bug is illustrative.',sources:['starcoder23','dolma24']},
+      {domain:'Adagrad accumulator',status:'grounded',claim:'Adagrad divides each step by the square root of the running sum of squared gradients.',note:'The run in the Code Lab bug is illustrative.',sources:['duchi11','adam']},
+      {domain:'Training days',status:'grounded',claim:'Large training runs reach roughly 40 to 55% model FLOPs utilization, which sets their wall-clock time.',note:'The plan in the Code Lab bug is illustrative.',sources:['palm22','narayanan21']},
+      {domain:'Reference update',status:'grounded',claim:'TR-DPO softly updates the reference as α·policy + (1 − α)·reference with a small α.',note:'The run in the Code Lab bug is illustrative.',sources:['gorbatovski24','dpo']},
+      {domain:'Data-parallel degree',status:'grounded',claim:'In 3D parallelism the world size is TP × PP × DP, so DP = world / (TP × PP).',note:'The cluster in the Code Lab bug is illustrative.',sources:['narayanan21','megatronlm']},
+      {domain:'Length-normalized choice',status:'grounded',claim:'acc_norm scores each multiple-choice option by log-likelihood divided by its length.',note:'The benchmark in the Code Lab bug is illustrative.',sources:['lmeval','lmevalh']},
+      {domain:'Int4 scale',status:'grounded',claim:'Symmetric int4 codes run from −8 to 7, so the scale maps max|w| to 7.',note:'The model in the Code Lab bug is illustrative.',sources:['gptq','qlora']},
+      {domain:'Repeated lines',status:'grounded',claim:'Web pipelines drop lines or paragraphs that repeat across many documents as boilerplate.',note:'The pages in the Code Lab bug are illustrative.',sources:['ccnet20','penedo23']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},

@@ -883,6 +883,13 @@
     LIB.c.NGRAM13,
     LIB.c.SPECALPHA,
     LIB.c.PIICOUNT,
+    LIB.c.ADAGRADSUM,
+    LIB.c.TRAINDAYS,
+    LIB.c.TRDPO,
+    LIB.c.DPDEGREE,
+    LIB.c.ACCNORM,
+    LIB.c.INT4SCALE,
+    LIB.c.LINEFREQ,
     LIB.c.DDP,
   ].filter(Boolean).map(Object.freeze));
   const BY_ID=new Map(CONCEPTS.map(c=>[c.id,c])),BY_TERM=new Map(CONCEPTS.map(c=>[c.term,c]));
@@ -1658,6 +1665,13 @@
     NGRAM13:LIB.r.NGRAM13,
     SPECALPHA:LIB.r.SPECALPHA,
     PIICOUNT:LIB.r.PIICOUNT,
+    ADAGRADSUM:LIB.r.ADAGRADSUM,
+    TRAINDAYS:LIB.r.TRAINDAYS,
+    TRDPO:LIB.r.TRDPO,
+    DPDEGREE:LIB.r.DPDEGREE,
+    ACCNORM:LIB.r.ACCNORM,
+    INT4SCALE:LIB.r.INT4SCALE,
+    LINEFREQ:LIB.r.LINEFREQ,
     DEDUP:[
       {id:'dedup-shard',prompt:'Dedup runs separately on each of 512 shards. Which duplicates can it never remove?',
         options:[['cross','Copies that sit in different shards'],['exact','Exact copies in the same shard'],['near','Near copies in the same shard']],answer:'cross',
