@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "89b5b92aaab641c842780b4eb9021928649d1f00",
+  "main_sha": "af28eaed20dd207738504d2569dea54c9d27b518",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "89b5b92aaab641c842780b4eb9021928649d1f00",
+  "latest_deployed_sha": "af28eaed20dd207738504d2569dea54c9d27b518",
   "items": [
     {
       "id": "P5.0",
@@ -1938,6 +1938,17 @@
         "PR #339: Code Lab bugs 672 to 678 (AdEMAMix, critical batch, on-policy distillation, FSDP no_sync, distinct-n, early exit, duplicate n-grams) with seven realism cards; jurisdiction action and debt-risk withdrawal log lines",
         "Claude reviewed all seven new realism cards in phone-size crops and the picker at 678 bugs, and accepted the ten changed captures",
         "Live on Pages at 89b5b92 (deploy finished 18:16 UTC, 10:16 AM Pacific)"
+      ]
+    },
+    {
+      "id": "GAME.honors-decisions-launch",
+      "status": "verified",
+      "verified_sha": "af28eaed20dd207738504d2569dea54c9d27b518",
+      "blockers": [],
+      "evidence": [
+        "PR #340: Lab honors (12 claimable one-time goals), mid-run business decisions at 50% of each run, and a launch strategy for every shipped model",
+        "Claude reviewed the honors block in close crops on all 65 changed company and training captures and accepted them",
+        "Live on Pages at af28eae (deploy finished 20:49 UTC, 12:49 PM Pacific)"
       ]
     }
   ]
