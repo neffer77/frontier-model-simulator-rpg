@@ -91,3 +91,12 @@
 
 /* Choice cards share one label size, so a long option reads as a label, not a headline, on wide screens. */
 .run-dilemma .rd-opts button b,.launch-plan .lp-opts button b,.rival-move .rm-opts button b,.paper-choice .pc-opts button b,.lab-event .le-opts button b,.insight-trades .it-opts button b{font-size:14px;line-height:1.3}
+
+.week-recap{margin:0 0 12px;padding:12px 14px;border:1px solid rgba(94,231,255,.32);border-radius:14px;background:rgba(14,40,56,.55)}
+.week-recap .wr-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.week-recap .wr-head span{font-size:12px;letter-spacing:.06em;color:#8fdcff}
+.week-recap .wr-head button{min-height:40px;padding:0 14px;font-size:14px}
+.week-recap .wr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr));gap:8px;margin:0}
+.week-recap .wr-grid div{display:grid;gap:2px}
+.week-recap dt{font-size:12px;color:#9fb4c4}
+.week-recap dd{margin:0;font-size:16px;font-weight:600;color:#e8f3ff;font-variant-numeric:tabular-nums}

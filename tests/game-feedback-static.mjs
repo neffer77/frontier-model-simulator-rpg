@@ -452,6 +452,16 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
   state.models=[];state.day=29;assert.equal(api.payApiRevenue(),false,'no paid models pay nothing');assert.equal(state.revenueWeek,5);
   assert(mom.includes("cash, then ${money(.05)} a week"),'the launch choice says a paid API keeps paying')}
 {const mcss=read('momentum.css');assert(mcss.includes('.insight-trades .it-opts button b{font-size:14px')||mcss.includes(',.insight-trades .it-opts button b{font-size:14px;line-height:1.3}'),'choice-card labels share one size')}
+// When a new week starts, a recap card sums up the last one.
+{const mom=read('momentum.js'),mcss=read('momentum.css');const src=['weekSnapshot','checkWeekRecap','signed','weekRecapHtml','closeWeekRecap'].map(n=>grab(mom,n)).join('\n');
+  const state={day:2,models:[],research:1,reputation:0,cashM:2.4,codeLab:{rewarded:{}}};let saves=0;const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;
+  const api=new Function('state','save','render','money','weekNumber',`${src};return {checkWeekRecap,weekRecapHtml,closeWeekRecap}`)(state,()=>{saves++},()=>{},v=>'$'+Number(v).toFixed(2)+'M',weekNumber);
+  assert.equal(api.checkWeekRecap(),false,'the first look only takes a snapshot');assert.equal(state.weekSnap.week,1);assert.equal(api.weekRecapHtml(),'');
+  state.models.push({name:'NOVA-1'});state.research=4;state.reputation=6;state.cashM=1.9;state.codeLab.rewarded={oom:1,amp:1};state.day=6;assert.equal(api.checkWeekRecap(),false,'no recap within the week');
+  state.day=9;assert.equal(api.checkWeekRecap(),true);assert.deepEqual(state.weekRecap,{week:1,models:1,research:3,reputation:6,cashM:-.5,bugs:2});
+  const html=api.weekRecapHtml();assert.match(html,/WEEK 1 RECAP/);assert.match(html,/<dt>Research insight<\/dt><dd>\+3<\/dd>/);assert.match(html,/<dt>Cash<\/dt><dd>−\$0\.50M<\/dd>/);assert.match(html,/<dt>Code Lab fixes<\/dt><dd>2<\/dd>/);
+  assert.equal(api.checkWeekRecap(),false,'one recap per week');api.closeWeekRecap();assert.equal(state.weekRecap,null);assert.equal(saves,1);
+  assert(mom.includes("goals.insertAdjacentHTML('beforebegin',weekRecapHtml())"),'the recap sits above the week goals');assert(/\.week-recap \.wr-head button\{min-height:40px/.test(mcss),'the Done button is a fair tap target')}
 console.log('run call streak checks passed');
 
 

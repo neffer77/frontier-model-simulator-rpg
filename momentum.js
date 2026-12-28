@@ -179,4 +179,13 @@ function apiModels(){return (state.models||[]).filter(m=>m.launch==='api').lengt
 function payApiRevenue(){const w=weekNumber(state.day),last=Number(state.revenueWeek);if(!Number.isFinite(last)){state.revenueWeek=w;return false}if(w<=last)return false;const n=apiModels(),weeks=w-last;state.revenueWeek=w;if(!n)return false;const pay=Math.round(n*weeks*API_WEEKLY_M*100)/100;state.cashM=Math.round(((Number(state.cashM)||0)+pay)*100)/100;state.apiRevenueM=Math.round(((Number(state.apiRevenueM)||0)+pay)*100)/100;log(`💳 API revenue for week ${w}: +${money(pay)} from ${n} paid ${n===1?'model':'models'}. ${money(state.apiRevenueM)} so far.`);return true}
 const revenueRender=render;
 render=function(){if(state.started&&payApiRevenue())save();revenueRender()};
+
+// Weekly recap: when a new week starts, a card sums up the last one: models shipped, insight, reputation and cash.
+function weekSnapshot(){return {week:weekNumber(state.day),models:(state.models||[]).length,research:Number(state.research)||0,reputation:Number(state.reputation)||0,cashM:Number(state.cashM)||0,bugs:Object.keys(state.codeLab?.rewarded||{}).length}}
+function checkWeekRecap(){const now=weekSnapshot(),snap=state.weekSnap;if(!snap||!Number.isFinite(Number(snap.week))){state.weekSnap=now;return false}if(now.week<=snap.week)return false;const d=k=>now[k]-(Number(snap[k])||0);state.weekRecap={week:snap.week,models:d('models'),research:d('research'),reputation:d('reputation'),cashM:Math.round(d('cashM')*100)/100,bugs:d('bugs')};state.weekSnap=now;return true}
+function signed(v,f){return `${v>0?'+':v<0?'−':''}${f?f(Math.abs(v)):Math.abs(v)}`}
+function weekRecapHtml(){const r=state.weekRecap;if(!r)return '';const cells=[['Models shipped',String(r.models)],['Research insight',signed(r.research)],['Reputation',signed(r.reputation)],['Cash',signed(r.cashM,money)],['Code Lab fixes',String(r.bugs)]];return `<div class="week-recap" data-week-recap="${r.week}"><div class="wr-head"><span>WEEK ${r.week} RECAP</span><button data-testid="recap-close" onclick="closeWeekRecap()" aria-label="Close the week ${r.week} recap">Done</button></div><dl class="wr-grid">${cells.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>`}
+function closeWeekRecap(){if(!state.weekRecap)return;state.weekRecap=null;save();render()}
+const recapRender=render;
+render=function(){if(state.started&&checkWeekRecap())save();recapRender();if(!state.started||!state.weekRecap)return;const goals=document.querySelector('.game-shell .week-goals');if(goals&&!document.querySelector('.game-shell .week-recap'))goals.insertAdjacentHTML('beforebegin',weekRecapHtml())};
 ensureMomentum();save();render();
