@@ -442,6 +442,15 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
   state.reputation=130;api.checkLabTier();assert.match(state.feed[0],/Field leader: \+6 research insight\. That is the top standing\.$/);assert.match(api.labTierHtml(),/Top standing/);
   {const s2={company:'Old Lab',reputation:40,research:0,feed:[]};const a2=new Function('state','log','esc',`${list}\n${src};return {checkLabTier}`)(s2,m=>s2.feed.unshift(m),x=>String(x));s2.tierSeen=undefined;assert.equal(a2.checkLabTier(),true,'a saved game without a seen tier is paid for the tier it has reached');}
   assert(/\.hud \.lab-tier \.lt-bar\{height:6px/.test(mcss),'the standing bar is styled')}
+// Paid API launches earn cash at the start of each new week.
+{const mom=read('momentum.js');const src=['apiModels','payApiRevenue'].map(n=>grab(mom,n)).join('\n');assert(mom.includes('const API_WEEKLY_M=.05;'));
+  const state={day:3,cashM:1,models:[{name:'NOVA-1',launch:'api'},{name:'NOVA-2',launch:'open'}],feed:[]};const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;
+  const api=new Function('state','log','money','weekNumber',`const API_WEEKLY_M=.05;\n${src};return {payApiRevenue}`)(state,m=>state.feed.unshift(m),v=>'$'+Number(v).toFixed(2)+'M',weekNumber);
+  assert.equal(api.payApiRevenue(),false,'the first look only notes the week');assert.equal(state.revenueWeek,1);assert.equal(api.payApiRevenue(),false,'nothing within the same week');
+  state.day=8;assert.equal(api.payApiRevenue(),true);assert.equal(state.cashM,1.05);assert.match(state.feed[0],/^💳 API revenue for week 2: \+\$0\.05M from 1 paid model\. \$0\.05M so far\.$/);
+  state.models.push({name:'NOVA-3',launch:'api'});state.day=22;api.payApiRevenue();assert.equal(state.cashM,1.25,'two weeks of two models');assert.match(state.feed[0],/\+\$0\.20M from 2 paid models\. \$0\.25M so far\./);
+  state.models=[];state.day=29;assert.equal(api.payApiRevenue(),false,'no paid models pay nothing');assert.equal(state.revenueWeek,5);
+  assert(mom.includes("cash, then ${money(.05)} a week"),'the launch choice says a paid API keeps paying')}
 console.log('run call streak checks passed');
 
 
