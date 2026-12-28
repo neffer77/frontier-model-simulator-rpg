@@ -27,14 +27,20 @@ const ALT=[
   ['zerolate','    loss = model(batch).loss\n    loss.backward()\n    opt.zero_grad()\n    opt.step()','    opt.zero_grad(set_to_none=True)\n    loss = model(batch).loss\n    loss.backward()\n    opt.step()','set_to_none=True, the PyTorch 2 default (B25)'],
   ['accumzero','    for mb in micro_batches:\n        opt.zero_grad()\n','    opt.zero_grad(set_to_none=True)\n    for mb in micro_batches:\n','set_to_none=True before the loop'],
   ['klargs',"    return F.kl_div(t, s, reduction='batchmean')",'    return F.kl_div(s, t, reduction="batchmean")','double quotes (B24)'],
+  ['hierar','    return S\n','    return S  /  gpus_per_node   \n','extra spaces inside the line and trailing spaces (idea 13)'],
+  ['loramem','    return r * d_in * d_out','    return r  * (d_in +  d_out)','extra spaces inside the line (idea 13)'],
+  ['klargs',"    return F.kl_div(t, s, reduction='batchmean')",'    return F.kl_div(s,  t,  reduction="batchmean")','extra spaces and double quotes together'],
 ];
-// Mirrors codeQuoteForms in code-lab.js: double quotes are also tried as single quotes, and zero_grad(set_to_none=True) as zero_grad().
-const forms=code=>{const out=[code],add=v=>{if(!out.includes(v))out.push(v)};if(code.includes('"'))add(code.replace(/"/g,"'"));for(const v of [...out])if(v.includes('zero_grad(set_to_none=True)'))add(v.split('zero_grad(set_to_none=True)').join('zero_grad()'));return out};
+// Mirrors codeQuoteForms in code-lab.js: double quotes are also tried as single quotes, zero_grad(set_to_none=True) as zero_grad(), and extra spaces inside a line as one.
+const forms=code=>{const out=[code],add=v=>{if(!out.includes(v))out.push(v)};if(code.includes('"'))add(code.replace(/"/g,"'"));for(const v of [...out])if(v.includes('zero_grad(set_to_none=True)'))add(v.split('zero_grad(set_to_none=True)').join('zero_grad()'));for(const v of [...out])add(spaceForm(v));return out};
+const spaceForm=code=>code.split('\n').map(l=>{const m=l.match(/^[ \t]*/)[0];return m+l.slice(m.length).replace(/[ \t]{2,}/g,' ').replace(/[ \t]+$/,'')}).join('\n');
+assert(src.includes("function codeSpaceForm(code){")&&src.includes("for(const v of [...out])add(codeSpaceForm(v));return out}"),'extra spaces inside a line are collapsed before grading (idea 13)');
 const pass=(test,code)=>forms(code).some(v=>typeof test==='function'?!!test(v):test.test(v));
 assert(src.includes('function codeQuoteForms(code)')&&src.includes('forms.some(v=>rule.test(v))')&&src.includes('codeQuoteForms(c.code).some(v=>fx[0].test(v))'),'tests and fault checks accept double-quoted strings');
 for(const [id,from,to,why] of ALT){const s=S[id];assert(s,`unknown Code Lab bug ${id}`);assert(s.starter.includes(from),`${id}: the starter no longer contains the line this alternate replaces`);
   const code=s.starter.replace(from,to);assert(!s.tests.every(([,t])=>pass(t,s.starter)),`${id}: the starter should still fail`);
   const fails=[...s.tests].filter(([,t])=>!pass(t,code)).map(([n])=>n);assert.deepEqual(fails,[],`${id} rejects a correct fix (${why}):\n${code}`)}
+{const css=fs.readFileSync('code-lab.css','utf8');assert(src.includes('${open?`<button class="code-levels-fold" type="button" data-code-fold-top')&&src.includes("'data-c-action=\"levels\" data-value=\"close\"'"),'an open phone bug list also has Show fewer bugs at its top (idea 10)');assert(/\.code-shell \.code-levels-fold\{display:none\}/.test(css)&&/@media\(max-width:600px\)\{\.code-shell \.code-levels-fold\{display:flex[^}]*min-height:44px/.test(css),'the top fold button shows on phones only, as a full tap target')}
 console.log(`code lab alternate fixes accepted: ${ALT.length} across ${new Set(ALT.map(a=>a[0])).size} bugs`);
 
 // Play-test B21 and B23: a bug fixed straight in the editor still gets its explanation, and a new pick starts with a clear job panel.
