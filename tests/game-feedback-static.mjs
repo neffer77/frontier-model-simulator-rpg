@@ -315,6 +315,23 @@ assert(read('debt-consequences.js').includes('Withdrew the accepted technical-de
   u.state.weekGoals.best=2;assert.equal(u.api.honorStatus(u.api.LAB_HONORS.find(h=>h.id==='steady')).ready,true,'two full weeks running earn Steady weeks');
   assert(mom.includes("models.insertAdjacentHTML('afterend',honorsPanel())"),'the honors panel sits under the model lineage');assert(/if\(Number\.isFinite\(state\.momentum\.overlay\.rival\)\)m\.rival=state\.momentum\.overlay\.rival;/.test(mom),'a shipped model keeps the Helix score it shipped against');
   assert(mcss.includes('.honors .honor.ready{'),'a ready honor is highlighted');assert(/\.honors \.honor-claim\{min-height:40px/.test(mcss),'the claim button is a comfortable tap target')}
+// A run offers one optional business decision at its halfway mark; it never blocks the run.
+{const mom=read('momentum.js'),mcss=read('momentum.css');const block=mom.slice(mom.indexOf('const RUN_DILEMMAS=['),mom.indexOf('const dilemmaRender=render;'));
+  const make=(cash=2)=>{const state={day:5,cashM:cash,reputation:0,research:0,employees:5,rivalBoost:0,feed:[],activeRun:{name:'NOVA-2',progress:44,loss:2}};let steps=[4];const base=()=>{state.activeRun.progress+=steps.shift()??4};
+    const api=new Function('state','log','esc','save','render','advanceRun',`${block};return {RUN_DILEMMAS,runDilemmaHtml,answerRunDilemma,advance:advanceRun}`)(state,m=>state.feed.unshift(m),esc,()=>{},()=>{},base);return {state,api,setSteps:x=>{steps=x}}};
+  const t=make();t.setSteps([4]);t.api.advance();assert.equal(t.state.activeRun.progress,48);assert.equal(t.state.activeRun.dilemma,undefined,'no decision before halfway');
+  t.setSteps([4]);t.api.advance();const r=t.state.activeRun;assert.equal(r.dilemma,'gpus','the first run offers the spot GPUs');assert.equal(t.state.dilemmaCount,1);assert.match(t.state.feed[0],/^🧩 NOVA-2 is halfway: a decision is waiting in training operations\.$/);
+  assert.match(t.api.runDilemmaHtml(r),/data-run-dilemma="gpus"[\s\S]*MID-RUN DECISION[\s\S]*Spare GPUs on the spot market[\s\S]*onclick="answerRunDilemma\('rent'\)"><b>Rent them for \$0\.30M<\/b><small>run \+6%<\/small>/);
+  t.setSteps([4]);t.api.advance();assert.equal(r.progress,56,'the run keeps advancing while the decision waits');assert.equal(r.dilemma,'gpus');
+  t.api.answerRunDilemma('nope');assert.equal(r.dilemma,'gpus','an unknown option does nothing');
+  t.api.answerRunDilemma('rent');assert.equal(r.progress,62);assert.equal(+t.state.cashM.toFixed(2),1.7);assert.equal(r.dilemma,null);assert.equal(r.dilemmaDone,'gpus');assert.match(t.state.feed[0],/^🧩 NOVA-2 mid-run decision: rented spare GPUs for \$0\.30M, and the run jumps ahead\.$/);
+  t.api.answerRunDilemma('rent');assert.equal(+t.state.cashM.toFixed(2),1.7,'a decision is answered once');assert.equal(t.api.runDilemmaHtml(r),'');
+  const p=make(.1);p.state.activeRun.progress=46;p.api.advance();assert.equal(p.state.activeRun.dilemma,'gpus');assert.match(p.api.runDilemmaHtml(p.state.activeRun),/onclick="answerRunDilemma\('rent'\)" disabled>[\s\S]*Not enough cash/,'a choice the lab cannot afford is disabled');p.api.answerRunDilemma('rent');assert.equal(p.state.activeRun.progress,50,'and cannot be taken');
+  p.api.answerRunDilemma('pass');assert.match(p.state.feed[0],/passed on the offer\.$/);
+  const q=make();q.state.dilemmaCount=1;q.state.activeRun.progress=46;q.api.advance();assert.equal(q.state.activeRun.dilemma,'publish','decisions rotate run to run');q.api.answerRunDilemma('publish');assert.equal(q.state.reputation,4);assert.equal(q.state.rivalBoost,1,'publishing helps Helix too');
+  const k=make();k.state.dilemmaCount=2;k.state.activeRun.progress=46;k.api.advance();k.api.answerRunDilemma('recheck');assert.deepEqual([k.state.day,k.state.research,k.state.reputation],[6,1,1]);
+  const h=make();h.state.dilemmaCount=3;h.state.activeRun.progress=67;h.state.activeRun.dilemma='recheck';h.api.answerRunDilemma('train');assert.equal(h.state.activeRun.progress,69,'a jump never skips the 70% checkpoint call');
+  assert(mom.includes("host.insertAdjacentHTML('afterend',runDilemmaHtml(r))"),'the decision sits under the run progress bar');assert(/\.run-dilemma \.rd-opts button\{min-height:48px/.test(mcss),'decision buttons are large tap targets')}
 console.log('run call streak checks passed');
 
 

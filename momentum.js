@@ -65,4 +65,26 @@ const honorsBaseOverlay=momentumOverlay;
 momentumOverlay=function(){const o=state.momentum?.overlay;return o&&o.kind==='honor'?honorOverlay(o):honorsBaseOverlay()};
 const honorsRender=render;
 render=function(){honorsRender();if(!state.started)return;const models=document.querySelector('.game-shell .models.panel');if(models&&!document.querySelector('.game-shell .honors.panel'))models.insertAdjacentHTML('afterend',honorsPanel())};
+
+// Mid-run decisions: at the halfway mark a run offers one business choice. It never blocks the run and lapses when the run ends.
+const RUN_DILEMMAS=[
+  {id:'gpus',title:'Spare GPUs on the spot market',text:'A neighbouring lab is releasing reserved capacity for the next few days.',opts:[['rent','Rent them for $0.30M',' · run +6%'],['pass','Pass','']]},
+  {id:'publish',title:'Publish the data recipe?',text:'Your data team wants to publish how the training mix was built.',opts:[['publish','Publish it',' · +4 reputation, Helix learns too'],['keep','Keep it internal',' · +1 research insight']]},
+  {id:'recheck',title:'Possible eval contamination',text:'The eval team found benchmark-like text in one data shard.',opts:[['recheck','Recheck the shard',' · 1 day, +1 insight, +1 reputation'],['train','Keep training',' · run +3%']]},
+  {id:'hire',title:'A senior engineer is free to hire',text:'A strong systems engineer just left a rival and wants to join.',opts:[['hire','Hire for $0.25M',' · +3 engineers, +1 insight'],['later','Not now','']]}
+];
+function runDilemmaHtml(r){const d=r&&r.dilemma&&RUN_DILEMMAS.find(x=>x.id===r.dilemma);if(!d)return '';const cost={rent:.3,hire:.25};return `<div class="run-dilemma" data-run-dilemma="${d.id}"><div class="rd-head"><span>MID-RUN DECISION</span><b>${esc(d.title)}</b></div><p>${esc(d.text)}</p><div class="rd-opts">${d.opts.map(o=>{const c=cost[o[0]],short=c&&(Number(state.cashM)||0)<c;return `<button class="${o[0]===d.opts[0][0]?'primary':''}" data-testid="run-dilemma-${o[0]}" onclick="answerRunDilemma('${o[0]}')"${short?' disabled':''}><b>${esc(o[1])}</b>${o[2]?`<small>${esc(o[2].replace(/^ · /,''))}</small>`:''}${short?'<small>Not enough cash</small>':''}</button>`}).join('')}</div></div>`}
+function answerRunDilemma(opt){const r=state.activeRun;if(!r||!r.dilemma)return;const d=RUN_DILEMMAS.find(x=>x.id===r.dilemma);if(!d||!d.opts.some(o=>o[0]===opt))return;const cap=v=>Math.min(r.progress<70?69:99,v);let msg='';
+  if(opt==='rent'){if((Number(state.cashM)||0)<.3)return;state.cashM-=.3;r.progress=cap(r.progress+6);msg='rented spare GPUs for $0.30M, and the run jumps ahead'}
+  else if(opt==='publish'){state.reputation=(Number(state.reputation)||0)+4;state.rivalBoost=(Number(state.rivalBoost)||0)+1;msg='published the data recipe. +4 reputation, and Helix gains a point from reading it'}
+  else if(opt==='keep'){state.research=(Number(state.research)||0)+1;msg='kept the data recipe internal. +1 research insight'}
+  else if(opt==='recheck'){state.day=(Number(state.day)||1)+1;state.research=(Number(state.research)||0)+1;state.reputation=(Number(state.reputation)||0)+1;msg='rechecked the shard and removed the leaked items. One day spent, +1 insight, +1 reputation'}
+  else if(opt==='train'){r.progress=cap(r.progress+3);msg='kept training past the contamination flag. The run moves ahead, and the eval doubt stays'}
+  else if(opt==='hire'){if((Number(state.cashM)||0)<.25)return;state.cashM-=.25;state.employees=(Number(state.employees)||0)+3;state.research=(Number(state.research)||0)+1;msg='hired the senior engineer for $0.25M. +3 engineers, +1 insight'}
+  else msg='passed on the offer';
+  r.dilemma=null;r.dilemmaDone=d.id;log(`🧩 ${r.name} mid-run decision: ${msg}.`);save();render()}
+const dilemmaAdvance=advanceRun;
+advanceRun=function(){const r0=state.activeRun,before=r0?Number(r0.progress)||0:0;dilemmaAdvance.apply(this,arguments);const r=state.activeRun;if(!r||r!==r0||r.dilemma||r.dilemmaDone)return;if(before<50&&r.progress>=50&&r.progress<100){const n=Number(state.dilemmaCount)||0;r.dilemma=RUN_DILEMMAS[n%RUN_DILEMMAS.length].id;state.dilemmaCount=n+1;log(`🧩 ${r.name} is halfway: a decision is waiting in training operations.`);save();render()}};
+const dilemmaRender=render;
+render=function(){dilemmaRender();if(!state.started)return;const r=state.activeRun,host=document.querySelector('.game-shell .run-progress');if(r&&r.dilemma&&host&&!document.querySelector('.game-shell .run-dilemma'))host.insertAdjacentHTML('afterend',runDilemmaHtml(r))};
 ensureMomentum();save();render();

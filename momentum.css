@@ -20,3 +20,13 @@
 .honors .honor-all{color:#9fb4c4;margin:0}
 .honor-reveal .honor-medal{font-size:54px;line-height:1}
 @media (prefers-reduced-motion:no-preference){.honors .honor.ready{animation:honorGlow 2.4s ease-in-out infinite}@keyframes honorGlow{50%{box-shadow:0 0 26px rgba(245,197,107,.32)}}}
+
+.run-dilemma{margin:10px 0;padding:12px;border-radius:14px;border:1px solid rgba(180,150,255,.42);background:linear-gradient(160deg,rgba(40,30,80,.55),rgba(14,30,48,.5))}
+.run-dilemma .rd-head{display:grid;gap:2px}
+.run-dilemma .rd-head span{font-size:11px;letter-spacing:.08em;color:#c3b4ff}
+.run-dilemma .rd-head b{font-size:15px;color:#f0ecff}
+.run-dilemma p{margin:6px 0 10px;font-size:13px;color:#b9c4d6;line-height:1.45}
+.run-dilemma .rd-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.run-dilemma .rd-opts button{min-height:48px;display:grid;gap:2px;text-align:left;padding:8px 12px}
+.run-dilemma .rd-opts button small{font-size:12px;font-weight:400;opacity:.85}
+.run-dilemma .rd-opts button[disabled]{opacity:.5}
