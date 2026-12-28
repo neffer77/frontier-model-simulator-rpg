@@ -1,6 +1,11 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      cait21:{title:'Touvron et al. (2021): Going deeper with Image Transformers',url:'https://arxiv.org/abs/2103.17239'},
+      kimik2:{title:'Kimi Team (2025): Kimi K2, Open Agentic Intelligence',url:'https://arxiv.org/abs/2507.20534'},
+      gspo25:{title:'Zheng et al. (2025): Group Sequence Policy Optimization',url:'https://arxiv.org/abs/2507.18071'},
+      dunn61:{title:'Dunn (1961): Multiple Comparisons Among Means',url:'https://doi.org/10.1080/01621459.1961.10482090'},
+      awq23:{title:'Lin et al. (2023): AWQ, Activation-aware Weight Quantization for LLM Compression and Acceleration',url:'https://arxiv.org/abs/2306.00978'},
       deepseekllm24:{title:'DeepSeek-AI (2024): DeepSeek LLM, Scaling Open-Source Language Models with Longtermism',url:'https://arxiv.org/abs/2401.02954'},
       mathshepherd24:{title:'Wang et al. (2024): Math-Shepherd, Verify and Reinforce LLMs Step-by-step without Human Annotations',url:'https://arxiv.org/abs/2312.08935'},
       ulysses23:{title:'Jacobs et al. (2023): DeepSpeed Ulysses, System Optimizations for Enabling Training of Extreme Long Sequence Transformer Models',url:'https://arxiv.org/abs/2309.14509'},
@@ -1003,6 +1008,13 @@
       {domain:'PR-AUC baseline',status:'grounded',claim:'A random classifier’s average precision equals the positive rate.',note:'The prevalence in the Code Lab bug is illustrative.',sources:['saito15','davis06']},
       {domain:'Contrastive decoding',status:'grounded',claim:'Contrastive decoding scores plausible tokens by log p_expert − log p_amateur.',note:'The repetition described in the Code Lab bug is illustrative.',sources:['cd23','cdreason23']},
       {domain:'Edu score filter',status:'grounded',claim:'FineWeb-Edu keeps pages that its educational-quality classifier scores at least 3 on a 0 to 5 scale.',note:'The benchmark drop in the Code Lab bug is illustrative.',sources:['fineweb24','phi1']},
+      {domain:'LayerScale init',status:'grounded',claim:'CaiT initializes LayerScale to 0.1 for depth up to 18, 1e-5 up to 24 and 1e-6 for deeper models.',note:'The divergence in the Code Lab bug is illustrative.',sources:['cait21','deit21']},
+      {domain:'QK-Clip scale',status:'grounded',claim:'Kimi K2’s QK-Clip rescales W_q and W_k by the square root of τ over the head’s maximum logit when that logit exceeds τ.',note:'The head behaviour in the Code Lab bug is illustrative.',sources:['kimik2','moonlight25']},
+      {domain:'GSPO ratio',status:'grounded',claim:'GSPO’s importance ratio is the sequence likelihood ratio raised to 1/|y|.',note:'The answer length in the Code Lab bug is illustrative.',sources:['gspo25','grpo']},
+      {domain:'Interleaved bubble',status:'grounded',claim:'Megatron’s interleaved schedule reduces the pipeline bubble fraction to (p − 1)/(v·m).',note:'The plan sizes in the Code Lab bug are illustrative.',sources:['narayanan21','megatronlm']},
+      {domain:'Bonferroni cut',status:'grounded',claim:'The Bonferroni correction tests each of m hypotheses at α/m.',note:'The benchmark count in the Code Lab bug is illustrative.',sources:['dunn61','holm79']},
+      {domain:'AWQ scales',status:'grounded',claim:'AWQ scales input channels by their average activation magnitude raised to a searched exponent α.',note:'The eval drop in the Code Lab bug is illustrative.',sources:['awq23','smoothquant23']},
+      {domain:'Symbol ratio',status:'grounded',claim:'Gopher removes documents with a hash or ellipsis to word ratio above 0.1.',note:'The spam described in the Code Lab bug is illustrative.',sources:['gopher21','fineweb24']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
