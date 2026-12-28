@@ -1,6 +1,12 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      kahan65:{title:'Kahan (1965): Further remarks on reducing truncation errors',url:'https://doi.org/10.1145/363707.363723'},
+      zamirai20:{title:'Zamirai et al. (2020): Revisiting BFloat16 Training',url:'https://arxiv.org/abs/2010.06192'},
+      everett24:{title:'Everett et al. (2024): Scaling Exponents Across Parameterizations and Optimizers',url:'https://arxiv.org/abs/2407.05872'},
+      spin24:{title:'Chen et al. (2024): Self-Play Fine-Tuning Converts Weak Language Models to Strong Language Models',url:'https://arxiv.org/abs/2401.01335'},
+      fleiss71:{title:'Fleiss (1971): Measuring nominal scale agreement among many raters',url:'https://doi.org/10.1037/h0031619'},
+      landis77:{title:'Landis and Koch (1977): The Measurement of Observer Agreement for Categorical Data',url:'https://doi.org/10.2307/2529310'},
       shampoo18:{title:'Gupta, Koren and Singer (2018): Shampoo, Preconditioned Stochastic Tensor Optimization',url:'https://arxiv.org/abs/1802.09568'},
       soap24:{title:'Vyas et al. (2024): SOAP, Improving and Stabilizing Shampoo using Adam',url:'https://arxiv.org/abs/2409.11321'},
       selfinstruct23:{title:'Wang et al. (2023): Self-Instruct, Aligning Language Models with Self-Generated Instructions',url:'https://arxiv.org/abs/2212.10560'},
@@ -1065,6 +1071,13 @@
       {domain:'Eval sample size',status:'grounded',claim:'Comparing two independent groups at level α with power 1 − β needs about 2(z_α/2 + z_β)²σ²/δ² items per group.',note:'The benchmark in the Code Lab bug is illustrative.',sources:['cohen88','errorbars']},
       {domain:'LoRA adapter size',status:'grounded',claim:'A LoRA adapter on a d_in × d_out weight holds r·(d_in + d_out) parameters.',note:'The serving plan in the Code Lab bug is illustrative.',sources:['lora','slora23']},
       {domain:'Alphanumeric share',status:'grounded',claim:'StarCoder’s data pipeline removes files with less than 25% alphanumeric characters.',note:'The files in the Code Lab bug are illustrative.',sources:['starcoder23','codex']},
+      {domain:'Kahan update',status:'grounded',claim:'Kahan summation keeps a compensation term c = (t − w) − y that holds the bits lost when an update is added in low precision.',note:'The divergence in the Code Lab bug is illustrative.',sources:['kahan65','zamirai20']},
+      {domain:'muP output scale',status:'grounded',claim:'Under μP the output logits are multiplied by 1/width_mult relative to the tuned base width.',note:'The model sizes in the Code Lab bug are illustrative.',sources:['mup','everett24']},
+      {domain:'SPIN loss',status:'grounded',claim:'Self-play fine-tuning trains the model to prefer human responses over those its previous iteration generated, with a DPO-like logistic loss.',note:'The quality drop in the Code Lab bug is illustrative.',sources:['spin24','dpo']},
+      {domain:'Slowest stage',status:'grounded',claim:'A synchronous pipeline step takes about (m + p − 1) times the slowest stage’s time per micro-batch.',note:'The stage times in the Code Lab bug are illustrative.',sources:['gpipe','narayanan21']},
+      {domain:'Fleiss kappa',status:'grounded',claim:'Fleiss’ kappa corrects observed agreement among many raters by the chance agreement Σ p_j² from the label shares.',note:'The annotation numbers in the Code Lab bug are illustrative.',sources:['fleiss71','landis77']},
+      {domain:'Bits per weight',status:'grounded',claim:'Group-wise weight quantization stores one scale per group, so an fp16 scale adds 16/g bits per weight.',note:'The deployment in the Code Lab bug is illustrative.',sources:['gptq','awq23']},
+      {domain:'Three-sentence spans',status:'grounded',claim:'C4 kept only one copy of any three-sentence span that occurred more than once in the corpus.',note:'The pages in the Code Lab bug are illustrative.',sources:['raffel20','dedup']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
