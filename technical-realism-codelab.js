@@ -1,6 +1,10 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      cautious24:{title:'Liang et al. (2024): Cautious Optimizers, Improving Training with One Line of Code',url:'https://arxiv.org/abs/2411.16085'},
+      ttrl25:{title:'Zuo et al. (2025): TTRL, Test-Time Reinforcement Learning',url:'https://arxiv.org/abs/2504.16084'},
+      powersgd19:{title:'Vogels, Karimireddy and Jaggi (2019): PowerSGD, Practical Low-Rank Gradient Compression for Distributed Optimization',url:'https://arxiv.org/abs/1905.13727'},
+      h2o23:{title:'Zhang et al. (2023): H2O, Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models',url:'https://arxiv.org/abs/2306.14048'},
       cait21:{title:'Touvron et al. (2021): Going deeper with Image Transformers',url:'https://arxiv.org/abs/2103.17239'},
       kimik2:{title:'Kimi Team (2025): Kimi K2, Open Agentic Intelligence',url:'https://arxiv.org/abs/2507.20534'},
       gspo25:{title:'Zheng et al. (2025): Group Sequence Policy Optimization',url:'https://arxiv.org/abs/2507.18071'},
@@ -1015,6 +1019,13 @@
       {domain:'Bonferroni cut',status:'grounded',claim:'The Bonferroni correction tests each of m hypotheses at α/m.',note:'The benchmark count in the Code Lab bug is illustrative.',sources:['dunn61','holm79']},
       {domain:'AWQ scales',status:'grounded',claim:'AWQ scales input channels by their average activation magnitude raised to a searched exponent α.',note:'The eval drop in the Code Lab bug is illustrative.',sources:['awq23','smoothquant23']},
       {domain:'Symbol ratio',status:'grounded',claim:'Gopher removes documents with a hash or ellipsis to word ratio above 0.1.',note:'The spam described in the Code Lab bug is illustrative.',sources:['gopher21','fineweb24']},
+      {domain:'Cautious mask',status:'grounded',claim:'Cautious optimizers zero update coordinates whose sign disagrees with the current gradient.',note:'The loss behaviour in the Code Lab bug is illustrative.',sources:['cautious24','adamw19']},
+      {domain:'Kaplan N law',status:'grounded',claim:'Kaplan et al. fit loss as (N_c / N)^α_N with α_N ≈ 0.076 and N_c ≈ 8.8·10^13 non-embedding parameters.',note:'The planner in the Code Lab bug is illustrative.',sources:['kaplan','hoffmann22']},
+      {domain:'TTRL vote reward',status:'grounded',claim:'TTRL rewards sampled answers that match the majority vote over the group.',note:'The accuracy drop in the Code Lab bug is illustrative.',sources:['ttrl25','selfconsistency']},
+      {domain:'PowerSGD ratio',status:'grounded',claim:'Rank-r PowerSGD sends r(m + n) values for an m × n gradient instead of m·n.',note:'The layer size in the Code Lab bug is illustrative.',sources:['powersgd19','seide14']},
+      {domain:'ROUGE-L recall',status:'grounded',claim:'ROUGE-L recall is the longest common subsequence length divided by the reference length.',note:'The leaderboard in the Code Lab bug is illustrative.',sources:['rouge04','bleu']},
+      {domain:'H2O eviction',status:'grounded',claim:'H2O evicts KV entries with the lowest accumulated attention and keeps heavy hitters and recent tokens.',note:'The accuracy collapse in the Code Lab bug is illustrative.',sources:['h2o23','streamingllm']},
+      {domain:'C4 sentences',status:'grounded',claim:'C4 discards pages with fewer than five sentences.',note:'The snippets described in the Code Lab bug are illustrative.',sources:['raffel20','dodge21']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
