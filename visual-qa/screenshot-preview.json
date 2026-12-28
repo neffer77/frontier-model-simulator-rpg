@@ -1,20 +1,4 @@
 {
-  "keys": [
-    "wide/company-populated",
-    "wide/training-incident",
-    "wide/technical-explainer",
-    "wide/milestone",
-    "wide/company-priority",
-    "wide/realism-audit"
-  ],
-  "focus": [
-    ".realism-grid>.realism-card:nth-child(675)",
-    ".realism-grid>.realism-card:nth-child(676)",
-    ".realism-grid>.realism-card:nth-child(677)",
-    ".realism-grid>.realism-card:nth-child(678)",
-    ".realism-grid>.realism-card:nth-child(679)",
-    ".realism-grid>.realism-card:nth-child(680)",
-    ".realism-grid>.realism-card:nth-child(681)",
-    ".models.panel"
-  ]
+  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early", "phone-portrait/route-training"],
+  "focus": [".race-line", ".tier-ship"]
 }
