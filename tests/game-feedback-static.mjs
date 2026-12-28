@@ -384,7 +384,7 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
 // The focus thread points at a waiting launch choice or a ready honor before the usual next step.
 {const eng=read('engagement.js');const i=eng.indexOf('function nextFocusThread(){'),j=eng.indexOf('\n}\n',i)+2;const src=eng.slice(i,j);
   const run=(st,honors=[])=>new Function('state','INCIDENTS','LAB_HONORS','honorStatus','TECH_TREE','MODEL_TIERS','hasTech','tierAvailable','masteryTarget',`${src};return nextFocusThread()`)(st,[],honors,h=>({ready:!!h.ready}),[],[],()=>false,()=>false,()=>'GRAD');
-  assert.equal(run({models:[{}],launchChoice:{model:'NOVA-2'},activeRun:null,prefix:'NOVA',research:0,tech:[]}),'Choose how NOVA-2 launches');
+  assert.equal(run({models:[{}],launchChoice:{model:'NOVA-2'},activeRun:null,prefix:'NOVA',research:0,tech:[]}),'Choose how NOVA-2 launches');assert.equal(run({models:[{}],paperChoice:{model:'NOVA-2'},activeRun:null,prefix:'NOVA',research:0,tech:[]}),'Decide where the NOVA-2 paper goes');
   assert.equal(run({models:[{}],activeRun:null,prefix:'NOVA',research:0,tech:[]},[{name:'First light',insight:2,ready:true}]),'Claim the First light honor for +2 research insight');
   assert.match(run({models:[{}],launchChoice:{model:'NOVA-2'},activeRun:{name:'NOVA-3',progress:40},prefix:'NOVA',research:0,tech:[]},[{name:'First light',insight:2,ready:true}]),/^Advance NOVA-3 · 40% complete$/,'a running model comes before an honor')}
 // Each Helix ship opens one answer: poach, a press push or heads-down work.

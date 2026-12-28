@@ -13,7 +13,7 @@ function masteryTarget(){
 function masteryTargetLabel(){const k=masteryTarget(),name=typeof CONCEPT_CHIP_NAMES==='object'&&CONCEPT_CHIP_NAMES?CONCEPT_CHIP_NAMES[k]:null;return name?`${name} (${k})`:k}
 function nextFocusThread(){
   if(state.selectedIncident){const i=INCIDENTS.find(x=>x.id===state.selectedIncident);return i?`Resolve ${i.title}`:"Resolve live incident"}
-  if(state.launchChoice&&!state.activeRun)return `Choose how ${state.launchChoice.model} launches`;
+  if(state.launchChoice&&!state.activeRun)return `Choose how ${state.launchChoice.model} launches`;if(state.paperChoice&&!state.activeRun)return `Decide where the ${state.paperChoice.model} paper goes`;
   if(state.activeRun)return `Advance ${state.activeRun.name} · ${state.activeRun.progress}% complete`;
   const honor=typeof LAB_HONORS!=="undefined"&&typeof honorStatus==="function"?LAB_HONORS.find(h=>honorStatus(h).ready):null;
   if(honor)return `Claim the ${honor.name} honor for +${honor.insight} research insight`;
