@@ -288,6 +288,8 @@ assert(read('program-management.js').includes('${a.name} on ${t.name||trainId}')
 assert(read('policy-regulatory.js').includes('Applied for export licenses'), 'an export-control response is logged');
 assert(read('macro-restructuring.js').includes('valuation now $${state.quarterly.valuationM.toFixed(1)}M'), 'a macro shock is logged');
 assert(read('macro-restructuring.js').includes('of founder shares in a secondary'), 'a secondary sale is logged');
+assert(read('macro-restructuring.js').includes('Signed the ${t.name}'), 'a signed term sheet is logged');
+assert(read('macro-restructuring.js').includes('to acquire the company.'), 'an acquisition offer is logged');
 console.log('run call streak checks passed');
 
 
