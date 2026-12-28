@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "3506ee0323086a1b6ae7a7b04e2f2c0f99bc5aef",
+  "main_sha": "407b5180a7e6201b417abb9035c74d57e396e79a",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "3506ee0323086a1b6ae7a7b04e2f2c0f99bc5aef",
+  "latest_deployed_sha": "407b5180a7e6201b417abb9035c74d57e396e79a",
   "items": [
     {
       "id": "P5.0",
@@ -1839,6 +1839,17 @@
         "PR #330: Code Lab bugs 609 to 615 (annealed gradient noise, embedding shrink, KTO class balance, FSDP traffic, design effect, sliding-window KV cache, top 2-gram rule) with seven realism cards and four new sources; a launched job scrolls into view; on-call change log line",
         "Claude reviewed all seven new realism cards in phone-size crops and the picker at 615 bugs, and accepted the ten changed captures",
         "Live on Pages at 3506ee0 (deploy finished 28 Dec 2026 12:34 UTC, 4:35 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-616-622",
+      "status": "verified",
+      "verified_sha": "407b5180a7e6201b417abb9035c74d57e396e79a",
+      "blockers": [],
+      "evidence": [
+        "PR #331: Code Lab bugs 616 to 622 (gradient centralization, AdamW timescale, overoptimization curve, tree all-reduce latency, Fisher z interval, Little's law, bullet-line rule) with seven realism cards and five new sources; initiative funding and review log lines",
+        "Claude reviewed all seven new realism cards in phone-size crops and the picker at 622 bugs, and accepted the ten changed captures",
+        "Live on Pages at 407b518 (deploy finished 12:59 UTC, 4:59 AM Pacific)"
       ]
     }
   ]
