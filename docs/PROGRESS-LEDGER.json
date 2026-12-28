@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "8bfe78755ae63001372428c281d9f374235aca36",
+  "main_sha": "d040eb97419b06d65af8e451bd1c8ffe4edb6e87",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "8bfe78755ae63001372428c281d9f374235aca36",
+  "latest_deployed_sha": "d040eb97419b06d65af8e451bd1c8ffe4edb6e87",
   "items": [
     {
       "id": "P5.0",
@@ -1883,6 +1883,17 @@
         "PR #334: Code Lab bugs 637 to 643 (rsLoRA, YaRN temperature, dynamic sampling, expert-parallel traffic, bootstrap percentiles, KIVI, language ID) with seven realism cards; launch-train recovery and export-response log lines",
         "Claude reviewed all seven new realism cards in phone-size crops and the picker at 643 bugs, and accepted the ten changed captures",
         "Live on Pages at 8bfe787 (deploy finished 14:25 UTC, 6:25 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-644-650",
+      "status": "verified",
+      "verified_sha": "d040eb97419b06d65af8e451bd1c8ffe4edb6e87",
+      "blockers": [],
+      "evidence": [
+        "PR #335: Code Lab bugs 644 to 650 (Muon scope, DeepSeek LR fit, Math-Shepherd labels, Ulysses heads, PR-AUC baseline, contrastive decoding, FineWeb-Edu filter) with seven realism cards; macro shock and secondary sale log lines",
+        "Claude reviewed all seven new realism cards in phone-size crops and the picker at 650 bugs, and accepted the ten changed captures",
+        "Live on Pages at d040eb9 (deploy finished 15:02 UTC, 7:02 AM Pacific)"
       ]
     }
   ]
