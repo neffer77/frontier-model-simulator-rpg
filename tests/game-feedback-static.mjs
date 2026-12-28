@@ -332,6 +332,17 @@ assert(read('debt-consequences.js').includes('Withdrew the accepted technical-de
   const k=make();k.state.dilemmaCount=2;k.state.activeRun.progress=46;k.api.advance();k.api.answerRunDilemma('recheck');assert.deepEqual([k.state.day,k.state.research,k.state.reputation],[6,1,1]);
   const h=make();h.state.dilemmaCount=3;h.state.activeRun.progress=67;h.state.activeRun.dilemma='recheck';h.api.answerRunDilemma('train');assert.equal(h.state.activeRun.progress,69,'a jump never skips the 70% checkpoint call');
   assert(mom.includes("host.insertAdjacentHTML('afterend',runDilemmaHtml(r))"),'the decision sits under the run progress bar');assert(/\.run-dilemma \.rd-opts button\{min-height:48px/.test(mcss),'decision buttons are large tap targets')}
+// Each shipped model asks for a launch strategy, and each strategy pays a different resource once.
+{const mom=read('momentum.js'),mcss=read('momentum.css');const list=mom.slice(mom.indexOf('const LAUNCH_PLANS='),mom.indexOf('\n',mom.indexOf('const LAUNCH_PLANS=')));const src=['launchPlanReward','launchPlanHtml','chooseLaunchPlan'].map(n=>grab(mom,n)).join('\n');
+  const make=c=>{const state={cashM:1,reputation:0,research:0,rivalBoost:0,feed:[],launchChoice:c};const money=n=>`$${Number(n).toFixed(2)}M`;return {state,api:new Function('state','log','esc','money','save','render',`${list}\n${src};return {launchPlanReward,launchPlanHtml,chooseLaunchPlan}`)(state,m=>state.feed.unshift(m),esc,money,()=>{},()=>{})}};
+  const t=make({model:'NOVA-2',rep:9,costM:1.8});const html=t.api.launchPlanHtml();assert.match(html,/data-launch-plan="NOVA-2"[\s\S]*How does NOVA-2 go out\?/);
+  assert.match(html,/Open the weights<\/b><small>\+5 reputation · Helix learns from it/);assert.match(html,/Sell API access<\/b><small>\+\$0\.90M cash/);assert.match(html,/Research preview<\/b><small>\+2 research insight/);
+  t.api.chooseLaunchPlan('nope');assert.ok(t.state.launchChoice,'an unknown plan does nothing');
+  t.api.chooseLaunchPlan('api');assert.equal(t.state.cashM,1.9);assert.equal(t.state.launchChoice,null);assert.deepEqual(t.state.launchPlans,{api:1});assert.match(t.state.feed[0],/^💳 NOVA-2 launched as a paid API: \+\$0\.90M cash\.$/);
+  t.api.chooseLaunchPlan('open');assert.equal(t.state.reputation,0,'a launch is chosen once');assert.equal(t.api.launchPlanHtml(),'');
+  const o=make({model:'NOVA-1',rep:2,costM:.2});o.api.chooseLaunchPlan('open');assert.equal(o.state.reputation,2);assert.equal(o.state.rivalBoost,1,'open weights help Helix');assert.match(o.state.feed[0],/open weights: \+2 reputation/);
+  const p=make({model:'NOVA-1',rep:2,costM:.2});assert.deepEqual(p.api.launchPlanReward(p.state.launchChoice,'api'),{cashM:.15},'an API launch pays at least $0.15M');p.api.chooseLaunchPlan('preview');assert.equal(p.state.research,1);
+  assert(mom.includes("state.launchChoice={model:m.name,rep:t?t.rep:2,costM:t?t.costM:.2}"),'shipping a model opens its launch choice');assert(mom.includes("host.insertAdjacentHTML('afterend',launchPlanHtml())"),'the launch choice sits under the week goals');assert(/\.launch-plan \.lp-opts button\{min-height:52px/.test(mcss),'launch buttons are large tap targets')}
 console.log('run call streak checks passed');
 
 

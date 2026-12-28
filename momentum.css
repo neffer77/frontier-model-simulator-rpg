@@ -30,3 +30,11 @@
 .run-dilemma .rd-opts button{min-height:48px;display:grid;gap:2px;text-align:left;padding:8px 12px}
 .run-dilemma .rd-opts button small{font-size:12px;font-weight:400;opacity:.85}
 .run-dilemma .rd-opts button[disabled]{opacity:.5}
+
+.launch-plan{margin:0 0 12px;padding:12px;border-radius:14px;border:1px solid rgba(98,220,160,.45);background:linear-gradient(160deg,rgba(20,70,55,.5),rgba(14,30,48,.5))}
+.launch-plan .lp-head{display:grid;gap:2px}
+.launch-plan .lp-head span{font-size:11px;letter-spacing:.08em;color:#8fe8bf}
+.launch-plan .lp-head b{font-size:15px;color:#eafff4}
+.launch-plan .lp-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:10px}
+.launch-plan .lp-opts button{min-height:52px;display:grid;gap:2px;text-align:left;padding:8px 12px}
+.launch-plan .lp-opts button small{font-size:12px;font-weight:400;opacity:.85}
