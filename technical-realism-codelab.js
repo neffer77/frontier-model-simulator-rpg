@@ -1,6 +1,8 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      megascale24:{title:'Jiang et al. (2024): MegaScale, Scaling Large Language Model Training to More Than 10,000 GPUs',url:'https://arxiv.org/abs/2402.15627'},
+      palm22:{title:'Chowdhery et al. (2022): PaLM, Scaling Language Modeling with Pathways',url:'https://arxiv.org/abs/2204.02311'},
       korbak22:{title:'Korbak et al. (2022): RL with KL penalties is better viewed as Bayesian inference',url:'https://arxiv.org/abs/2205.11275'},
       gemini23:{title:'Wang et al. (2023): GEMINI, Fast Failure Recovery in Distributed Training with In-Memory Checkpoints',url:'https://doi.org/10.1145/3600006.3613145'},
       madaan24:{title:'Madaan et al. (2024): Quantifying Variance in Evaluation Benchmarks',url:'https://arxiv.org/abs/2406.10229'},
@@ -1100,6 +1102,13 @@
       {domain:'95% interval',status:'grounded',claim:'A two-sided 95% normal interval on an accuracy is p ± 1.96·√(p(1 − p)/n).',note:'The benchmark in the Code Lab bug is illustrative.',sources:['errorbars','madaan24']},
       {domain:'KV batch limit',status:'grounded',claim:'Reserving a full context of KV per request caps the batch at free memory / (KV per token × context).',note:'The server in the Code Lab bug is illustrative.',sources:['vllm23','pope23']},
       {domain:'UTF-8 byte length',status:'grounded',claim:'UTF-8 encodes ASCII in 1 byte and most CJK characters in 3, which byte-level models see directly.',note:'The documents in the Code Lab bug are illustrative.',sources:['gpt2','byt5']},
+      {domain:'Warm restarts',status:'grounded',claim:'SGDR restarts a cosine schedule each period and multiplies the next period by T_mult.',note:'The schedule in the Code Lab bug is illustrative.',sources:['sgdr','hoffmann22']},
+      {domain:'Cosine length',status:'grounded',claim:'A cosine cycle much longer than the run leaves the learning rate high at the end and raises the final loss.',note:'The run in the Code Lab bug is illustrative.',sources:['hoffmann22','kaplan']},
+      {domain:'Entropy bonus',status:'grounded',claim:'PPO adds an entropy bonus c·H to its objective, so a loss to minimize subtracts it.',note:'The trainer in the Code Lab bug is illustrative.',sources:['ppo','mnih16']},
+      {domain:'Link speed units',status:'grounded',claim:'Cluster networks are rated in gigabits per second, so a 400 Gb/s link moves about 50 GB/s.',note:'The cluster in the Code Lab bug is illustrative.',sources:['narayanan21','megascale24']},
+      {domain:'Contamination n-grams',status:'grounded',claim:'GPT-3 flagged evaluation items that shared a 13-gram with the training data.',note:'The checker in the Code Lab bug is illustrative.',sources:['gpt3','palm22']},
+      {domain:'Acceptance rate',status:'grounded',claim:'Speculative sampling accepts draft tokens at an expected rate of Σ min(p, q).',note:'The estimator in the Code Lab bug is illustrative.',sources:['specdec','chen23spec']},
+      {domain:'Email redaction',status:'grounded',claim:'Pretraining pipelines mask every email address in a document with a placeholder.',note:'The page in the Code Lab bug is illustrative.',sources:['starcoder23','dolma24']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
