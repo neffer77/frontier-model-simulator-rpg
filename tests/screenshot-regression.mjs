@@ -174,6 +174,15 @@ async function logRepeatCapture(page,key,first){
     if(out.n){console.error(`REPEAT-CROP ${key} first ${out.crop} ${out.a}`);console.error(`REPEAT-CROP ${key} second ${out.crop} ${out.b}`)}
   }catch(error){console.error(`REPEAT-ERROR ${key} ${String(error&&error.message||error).slice(0,160)}`)}
 }
+async function logSegmentHashes(page,key,first,dims){
+  try{
+    const second=await page.screenshot({fullPage:true,type:'png',animations:'disabled',caret:'hide'});
+    console.error(`SEGMENTS ${key} repeat=${sha256(second)===sha256(first)?'same':'diff'} ${dims.width}x${dims.height}`);
+    const band=4000,out=[];
+    for(let y=0;y<dims.height;y+=band){const h=Math.min(band,dims.height-y);const shot=await page.screenshot({fullPage:true,type:'png',animations:'disabled',caret:'hide',clip:{x:0,y,width:dims.width,height:h}});out.push(`${y}:${sha256(shot).slice(0,12)}`)}
+    console.error(`SEGMENTS ${key} bands ${out.join(' ')}`);
+  }catch(error){console.error(`SEGMENTS-ERROR ${key} ${String(error&&error.message||error).slice(0,160)}`)}
+}
 async function capture(page,viewport,id,label,stateClasses,extra={}){
   await normalizeForCapture(page);
   const buffer=await page.screenshot({fullPage:true,type:'png',animations:'disabled',caret:'hide'});
@@ -188,6 +197,10 @@ async function capture(page,viewport,id,label,stateClasses,extra={}){
   // company-early still flips after the campus blurs were removed. Shoot it a second time on the same page: if the two
   // shots differ, the drift is inside one run, and the box and crops below show exactly which pixels move. Evidence only.
   if(id==='company-early')await logRepeatCapture(page,key,buffer);
+  // wide/realism-audit is now taller than the browser can decode as one image, and its hash has changed between runs
+  // with no change to the page. Log a hash for each 4,000-pixel band of a second shot so a flip shows which band
+  // moves. Evidence only; pass or fail is unchanged.
+  if(key==='wide/realism-audit')await logSegmentHashes(page,key,buffer,dims);
   const row={key,viewport:viewport.id,id,label,status,...dims,bytes:buffer.length,sha256:digest,acceptedHashCount:acceptedHashes(expected).length,...extra};report.captures.push(row);
   // Preserve both matching and mismatching samples for this recurring
   // host-raster investigation. Comparison and failure status are unchanged.
