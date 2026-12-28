@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 28 December 2026 | 20 | 35 | #329 live at `449af29` (3:11 AM), #330 live at `3506ee0` (4:35 AM) |
+| 28 December 2026 | 30 | 52 | #329 live at `449af29` (3:11 AM), #330 live at `3506ee0` (4:35 AM), #331 live at `407b518` (4:59 AM) |
 | 27 December 2026 | 0 | 0 | No builds; the build paused on the weekly usage limit from 26 December 10:36 AM to 28 December 3 AM |
 | 26 December 2026 | 130 | 221 | #316 live at `d6f75eb` (12:21 AM), #317 live at `964fde2` (12:45 AM), #318 live at `97fb220` (1:15 AM), #319 and #320 live at `b20bbe6` (2:21 AM), #321 live at `e0d0f39` (3:09 AM), #322 live at `4e3b848` (3:27 AM), #323 live at `06b57f9` (5:47 AM), #324 live at `7cf5adc` (6:17 AM), #325 live at `2d6ac05` (7:11 AM), #326 live at `6d63209` (7:51 AM), #327 live at `fe71bd0` (8:09 AM), #328 live at `691af26` (8:38 AM) |
 | 25 December 2026 | 287 | 485 | #288 and #289 live together at `4b34969` (9:05 AM), #290 live at `685068e` (9:28 AM), #291 live at `0653a3c` (9:51 AM), #292 live at `219984e` (10:13 AM), #293 live at `14269dd` (10:37 AM), #294 live at `5ab9df6` (11:02 AM), #295 live at `abafd05` (11:23 AM), #296 live at `1ce4e8b` (11:47 AM), #297 live at `0d12143` (12:09 PM), #298 live at `23d600a` (12:40 PM), #299 live at `211a262` (1:05 PM), #300 live at `fcfd342` (1:35 PM), #301 live at `28b11fa` (2:33 PM), #302 live at `0581b70` (3:21 PM), #303 live at `b9cef4a` (3:43 PM), #304 live at `fd3a27f` (4:13 PM), #305 live at `9531249` (4:36 PM), #306 live at `421ee64` (5:14 PM), #307 live at `1934680` (5:37 PM), #308 live at `7825870` (6:20 PM), #309 live at `00962e4` (7:40 PM), #310 live at `825d53a` (8:05 PM), #311 live at `65f6cda` (8:34 PM), #312 live at `da0f607` (8:55 PM), #313 live at `8f19261` (9:16 PM), #314 live at `84b4b5e` (9:36 PM), #315 live at `63d2c6b` (10:00 PM) |
@@ -27,6 +27,19 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 28 December 2026
+
+PR #331 (squash-merged as `407b518`, Pages `build-info.json` showed `gitSha` 407b518, deploy finished 4:59 AM Pacific).
+
+21. **Code Lab bug 616: gradient centralization that subtracts one mean for the whole matrix** · M · 2 · learning · PR #331
+22. **Code Lab bug 617: an AdamW timescale read as η·λ instead of 1/(η·λ)** · M · 2 · learning · PR #331
+23. **Code Lab bug 618: an overoptimization curve that uses KL where it needs √KL** · M · 2 · learning · PR #331
+24. **Code Lab bug 619: a tree all-reduce charged the ring's latency** · M · 2 · learning · PR #331
+25. **Code Lab bug 620: a Fisher z interval with 1/√n instead of 1/√(n − 3)** · M · 2 · learning · PR #331
+26. **Code Lab bug 621: a capacity plan that divides throughput by latency** · M · 2 · learning · PR #331
+27. **Code Lab bug 622: a bullet-line rule that compares a count with 0.9** · M · 2 · learning · PR #331
+28. **Realism audit: seven grounded cards for bugs 616 to 622** · S · 1 · learning · PR #331
+29. **Funding an initiative logs its cost and people** · S · 1 · game · PR #331
+30. **Reviewing an initiative logs whether it was killed, continued or pivoted** · S · 1 · game · PR #331
 
 PR #330 (squash-merged as `3506ee0`, Pages `build-info.json` showed `gitSha` 3506ee0, deploy finished 4:35 AM Pacific).
 
