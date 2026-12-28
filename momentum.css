@@ -46,3 +46,12 @@
 .model-node .model-launch.launch-open{border-color:rgba(98,220,160,.55);color:#8fe8bf}
 .model-node .model-launch.launch-api{border-color:rgba(245,197,107,.55);color:#f5c56b}
 .model-node .model-launch.launch-preview{border-color:rgba(120,200,255,.55);color:#9fd2ff}
+
+.rival-move{margin:0 0 12px;padding:12px;border-radius:14px;border:1px solid rgba(255,120,120,.42);background:linear-gradient(160deg,rgba(80,24,30,.5),rgba(14,30,48,.5))}
+.rival-move .rm-head{display:grid;gap:2px}
+.rival-move .rm-head span{font-size:11px;letter-spacing:.08em;color:#ffaaaa}
+.rival-move .rm-head b{font-size:15px;color:#fff0f0}
+.rival-move .rm-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:10px}
+.rival-move .rm-opts button{min-height:52px;display:grid;gap:2px;text-align:left;padding:8px 12px}
+.rival-move .rm-opts button small{font-size:12px;font-weight:400;opacity:.85}
+.rival-move .rm-opts button[disabled]{opacity:.5}

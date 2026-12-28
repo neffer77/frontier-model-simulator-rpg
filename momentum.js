@@ -113,4 +113,17 @@ const launchCompleteRun=completeRun;
 completeRun=function(){const before=(state.models||[]).length,t=state.activeRun&&MODEL_TIERS.find(x=>x.id===state.activeRun.tier);launchCompleteRun.apply(this,arguments);const m=(state.models||[])[state.models.length-1];if(!m||state.models.length===before)return;state.launchChoice={model:m.name,rep:t?t.rep:2,costM:t?t.costM:.2};save();render()};
 const launchRender=render;
 render=function(){launchRender();if(!state.started||!state.launchChoice||state.activeRun)return;const host=document.querySelector('.game-shell .week-goals');if(host&&!document.querySelector('.game-shell .launch-plan'))host.insertAdjacentHTML('afterend',launchPlanHtml())};
+
+// Helix moves: each time Helix ships, the lab can answer once. Poaching slows Helix, a press push builds reputation, heads-down work earns insight.
+const RIVAL_ANSWERS=[['poach','Poach a Helix researcher',.4],['press','Answer with a press push',.15],['focus','Stay heads-down',0]];
+function rivalMoveHtml(){const m=state.rivalMove;if(!m)return '';const cash=Number(state.cashM)||0,line={poach:'$0.40M · +2 insight, Helix loses a point',press:'$0.15M · +3 reputation',focus:'+1 research insight'};return `<div class="rival-move" data-rival-move="${Number(m.helix)||0}"><div class="rm-head"><span>HELIX MOVE</span><b>Helix-${Number(m.helix)||0} shipped at ${Number(m.score)||0}. How do you answer?</b></div><div class="rm-opts">${RIVAL_ANSWERS.map(([id,label,cost])=>{const short=cost>0&&cash<cost;return `<button data-testid="rival-answer-${id}" onclick="answerRivalMove('${id}')"${short?' disabled':''}><b>${label}</b><small>${short?'Not enough cash':line[id]}</small></button>`}).join('')}</div></div>`}
+function answerRivalMove(id){const m=state.rivalMove,a=RIVAL_ANSWERS.find(x=>x[0]===id);if(!m||!a)return;if(a[2]>0&&(Number(state.cashM)||0)<a[2])return;state.cashM=(Number(state.cashM)||0)-a[2];let msg='';
+  if(id==='poach'){state.research=(Number(state.research)||0)+2;state.rivalBoost=(Number(state.rivalBoost)||0)-1;msg='poached a Helix researcher for $0.40M. +2 research insight, and Helix loses a point'}
+  else if(id==='press'){state.reputation=(Number(state.reputation)||0)+3;msg='answered with a press push for $0.15M. +3 reputation'}
+  else {state.research=(Number(state.research)||0)+1;msg='stayed heads-down. +1 research insight'}
+  state.rivalMove=null;state.rivalAnswers=(Number(state.rivalAnswers)||0)+1;log(`🥊 Helix-${Number(m.helix)||0} answered: ${msg}.`);save();render()}
+const rivalMoveNews=rivalNews;
+rivalNews=function(){const before=state.rivalNews?Number(state.rivalNews.count)||0:null;rivalMoveNews.apply(this,arguments);const n=state.rivalNews;if(n&&before!==null&&Number(n.count)>before)state.rivalMove={helix:Number(n.count)+1,score:typeof rivalScore==='function'?rivalScore():0}};
+const rivalMoveRender=render;
+render=function(){rivalMoveRender();if(!state.started||!state.rivalMove)return;const host=document.querySelector('.game-shell .week-goals');if(host&&!document.querySelector('.game-shell .rival-move'))host.insertAdjacentHTML('afterend',rivalMoveHtml())};
 ensureMomentum();save();render();

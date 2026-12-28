@@ -387,6 +387,18 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
   assert.equal(run({models:[{}],launchChoice:{model:'NOVA-2'},activeRun:null,prefix:'NOVA',research:0,tech:[]}),'Choose how NOVA-2 launches');
   assert.equal(run({models:[{}],activeRun:null,prefix:'NOVA',research:0,tech:[]},[{name:'First light',insight:2,ready:true}]),'Claim the First light honor for +2 research insight');
   assert.match(run({models:[{}],launchChoice:{model:'NOVA-2'},activeRun:{name:'NOVA-3',progress:40},prefix:'NOVA',research:0,tech:[]},[{name:'First light',insight:2,ready:true}]),/^Advance NOVA-3 · 40% complete$/,'a running model comes before an honor')}
+// Each Helix ship opens one answer: poach, a press push or heads-down work.
+{const mom=read('momentum.js'),mcss=read('momentum.css');const block=mom.slice(mom.indexOf('const RIVAL_ANSWERS='),mom.indexOf('const rivalMoveRender=render;'));
+  const make=(cash=1)=>{const state={cashM:cash,research:0,reputation:0,rivalBoost:0,feed:[]};let score=50;const base=()=>{const step=5;state.rivalNews||={last:Math.floor(score/step)*step,count:0};const n=state.rivalNews;if(score<n.last+step)return;n.last=Math.floor(score/step)*step;n.count++};
+    const api=new Function('state','log','save','render','rivalNews','rivalScore',`${block};return {RIVAL_ANSWERS,rivalMoveHtml,answerRivalMove,news:rivalNews}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},base,()=>score);return {state,api,set:v=>{score=v}}};
+  const t=make();t.api.news();assert.equal(t.state.rivalMove,undefined,'the first news check only sets the baseline');t.set(53);t.api.news();assert.equal(t.state.rivalMove,undefined,'no move before Helix ships');
+  t.set(55);t.api.news();assert.deepEqual(t.state.rivalMove,{helix:2,score:55},'a Helix ship opens an answer');
+  assert.match(t.api.rivalMoveHtml(),/data-rival-move="2"[\s\S]*HELIX MOVE[\s\S]*Helix-2 shipped at 55\. How do you answer\?[\s\S]*Poach a Helix researcher<\/b><small>\$0\.40M · \+2 insight, Helix loses a point/);
+  t.api.answerRivalMove('nope');assert.ok(t.state.rivalMove);t.api.answerRivalMove('poach');assert.deepEqual([+t.state.cashM.toFixed(2),t.state.research,t.state.rivalBoost,t.state.rivalAnswers],[.6,2,-1,1]);assert.equal(t.state.rivalMove,null);
+  assert.match(t.state.feed[0],/^🥊 Helix-2 answered: poached a Helix researcher for \$0\.40M\. \+2 research insight, and Helix loses a point\.$/);t.api.answerRivalMove('focus');assert.equal(t.state.research,2,'a move is answered once');
+  const p=make(.1);p.api.news();p.set(55);p.api.news();assert.match(p.api.rivalMoveHtml(),/answerRivalMove\('poach'\)" disabled><b>Poach a Helix researcher<\/b><small>Not enough cash/);p.api.answerRivalMove('poach');assert.equal(p.state.research,0,'an unaffordable answer cannot be taken');
+  p.api.answerRivalMove('focus');assert.equal(p.state.research,1);const q=make();q.api.news();q.set(55);q.api.news();q.api.answerRivalMove('press');assert.deepEqual([+q.state.cashM.toFixed(2),q.state.reputation],[.85,3]);
+  assert(mom.includes("host.insertAdjacentHTML('afterend',rivalMoveHtml())"),'the Helix answer sits under the week goals');assert(/\.rival-move \.rm-opts button\{min-height:52px/.test(mcss),'answer buttons are large tap targets')}
 console.log('run call streak checks passed');
 
 
