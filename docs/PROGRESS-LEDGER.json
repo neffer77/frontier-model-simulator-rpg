@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "d040eb97419b06d65af8e451bd1c8ffe4edb6e87",
+  "main_sha": "cb0707473090d7e7ebf1f9f9d252cb2074596b87",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "d040eb97419b06d65af8e451bd1c8ffe4edb6e87",
+  "latest_deployed_sha": "cb0707473090d7e7ebf1f9f9d252cb2074596b87",
   "items": [
     {
       "id": "P5.0",
@@ -1894,6 +1894,28 @@
         "PR #335: Code Lab bugs 644 to 650 (Muon scope, DeepSeek LR fit, Math-Shepherd labels, Ulysses heads, PR-AUC baseline, contrastive decoding, FineWeb-Edu filter) with seven realism cards; macro shock and secondary sale log lines",
         "Claude reviewed all seven new realism cards in phone-size crops and the picker at 650 bugs, and accepted the ten changed captures",
         "Live on Pages at d040eb9 (deploy finished 15:02 UTC, 7:02 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-651-657",
+      "status": "verified",
+      "verified_sha": "6daa332bb4439cc7524f2938a2435ea9e2df5922",
+      "blockers": [],
+      "evidence": [
+        "PR #336: Code Lab bugs 651 to 657 (LayerScale, QK-Clip, GSPO ratio, interleaved bubble, Bonferroni, AWQ scales, symbol ratio) with seven realism cards; term sheet and acquisition offer log lines",
+        "Claude reviewed all seven new realism cards in phone-size crops and the picker at 657 bugs, and accepted the ten changed captures",
+        "Live on Pages at 6daa332 (deploy finished 16:21 UTC, 8:21 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-658-664",
+      "status": "verified",
+      "verified_sha": "cb0707473090d7e7ebf1f9f9d252cb2074596b87",
+      "blockers": [],
+      "evidence": [
+        "PR #337: Code Lab bugs 658 to 664 (cautious mask, Kaplan N law, TTRL vote reward, PowerSGD ratio, ROUGE-L recall, H2O eviction, C4 sentences) with seven realism cards; restructuring and accepted-acquisition log lines",
+        "Claude reviewed all seven new realism cards in phone-size crops and the picker at 664 bugs, and accepted the ten changed captures",
+        "Live on Pages at cb07074 (deploy finished 16:35 UTC, 8:35 AM Pacific)"
       ]
     }
   ]
