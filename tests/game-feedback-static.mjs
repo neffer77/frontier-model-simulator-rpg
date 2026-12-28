@@ -290,6 +290,8 @@ assert(read('macro-restructuring.js').includes('valuation now $${state.quarterly
 assert(read('macro-restructuring.js').includes('of founder shares in a secondary'), 'a secondary sale is logged');
 assert(read('macro-restructuring.js').includes('Signed the ${t.name}'), 'a signed term sheet is logged');
 assert(read('macro-restructuring.js').includes('to acquire the company.'), 'an acquisition offer is logged');
+assert(read('macro-restructuring.js').includes('Restructured: debt cut from'), 'a restructuring is logged');
+assert(read('macro-restructuring.js').includes('the company is acquired for'), 'an accepted acquisition is logged');
 console.log('run call streak checks passed');
 
 
