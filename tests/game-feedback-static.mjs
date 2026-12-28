@@ -286,6 +286,8 @@ assert(read('public-communications.js').includes('Answered the news cycle openly
 assert(read('governance-board.js').includes('Board vote on ${m.name}'), 'a board vote names its outcome and tally');
 assert(read('program-management.js').includes('${a.name} on ${t.name||trainId}'), 'a launch-train recovery action is logged');
 assert(read('policy-regulatory.js').includes('Applied for export licenses'), 'an export-control response is logged');
+assert(read('macro-restructuring.js').includes('valuation now $${state.quarterly.valuationM.toFixed(1)}M'), 'a macro shock is logged');
+assert(read('macro-restructuring.js').includes('of founder shares in a secondary'), 'a secondary sale is logged');
 console.log('run call streak checks passed');
 
 

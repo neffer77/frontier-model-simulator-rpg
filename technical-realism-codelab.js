@@ -1,6 +1,14 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      deepseekllm24:{title:'DeepSeek-AI (2024): DeepSeek LLM, Scaling Open-Source Language Models with Longtermism',url:'https://arxiv.org/abs/2401.02954'},
+      mathshepherd24:{title:'Wang et al. (2024): Math-Shepherd, Verify and Reinforce LLMs Step-by-step without Human Annotations',url:'https://arxiv.org/abs/2312.08935'},
+      ulysses23:{title:'Jacobs et al. (2023): DeepSpeed Ulysses, System Optimizations for Enabling Training of Extreme Long Sequence Transformer Models',url:'https://arxiv.org/abs/2309.14509'},
+      saito15:{title:'Saito and Rehmsmeier (2015): The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets',url:'https://doi.org/10.1371/journal.pone.0118432'},
+      davis06:{title:'Davis and Goadrich (2006): The relationship between Precision-Recall and ROC curves',url:'https://doi.org/10.1145/1143844.1143874'},
+      cd23:{title:'Li et al. (2023): Contrastive Decoding, Open-ended Text Generation as Optimization',url:'https://arxiv.org/abs/2210.15097'},
+      cdreason23:{title:'O’Brien and Lewis (2023): Contrastive Decoding Improves Reasoning in Large Language Models',url:'https://arxiv.org/abs/2309.09117'},
+      phi1:{title:'Gunasekar et al. (2023): Textbooks Are All You Need',url:'https://arxiv.org/abs/2306.11644'},
       rslora23:{title:'Kalajdzievski (2023): A Rank Stabilization Scaling Factor for Fine-Tuning with LoRA',url:'https://arxiv.org/abs/2312.03732'},
       kivi24:{title:'Liu et al. (2024): KIVI, A Tuning-Free Asymmetric 2bit Quantization for KV Cache',url:'https://arxiv.org/abs/2402.02750'},
       kvquant24:{title:'Hooper et al. (2024): KVQuant, Towards 10 Million Context Length LLM Inference with KV Cache Quantization',url:'https://arxiv.org/abs/2401.18079'},
@@ -988,6 +996,13 @@
       {domain:'Bootstrap 95%',status:'grounded',claim:'A 95% percentile bootstrap interval runs from the 2.5th to the 97.5th percentile of the resampled statistic.',note:'The lead described in the Code Lab bug is illustrative.',sources:['efron79','errorbars']},
       {domain:'KIVI KV quant',status:'grounded',claim:'KIVI quantizes the key cache per channel and the value cache per token.',note:'The accuracy drop in the Code Lab bug is illustrative.',sources:['kivi24','kvquant24']},
       {domain:'Language ID',status:'grounded',claim:'FineWeb keeps English pages with a fastText language score of at least 0.65.',note:'The mixed-language pages in the Code Lab bug are illustrative.',sources:['fineweb24','ccnet20']},
+      {domain:'Muon scope',status:'grounded',claim:'Muon is applied to 2D hidden weight matrices, while embeddings, the output head and vector parameters are trained with AdamW.',note:'The divergence step in the Code Lab bug is illustrative.',sources:['muon24','moonlight25']},
+      {domain:'LR scaling fit',status:'grounded',claim:'DeepSeek LLM fit the optimal learning rate as 0.3118·C^−0.125 and the optimal batch size as 0.292·C^0.3271.',note:'The compute budget in the Code Lab bug is illustrative.',sources:['deepseekllm24','hoffmann22']},
+      {domain:'MC step labels',status:'grounded',claim:'Math-Shepherd’s hard estimate labels a reasoning step good if any completion rolled out from it reaches the correct answer.',note:'The rollout counts in the Code Lab bug are illustrative.',sources:['mathshepherd24','lightman23']},
+      {domain:'Ulysses heads',status:'grounded',claim:'DeepSpeed-Ulysses switches from sequence to head sharding with all-to-all, so the number of heads must be divisible by the sequence-parallel degree.',note:'The head count in the Code Lab bug is illustrative.',sources:['ulysses23','ringattn23']},
+      {domain:'PR-AUC baseline',status:'grounded',claim:'A random classifier’s average precision equals the positive rate.',note:'The prevalence in the Code Lab bug is illustrative.',sources:['saito15','davis06']},
+      {domain:'Contrastive decoding',status:'grounded',claim:'Contrastive decoding scores plausible tokens by log p_expert − log p_amateur.',note:'The repetition described in the Code Lab bug is illustrative.',sources:['cd23','cdreason23']},
+      {domain:'Edu score filter',status:'grounded',claim:'FineWeb-Edu keeps pages that its educational-quality classifier scores at least 3 on a 0 to 5 scale.',note:'The benchmark drop in the Code Lab bug is illustrative.',sources:['fineweb24','phi1']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
