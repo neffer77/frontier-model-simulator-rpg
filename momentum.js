@@ -188,4 +188,12 @@ function weekRecapHtml(){const r=state.weekRecap;if(!r)return '';const cells=[['
 function closeWeekRecap(){if(!state.weekRecap)return;state.weekRecap=null;save();render()}
 const recapRender=render;
 render=function(){if(state.started&&checkWeekRecap())save();recapRender();if(!state.started||!state.weekRecap)return;const goals=document.querySelector('.game-shell .week-goals');if(goals&&!document.querySelector('.game-shell .week-recap'))goals.insertAdjacentHTML('beforebegin',weekRecapHtml())};
+
+// Crunch: once per run, pay for an all-nighter that pushes the run 8% forward.
+const CRUNCH_COST_M=.1,CRUNCH_GAIN=8;
+function canCrunch(r){return !!r&&!r.crunched&&!r.dilemma&&!r.incident&&(Number(r.progress)||0)<90}
+function crunchHtml(r){if(!canCrunch(r))return '';const short=(Number(state.cashM)||0)<CRUNCH_COST_M;return `<div class="run-crunch" data-run-crunch><button data-testid="run-crunch" onclick="crunchRun()"${short?' disabled':''}><b>Pull an all-nighter</b><small>${short?`Needs ${money(CRUNCH_COST_M)} cash`:`+${CRUNCH_GAIN}% progress for ${money(CRUNCH_COST_M)} · once per run`}</small></button></div>`}
+function crunchRun(){const r=state.activeRun;if(!canCrunch(r)||(Number(state.cashM)||0)<CRUNCH_COST_M)return;state.cashM=Math.round(((Number(state.cashM)||0)-CRUNCH_COST_M)*100)/100;r.progress=Math.min(99,(Number(r.progress)||0)+CRUNCH_GAIN);r.crunched=true;state.crunches=(Number(state.crunches)||0)+1;log(`🌙 ${r.name}: the team pulled an all-nighter. +${CRUNCH_GAIN}% progress for ${money(CRUNCH_COST_M)}.`);save();render()}
+const crunchRender=render;
+render=function(){crunchRender();if(!state.started)return;const r=state.activeRun,host=document.querySelector('.game-shell .run-progress');if(r&&host&&canCrunch(r)&&!document.querySelector('.game-shell .run-crunch'))host.insertAdjacentHTML('afterend',crunchHtml(r))};
 ensureMomentum();save();render();

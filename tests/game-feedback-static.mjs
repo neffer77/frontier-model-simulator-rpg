@@ -462,6 +462,17 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
   const html=api.weekRecapHtml();assert.match(html,/WEEK 1 RECAP/);assert.match(html,/<dt>Research insight<\/dt><dd>\+3<\/dd>/);assert.match(html,/<dt>Cash<\/dt><dd>−\$0\.50M<\/dd>/);assert.match(html,/<dt>Code Lab fixes<\/dt><dd>2<\/dd>/);
   assert.equal(api.checkWeekRecap(),false,'one recap per week');api.closeWeekRecap();assert.equal(state.weekRecap,null);assert.equal(saves,1);
   assert(mom.includes("goals.insertAdjacentHTML('beforebegin',weekRecapHtml())"),'the recap sits above the week goals');assert(/\.week-recap \.wr-head button\{min-height:40px/.test(mcss),'the Done button is a fair tap target')}
+// Once per run, an all-nighter pushes the run 8% forward for cash.
+{const mom=read('momentum.js'),mcss=read('momentum.css');const src=['canCrunch','crunchHtml','crunchRun'].map(n=>grab(mom,n)).join('\n');assert(mom.includes('const CRUNCH_COST_M=.1,CRUNCH_GAIN=8;'));
+  const state={cashM:.3,activeRun:{name:'NOVA-2',progress:20},feed:[]};let renders=0;
+  const api=new Function('state','log','save','render','money',`const CRUNCH_COST_M=.1,CRUNCH_GAIN=8;\n${src};return {canCrunch,crunchHtml,crunchRun}`)(state,m=>state.feed.unshift(m),()=>{},()=>{renders++},v=>'$'+Number(v).toFixed(2)+'M');
+  assert.match(api.crunchHtml(state.activeRun),/Pull an all-nighter<\/b><small>\+8% progress for \$0\.10M · once per run/);
+  api.crunchRun();assert.deepEqual([state.activeRun.progress,state.cashM,state.activeRun.crunched,state.crunches],[28,.2,true,1]);assert.match(state.feed[0],/^🌙 NOVA-2: the team pulled an all-nighter\. \+8% progress for \$0\.10M\.$/);
+  api.crunchRun();assert.equal(state.activeRun.progress,28,'once per run');assert.equal(api.crunchHtml(state.activeRun),'');
+  state.activeRun={name:'NOVA-3',progress:95};assert.equal(api.canCrunch(state.activeRun),false,'not in the last stretch');state.activeRun={name:'NOVA-3',progress:40,dilemma:'gpus'};assert.equal(api.canCrunch(state.activeRun),false,'not while a decision waits');
+  state.activeRun={name:'NOVA-3',progress:89};api.crunchRun();assert.equal(state.activeRun.progress,97);
+  state.activeRun={name:'NOVA-4',progress:10};state.cashM=.05;assert.match(api.crunchHtml(state.activeRun),/disabled[\s\S]*Needs \$0\.10M cash/);api.crunchRun();assert.equal(state.activeRun.progress,10,'no all-nighter without the cash');
+  assert(/\.run-crunch button\{width:100%;min-height:48px/.test(mcss),'the crunch button is a large tap target')}
 console.log('run call streak checks passed');
 
 
