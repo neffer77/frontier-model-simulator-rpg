@@ -48,6 +48,7 @@ console.log(`code lab alternate fixes accepted: ${ALT.length} across ${new Set(A
   assert(ca.includes('${codeJobExplain(c,job)}')&&ca.includes('data-c-job-explain'),'the jobs view explains a bug fixed in the editor (B21)');
   assert(ca.includes('function codeBugEditorFix(st,id){if(st.fix)return false;')&&ca.includes('data-c-bug-explain')&&ca.includes('<b>Fixed in the editor.</b> ${codeBugRange(b)} the bug. ${esc(b.why)}'),'an editor fix that passes its job shows the bug explanation (B21)');
   assert(src.includes('mine=c.jobs.filter(j=>!id||j.scenarioId===id)'),'the job panel shows only jobs for the open bug (B23)');
+  assert(src.includes("${codeRewardHtml(job)}${window.frontierCodeJobExplain?.(job)||''}")&&ca.includes('window.frontierCodeJobExplain=job=>codeJobExplain(codeState(),job,true);'),'the job card drawn after a launch also explains the fixed bug (B21, round 19)');
   assert(src.includes('research insight for fixing ${esc(s?.label||\'this bug\')} · ${n} of ${t} bugs fixed')&&!src.includes('for your first validated fix</p>'),'each validated fix names its bug and the running count, not a repeated first-fix line (B26)');
   console.log('editor-fix explanation and per-bug job panel checks passed');}
 
