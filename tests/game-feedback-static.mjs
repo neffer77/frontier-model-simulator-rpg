@@ -282,6 +282,8 @@ assert(read('portfolio-strategy.js').includes('from the portfolio budget.'), 'fu
 assert(read('portfolio-strategy.js').includes('its people and budget are free again'), 'a kill, continue or pivot decision is logged');
 assert(read('project-portfolio.js').includes('Started ${t.name} (${id}): due in ${t.days} days.'), 'a new portfolio project is logged with its due date');
 assert(read('quarterly-board.js').includes('against the rival launch'), 'a response to a rival launch is logged');
+assert(read('public-communications.js').includes('Answered the news cycle openly'), 'a news-cycle response is logged');
+assert(read('governance-board.js').includes('Board vote on ${m.name}'), 'a board vote names its outcome and tally');
 console.log('run call streak checks passed');
 
 
