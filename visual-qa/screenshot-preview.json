@@ -1,7 +1,6 @@
 {
   "keys": [
-    "phone-portrait/realism-audit",
-    "phone-portrait/route-code-lab"
+    "*"
   ],
   "focus": [
     ".realism-grid>.realism-card:nth-child(675)",
@@ -10,6 +9,8 @@
     ".realism-grid>.realism-card:nth-child(678)",
     ".realism-grid>.realism-card:nth-child(679)",
     ".realism-grid>.realism-card:nth-child(680)",
-    ".realism-grid>.realism-card:nth-child(681)"
+    ".realism-grid>.realism-card:nth-child(681)",
+    ".models.panel",
+    ".code-levels"
   ]
 }
