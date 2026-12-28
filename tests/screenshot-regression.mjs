@@ -178,10 +178,13 @@ async function logSegmentHashes(page,key,first,dims){
   try{
     const second=await page.screenshot({fullPage:true,type:'png',animations:'disabled',caret:'hide'});
     console.error(`SEGMENTS ${key} repeat=${sha256(second)===sha256(first)?'same':'diff'} ${dims.width}x${dims.height}`);
-    const band=4000,out=[];
-    for(let y=0;y<dims.height;y+=band){const h=Math.min(band,dims.height-y);const shot=await page.screenshot({fullPage:true,type:'png',animations:'disabled',caret:'hide',clip:{x:0,y,width:dims.width,height:h}});out.push(`${y}:${sha256(shot).slice(0,12)}`)}
-    console.error(`SEGMENTS ${key} bands ${out.join(' ')}`);
+    // Two passes of clipped band shots: if a band's hash matches across passes the clipped raster is stable.
+    const band=4000,passes=[];
+    for(let pass=0;pass<2;pass++){const out=[];for(let y=0;y<dims.height;y+=band){const h=Math.min(band,dims.height-y);const shot=await page.screenshot({fullPage:true,type:'png',animations:'disabled',caret:'hide',clip:{x:0,y,width:dims.width,height:h}});out.push(sha256(shot).slice(0,12))}passes.push(out)}
+    const same=passes[0].filter((h,k)=>h===passes[1][k]).length;
+    console.error(`SEGMENTS ${key} bands=${passes[0].length} stable=${same} a=${passes[0].join(',')} b=${passes[1].join(',')}`);
   }catch(error){console.error(`SEGMENTS-ERROR ${key} ${String(error&&error.message||error).slice(0,160)}`)}
+  finally{try{await page.evaluate(()=>window.scrollTo(0,0));await page.waitForTimeout(50)}catch{}}
 }
 async function capture(page,viewport,id,label,stateClasses,extra={}){
   await normalizeForCapture(page);
@@ -197,10 +200,6 @@ async function capture(page,viewport,id,label,stateClasses,extra={}){
   // company-early still flips after the campus blurs were removed. Shoot it a second time on the same page: if the two
   // shots differ, the drift is inside one run, and the box and crops below show exactly which pixels move. Evidence only.
   if(id==='company-early')await logRepeatCapture(page,key,buffer);
-  // wide/realism-audit is now taller than the browser can decode as one image, and its hash has changed between runs
-  // with no change to the page. Log a hash for each 4,000-pixel band of a second shot so a flip shows which band
-  // moves. Evidence only; pass or fail is unchanged.
-  if(key==='wide/realism-audit')await logSegmentHashes(page,key,buffer,dims);
   const row={key,viewport:viewport.id,id,label,status,...dims,bytes:buffer.length,sha256:digest,acceptedHashCount:acceptedHashes(expected).length,...extra};report.captures.push(row);
   // Preserve both matching and mismatching samples for this recurring
   // host-raster investigation. Comparison and failure status are unchanged.
@@ -281,6 +280,11 @@ for(const viewport of matrix.viewports){
   await goHome(page);
   if(await page.evaluate(()=>typeof window.replayOpen==='function')){await page.evaluate(()=>window.replayOpen());await settle(page,80);await clearTransientOverlays(page);await sync(page);const archive=special('run-archive');await capture(page,viewport,'run-archive',archive.label,archive.requiredStates)}
   else recordProblem('missingCaptures',{key:expectedKey(viewport.id,'run-archive'),reason:'replayOpen unavailable'});
+  // wide/realism-audit is taller than the browser can decode as one image, and its hash has changed between runs
+  // with no change to the page. After every capture of this viewport is done, reopen it and log two full shots and two
+  // passes of 4,000-pixel band hashes, to see whether it drifts within a run and whether clipped bands are stable.
+  // Runs last so it cannot disturb any capture. Evidence only; pass or fail is unchanged.
+  if(viewport.id==='wide'&&await page.evaluate(()=>typeof window.realismOpen==='function')){await clearTransientOverlays(page);await page.evaluate(()=>window.realismOpen());await settle(page,80);await clearTransientOverlays(page);await sync(page);await normalizeForCapture(page);const first=await page.screenshot({fullPage:true,type:'png',animations:'disabled',caret:'hide'});await logSegmentHashes(page,'wide/realism-audit',first,pngDimensions(first))}
 
   for(const error of pageErrors)if(!report.pageErrors.some(x=>x.viewport===viewport.id&&x.error===error))recordProblem('pageErrors',{viewport:viewport.id,error});
   await ctx.close();
