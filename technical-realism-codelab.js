@@ -1,6 +1,14 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      remax24:{title:'Li et al. (2024): ReMax, A Simple, Effective, and Efficient Reinforcement Learning Method for Aligning Large Language Models',url:'https://arxiv.org/abs/2310.10505'},
+      young74:{title:'Young (1974): A first order approximation to the optimum checkpoint interval',url:'https://doi.org/10.1145/361147.361115'},
+      daly06:{title:'Daly (2006): A higher order estimate of the optimum checkpoint interval for restart dumps',url:'https://doi.org/10.1016/j.future.2004.11.016'},
+      elo78:{title:'Elo (1978): The Rating of Chessplayers, Past and Present',url:'https://gwern.net/doc/statistics/comparison/1978-elo-theratingofchessplayerspastandpresent.pdf'},
+      arena24:{title:'Chiang et al. (2024): Chatbot Arena, An Open Platform for Evaluating LLMs by Human Preference',url:'https://arxiv.org/abs/2403.04132'},
+      distserve24:{title:'Zhong et al. (2024): DistServe, Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving',url:'https://arxiv.org/abs/2401.09670'},
+      charikar02:{title:'Charikar (2002): Similarity estimation techniques from rounding algorithms',url:'https://doi.org/10.1145/509907.509965'},
+      manku07:{title:'Manku, Jain and Das Sarma (2007): Detecting near-duplicates for web crawling',url:'https://doi.org/10.1145/1242572.1242592'},
       abadi16:{title:'Abadi et al. (2016): Deep Learning with Differential Privacy',url:'https://arxiv.org/abs/1607.00133'},
       mironov17:{title:'Mironov (2017): Rényi Differential Privacy',url:'https://arxiv.org/abs/1702.07476'},
       rwr07:{title:'Peters and Schaal (2007): Reinforcement learning by reward-weighted regression for operational space control',url:'https://doi.org/10.1145/1273496.1273590'},
@@ -963,6 +971,13 @@
       {domain:'Spearman–Brown',status:'grounded',claim:'A test lengthened k times has predicted reliability kρ / (1 + (k − 1)ρ).',note:'The benchmark reliability in the Code Lab bug is illustrative.',sources:['spearman10','brown10']},
       {domain:'Mirostat target',status:'grounded',claim:'Mirostat updates its truncation cap with μ ← μ − η(s − τ) to keep surprise near a target τ.',note:'The divergence described in the Code Lab bug is illustrative.',sources:['mirostat21','holtzman20']},
       {domain:'C4 word rule',status:'grounded',claim:'C4 keeps only lines with at least three words.',note:'The menu lines in the Code Lab bug are illustrative.',sources:['raffel20','fineweb24']},
+      {domain:'Glorot init',status:'grounded',claim:'Glorot initialization draws weights with variance 2 / (fan_in + fan_out).',note:'The layer sizes in the Code Lab bug are illustrative.',sources:['glorot','he15']},
+      {domain:'Non-embedding N',status:'grounded',claim:'Kaplan et al. fit scaling laws to non-embedding parameters, about 12·L·d², because including the embedding table blurs the trend for small models.',note:'The model sizes in the Code Lab bug are illustrative.',sources:['kaplan','hoffmann22']},
+      {domain:'ReMax baseline',status:'grounded',claim:'ReMax uses the reward of the greedy response as the REINFORCE baseline.',note:'The reward curve in the Code Lab bug is illustrative.',sources:['remax24','rloo']},
+      {domain:'Checkpoint interval',status:'grounded',claim:'Young’s approximation gives an optimal checkpoint interval of √(2·C·M).',note:'The cluster MTBF in the Code Lab bug is illustrative.',sources:['young74','daly06']},
+      {domain:'Elo update',status:'grounded',claim:'An Elo rating moves by K·(S − E) after each game.',note:'The vote counts in the Code Lab bug are illustrative.',sources:['elo78','arena24']},
+      {domain:'Request latency',status:'grounded',claim:'A streamed request’s latency is its time to first token plus the time per output token for each later token.',note:'The serving figures in the Code Lab bug are illustrative.',sources:['distserve24','vllm23']},
+      {domain:'SimHash distance',status:'grounded',claim:'SimHash near-duplicates are found by a small Hamming distance between fingerprints, such as at most 3 of 64 bits.',note:'The press-release copies in the Code Lab bug are illustrative.',sources:['charikar02','manku07']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
