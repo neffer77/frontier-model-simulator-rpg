@@ -2,6 +2,8 @@
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
       abadi16:{title:'Abadi et al. (2016): Deep Learning with Differential Privacy',url:'https://arxiv.org/abs/1607.00133'},
+      mironov17:{title:'Mironov (2017): Rényi Differential Privacy',url:'https://arxiv.org/abs/1702.07476'},
+      rwr07:{title:'Peters and Schaal (2007): Reinforcement learning by reward-weighted regression for operational space control',url:'https://doi.org/10.1145/1273496.1273590'},
       peng19awr:{title:'Peng et al. (2019): Advantage-Weighted Regression, Simple and Scalable Off-Policy Reinforcement Learning',url:'https://arxiv.org/abs/1910.00177'},
       spearman10:{title:'Spearman (1910): Correlation calculated from faulty data',url:'https://doi.org/10.1111/j.2044-8295.1910.tb00206.x'},
       brown10:{title:'Brown (1910): Some experimental results in the correlation of mental abilities',url:'https://doi.org/10.1111/j.2044-8295.1910.tb00207.x'},
@@ -954,9 +956,9 @@
       {domain:'Fisher z interval',status:'grounded',claim:'Fisher’s z = atanh(r) is approximately normal with standard error 1/√(n − 3).',note:'The number of rated systems in the Code Lab bug is illustrative.',sources:['fisher21','kendall38']},
       {domain:'Requests in flight',status:'grounded',claim:'Little’s law: the average number of requests in a stable system equals the arrival rate times the average time each spends there.',note:'The load figures in the Code Lab bug are illustrative.',sources:['little61','vllm23']},
       {domain:'Bullet-line rule',status:'grounded',claim:'Gopher drops documents where more than 90% of lines start with a bullet point.',note:'The pages in the Code Lab bug are illustrative.',sources:['gopher21','fineweb24']},
-      {domain:'DP-SGD noise',status:'grounded',claim:'DP-SGD clips each per-example gradient to norm C and adds Gaussian noise with standard deviation σ·C to their sum.',note:'The σ and C in the Code Lab bug are illustrative.',sources:['abadi16','kaplan']},
+      {domain:'DP-SGD noise',status:'grounded',claim:'DP-SGD clips each per-example gradient to norm C and adds Gaussian noise with standard deviation σ·C to their sum.',note:'The σ and C in the Code Lab bug are illustrative.',sources:['abadi16','mironov17']},
       {domain:'Scaling-law loss',status:'grounded',claim:'The Chinchilla fit predicts loss as E + A/N^α + B/D^β, with E about 1.69, α about 0.34 and β about 0.28.',note:'The two runs compared in the Code Lab bug are illustrative.',sources:['hoffmann22','kaplan']},
-      {domain:'AWR weights',status:'grounded',claim:'Advantage-weighted regression weights each sample by exp(A/β).',note:'The temperature in the Code Lab bug is illustrative.',sources:['peng19awr','dpo']},
+      {domain:'AWR weights',status:'grounded',claim:'Advantage-weighted regression weights each sample by exp(A/β).',note:'The temperature in the Code Lab bug is illustrative.',sources:['peng19awr','rwr07']},
       {domain:'MFU vs HFU',status:'grounded',claim:'MFU counts the model’s own FLOPs per token, about 6N; with full activation recomputation the hardware does about 8N.',note:'The utilization figures in the Code Lab bug are illustrative.',sources:['palm','korthikanti']},
       {domain:'Spearman–Brown',status:'grounded',claim:'A test lengthened k times has predicted reliability kρ / (1 + (k − 1)ρ).',note:'The benchmark reliability in the Code Lab bug is illustrative.',sources:['spearman10','brown10']},
       {domain:'Mirostat target',status:'grounded',claim:'Mirostat updates its truncation cap with μ ← μ − η(s − τ) to keep surprise near a target τ.',note:'The divergence described in the Code Lab bug is illustrative.',sources:['mirostat21','holtzman20']},
