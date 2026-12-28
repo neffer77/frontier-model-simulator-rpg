@@ -1,6 +1,12 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      radam20:{title:'Liu et al. (2020): On the Variance of the Adaptive Learning Rate and Beyond',url:'https://arxiv.org/abs/1908.03265'},
+      mayarats21:{title:'Ma and Yarats (2021): On the Adequacy of Untuned Warmup for Adaptive Optimization',url:'https://arxiv.org/abs/1910.04209'},
+      park24:{title:'Park et al. (2024): Disentangling Length from Quality in Direct Preference Optimization',url:'https://arxiv.org/abs/2403.19159'},
+      leaderboard24:{title:'Fourrier et al. (2024): Open LLM Leaderboard v2, performances are plateauing',url:'https://huggingface.co/spaces/open-llm-leaderboard/blog'},
+      pope23:{title:'Pope et al. (2023): Efficiently Scaling Transformer Inference',url:'https://arxiv.org/abs/2211.05102'},
+      stack22:{title:'Kocetkov et al. (2022): The Stack, 3 TB of permissively licensed source code',url:'https://arxiv.org/abs/2211.15533'},
       singhal23:{title:'Singhal et al. (2023): A Long Way to Go, Investigating Length Correlations in RLHF',url:'https://arxiv.org/abs/2310.03716'},
       kadavath22:{title:'Kadavath et al. (2022): Language Models (Mostly) Know What They Know',url:'https://arxiv.org/abs/2207.05221'},
       rfc3986:{title:'Berners-Lee, Fielding and Masinter (2005): RFC 3986, Uniform Resource Identifier (URI), Generic Syntax',url:'https://www.rfc-editor.org/rfc/rfc3986'},
@@ -913,6 +919,13 @@
       {domain:'Temperature scaling',status:'grounded',claim:'Dividing logits by a single fitted temperature recalibrates overconfident networks without changing accuracy.',note:'The calibration errors in the Code Lab bug are illustrative.',sources:['calibration','kadavath22']},
       {domain:'Speculative yield',status:'grounded',claim:'Speculative decoding yields (1 − α^(γ+1)) / (1 − α) tokens per step in expectation.',note:'The acceptance rates in the Code Lab bug are illustrative.',sources:['specdec','chen23spec']},
       {domain:'URL normalization',status:'grounded',claim:'URL schemes and hosts are case-insensitive while paths and queries are case-sensitive.',note:'The false-duplicate rate in the Code Lab bug is illustrative.',sources:['rfc3986','penedo23']},
+      {domain:'Warmup rule of thumb',status:'grounded',claim:'A linear warmup over 2 / (1 − β2) steps works for Adam without tuning.',note:'The spike count in the Code Lab bug is illustrative.',sources:['radam20','mayarats21']},
+      {domain:'Span corruption',status:'grounded',claim:'T5 masks 15% of tokens in spans of mean length 3, each replaced by one sentinel.',note:'The span counts in the Code Lab bug follow that setting.',sources:['raffel20','ul2']},
+      {domain:'Length-regularized DPO',status:'grounded',claim:'Subtracting a length gap term from the DPO margin curbs length exploitation.',note:'The length growth in the Code Lab bug is illustrative.',sources:['park24','dpo']},
+      {domain:'Sequence-parallel memory',status:'grounded',claim:'Sequence parallelism splits norm and dropout activations, giving s·b·h·(34/t + 5as/(ht)) bytes per layer.',note:'The overcount in the Code Lab bug is illustrative.',sources:['korthikanti','narayanan21']},
+      {domain:'Chance-normalized score',status:'grounded',claim:'The Open LLM Leaderboard rescales each benchmark between its random baseline and the maximum score.',note:'The scores in the Code Lab bug are illustrative.',sources:['leaderboard24','hendrycks21']},
+      {domain:'Decode throughput',status:'grounded',claim:'Small-batch decoding is bound by weight reads, so throughput rises with batch until other limits dominate.',note:'The throughput figures in the Code Lab bug are illustrative.',sources:['pope23','vllm23']},
+      {domain:'Long-line filter',status:'grounded',claim:'Codex’s data pipeline dropped files with a maximum line over 1,000 characters or an average over 100.',note:'The minified share in the Code Lab bug is illustrative.',sources:['codex','stack22']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
