@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "e9269d2f1133a1c6be76a16d427b25bae5dc5393",
+  "main_sha": "89b5b92aaab641c842780b4eb9021928649d1f00",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "e9269d2f1133a1c6be76a16d427b25bae5dc5393",
+  "latest_deployed_sha": "89b5b92aaab641c842780b4eb9021928649d1f00",
   "items": [
     {
       "id": "P5.0",
@@ -1927,6 +1927,17 @@
         "PR #338: Code Lab bugs 665 to 671 (stochastic rounding, depth-muP, best-worst pairs, TP within node, Cohen's h, top-n-sigma, Gopher word count) with seven realism cards; program owner and train launch log lines",
         "Claude reviewed all seven new realism cards in phone-size crops and the picker at 671 bugs, and accepted the ten changed captures",
         "Live on Pages at e9269d2 (deploy finished 17:34 UTC, 9:34 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-672-678",
+      "status": "verified",
+      "verified_sha": "89b5b92aaab641c842780b4eb9021928649d1f00",
+      "blockers": [],
+      "evidence": [
+        "PR #339: Code Lab bugs 672 to 678 (AdEMAMix, critical batch, on-policy distillation, FSDP no_sync, distinct-n, early exit, duplicate n-grams) with seven realism cards; jurisdiction action and debt-risk withdrawal log lines",
+        "Claude reviewed all seven new realism cards in phone-size crops and the picker at 678 bugs, and accepted the ten changed captures",
+        "Live on Pages at 89b5b92 (deploy finished 18:16 UTC, 10:16 AM Pacific)"
       ]
     }
   ]

@@ -296,6 +296,54 @@ assert(read('program-learning.js').includes("now owns ${t.name||trainId}"), 'a p
 assert(read('program-management.js').includes('% readiness.`'), 'a launch-train launch is logged');
 assert(read('policy-regulatory.js').includes('regulators: relationship now'), 'a jurisdiction action is logged');
 assert(read('debt-consequences.js').includes('Withdrew the accepted technical-debt risk'), 'withdrawing accepted debt risk is logged');
+// Lab honors are one-time goals the player claims; claiming pays insight and reputation once.
+{const mom=read('momentum.js'),mcss=read('momentum.css');const list=mom.slice(mom.indexOf('const LAB_HONORS=['),mom.indexOf('\n];',mom.indexOf('const LAB_HONORS=['))+3);
+  const src=['ensureHonors','honorStat','honorStatus','claimHonor','honorRow','honorsPanel','honorOverlay'].map(n=>grab(mom,n)).join('\n');
+  const make=()=>{const state={day:4,research:0,reputation:0,models:[],tech:[],infra:1,employees:5,codeLab:{rewarded:{}},weekGoals:{best:0,streak:0},feed:[],momentum:{milestones:[]}};let renders=0;
+    const api=new Function('state','log','esc','save','render','ensureMomentum','addMilestone',`${list}\n${src};return {LAB_HONORS,honorStatus,claimHonor,honorsPanel,honorOverlay}`)(state,m=>state.feed.unshift(m),esc,()=>{},()=>{renders++},()=>{},(t,x)=>state.momentum.milestones.unshift({t,x}));return {state,api,renders:()=>renders}};
+  const t=make();assert.equal(t.api.LAB_HONORS.length,12,'twelve honors');assert.equal(new Set(t.api.LAB_HONORS.map(h=>h.id)).size,12,'honor ids are unique');assert.equal(t.api.LAB_HONORS.find(h=>h.id==='program').need,(lab.match(/TECH_TREE=\[(.*?)\];/)[1].match(/\{id:/g)||[]).length,'the research honor asks for the whole tree, no more');
+  let html=t.api.honorsPanel();assert.match(html,/data-honors="0" data-honors-ready="0"/);assert.match(html,/<h3>Next honors<\/h3>/);assert.match(html,/0\/12/);assert.doesNotMatch(html,/data-testid="claim-honor"/,'nothing to claim on a new run');
+  t.api.claimHonor('first-model');assert.equal(t.state.research,0,'an unearned honor cannot be claimed');assert.equal(t.state.feed.length,0);
+  t.state.models.push({score:50});html=t.api.honorsPanel();assert.match(html,/data-honors-ready="1"/);assert.match(html,/<h3>1 honor to claim<\/h3>/);assert.match(html,/onclick="claimHonor\('first-model'\)">Claim \+2<\/button>/);
+  t.api.claimHonor('first-model');assert.equal(t.state.research,2);assert.equal(t.state.reputation,2);assert.match(t.state.feed[0],/^🏅 Honor claimed: First light\. \+2 research insight, \+2 reputation\. 1 of 12 honors\.$/);
+  assert.deepEqual(t.state.momentum.overlay,{kind:'honor',name:'First light',goal:'Ship your first model',insight:2,rep:2,done:1,total:12});assert.match(t.api.honorOverlay(t.state.momentum.overlay),/LAB HONOR · 1 OF 12/);
+  t.api.claimHonor('first-model');assert.equal(t.state.research,2,'an honor pays once');assert.equal(t.state.feed.length,1);
+  html=t.api.honorsPanel();assert.match(html,/data-honors="1" data-honors-ready="0"/);assert.match(html,/1\/12/);assert.match(html,/Ship your first model · claimed/);
+  for(let i=0;i<10;i++)t.state.codeLab.rewarded['b'+i]=1;t.state.tech.push('a','b','c');html=t.api.honorsPanel();assert.match(html,/<h3>2 honors to claim<\/h3>/,'bugs and research honors are ready together');
+  t.state.models.push({score:40,rival:52},{score:61,rival:55});assert.equal(t.api.honorStatus(t.api.LAB_HONORS.find(h=>h.id==='overtake')).ready,true,'beating Helix with a shipped model earns Overtake Helix');
+  const u=make();u.state.models.push({score:40,rival:52});assert.equal(u.api.honorStatus(u.api.LAB_HONORS.find(h=>h.id==='overtake')).ready,false,'a model behind Helix does not');
+  u.state.employees=5;u.state.npcEmployees=Array(50).fill({});assert.equal(u.api.honorStatus(u.api.LAB_HONORS.find(h=>h.id==='fifty')).have,50,'the team honor counts people as the header does');
+  u.state.weekGoals.best=2;assert.equal(u.api.honorStatus(u.api.LAB_HONORS.find(h=>h.id==='steady')).ready,true,'two full weeks running earn Steady weeks');
+  assert(mom.includes("models.insertAdjacentHTML('beforeend',honorsPanel())"),'the honors sit inside the model lineage card, under the models');assert(/if\(Number\.isFinite\(state\.momentum\.overlay\.rival\)\)m\.rival=state\.momentum\.overlay\.rival;/.test(mom),'a shipped model keeps the Helix score it shipped against');
+  assert(mcss.includes('.honors .honor.ready{'),'a ready honor is highlighted');assert(/\.honors \.honor-claim\{min-height:40px/.test(mcss),'the claim button is a comfortable tap target')}
+// A run offers one optional business decision at its halfway mark; it never blocks the run.
+{const mom=read('momentum.js'),mcss=read('momentum.css');const block=mom.slice(mom.indexOf('const RUN_DILEMMAS=['),mom.indexOf('const dilemmaRender=render;'));
+  const make=(cash=2)=>{const state={day:5,cashM:cash,reputation:0,research:0,employees:5,rivalBoost:0,feed:[],activeRun:{name:'NOVA-2',progress:44,loss:2}};let steps=[4];const base=()=>{state.activeRun.progress+=steps.shift()??4};
+    const api=new Function('state','log','esc','save','render','advanceRun',`${block};return {RUN_DILEMMAS,runDilemmaHtml,answerRunDilemma,advance:advanceRun}`)(state,m=>state.feed.unshift(m),esc,()=>{},()=>{},base);return {state,api,setSteps:x=>{steps=x}}};
+  const t=make();t.setSteps([4]);t.api.advance();assert.equal(t.state.activeRun.progress,48);assert.equal(t.state.activeRun.dilemma,undefined,'no decision before halfway');
+  t.setSteps([4]);t.api.advance();const r=t.state.activeRun;assert.equal(r.dilemma,'gpus','the first run offers the spot GPUs');assert.equal(t.state.dilemmaCount,1);assert.match(t.state.feed[0],/^🧩 NOVA-2 is halfway: a decision is waiting in training operations\.$/);
+  assert.match(t.api.runDilemmaHtml(r),/data-run-dilemma="gpus"[\s\S]*MID-RUN DECISION[\s\S]*Spare GPUs on the spot market[\s\S]*onclick="answerRunDilemma\('rent'\)"><b>Rent them for \$0\.30M<\/b><small>run \+6%<\/small>/);
+  t.setSteps([4]);t.api.advance();assert.equal(r.progress,56,'the run keeps advancing while the decision waits');assert.equal(r.dilemma,'gpus');
+  t.api.answerRunDilemma('nope');assert.equal(r.dilemma,'gpus','an unknown option does nothing');
+  t.api.answerRunDilemma('rent');assert.equal(r.progress,62);assert.equal(+t.state.cashM.toFixed(2),1.7);assert.equal(r.dilemma,null);assert.equal(r.dilemmaDone,'gpus');assert.match(t.state.feed[0],/^🧩 NOVA-2 mid-run decision: rented spare GPUs for \$0\.30M, and the run jumps ahead\.$/);
+  t.api.answerRunDilemma('rent');assert.equal(+t.state.cashM.toFixed(2),1.7,'a decision is answered once');assert.equal(t.api.runDilemmaHtml(r),'');
+  const p=make(.1);p.state.activeRun.progress=46;p.api.advance();assert.equal(p.state.activeRun.dilemma,'gpus');assert.match(p.api.runDilemmaHtml(p.state.activeRun),/onclick="answerRunDilemma\('rent'\)" disabled>[\s\S]*Not enough cash/,'a choice the lab cannot afford is disabled');p.api.answerRunDilemma('rent');assert.equal(p.state.activeRun.progress,50,'and cannot be taken');
+  p.api.answerRunDilemma('pass');assert.match(p.state.feed[0],/passed on the offer\.$/);
+  const q=make();q.state.dilemmaCount=1;q.state.activeRun.progress=46;q.api.advance();assert.equal(q.state.activeRun.dilemma,'publish','decisions rotate run to run');q.api.answerRunDilemma('publish');assert.equal(q.state.reputation,4);assert.equal(q.state.rivalBoost,1,'publishing helps Helix too');
+  const k=make();k.state.dilemmaCount=2;k.state.activeRun.progress=46;k.api.advance();k.api.answerRunDilemma('recheck');assert.deepEqual([k.state.day,k.state.research,k.state.reputation],[6,1,1]);
+  const h=make();h.state.dilemmaCount=3;h.state.activeRun.progress=67;h.state.activeRun.dilemma='recheck';h.api.answerRunDilemma('train');assert.equal(h.state.activeRun.progress,69,'a jump never skips the 70% checkpoint call');
+  assert(mom.includes("host.insertAdjacentHTML('afterend',runDilemmaHtml(r))"),'the decision sits under the run progress bar');assert(/\.run-dilemma \.rd-opts button\{min-height:48px/.test(mcss),'decision buttons are large tap targets')}
+// Each shipped model asks for a launch strategy, and each strategy pays a different resource once.
+{const mom=read('momentum.js'),mcss=read('momentum.css');const list=mom.slice(mom.indexOf('const LAUNCH_PLANS='),mom.indexOf('\n',mom.indexOf('const LAUNCH_PLANS=')));const src=['launchPlanReward','launchPlanHtml','chooseLaunchPlan'].map(n=>grab(mom,n)).join('\n');
+  const make=c=>{const state={cashM:1,reputation:0,research:0,rivalBoost:0,feed:[],launchChoice:c};const money=n=>`$${Number(n).toFixed(2)}M`;return {state,api:new Function('state','log','esc','money','save','render',`${list}\n${src};return {launchPlanReward,launchPlanHtml,chooseLaunchPlan}`)(state,m=>state.feed.unshift(m),esc,money,()=>{},()=>{})}};
+  const t=make({model:'NOVA-2',rep:9,costM:1.8});const html=t.api.launchPlanHtml();assert.match(html,/data-launch-plan="NOVA-2"[\s\S]*How does NOVA-2 go out\?/);
+  assert.match(html,/Open the weights<\/b><small>\+5 reputation · Helix learns from it/);assert.match(html,/Sell API access<\/b><small>\+\$0\.90M cash/);assert.match(html,/Research preview<\/b><small>\+2 research insight/);
+  t.api.chooseLaunchPlan('nope');assert.ok(t.state.launchChoice,'an unknown plan does nothing');
+  t.api.chooseLaunchPlan('api');assert.equal(t.state.cashM,1.9);assert.equal(t.state.launchChoice,null);assert.deepEqual(t.state.launchPlans,{api:1});assert.match(t.state.feed[0],/^💳 NOVA-2 launched as a paid API: \+\$0\.90M cash\.$/);
+  t.api.chooseLaunchPlan('open');assert.equal(t.state.reputation,0,'a launch is chosen once');assert.equal(t.api.launchPlanHtml(),'');
+  const o=make({model:'NOVA-1',rep:2,costM:.2});o.api.chooseLaunchPlan('open');assert.equal(o.state.reputation,2);assert.equal(o.state.rivalBoost,1,'open weights help Helix');assert.match(o.state.feed[0],/open weights: \+2 reputation/);
+  const p=make({model:'NOVA-1',rep:2,costM:.2});assert.deepEqual(p.api.launchPlanReward(p.state.launchChoice,'api'),{cashM:.15},'an API launch pays at least $0.15M');p.api.chooseLaunchPlan('preview');assert.equal(p.state.research,1);
+  assert(mom.includes("state.launchChoice={model:m.name,rep:t?t.rep:2,costM:t?t.costM:.2}"),'shipping a model opens its launch choice');assert(mom.includes("host.insertAdjacentHTML('afterend',launchPlanHtml())"),'the launch choice sits under the week goals');assert(/\.launch-plan \.lp-opts button\{min-height:52px/.test(mcss),'launch buttons are large tap targets')}
 console.log('run call streak checks passed');
 
 

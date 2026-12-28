@@ -17,7 +17,7 @@ completeRun=function(){
   const beforeModels=state.models.length,beforeRep=state.reputation,beforeResearch=state.research;
   momentumCompleteRun();ensureMomentum();
   const m=state.models[state.models.length-1];if(!m||state.models.length===beforeModels)return;
-  const prev=state.models.length>1?state.models[state.models.length-2]:null;state.momentum.overlay={kind:"model",name:m.name,index:state.models.length,tier:m.tier,score:m.score,paramsB:m.paramsB,tokensB:m.tokensB,incidents:m.incidents,rep:state.reputation-beforeRep,insight:state.research-beforeResearch,rival:typeof rivalScore==="function"?rivalScore():null,prevName:prev?prev.name:null,prevScore:prev?prev.score:null};
+  const prev=state.models.length>1?state.models[state.models.length-2]:null;state.momentum.overlay={kind:"model",name:m.name,index:state.models.length,tier:m.tier,score:m.score,paramsB:m.paramsB,tokensB:m.tokensB,incidents:m.incidents,rep:state.reputation-beforeRep,insight:state.research-beforeResearch,rival:typeof rivalScore==="function"?rivalScore():null,prevName:prev?prev.name:null,prevScore:prev?prev.score:null};if(Number.isFinite(state.momentum.overlay.rival))m.rival=state.momentum.overlay.rival;
   addMilestone("model",`${m.name} shipped`);state.momentum.discoveries++;
   save();render();
 };
@@ -38,4 +38,63 @@ function milestoneStrip(){ensureMomentum();const nextModel=MODEL_TIERS.find(t=>t
 
 const momentumRender=render;
 render=function(){momentumRender();if(!state.started)return;ensureMomentum();const shell=document.querySelector('.game-shell');if(shell&&!shell.querySelector('.momentum-strip')){const mission=shell.querySelector('.next-mission');if(mission)mission.insertAdjacentHTML('afterend',milestoneStrip());}if(state.momentum.overlay){const root=document.getElementById('modalRoot');if(root)root.innerHTML=momentumOverlay();}}
+
+// Lab honors: one-time goals the player claims for a reward. Earned honors wait to be claimed; nothing expires.
+const LAB_HONORS=[
+  {id:'first-model',name:'First light',goal:'Ship your first model',need:1,stat:'models',insight:2,rep:2},
+  {id:'debugger',name:'Debugger',goal:'Fix 10 Code Lab bugs',need:10,stat:'bugs',insight:2,rep:1},
+  {id:'notebook',name:'Lab notebook',goal:'Research 3 nodes',need:3,stat:'tech',insight:2,rep:2},
+  {id:'family',name:'Model family',goal:'Ship 3 models',need:3,stat:'models',insight:3,rep:4},
+  {id:'gpu-hall',name:'GPU hall',goal:'Reach infrastructure tier 3',need:3,stat:'infra',insight:2,rep:4},
+  {id:'steady',name:'Steady weeks',goal:'Finish all week goals 2 weeks running',need:2,stat:'weeks',insight:3,rep:3},
+  {id:'overtake',name:'Overtake Helix',goal:'Ship a model that beats Helix',need:1,stat:'beatHelix',insight:4,rep:6},
+  {id:'bug-hunter',name:'Bug hunter',goal:'Fix 50 Code Lab bugs',need:50,stat:'bugs',insight:4,rep:3},
+  {id:'program',name:'Research program',goal:'Complete the research tree',need:6,stat:'tech',insight:4,rep:4},
+  {id:'fifty',name:'Fifty engineers',goal:'Grow the team to 50',need:50,stat:'team',insight:3,rep:5},
+  {id:'dynasty',name:'Dynasty',goal:'Ship 6 models',need:6,stat:'models',insight:5,rep:8},
+  {id:'multi-site',name:'Multi-site',goal:'Reach infrastructure tier 5',need:5,stat:'infra',insight:5,rep:8}
+];
+function ensureHonors(){state.honors ||= {claimed:{}};state.honors.claimed ||= {};return state.honors}
+function honorStat(k){if(k==='models')return (state.models||[]).length;if(k==='bugs')return Object.keys(state.codeLab?.rewarded||{}).length;if(k==='tech')return (state.tech||[]).length;if(k==='infra')return Number(state.infra)||0;if(k==='team')return Math.max(Number(state.employees)||0,(state.npcEmployees||[]).length);if(k==='weeks')return Math.max(Number(state.weekGoals?.best)||0,Number(state.weekGoals?.streak)||0);if(k==='beatHelix')return (state.models||[]).some(m=>Number.isFinite(Number(m.rival))&&Number(m.score)>Number(m.rival))?1:0;return 0}
+function honorStatus(h){const c=ensureHonors().claimed,v=Math.min(h.need,honorStat(h.stat));return {have:v,claimed:!!c[h.id],ready:!c[h.id]&&v>=h.need,share:v/h.need}}
+function claimHonor(id){const h=LAB_HONORS.find(x=>x.id===id);if(!h)return;const st=honorStatus(h);if(!st.ready)return;ensureHonors().claimed[id]={day:state.day||1};state.research=(Number(state.research)||0)+h.insight;state.reputation=(Number(state.reputation)||0)+h.rep;const done=Object.keys(state.honors.claimed).length;log(`🏅 Honor claimed: ${h.name}. +${h.insight} research insight, +${h.rep} reputation. ${done} of ${LAB_HONORS.length} honors.`);ensureMomentum();addMilestone('honor',`${h.name} honor`);state.momentum.overlay={kind:'honor',name:h.name,goal:h.goal,insight:h.insight,rep:h.rep,done,total:LAB_HONORS.length};save();render()}
+function honorRow(h){const st=honorStatus(h),pct=Math.round(st.share*100);return `<li class="honor${st.ready?' ready':''}${st.claimed?' claimed':''}" data-honor="${h.id}"><div class="honor-txt"><b>${esc(h.name)}</b><span>${esc(h.goal)} · ${st.claimed?'claimed':`${st.have}/${h.need}`}</span>${st.claimed?'':`<i class="honor-bar"><em style="width:${pct}%"></em></i>`}</div>${st.ready?`<button class="primary honor-claim" data-testid="claim-honor" onclick="claimHonor('${h.id}')">Claim +${h.insight}</button>`:st.claimed?'<span class="honor-tick" aria-label="claimed">✓</span>':`<span class="honor-reward">+${h.insight}</span>`}</li>`}
+function honorsPanel(){ensureHonors();const all=LAB_HONORS.map(h=>[h,honorStatus(h)]),done=all.filter(x=>x[1].claimed).length,ready=all.filter(x=>x[1].ready).map(x=>x[0]),open=all.filter(x=>!x[1].claimed&&!x[1].ready).sort((a,b)=>b[1].share-a[1].share).map(x=>x[0]),top=[...ready,...open].slice(0,Math.max(3,ready.length));return `<div class="honors" data-honors="${done}" data-honors-ready="${ready.length}"><div class="honors-head"><div><div class="eyebrow">LAB HONORS</div><h3>${ready.length?`${ready.length} honor${ready.length===1?'':'s'} to claim`:'Next honors'}</h3></div><span class="counter">${done}/${LAB_HONORS.length}</span></div>${top.length?`<ul class="honor-list">${top.map(honorRow).join('')}</ul>`:'<p class="honor-all">Every honor claimed. Your lab has done it all.</p>'}<details class="honor-more"><summary>All ${LAB_HONORS.length} honors</summary><ul class="honor-list">${LAB_HONORS.map(honorRow).join('')}</ul></details></div>`}
+function honorOverlay(o){return `<div class="milestone-back"><div class="milestone-card honor-reveal"><div class="honor-medal">🏅</div><div class="eyebrow">LAB HONOR · ${o.done} OF ${o.total}</div><h2>${esc(o.name)}</h2><p>${esc(o.goal)}.</p><div class="delta-line"><span>Research insight</span><i>+${o.insight}</i></div><div class="delta-line"><span>Company reputation</span><i>+${o.rep}</i></div><button class="primary huge" onclick="closeMomentum()">Back to the lab →</button></div></div>`}
+const honorsBaseOverlay=momentumOverlay;
+momentumOverlay=function(){const o=state.momentum?.overlay;return o&&o.kind==='honor'?honorOverlay(o):honorsBaseOverlay()};
+const honorsRender=render;
+render=function(){honorsRender();if(!state.started)return;const models=document.querySelector('.game-shell .models.panel');if(models&&!models.querySelector('.honors'))models.insertAdjacentHTML('beforeend',honorsPanel())};
+
+// Mid-run decisions: at the halfway mark a run offers one business choice. It never blocks the run and lapses when the run ends.
+const RUN_DILEMMAS=[
+  {id:'gpus',title:'Spare GPUs on the spot market',text:'A neighbouring lab is releasing reserved capacity for the next few days.',opts:[['rent','Rent them for $0.30M',' · run +6%'],['pass','Pass','']]},
+  {id:'publish',title:'Publish the data recipe?',text:'Your data team wants to publish how the training mix was built.',opts:[['publish','Publish it',' · +4 reputation, Helix learns too'],['keep','Keep it internal',' · +1 research insight']]},
+  {id:'recheck',title:'Possible eval contamination',text:'The eval team found benchmark-like text in one data shard.',opts:[['recheck','Recheck the shard',' · 1 day, +1 insight, +1 reputation'],['train','Keep training',' · run +3%']]},
+  {id:'hire',title:'A senior engineer is free to hire',text:'A strong systems engineer just left a rival and wants to join.',opts:[['hire','Hire for $0.25M',' · +3 engineers, +1 insight'],['later','Not now','']]}
+];
+function runDilemmaHtml(r){const d=r&&r.dilemma&&RUN_DILEMMAS.find(x=>x.id===r.dilemma);if(!d)return '';const cost={rent:.3,hire:.25};return `<div class="run-dilemma" data-run-dilemma="${d.id}"><div class="rd-head"><span>MID-RUN DECISION</span><b>${esc(d.title)}</b></div><p>${esc(d.text)}</p><div class="rd-opts">${d.opts.map(o=>{const c=cost[o[0]],short=c&&(Number(state.cashM)||0)<c;return `<button class="${o[0]===d.opts[0][0]?'primary':''}" data-testid="run-dilemma-${o[0]}" onclick="answerRunDilemma('${o[0]}')"${short?' disabled':''}><b>${esc(o[1])}</b>${o[2]?`<small>${esc(o[2].replace(/^ · /,''))}</small>`:''}${short?'<small>Not enough cash</small>':''}</button>`}).join('')}</div></div>`}
+function answerRunDilemma(opt){const r=state.activeRun;if(!r||!r.dilemma)return;const d=RUN_DILEMMAS.find(x=>x.id===r.dilemma);if(!d||!d.opts.some(o=>o[0]===opt))return;const cap=v=>Math.min(r.progress<70?69:99,v);let msg='';
+  if(opt==='rent'){if((Number(state.cashM)||0)<.3)return;state.cashM-=.3;r.progress=cap(r.progress+6);msg='rented spare GPUs for $0.30M, and the run jumps ahead'}
+  else if(opt==='publish'){state.reputation=(Number(state.reputation)||0)+4;state.rivalBoost=(Number(state.rivalBoost)||0)+1;msg='published the data recipe. +4 reputation, and Helix gains a point from reading it'}
+  else if(opt==='keep'){state.research=(Number(state.research)||0)+1;msg='kept the data recipe internal. +1 research insight'}
+  else if(opt==='recheck'){state.day=(Number(state.day)||1)+1;state.research=(Number(state.research)||0)+1;state.reputation=(Number(state.reputation)||0)+1;msg='rechecked the shard and removed the leaked items. One day spent, +1 insight, +1 reputation'}
+  else if(opt==='train'){r.progress=cap(r.progress+3);msg='kept training past the contamination flag. The run moves ahead, and the eval doubt stays'}
+  else if(opt==='hire'){if((Number(state.cashM)||0)<.25)return;state.cashM-=.25;state.employees=(Number(state.employees)||0)+3;state.research=(Number(state.research)||0)+1;msg='hired the senior engineer for $0.25M. +3 engineers, +1 insight'}
+  else msg='passed on the offer';
+  r.dilemma=null;r.dilemmaDone=d.id;log(`🧩 ${r.name} mid-run decision: ${msg}.`);save();render()}
+const dilemmaAdvance=advanceRun;
+advanceRun=function(){const r0=state.activeRun,before=r0?Number(r0.progress)||0:0;dilemmaAdvance.apply(this,arguments);const r=state.activeRun;if(!r||r!==r0||r.dilemma||r.dilemmaDone)return;if(before<50&&r.progress>=50&&r.progress<100){const n=Number(state.dilemmaCount)||0;r.dilemma=RUN_DILEMMAS[n%RUN_DILEMMAS.length].id;state.dilemmaCount=n+1;log(`🧩 ${r.name} is halfway: a decision is waiting in training operations.`);save();render()}};
+const dilemmaRender=render;
+render=function(){dilemmaRender();if(!state.started)return;const r=state.activeRun,host=document.querySelector('.game-shell .run-progress');if(r&&r.dilemma&&host&&!document.querySelector('.game-shell .run-dilemma'))host.insertAdjacentHTML('afterend',runDilemmaHtml(r))};
+
+// Launch strategy: each shipped model asks how it goes out. Open weights build reputation but help Helix; an API earns cash; a research preview earns insight.
+const LAUNCH_PLANS=[['open','Open the weights'],['api','Sell API access'],['preview','Research preview']];
+function launchPlanReward(c,plan){const rep=Number(c.rep)||2,cost=Number(c.costM)||.2;if(plan==='open')return {reputation:Math.max(2,Math.round(rep*.5)),rival:1};if(plan==='api')return {cashM:Math.max(.15,Math.round(cost*50)/100)};if(plan==='preview')return {research:Math.max(1,Math.round(rep/6))};return null}
+function launchPlanHtml(){const c=state.launchChoice;if(!c)return '';const line=p=>{const r=launchPlanReward(c,p);return p==='open'?`+${r.reputation} reputation · Helix learns from it`:p==='api'?`+${money(r.cashM)} cash`:`+${r.research} research insight`};return `<div class="launch-plan" data-launch-plan="${esc(c.model)}"><div class="lp-head"><span>LAUNCH STRATEGY</span><b>How does ${esc(c.model)} go out?</b></div><div class="lp-opts">${LAUNCH_PLANS.map(([id,label])=>`<button data-testid="launch-plan-${id}" onclick="chooseLaunchPlan('${id}')"><b>${label}</b><small>${line(id)}</small></button>`).join('')}</div></div>`}
+function chooseLaunchPlan(plan){const c=state.launchChoice;if(!c)return;const r=launchPlanReward(c,plan);if(!r)return;if(r.reputation)state.reputation=(Number(state.reputation)||0)+r.reputation;if(r.rival)state.rivalBoost=(Number(state.rivalBoost)||0)+r.rival;if(r.cashM)state.cashM=(Number(state.cashM)||0)+r.cashM;if(r.research)state.research=(Number(state.research)||0)+r.research;state.launchChoice=null;state.launchPlans ||= {};state.launchPlans[plan]=(Number(state.launchPlans[plan])||0)+1;log(plan==='open'?`🌐 ${c.model} launched with open weights: +${r.reputation} reputation, and Helix gains a point from studying it.`:plan==='api'?`💳 ${c.model} launched as a paid API: +${money(r.cashM)} cash.`:`🔬 ${c.model} launched as a research preview: +${r.research} research insight.`);save();render()}
+const launchCompleteRun=completeRun;
+completeRun=function(){const before=(state.models||[]).length,t=state.activeRun&&MODEL_TIERS.find(x=>x.id===state.activeRun.tier);launchCompleteRun.apply(this,arguments);const m=(state.models||[])[state.models.length-1];if(!m||state.models.length===before)return;state.launchChoice={model:m.name,rep:t?t.rep:2,costM:t?t.costM:.2};save();render()};
+const launchRender=render;
+render=function(){launchRender();if(!state.started||!state.launchChoice||state.activeRun)return;const host=document.querySelector('.game-shell .week-goals');if(host&&!document.querySelector('.game-shell .launch-plan'))host.insertAdjacentHTML('afterend',launchPlanHtml())};
 ensureMomentum();save();render();
