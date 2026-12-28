@@ -1,6 +1,10 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      neelakantan15:{title:'Neelakantan et al. (2015): Adding Gradient Noise Improves Learning for Very Deep Networks',url:'https://arxiv.org/abs/1511.06807'},
+      sgld11:{title:'Welling and Teh (2011): Bayesian Learning via Stochastic Gradient Langevin Dynamics',url:'https://www.stats.ox.ac.uk/~teh/research/compstats/WelTeh2011a.pdf'},
+      glm130b:{title:'Zeng et al. (2023): GLM-130B, An Open Bilingual Pre-trained Model',url:'https://arxiv.org/abs/2210.02414'},
+      kish65:{title:'Kish (1965): Survey Sampling',url:'https://www.wiley.com/en-us/Survey+Sampling-p-9780471109495'},
       radam20:{title:'Liu et al. (2020): On the Variance of the Adaptive Learning Rate and Beyond',url:'https://arxiv.org/abs/1908.03265'},
       mayarats21:{title:'Ma and Yarats (2021): On the Adequacy of Untuned Warmup for Adaptive Optimization',url:'https://arxiv.org/abs/1910.04209'},
       park24:{title:'Park et al. (2024): Disentangling Length from Quality in Direct Preference Optimization',url:'https://arxiv.org/abs/2403.19159'},
@@ -926,6 +930,13 @@
       {domain:'Chance-normalized score',status:'grounded',claim:'The Open LLM Leaderboard rescales each benchmark between its random baseline and the maximum score.',note:'The scores in the Code Lab bug are illustrative.',sources:['leaderboard24','hendrycks21']},
       {domain:'Decode throughput',status:'grounded',claim:'Small-batch decoding is bound by weight reads, so throughput rises with batch until other limits dominate.',note:'The throughput figures in the Code Lab bug are illustrative.',sources:['pope23','vllm23']},
       {domain:'Long-line filter',status:'grounded',claim:'Codex’s data pipeline dropped files with a maximum line over 1,000 characters or an average over 100.',note:'The minified share in the Code Lab bug is illustrative.',sources:['codex','stack22']},
+      {domain:'Annealed gradient noise',status:'grounded',claim:'Adding Gaussian noise with variance η/(1 + t)^γ to gradients helps train very deep networks.',note:'The noise figures in the Code Lab bug are illustrative.',sources:['neelakantan15','sgld11']},
+      {domain:'Embedding gradient shrink',status:'grounded',claim:'GLM-130B scales the gradient reaching the embedding layer by α = 0.1 to reduce loss spikes.',note:'The spike count in the Code Lab bug is illustrative.',sources:['glm130b','proxies']},
+      {domain:'KTO class balance',status:'grounded',claim:'KTO recommends desirable and undesirable weights with λ_D·n_D / (λ_U·n_U) between 1 and 4/3.',note:'The refusal figure in the Code Lab bug is illustrative.',sources:['kto24','dpo']},
+      {domain:'FSDP traffic',status:'grounded',claim:'Full parameter sharding all-gathers parameters in both passes and reduce-scatters gradients, about 1.5 times data-parallel traffic.',note:'The network figures in the Code Lab bug are illustrative.',sources:['zero20','fsdp23']},
+      {domain:'Design effect',status:'grounded',claim:'Clustered samples have an effective size of n / (1 + (m − 1)ρ).',note:'The correlation in the Code Lab bug is illustrative.',sources:['kish65','errorbars']},
+      {domain:'Sliding-window cache',status:'grounded',claim:'Sliding-window attention bounds the KV cache at the window size, as in Mistral 7B’s rolling buffer.',note:'The request counts in the Code Lab bug are illustrative.',sources:['mistral','longformer']},
+      {domain:'Top 2-gram rule',status:'grounded',claim:'Gopher drops documents whose most common 2-gram covers more than 20% of characters.',note:'The spam example in the Code Lab bug is illustrative.',sources:['gopher21','fineweb24']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},

@@ -26,7 +26,7 @@ const candidate={
   capturePolicy:{
     routes:'Every visual-qa/inventory.json screen in graduated empty state',
     specials:'Every non-manual visual-qa/inventory.json special capture',
-    screenshot:'Full-page PNG, deviceScaleFactor 1, animations disabled, caret hidden',
+    screenshot:'Full-page PNG, deviceScaleFactor 1, animations disabled, caret hidden; pages taller than 16,384 px are hashed in 4,000 px clipped bands',
     deterministicRuntime:'UTC timezone, en-US locale, dark color scheme, reduced motion, fixed Date/build identity, seeded Math.random, deterministic randomUUID, and transient-overlay cleanup',
     comparison:'Exact SHA-256 plus PNG dimensions under the pinned Playwright/Chromium toolchain; explicitly reviewed host-raster variants remain finite exact-hash sets.'
   },captures:{}
@@ -174,10 +174,22 @@ async function logRepeatCapture(page,key,first){
     if(out.n){console.error(`REPEAT-CROP ${key} first ${out.crop} ${out.a}`);console.error(`REPEAT-CROP ${key} second ${out.crop} ${out.b}`)}
   }catch(error){console.error(`REPEAT-ERROR ${key} ${String(error&&error.message||error).slice(0,160)}`)}
 }
+// A full-page shot taller than the browser's largest texture (16,384 px) is not raster-stable: on 28 Dec 2026 the
+// 1920x65,325 wide realism page gave different full-page hashes within one run, while every 4,000 px clipped band of
+// it hashed the same across two passes and two separate runs. So a tall capture is hashed band by band, and its digest
+// is the SHA-256 of its ordered band hashes. Every pixel is still compared exactly; only the unit of rasterizing changes.
+const BAND_HASH_MIN_HEIGHT=16384,HASH_BAND=4000;
+async function stableDigest(page,buffer,dims){
+  if(dims.height<=BAND_HASH_MIN_HEIGHT)return sha256(buffer);
+  const parts=[];
+  try{for(let y=0;y<dims.height;y+=HASH_BAND){const h=Math.min(HASH_BAND,dims.height-y);const shot=await page.screenshot({fullPage:true,type:'png',animations:'disabled',caret:'hide',clip:{x:0,y,width:dims.width,height:h}});parts.push(sha256(shot))}}
+  finally{try{await page.evaluate(()=>window.scrollTo(0,0))}catch{}}
+  return sha256(Buffer.from(`bands:${HASH_BAND}:${dims.width}x${dims.height}:${parts.join(',')}`));
+}
 async function capture(page,viewport,id,label,stateClasses,extra={}){
   await normalizeForCapture(page);
   const buffer=await page.screenshot({fullPage:true,type:'png',animations:'disabled',caret:'hide'});
-  const digest=sha256(buffer);const dims=pngDimensions(buffer);const key=expectedKey(viewport.id,id);
+  const dims=pngDimensions(buffer);const digest=await stableDigest(page,buffer,dims);const key=expectedKey(viewport.id,id);
   const entry={sha256:digest,width:dims.width,height:dims.height,bytes:buffer.length,label,stateClasses,kind:extra.kind||'special',screenId:extra.screenId||null};candidate.captures[key]=entry;
   const expected=acceptedDeltas.captures?.[key]||baseline.captures?.[key]||null;let status='match';
   if(!expected){status='missing-baseline';recordProblem('missingBaseline',{key,actual:entry})}

@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "691af26ec935c5a643b05e88ecce525e9f196083",
+  "main_sha": "449af2946a51d9f5b303898840a491a25ba50081",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "691af26ec935c5a643b05e88ecce525e9f196083",
+  "latest_deployed_sha": "449af2946a51d9f5b303898840a491a25ba50081",
   "items": [
     {
       "id": "P5.0",
@@ -1817,6 +1817,17 @@
         "PR #328: Code Lab bugs 595 to 601 (Muon RMS scale, mixture epochs, overlong penalty, overlapped step time, temperature scaling, speculative yield, URL normalization) with seven realism cards; retention and upkeep-budget log lines",
         "Claude reviewed all seven new realism cards in phone-size crops and the picker at 601 bugs, and accepted the ten changed captures",
         "Live on Pages at 691af26 (deploy finished 26 Dec 2026 16:38 UTC, 8:38 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-602-608",
+      "status": "verified",
+      "verified_sha": "449af2946a51d9f5b303898840a491a25ba50081",
+      "blockers": [],
+      "evidence": [
+        "PR #329: Code Lab bugs 602 to 608 (warmup rule, span corruption, robust DPO length term, sequence-parallel activation memory, chance-normalized scores, decode throughput, long-line filter) with seven realism cards; quarter-forecast and launch-train log lines",
+        "Claude reviewed all seven new realism cards in phone-size crops and the picker at 608 bugs, and accepted the ten changed captures",
+        "Live on Pages at 449af29 (deploy finished 28 Dec 2026 11:11 UTC, 3:11 AM Pacific)"
       ]
     }
   ]
