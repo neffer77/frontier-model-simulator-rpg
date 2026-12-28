@@ -3,20 +3,6 @@
     "*"
   ],
   "focus": [
-    ".realism-grid>.realism-card:nth-child(696)",
-    ".realism-grid>.realism-card:nth-child(697)",
-    ".realism-grid>.realism-card:nth-child(698)",
-    ".realism-grid>.realism-card:nth-child(699)",
-    ".realism-grid>.realism-card:nth-child(700)",
-    ".realism-grid>.realism-card:nth-child(701)",
-    ".realism-grid>.realism-card:nth-child(702)",
-    ".realism-grid>.realism-card:nth-child(703)",
-    ".realism-grid>.realism-card:nth-child(704)",
-    ".realism-grid>.realism-card:nth-child(705)",
-    ".realism-grid>.realism-card:nth-child(706)",
-    ".realism-grid>.realism-card:nth-child(707)",
-    ".realism-grid>.realism-card:nth-child(708)",
-    ".realism-grid>.realism-card:nth-child(709)",
     ".hud"
   ]
 }

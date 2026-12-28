@@ -441,7 +441,7 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
   assert.equal(api.checkLabTier(),false,'a tier pays once');state.reputation=50;api.checkLabTier();assert.match(state.feed[0],/is now a Frontier contender: \+4/);
   state.reputation=130;api.checkLabTier();assert.match(state.feed[0],/Field leader: \+6 research insight\. That is the top standing\.$/);assert.match(api.labTierHtml(),/Top standing/);
   {const s2={company:'Old Lab',reputation:40,research:0,feed:[]};const a2=new Function('state','log','esc',`${list}\n${src};return {checkLabTier}`)(s2,m=>s2.feed.unshift(m),x=>String(x));s2.tierSeen=undefined;assert.equal(a2.checkLabTier(),true,'a saved game without a seen tier is paid for the tier it has reached');}
-  assert(/\.hud \.lab-tier \.lt-bar\{height:6px/.test(mcss),'the standing bar is styled')}
+  assert(/\.hud \.lab-tier \.lt-bar\{height:6px/.test(mcss),'the standing bar is styled');assert(mcss.includes('.hud .lab-tier{grid-column:1/-1;align-self:stretch;min-width:min(100%,260px);'),'the standing bar spans the header column on tablets and keeps a usable width beside the stats on desktop')}
 // Paid API launches earn cash at the start of each new week.
 {const mom=read('momentum.js');const src=['apiModels','payApiRevenue'].map(n=>grab(mom,n)).join('\n');assert(mom.includes('const API_WEEKLY_M=.05;'));
   const state={day:3,cashM:1,models:[{name:'NOVA-1',launch:'api'},{name:'NOVA-2',launch:'open'}],feed:[]};const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;
