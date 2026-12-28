@@ -296,6 +296,25 @@ assert(read('program-learning.js').includes("now owns ${t.name||trainId}"), 'a p
 assert(read('program-management.js').includes('% readiness.`'), 'a launch-train launch is logged');
 assert(read('policy-regulatory.js').includes('regulators: relationship now'), 'a jurisdiction action is logged');
 assert(read('debt-consequences.js').includes('Withdrew the accepted technical-debt risk'), 'withdrawing accepted debt risk is logged');
+// Lab honors are one-time goals the player claims; claiming pays insight and reputation once.
+{const mom=read('momentum.js'),mcss=read('momentum.css');const list=mom.slice(mom.indexOf('const LAB_HONORS=['),mom.indexOf('\n];',mom.indexOf('const LAB_HONORS=['))+3);
+  const src=['ensureHonors','honorStat','honorStatus','claimHonor','honorRow','honorsPanel','honorOverlay'].map(n=>grab(mom,n)).join('\n');
+  const make=()=>{const state={day:4,research:0,reputation:0,models:[],tech:[],infra:1,employees:5,codeLab:{rewarded:{}},weekGoals:{best:0,streak:0},feed:[],momentum:{milestones:[]}};let renders=0;
+    const api=new Function('state','log','esc','save','render','ensureMomentum','addMilestone',`${list}\n${src};return {LAB_HONORS,honorStatus,claimHonor,honorsPanel,honorOverlay}`)(state,m=>state.feed.unshift(m),esc,()=>{},()=>{renders++},()=>{},(t,x)=>state.momentum.milestones.unshift({t,x}));return {state,api,renders:()=>renders}};
+  const t=make();assert.equal(t.api.LAB_HONORS.length,12,'twelve honors');assert.equal(new Set(t.api.LAB_HONORS.map(h=>h.id)).size,12,'honor ids are unique');
+  let html=t.api.honorsPanel();assert.match(html,/data-honors="0" data-honors-ready="0"/);assert.match(html,/<h2>Next honors<\/h2>/);assert.match(html,/0\/12/);assert.doesNotMatch(html,/data-testid="claim-honor"/,'nothing to claim on a new run');
+  t.api.claimHonor('first-model');assert.equal(t.state.research,0,'an unearned honor cannot be claimed');assert.equal(t.state.feed.length,0);
+  t.state.models.push({score:50});html=t.api.honorsPanel();assert.match(html,/data-honors-ready="1"/);assert.match(html,/<h2>1 honor to claim<\/h2>/);assert.match(html,/onclick="claimHonor\('first-model'\)">Claim \+2<\/button>/);
+  t.api.claimHonor('first-model');assert.equal(t.state.research,2);assert.equal(t.state.reputation,2);assert.match(t.state.feed[0],/^🏅 Honor claimed: First light\. \+2 research insight, \+2 reputation\. 1 of 12 honors\.$/);
+  assert.deepEqual(t.state.momentum.overlay,{kind:'honor',name:'First light',goal:'Ship your first model',insight:2,rep:2,done:1,total:12});assert.match(t.api.honorOverlay(t.state.momentum.overlay),/LAB HONOR · 1 OF 12/);
+  t.api.claimHonor('first-model');assert.equal(t.state.research,2,'an honor pays once');assert.equal(t.state.feed.length,1);
+  html=t.api.honorsPanel();assert.match(html,/data-honors="1" data-honors-ready="0"/);assert.match(html,/1\/12/);assert.match(html,/Ship your first model · claimed/);
+  for(let i=0;i<10;i++)t.state.codeLab.rewarded['b'+i]=1;t.state.tech.push('a','b','c');html=t.api.honorsPanel();assert.match(html,/<h2>2 honors to claim<\/h2>/,'bugs and research honors are ready together');
+  t.state.models.push({score:40,rival:52},{score:61,rival:55});assert.equal(t.api.honorStatus(t.api.LAB_HONORS.find(h=>h.id==='overtake')).ready,true,'beating Helix with a shipped model earns Overtake Helix');
+  const u=make();u.state.models.push({score:40,rival:52});assert.equal(u.api.honorStatus(u.api.LAB_HONORS.find(h=>h.id==='overtake')).ready,false,'a model behind Helix does not');
+  u.state.weekGoals.best=2;assert.equal(u.api.honorStatus(u.api.LAB_HONORS.find(h=>h.id==='steady')).ready,true,'two full weeks running earn Steady weeks');
+  assert(mom.includes("models.insertAdjacentHTML('afterend',honorsPanel())"),'the honors panel sits under the model lineage');assert(/if\(Number\.isFinite\(state\.momentum\.overlay\.rival\)\)m\.rival=state\.momentum\.overlay\.rival;/.test(mom),'a shipped model keeps the Helix score it shipped against');
+  assert(mcss.includes('.honors .honor.ready{'),'a ready honor is highlighted');assert(/\.honors \.honor-claim\{min-height:40px/.test(mcss),'the claim button is a comfortable tap target')}
 console.log('run call streak checks passed');
 
 
