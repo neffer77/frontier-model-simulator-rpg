@@ -1,6 +1,12 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      shampoo18:{title:'Gupta, Koren and Singer (2018): Shampoo, Preconditioned Stochastic Tensor Optimization',url:'https://arxiv.org/abs/1802.09568'},
+      soap24:{title:'Vyas et al. (2024): SOAP, Improving and Stabilizing Shampoo using Adam',url:'https://arxiv.org/abs/2409.11321'},
+      selfinstruct23:{title:'Wang et al. (2023): Self-Instruct, Aligning Language Models with Self-Generated Instructions',url:'https://arxiv.org/abs/2212.10560'},
+      unnatural23:{title:'Honovich et al. (2023): Unnatural Instructions, Tuning Language Models with (Almost) No Human Labor',url:'https://arxiv.org/abs/2212.09689'},
+      jia18:{title:'Jia et al. (2018): Highly Scalable Deep Learning Training System with Mixed-Precision, Training ImageNet in Four Minutes',url:'https://arxiv.org/abs/1807.11205'},
+      starcoder23:{title:'Li et al. (2023): StarCoder, may the source be with you!',url:'https://arxiv.org/abs/2305.06161'},
       ademamix24:{title:'Pagliardini, Ablin and Grangier (2024): The AdEMAMix Optimizer, Better, Faster, Older',url:'https://arxiv.org/abs/2409.03137'},
       gkd24:{title:'Agarwal et al. (2024): On-Policy Distillation of Language Models, Learning from Self-Generated Mistakes',url:'https://arxiv.org/abs/2306.13649'},
       li16distinct:{title:'Li et al. (2016): A Diversity-Promoting Objective Function for Neural Conversation Models',url:'https://arxiv.org/abs/1510.03055'},
@@ -1052,6 +1058,13 @@
       {domain:'Distinct-n',status:'grounded',claim:'Distinct-n is the number of unique n-grams divided by the total number of generated n-grams.',note:'The decoding change in the Code Lab bug is illustrative.',sources:['li16distinct','texygen18']},
       {domain:'Early exit',status:'grounded',claim:'CALM exits at an intermediate layer when a confidence measure exceeds a calibrated threshold.',note:'The latency in the Code Lab bug is illustrative.',sources:['calm22','layerskip24']},
       {domain:'Duplicate n-grams',status:'grounded',claim:'Gopher limits the fraction of characters in duplicated n-grams to 0.15 for n = 5, falling to 0.10 for n = 10.',note:'The documents in the Code Lab bug are illustrative.',sources:['gopher21','fineweb24']},
+      {domain:'Shampoo exponent',status:'grounded',claim:'Shampoo preconditions an order-k tensor with each dimension’s statistics matrix raised to −1/(2k), so a matrix gets inverse fourth roots on each side.',note:'The divergence in the Code Lab bug is illustrative.',sources:['shampoo18','soap24']},
+      {domain:'BPE merges',status:'grounded',claim:'GPT-2’s byte-level BPE vocabulary of 50,257 tokens is 256 byte tokens, 50,000 merges and one end-of-text token.',note:'The trainer in the Code Lab bug is illustrative.',sources:['sennrich','gpt2']},
+      {domain:'Self-Instruct filter',status:'grounded',claim:'Self-Instruct adds a generated instruction only when its ROUGE-L with every existing instruction is below 0.7.',note:'The paraphrases in the Code Lab bug are illustrative.',sources:['selfinstruct23','unnatural23']},
+      {domain:'Hierarchical all-reduce',status:'grounded',claim:'A hierarchical all-reduce reduce-scatters within a node so each GPU sends only about 1/g of the buffer across nodes.',note:'The cluster in the Code Lab bug is illustrative.',sources:['jia18','horovod18']},
+      {domain:'Eval sample size',status:'grounded',claim:'Comparing two independent groups at level α with power 1 − β needs about 2(z_α/2 + z_β)²σ²/δ² items per group.',note:'The benchmark in the Code Lab bug is illustrative.',sources:['cohen88','errorbars']},
+      {domain:'LoRA adapter size',status:'grounded',claim:'A LoRA adapter on a d_in × d_out weight holds r·(d_in + d_out) parameters.',note:'The serving plan in the Code Lab bug is illustrative.',sources:['lora','slora23']},
+      {domain:'Alphanumeric share',status:'grounded',claim:'StarCoder’s data pipeline removes files with less than 25% alphanumeric characters.',note:'The files in the Code Lab bug are illustrative.',sources:['starcoder23','codex']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
