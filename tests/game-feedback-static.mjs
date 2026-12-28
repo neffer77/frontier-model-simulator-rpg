@@ -344,6 +344,8 @@ assert(read('debt-consequences.js').includes('Withdrew the accepted technical-de
   const o=make({model:'NOVA-1',rep:2,costM:.2});o.api.chooseLaunchPlan('open');assert.equal(o.state.reputation,2);assert.equal(o.state.rivalBoost,1,'open weights help Helix');assert.match(o.state.feed[0],/open weights: \+2 reputation/);
   const p=make({model:'NOVA-1',rep:2,costM:.2});assert.deepEqual(p.api.launchPlanReward(p.state.launchChoice,'api'),{cashM:.15},'an API launch pays at least $0.15M');p.api.chooseLaunchPlan('preview');assert.equal(p.state.research,1);
   assert(mom.includes("state.launchChoice={model:m.name,rep:t?t.rep:2,costM:t?t.costM:.2}"),'shipping a model opens its launch choice');assert(mom.includes("host.insertAdjacentHTML('afterend',launchPlanHtml())"),'the launch choice sits under the week goals');assert(/\.launch-plan \.lp-opts button\{min-height:52px/.test(mcss),'launch buttons are large tap targets')}
+assert(read('critical-path.js').includes('milestone: progress now'), 'completing a milestone is logged');
+assert(read('public-communications.js').includes('Prepared testimony for'), 'preparing testimony is logged');
 console.log('run call streak checks passed');
 
 
