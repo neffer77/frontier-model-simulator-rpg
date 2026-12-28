@@ -481,6 +481,16 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
   assert.match(api.helixRecordHtml(),/data-h2h="3-1"><b>Against Helix: 3 wins, 1 loss<\/b> · 3 in a row/);
   state.models.push({score:59,rival:60});assert.match(api.helixRecordHtml(),/3 wins, 2 losses<\/b><\/p>$/,'a loss ends the run of wins');
   assert(mom.includes("honors.insertAdjacentHTML('beforebegin',html)"),'the record sits above the honors')}
+// A new lab standing from Rising lab up brings an investor offer.
+{const mom=read('momentum.js'),mcss=read('momentum.css');const list=mom.slice(mom.indexOf('const LAB_TIERS='),mom.indexOf('\n',mom.indexOf('const LAB_TIERS=')));const src=['labTier','checkLabTier','fundingOffer','fundingHtml','answerFunding'].map(n=>grab(mom,n)).join('\n');
+  const i=mom.indexOf('const fundingTierCheck=checkLabTier;'),wrap=mom.slice(i,mom.indexOf('\n',mom.indexOf('checkLabTier=function',i)));
+  const state={company:'Nova',reputation:6,research:0,cashM:1,feed:[]};
+  const api=new Function('state','log','save','render','money',`${list}\n${src}\n${wrap};return {checkLabTier:()=>checkLabTier(),fundingHtml,answerFunding}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},v=>'$'+Number(v).toFixed(2)+'M');
+  api.checkLabTier();assert.equal(state.fundingOffer,undefined,'a first look at a saved game brings no offer');
+  state.reputation=16;api.checkLabTier();assert.deepEqual(state.fundingOffer,{tier:2,cashM:1.2,rep:2});assert.match(api.fundingHtml(),/now a Rising lab\.[\s\S]*Take the round<\/b><small>\+\$1\.20M cash[\s\S]*Stay independent<\/b><small>\+2 reputation/);
+  api.answerFunding('maybe');assert(state.fundingOffer,'an unknown answer changes nothing');api.answerFunding('take');assert.deepEqual([state.cashM,state.rounds,state.fundingOffer],[2.2,1,null]);assert.match(state.feed[0],/^💼 Investors closed a round: \+\$1\.20M cash\.$/);
+  state.reputation=30;api.checkLabTier();assert.equal(state.fundingOffer.cashM,1.8);assert.match(api.fundingHtml(),/now an Established lab/);api.answerFunding('pass');assert.equal(state.reputation,32);assert.match(state.feed[0],/stayed independent: \+2 reputation\.$/);
+  assert(/\.funding-offer \.fo-opts button\{min-height:52px/.test(mcss),'offer buttons are large tap targets')}
 console.log('run call streak checks passed');
 
 

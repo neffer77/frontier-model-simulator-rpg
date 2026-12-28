@@ -202,4 +202,13 @@ function helixRecord(){const ms=(state.models||[]).filter(m=>Number.isFinite(Num
 function helixRecordHtml(){const r=helixRecord();if(!r.total)return '';return `<p class="h2h" data-h2h="${r.wins}-${r.losses}"><b>Against Helix: ${r.wins} ${r.wins===1?'win':'wins'}, ${r.losses} ${r.losses===1?'loss':'losses'}</b>${r.streak>1?` · ${r.streak} in a row`:''}</p>`}
 const h2hRender=render;
 render=function(){h2hRender();if(!state.started)return;const honors=document.querySelector('.game-shell .models.panel .honors');if(honors&&!document.querySelector('.game-shell .h2h')){const html=helixRecordHtml();if(html)honors.insertAdjacentHTML('beforebegin',html)}};
+
+// Investor offers: reaching a new lab standing from Rising lab up brings an offer: take the money or stay independent.
+function fundingOffer(tier){return {tier,cashM:Math.round(tier*.6*100)/100,rep:2}}
+function fundingHtml(){const o=state.fundingOffer;if(!o)return '';const name=LAB_TIERS[o.tier]?.[1]||'your new standing';return `<div class="funding-offer" data-funding="${o.tier}"><div class="fo-head"><span>INVESTOR OFFER</span><b>Investors noticed you are now ${/^[AEIOU]/.test(name)?'an':'a'} ${name}.</b></div><div class="fo-opts"><button data-testid="funding-take" onclick="answerFunding('take')"><b>Take the round</b><small>+${money(o.cashM)} cash</small></button><button data-testid="funding-pass" onclick="answerFunding('pass')"><b>Stay independent</b><small>+${o.rep} reputation</small></button></div></div>`}
+function answerFunding(c){const o=state.fundingOffer;if(!o||(c!=='take'&&c!=='pass'))return;state.fundingOffer=null;if(c==='take'){state.cashM=Math.round(((Number(state.cashM)||0)+o.cashM)*100)/100;state.rounds=(Number(state.rounds)||0)+1;log(`💼 Investors closed a round: +${money(o.cashM)} cash.`)}else{state.reputation=(Number(state.reputation)||0)+o.rep;log(`🧭 You turned down the investors and stayed independent: +${o.rep} reputation.`)}save();render()}
+const fundingTierCheck=checkLabTier;
+checkLabTier=function(){const before=Number(state.tierSeen)||0,had=Number.isFinite(Number(state.tierSeen)),paid=fundingTierCheck();if(paid&&had&&state.tierSeen>before&&state.tierSeen>=2)state.fundingOffer=fundingOffer(state.tierSeen);return paid};
+const fundingRender=render;
+render=function(){fundingRender();if(!state.started||!state.fundingOffer)return;const goals=document.querySelector('.game-shell .week-goals');if(goals&&!document.querySelector('.game-shell .funding-offer'))goals.insertAdjacentHTML('afterend',fundingHtml())};
 ensureMomentum();save();render();
