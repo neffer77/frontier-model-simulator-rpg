@@ -366,6 +366,21 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
   const hl=mom.slice(mom.indexOf('const LAB_HONORS=['),mom.indexOf('\n];',mom.indexOf('const LAB_HONORS=['))+3);const hs=['ensureHonors','honorStat','honorStatus'].map(n=>grab(mom,n)).join('\n');const hst={launchPlans:{open:2,api:1},dilemmasAnswered:5,models:[]};
   const h=new Function('state',`${hl}\n${hs};return {LAB_HONORS,honorStatus}`)(hst);const st=id=>h.honorStatus(h.LAB_HONORS.find(x=>x.id===id));
   assert.equal(st('open-book').ready,true,'two open-weight launches earn Open book');assert.equal(st('customers').ready,false,'one paid API launch is not enough');assert.equal(st('decisive').ready,true,'five answered decisions earn Decisive')}
+// Three new research nodes pay off in the new systems: honors, mid-run rechecks and paid API launches.
+{const mom=read('momentum.js');const tree=lab.match(/TECH_TREE=\[(.*?)\];/)[1];
+  assert(/\{id:"curation",name:"Data Curation",cost:2,requires:\[\],effect:"Each honor you claim pays \+1 insight",term:"DEDUP"\}/.test(tree),'Data Curation is a root research node');
+  assert(/\{id:"evals",name:"Eval Harness",cost:3,requires:\["curation"\],effect:"Mid-run eval rechecks cost no day",term:"CONTAM"\}/.test(tree),'Eval Harness builds on Data Curation');
+  assert(/\{id:"specdec",name:"Speculative Decoding",cost:3,requires:\["flash"\],effect:"Paid API launches earn 50% more",term:"SPEC"\}/.test(tree),'Speculative Decoding builds on FlashAttention');
+  assert(lab.includes('SPEC:{q:"A small draft model proposes tokens')&&lab.includes('SPEC:{title:"Fast Inference from Transformers via Speculative Decoding",url:"https://arxiv.org/abs/2211.17192"}'),'the SPEC term explains itself with a primary source');
+  const hl=mom.slice(mom.indexOf('const LAB_HONORS=['),mom.indexOf('\n];',mom.indexOf('const LAB_HONORS=['))+3);const hs=['ensureHonors','honorStat','honorStatus','claimHonor'].map(n=>grab(mom,n)).join('\n');
+  const st={day:3,research:0,reputation:0,models:[{score:50}],tech:['curation'],feed:[],momentum:{milestones:[]}};
+  new Function('state','log','esc','save','render','ensureMomentum','addMilestone','hasTech',`${hl}\n${hs};return claimHonor`)(st,m=>st.feed.unshift(m),esc,()=>{},()=>{},()=>{},()=>{},id=>st.tech.includes(id))('first-model');
+  assert.equal(st.research,3,'Data Curation adds an insight to each honor');assert.match(st.feed[0],/\+3 research insight \(Data Curation \+1\), \+2 reputation\./);assert.equal(st.momentum.overlay.insight,3);
+  const list=mom.slice(mom.indexOf('const LAUNCH_PLANS='),mom.indexOf('\n',mom.indexOf('const LAUNCH_PLANS=')));const rw=(tech)=>new Function('hasTech',`${list}\n${grab(mom,'launchPlanReward')};return launchPlanReward`)(id=>tech.includes(id))({rep:9,costM:1.8},'api');
+  assert.deepEqual(rw([]),{cashM:.9});assert.deepEqual(rw(['specdec']),{cashM:1.35},'Speculative Decoding raises API launch cash by half');
+  const block=mom.slice(mom.indexOf('const RUN_DILEMMAS=['),mom.indexOf('const dilemmaRender=render;'));const ds={day:5,cashM:2,reputation:0,research:0,feed:[],tech:['curation','evals'],activeRun:{name:'NOVA-4',progress:60,dilemma:'recheck'}};
+  new Function('state','log','esc','save','render','advanceRun','hasTech',`${block};return answerRunDilemma`)(ds,m=>ds.feed.unshift(m),esc,()=>{},()=>{},()=>{},id=>ds.tech.includes(id))('recheck');
+  assert.deepEqual([ds.day,ds.research,ds.reputation],[5,1,1],'the eval harness rechecks with no day lost');assert.match(ds.feed[0],/The eval harness did it with no day lost/)}
 console.log('run call streak checks passed');
 
 
