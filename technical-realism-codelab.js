@@ -1,6 +1,12 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      gupta15:{title:'Gupta et al. (2015): Deep Learning with Limited Numerical Precision',url:'https://arxiv.org/abs/1502.02551'},
+      depthmup23:{title:'Yang et al. (2023): Tensor Programs VI, Feature Learning in Infinite-Depth Neural Networks',url:'https://arxiv.org/abs/2310.02244'},
+      bordelon23:{title:'Bordelon et al. (2023): Depthwise Hyperparameter Transfer in Residual Networks, Dynamics and Scaling Limit',url:'https://arxiv.org/abs/2309.16620'},
+      rlhfworkflow24:{title:'Dong et al. (2024): RLHF Workflow, From Reward Modeling to Online RLHF',url:'https://arxiv.org/abs/2405.07863'},
+      xiong24:{title:'Xiong et al. (2024): Iterative Preference Learning from Human Feedback, Bridging Theory and Practice for RLHF under KL-Constraint',url:'https://arxiv.org/abs/2312.11456'},
+      topnsigma24:{title:'Tang et al. (2024): Top-nσ, Not All Logits Are You Need',url:'https://arxiv.org/abs/2411.07641'},
       cautious24:{title:'Liang et al. (2024): Cautious Optimizers, Improving Training with One Line of Code',url:'https://arxiv.org/abs/2411.16085'},
       ttrl25:{title:'Zuo et al. (2025): TTRL, Test-Time Reinforcement Learning',url:'https://arxiv.org/abs/2504.16084'},
       powersgd19:{title:'Vogels, Karimireddy and Jaggi (2019): PowerSGD, Practical Low-Rank Gradient Compression for Distributed Optimization',url:'https://arxiv.org/abs/1905.13727'},
@@ -1026,6 +1032,13 @@
       {domain:'ROUGE-L recall',status:'grounded',claim:'ROUGE-L recall is the longest common subsequence length divided by the reference length.',note:'The leaderboard in the Code Lab bug is illustrative.',sources:['rouge04','bleu']},
       {domain:'H2O eviction',status:'grounded',claim:'H2O evicts KV entries with the lowest accumulated attention and keeps heavy hitters and recent tokens.',note:'The accuracy collapse in the Code Lab bug is illustrative.',sources:['h2o23','streamingllm']},
       {domain:'C4 sentences',status:'grounded',claim:'C4 discards pages with fewer than five sentences.',note:'The snippets described in the Code Lab bug are illustrative.',sources:['raffel20','dodge21']},
+      {domain:'Stochastic rounding',status:'grounded',claim:'Stochastic rounding rounds x up with probability x − ⌊x⌋, which makes it unbiased.',note:'The drift in the Code Lab bug is illustrative.',sources:['gupta15','micikevicius']},
+      {domain:'Depth-μP branch',status:'grounded',claim:'Depth-μP multiplies each residual branch by 1/√L so hyperparameters transfer across depth.',note:'The depths in the Code Lab bug are illustrative.',sources:['depthmup23','bordelon23']},
+      {domain:'Best-worst pairs',status:'grounded',claim:'Online iterative DPO commonly pairs the best-of-n sample as chosen with the worst-of-n as rejected.',note:'The pair counts in the Code Lab bug are illustrative.',sources:['rlhfworkflow24','xiong24']},
+      {domain:'TP within node',status:'grounded',claim:'Megatron-LM keeps tensor parallelism within a node and uses pipeline and data parallelism across nodes.',note:'The cluster in the Code Lab bug is illustrative.',sources:['narayanan21','megatronlm']},
+      {domain:'Cohen’s h',status:'grounded',claim:'Cohen’s h is the difference of 2·asin(√p) between two proportions.',note:'The pass rates in the Code Lab bug are illustrative.',sources:['cohen88','browncai01']},
+      {domain:'Top-nσ sampling',status:'grounded',claim:'Top-nσ sampling keeps tokens whose logits are within n standard deviations of the maximum logit.',note:'The output described in the Code Lab bug is illustrative.',sources:['topnsigma24','minp']},
+      {domain:'Gopher word count',status:'grounded',claim:'Gopher keeps documents with between 50 and 100,000 words.',note:'The dropped documents in the Code Lab bug are illustrative.',sources:['gopher21','fineweb24']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
