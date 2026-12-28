@@ -1,14 +1,6 @@
 {
   "keys": [
-    "phone-portrait/company-early",
-    "phone-portrait/company-populated",
-    "phone-portrait/route-company-home",
-    "phone-portrait/company-priority",
-    "phone-portrait/milestone",
-    "phone-landscape/company-populated",
-    "tablet/company-populated",
-    "desktop/company-populated",
-    "wide/company-populated"
+    "*"
   ],
   "focus": [
     ".honors.panel"
