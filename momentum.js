@@ -126,4 +126,12 @@ const rivalMoveNews=rivalNews;
 rivalNews=function(){const before=state.rivalNews?Number(state.rivalNews.count)||0:null;rivalMoveNews.apply(this,arguments);const n=state.rivalNews;if(n&&before!==null&&Number(n.count)>before)state.rivalMove={helix:Number(n.count)+1,score:typeof rivalScore==='function'?rivalScore():0}};
 const rivalMoveRender=render;
 render=function(){rivalMoveRender();if(!state.started||!state.rivalMove)return;const host=document.querySelector('.game-shell .week-goals');if(host&&!document.querySelector('.game-shell .rival-move'))host.insertAdjacentHTML('afterend',rivalMoveHtml())};
+
+// Insight exchange: spare research insight buys reputation, cash or compute. Each trade costs one more insight every time it is made.
+const INSIGHT_TRADES=[['fellowship','Fund a research fellowship',3,'+2 reputation'],['data','License a data partnership',4,'+$0.40M cash'],['compute','Trade results for compute credits',3,'+2,000 H100h']];
+function tradeCost(id){const t=INSIGHT_TRADES.find(x=>x[0]===id);return t?t[2]+(Number(state.trades?.[id])||0):Infinity}
+function insightTradesHtml(){const have=Number(state.research)||0;return `<div class="insight-trades" data-insight-trades><div class="it-head"><b>Insight exchange</b><span>Spare insight buys other resources. Each trade costs one more next time.</span></div><div class="it-opts">${INSIGHT_TRADES.map(([id,label,,gain])=>{const c=tradeCost(id),short=have<c;return `<button data-testid="trade-${id}" onclick="tradeInsight('${id}')"${short?' disabled':''}><b>${label}</b><small>${c} insight · ${gain}</small></button>`}).join('')}</div></div>`}
+function tradeInsight(id){const t=INSIGHT_TRADES.find(x=>x[0]===id);if(!t)return;const c=tradeCost(id);if((Number(state.research)||0)<c)return;state.research-=c;state.trades ||= {};state.trades[id]=(Number(state.trades[id])||0)+1;let gain=''; if(id==='fellowship'){state.reputation=(Number(state.reputation)||0)+2;gain='+2 reputation'} else if(id==='data'){state.cashM=(Number(state.cashM)||0)+.4;gain='+$0.40M'} else {state.compute=(Number(state.compute)||0)+2000;gain='+2,000 H100h'} log(`🔁 Traded ${c} research insight: ${t[1].toLowerCase()}, ${gain}. Next time it costs ${c+1}.`);save();render()}
+const tradesRender=render;
+render=function(){tradesRender();if(!state.started)return;const tree=document.querySelector('.game-shell .tech.panel .tech-tree');if(tree&&!document.querySelector('.game-shell .insight-trades'))tree.insertAdjacentHTML('afterend',insightTradesHtml())};
 ensureMomentum();save();render();

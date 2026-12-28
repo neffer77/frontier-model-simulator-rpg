@@ -55,3 +55,12 @@
 .rival-move .rm-opts button{min-height:52px;display:grid;gap:2px;text-align:left;padding:8px 12px}
 .rival-move .rm-opts button small{font-size:12px;font-weight:400;opacity:.85}
 .rival-move .rm-opts button[disabled]{opacity:.5}
+
+.insight-trades{margin-top:12px;padding-top:12px;border-top:1px solid rgba(160,190,215,.18)}
+.insight-trades .it-head{display:grid;gap:2px;margin-bottom:8px}
+.insight-trades .it-head b{font-size:14px;color:#e8f3ff}
+.insight-trades .it-head span{font-size:12px;color:#9fb4c4}
+.insight-trades .it-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.insight-trades .it-opts button{min-height:52px;display:grid;gap:2px;text-align:left;padding:8px 12px}
+.insight-trades .it-opts button small{font-size:12px;font-weight:400;opacity:.85}
+.insight-trades .it-opts button[disabled]{opacity:.5}

@@ -399,6 +399,15 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
   const p=make(.1);p.api.news();p.set(55);p.api.news();assert.match(p.api.rivalMoveHtml(),/answerRivalMove\('poach'\)" disabled><b>Poach a Helix researcher<\/b><small>Not enough cash/);p.api.answerRivalMove('poach');assert.equal(p.state.research,0,'an unaffordable answer cannot be taken');
   p.api.answerRivalMove('focus');assert.equal(p.state.research,1);const q=make();q.api.news();q.set(55);q.api.news();q.api.answerRivalMove('press');assert.deepEqual([+q.state.cashM.toFixed(2),q.state.reputation],[.85,3]);
   assert(mom.includes("host.insertAdjacentHTML('afterend',rivalMoveHtml())"),'the Helix answer sits under the week goals');assert(/\.rival-move \.rm-opts button\{min-height:52px/.test(mcss),'answer buttons are large tap targets')}
+// The insight exchange turns spare insight into reputation, cash or compute, at a rising price.
+{const mom=read('momentum.js'),mcss=read('momentum.css');const list=mom.slice(mom.indexOf('const INSIGHT_TRADES='),mom.indexOf('\n',mom.indexOf('const INSIGHT_TRADES=')));const src=['tradeCost','insightTradesHtml','tradeInsight'].map(n=>grab(mom,n)).join('\n');
+  const state={research:7,reputation:0,cashM:1,compute:1000,feed:[]};const api=new Function('state','log','save','render',`${list}\n${src};return {tradeCost,insightTradesHtml,tradeInsight}`)(state,m=>state.feed.unshift(m),()=>{},()=>{});
+  let html=api.insightTradesHtml();assert.match(html,/Insight exchange[\s\S]*Fund a research fellowship<\/b><small>3 insight · \+2 reputation/);assert.doesNotMatch(html,/disabled/,'seven insight affords every trade');
+  api.tradeInsight('fellowship');assert.deepEqual([state.research,state.reputation,api.tradeCost('fellowship')],[4,2,4]);assert.match(state.feed[0],/^🔁 Traded 3 research insight: fund a research fellowship, \+2 reputation\. Next time it costs 4\.$/);
+  api.tradeInsight('data');assert.deepEqual([state.research,+state.cashM.toFixed(2)],[0,1.4]);html=api.insightTradesHtml();assert.equal((html.match(/ disabled/g)||[]).length,3,'with no insight left every trade is disabled');
+  api.tradeInsight('compute');assert.equal(state.compute,1000,'a trade the lab cannot afford does nothing');api.tradeInsight('nope');assert.equal(state.feed.length,2);
+  state.research=3;api.tradeInsight('compute');assert.equal(state.compute,3000);
+  assert(mom.includes("tree.insertAdjacentHTML('afterend',insightTradesHtml())"),'the exchange sits under the research tree');assert(/\.insight-trades \.it-opts button\{min-height:52px/.test(mcss),'trade buttons are large tap targets')}
 console.log('run call streak checks passed');
 
 
