@@ -473,6 +473,14 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
   state.activeRun={name:'NOVA-3',progress:89};api.crunchRun();assert.equal(state.activeRun.progress,97);
   state.activeRun={name:'NOVA-4',progress:10};state.cashM=.05;assert.match(api.crunchHtml(state.activeRun),/disabled[\s\S]*Needs \$0\.10M cash/);api.crunchRun();assert.equal(state.activeRun.progress,10,'no all-nighter without the cash');
   assert(/\.run-crunch button\{width:100%;min-height:48px/.test(mcss),'the crunch button is a large tap target')}
+// The lineage keeps a head-to-head record against Helix.
+{const mom=read('momentum.js');const src=['helixRecord','helixRecordHtml'].map(n=>grab(mom,n)).join('\n');const state={models:[{score:44}]};
+  const api=new Function('state',`${src};return {helixRecord,helixRecordHtml}`)(state);
+  assert.equal(api.helixRecordHtml(),'','no record before a ship with a Helix score');
+  state.models=[{score:44,rival:48},{score:52,rival:50},{score:57,rival:53},{score:61,rival:58}];assert.deepEqual(api.helixRecord(),{wins:3,losses:1,streak:3,total:4});
+  assert.match(api.helixRecordHtml(),/data-h2h="3-1"><b>Against Helix: 3 wins, 1 loss<\/b> · 3 in a row/);
+  state.models.push({score:59,rival:60});assert.match(api.helixRecordHtml(),/3 wins, 2 losses<\/b><\/p>$/,'a loss ends the run of wins');
+  assert(mom.includes("honors.insertAdjacentHTML('beforebegin',html)"),'the record sits above the honors')}
 console.log('run call streak checks passed');
 
 

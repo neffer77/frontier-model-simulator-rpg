@@ -196,4 +196,10 @@ function crunchHtml(r){if(!canCrunch(r))return '';const short=(Number(state.cash
 function crunchRun(){const r=state.activeRun;if(!canCrunch(r)||(Number(state.cashM)||0)<CRUNCH_COST_M)return;state.cashM=Math.round(((Number(state.cashM)||0)-CRUNCH_COST_M)*100)/100;r.progress=Math.min(99,(Number(r.progress)||0)+CRUNCH_GAIN);r.crunched=true;state.crunches=(Number(state.crunches)||0)+1;log(`🌙 ${r.name}: the team pulled an all-nighter. +${CRUNCH_GAIN}% progress for ${money(CRUNCH_COST_M)}.`);save();render()}
 const crunchRender=render;
 render=function(){crunchRender();if(!state.started)return;const r=state.activeRun,host=document.querySelector('.game-shell .run-progress');if(r&&host&&canCrunch(r)&&!document.querySelector('.game-shell .run-crunch'))host.insertAdjacentHTML('afterend',crunchHtml(r))};
+
+// Head-to-head: the lineage keeps your record against Helix at each ship, and your current run of wins.
+function helixRecord(){const ms=(state.models||[]).filter(m=>Number.isFinite(Number(m.rival))&&Number.isFinite(Number(m.score)));let wins=0,streak=0;for(const m of ms){if(Number(m.score)>Number(m.rival)){wins++;streak++}else streak=0}return {wins,losses:ms.length-wins,streak,total:ms.length}}
+function helixRecordHtml(){const r=helixRecord();if(!r.total)return '';return `<p class="h2h" data-h2h="${r.wins}-${r.losses}"><b>Against Helix: ${r.wins} ${r.wins===1?'win':'wins'}, ${r.losses} ${r.losses===1?'loss':'losses'}</b>${r.streak>1?` · ${r.streak} in a row`:''}</p>`}
+const h2hRender=render;
+render=function(){h2hRender();if(!state.started)return;const honors=document.querySelector('.game-shell .models.panel .honors');if(honors&&!document.querySelector('.game-shell .h2h')){const html=helixRecordHtml();if(html)honors.insertAdjacentHTML('beforebegin',html)}};
 ensureMomentum();save();render();
