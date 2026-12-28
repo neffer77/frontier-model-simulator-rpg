@@ -49,7 +49,7 @@ const LAB_HONORS=[
   {id:'steady',name:'Steady weeks',goal:'Finish all week goals 2 weeks running',need:2,stat:'weeks',insight:3,rep:3},
   {id:'overtake',name:'Overtake Helix',goal:'Ship a model that beats Helix',need:1,stat:'beatHelix',insight:4,rep:6},
   {id:'bug-hunter',name:'Bug hunter',goal:'Fix 50 Code Lab bugs',need:50,stat:'bugs',insight:4,rep:3},
-  {id:'program',name:'Research program',goal:'Research 8 nodes',need:8,stat:'tech',insight:4,rep:4},
+  {id:'program',name:'Research program',goal:'Complete the research tree',need:6,stat:'tech',insight:4,rep:4},
   {id:'fifty',name:'Fifty engineers',goal:'Grow the team to 50',need:50,stat:'team',insight:3,rep:5},
   {id:'dynasty',name:'Dynasty',goal:'Ship 6 models',need:6,stat:'models',insight:5,rep:8},
   {id:'multi-site',name:'Multi-site',goal:'Reach infrastructure tier 5',need:5,stat:'infra',insight:5,rep:8}
