@@ -284,6 +284,8 @@ assert(read('project-portfolio.js').includes('Started ${t.name} (${id}): due in 
 assert(read('quarterly-board.js').includes('against the rival launch'), 'a response to a rival launch is logged');
 assert(read('public-communications.js').includes('Answered the news cycle openly'), 'a news-cycle response is logged');
 assert(read('governance-board.js').includes('Board vote on ${m.name}'), 'a board vote names its outcome and tally');
+assert(read('program-management.js').includes('${a.name} on ${t.name||trainId}'), 'a launch-train recovery action is logged');
+assert(read('policy-regulatory.js').includes('Applied for export licenses'), 'an export-control response is logged');
 console.log('run call streak checks passed');
 
 
