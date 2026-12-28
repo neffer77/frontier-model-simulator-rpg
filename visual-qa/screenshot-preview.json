@@ -18,7 +18,6 @@
     ".realism-grid>.realism-card:nth-child(694)",
     ".realism-grid>.realism-card:nth-child(695)",
     ".models.panel",
-    ".tech.panel",
-    ".code-levels"
+    ".tech.panel"
   ]
 }
