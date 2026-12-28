@@ -381,6 +381,12 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
   const block=mom.slice(mom.indexOf('const RUN_DILEMMAS=['),mom.indexOf('const dilemmaRender=render;'));const ds={day:5,cashM:2,reputation:0,research:0,feed:[],tech:['curation','evals'],activeRun:{name:'NOVA-4',progress:60,dilemma:'recheck'}};
   new Function('state','log','esc','save','render','advanceRun','hasTech',`${block};return answerRunDilemma`)(ds,m=>ds.feed.unshift(m),esc,()=>{},()=>{},()=>{},id=>ds.tech.includes(id))('recheck');
   assert.deepEqual([ds.day,ds.research,ds.reputation],[5,1,1],'the eval harness rechecks with no day lost');assert.match(ds.feed[0],/The eval harness did it with no day lost/)}
+// The focus thread points at a waiting launch choice or a ready honor before the usual next step.
+{const eng=read('engagement.js');const i=eng.indexOf('function nextFocusThread(){'),j=eng.indexOf('\n}\n',i)+2;const src=eng.slice(i,j);
+  const run=(st,honors=[])=>new Function('state','INCIDENTS','LAB_HONORS','honorStatus','TECH_TREE','MODEL_TIERS','hasTech','tierAvailable','masteryTarget',`${src};return nextFocusThread()`)(st,[],honors,h=>({ready:!!h.ready}),[],[],()=>false,()=>false,()=>'GRAD');
+  assert.equal(run({models:[{}],launchChoice:{model:'NOVA-2'},activeRun:null,prefix:'NOVA',research:0,tech:[]}),'Choose how NOVA-2 launches');
+  assert.equal(run({models:[{}],activeRun:null,prefix:'NOVA',research:0,tech:[]},[{name:'First light',insight:2,ready:true}]),'Claim the First light honor for +2 research insight');
+  assert.match(run({models:[{}],launchChoice:{model:'NOVA-2'},activeRun:{name:'NOVA-3',progress:40},prefix:'NOVA',research:0,tech:[]},[{name:'First light',insight:2,ready:true}]),/^Advance NOVA-3 · 40% complete$/,'a running model comes before an honor')}
 console.log('run call streak checks passed');
 
 
