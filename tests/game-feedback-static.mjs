@@ -408,6 +408,16 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
   api.tradeInsight('compute');assert.equal(state.compute,1000,'a trade the lab cannot afford does nothing');api.tradeInsight('nope');assert.equal(state.feed.length,2);
   state.research=3;api.tradeInsight('compute');assert.equal(state.compute,3000);
   assert(mom.includes("tree.insertAdjacentHTML('afterend',insightTradesHtml())"),'the exchange sits under the research tree');assert(/\.insight-trades \.it-opts button\{min-height:52px/.test(mcss),'trade buttons are large tap targets')}
+// After a launch, a paper choice: a sure workshop paper, or the main conference, accepted only if the model beat Helix.
+{const mom=read('momentum.js'),mcss=read('momentum.css');const list=mom.slice(mom.indexOf('const PAPER_VENUES='),mom.indexOf('\n',mom.indexOf('const PAPER_VENUES=')));const src=['paperOdds','paperHtml','submitPaper'].map(n=>grab(mom,n)).join('\n');
+  const state={research:0,reputation:0,feed:[],models:[{name:'NOVA-1',score:60,rival:55},{name:'NOVA-2',score:62,rival:70}]};const api=new Function('state','log','save','render','esc',`${list}\n${src};return {paperOdds,paperHtml,submitPaper}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},x=>String(x));
+  assert.equal(api.paperHtml(),'','no paper card without a launch');state.paperChoice={model:'NOVA-1'};state.launchChoice={model:'NOVA-1'};assert.equal(api.paperHtml(),'','the launch choice comes first');state.launchChoice=null;
+  let html=api.paperHtml();assert.match(html,/Write up NOVA-1\?[\s\S]*\+5 reputation, \+1 insight · it beat Helix/);
+  api.submitPaper('main');assert.deepEqual([state.reputation,state.research,state.papers.accepted,state.paperChoice],[5,1,1,null]);assert.match(state.feed[0],/^🏛️ NOVA-1 accepted at the main conference: \+5 reputation, \+1 research insight\.$/);
+  state.paperChoice={model:'NOVA-2'};assert.match(api.paperHtml(),/Likely rejected: it did not beat Helix/);api.submitPaper('main');assert.deepEqual([state.reputation,state.research,state.papers.rejected],[5,2,1]);assert.match(state.feed[0],/rejected at the main conference/);
+  state.paperChoice={model:'NOVA-2'};api.submitPaper('bogus');assert(state.paperChoice,'an unknown venue changes nothing');api.submitPaper('workshop');assert.deepEqual([state.reputation,state.papers.accepted],[7,2]);
+  state.paperChoice={model:'NOVA-2'};api.submitPaper('skip');assert.equal(state.reputation,7);assert.match(state.feed[0],/^🗂️ No paper for NOVA-2/);
+  assert(mom.includes("state.paperChoice={model:c.model}"),'choosing a launch opens the paper choice');assert(/\.paper-choice \.pc-opts button\{min-height:52px/.test(mcss),'paper buttons are large tap targets')}
 console.log('run call streak checks passed');
 
 
