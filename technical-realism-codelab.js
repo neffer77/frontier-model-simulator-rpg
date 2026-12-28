@@ -1,6 +1,9 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      rslora23:{title:'Kalajdzievski (2023): A Rank Stabilization Scaling Factor for Fine-Tuning with LoRA',url:'https://arxiv.org/abs/2312.03732'},
+      kivi24:{title:'Liu et al. (2024): KIVI, A Tuning-Free Asymmetric 2bit Quantization for KV Cache',url:'https://arxiv.org/abs/2402.02750'},
+      kvquant24:{title:'Hooper et al. (2024): KVQuant, Towards 10 Million Context Length LLM Inference with KV Cache Quantization',url:'https://arxiv.org/abs/2401.18079'},
       remax24:{title:'Li et al. (2024): ReMax, A Simple, Effective, and Efficient Reinforcement Learning Method for Aligning Large Language Models',url:'https://arxiv.org/abs/2310.10505'},
       young74:{title:'Young (1974): A first order approximation to the optimum checkpoint interval',url:'https://doi.org/10.1145/361147.361115'},
       daly06:{title:'Daly (2006): A higher order estimate of the optimum checkpoint interval for restart dumps',url:'https://doi.org/10.1016/j.future.2004.11.016'},
@@ -978,6 +981,13 @@
       {domain:'Elo update',status:'grounded',claim:'An Elo rating moves by K·(S − E) after each game.',note:'The vote counts in the Code Lab bug are illustrative.',sources:['elo78','arena24']},
       {domain:'Request latency',status:'grounded',claim:'A streamed request’s latency is its time to first token plus the time per output token for each later token.',note:'The serving figures in the Code Lab bug are illustrative.',sources:['distserve24','vllm23']},
       {domain:'SimHash distance',status:'grounded',claim:'SimHash near-duplicates are found by a small Hamming distance between fingerprints, such as at most 3 of 64 bits.',note:'The press-release copies in the Code Lab bug are illustrative.',sources:['charikar02','manku07']},
+      {domain:'rsLoRA scale',status:'grounded',claim:'Rank-stabilized LoRA scales the adapter update by α/√r instead of α/r so learning does not collapse at high rank.',note:'The ranks in the Code Lab bug are illustrative.',sources:['rslora23','lora']},
+      {domain:'YaRN temperature',status:'grounded',claim:'YaRN scales attention with √(1/t) = 0.1·ln s + 1 when extending a RoPE model’s context by a factor s.',note:'The recall drop in the Code Lab bug is illustrative.',sources:['yarn','rope']},
+      {domain:'Dynamic sampling',status:'grounded',claim:'DAPO’s dynamic sampling keeps only prompts whose group accuracy is strictly between 0 and 1.',note:'The stall described in the Code Lab bug is illustrative.',sources:['dapo','grpo']},
+      {domain:'Expert traffic',status:'grounded',claim:'Expert parallelism dispatches each token to its top-k experts and combines them back with two all-to-alls per MoE layer.',note:'The step share in the Code Lab bug is illustrative.',sources:['gshard','switch']},
+      {domain:'Bootstrap 95%',status:'grounded',claim:'A 95% percentile bootstrap interval runs from the 2.5th to the 97.5th percentile of the resampled statistic.',note:'The lead described in the Code Lab bug is illustrative.',sources:['efron79','errorbars']},
+      {domain:'KIVI KV quant',status:'grounded',claim:'KIVI quantizes the key cache per channel and the value cache per token.',note:'The accuracy drop in the Code Lab bug is illustrative.',sources:['kivi24','kvquant24']},
+      {domain:'Language ID',status:'grounded',claim:'FineWeb keeps English pages with a fastText language score of at least 0.65.',note:'The mixed-language pages in the Code Lab bug are illustrative.',sources:['fineweb24','ccnet20']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},

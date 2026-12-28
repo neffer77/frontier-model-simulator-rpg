@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "e837c7bf5cf9765972b9165a7bc1ac303ab45d1c",
+  "main_sha": "fa90949863387088264524b6df090e1e28ea4e91",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "e837c7bf5cf9765972b9165a7bc1ac303ab45d1c",
+  "latest_deployed_sha": "fa90949863387088264524b6df090e1e28ea4e91",
   "items": [
     {
       "id": "P5.0",
@@ -1861,6 +1861,17 @@
         "PR #332: Code Lab bugs 623 to 629 (DP-SGD noise, Chinchilla loss, AWR weights, MFU vs HFU, Spearman-Brown, Mirostat, C4 word rule) with seven realism cards; portfolio project and rival-launch response log lines",
         "Claude reviewed all seven new realism cards in phone-size crops and the picker at 629 bugs, replaced two wrong second sources, and accepted the ten changed captures",
         "Live on Pages at e837c7b (deploy finished 13:35 UTC, 5:35 AM Pacific)"
+      ]
+    },
+    {
+      "id": "CODELAB.bugs-630-636",
+      "status": "verified",
+      "verified_sha": "fa90949863387088264524b6df090e1e28ea4e91",
+      "blockers": [],
+      "evidence": [
+        "PR #333: Code Lab bugs 630 to 636 (Glorot init, non-embedding N, ReMax, Young's interval, Elo update, TTFT and TPOT, SimHash) with seven realism cards; news-cycle and board-vote log lines",
+        "Claude reviewed all seven new realism cards in phone-size crops and the picker at 636 bugs, and accepted the ten changed captures",
+        "Live on Pages at fa90949 (deploy finished 14:00 UTC, 6:00 AM Pacific)"
       ]
     }
   ]
