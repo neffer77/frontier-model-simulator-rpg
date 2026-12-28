@@ -431,6 +431,17 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
   state.day=36;api.offerLabEvent();assert.equal(state.labEvent.id,'leak');assert.match(api.labEventHtml(),/<b>Pass<\/b><small>−1 reputation/);state.reputation=3;api.answerLabEvent('pass');assert.equal(state.reputation,2,'passing on a leak costs reputation');
   state.day=43;api.offerLabEvent();assert.equal(state.labEvent.id,'license','events cycle through the list');
   assert(/\.lab-event \.le-opts button\{min-height:52px/.test(mcss),'event buttons are large tap targets')}
+// Reputation lifts the lab through named tiers; each new tier pays insight once and shows on the header.
+{const mom=read('momentum.js'),mcss=read('momentum.css');const list=mom.slice(mom.indexOf('const LAB_TIERS='),mom.indexOf('\n',mom.indexOf('const LAB_TIERS=')));const src=['labTier','checkLabTier','labTierHtml'].map(n=>grab(mom,n)).join('\n');
+  const state={company:'Nova Frontier',reputation:3,research:0,feed:[]};const api=new Function('state','log','esc',`${list}\n${src};return {LAB_TIERS,labTier,checkLabTier,labTierHtml}`)(state,m=>state.feed.unshift(m),x=>String(x));
+  assert.equal(api.LAB_TIERS.length,7);assert.deepEqual([api.labTier(0),api.labTier(4),api.labTier(5),api.labTier(119),api.labTier(500)],[0,0,1,5,6]);
+  assert.equal(api.checkLabTier(),false,'a lab still at its first tier gets nothing');assert.equal(state.tierSeen,0);
+  let html=api.labTierHtml();assert.match(html,/<b>Garage startup<\/b><span>2 reputation to Seed-stage lab<\/span>/);assert.match(html,/aria-valuenow="60"/);
+  state.reputation=16;assert.equal(api.checkLabTier(),true);assert.equal(state.research,2,'jumping two tiers pays the new tier once');assert.match(state.feed[0],/^⭐ Nova Frontier is now a Rising lab: \+2 research insight\. Next: Established lab at 30 reputation\.$/);
+  assert.equal(api.checkLabTier(),false,'a tier pays once');state.reputation=50;api.checkLabTier();assert.match(state.feed[0],/is now a Frontier contender: \+4/);
+  state.reputation=130;api.checkLabTier();assert.match(state.feed[0],/Field leader: \+6 research insight\. That is the top standing\.$/);assert.match(api.labTierHtml(),/Top standing/);
+  {const s2={company:'Old Lab',reputation:40,research:0,feed:[]};const a2=new Function('state','log','esc',`${list}\n${src};return {checkLabTier}`)(s2,m=>s2.feed.unshift(m),x=>String(x));s2.tierSeen=undefined;assert.equal(a2.checkLabTier(),true,'a saved game without a seen tier is paid for the tier it has reached');}
+  assert(/\.hud \.lab-tier \.lt-bar\{height:6px/.test(mcss),'the standing bar is styled')}
 console.log('run call streak checks passed');
 
 

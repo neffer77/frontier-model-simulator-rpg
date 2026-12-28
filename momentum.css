@@ -81,3 +81,10 @@
 .lab-event .le-opts button{min-height:52px;display:grid;gap:2px;text-align:left;padding:8px 12px}
 .lab-event .le-opts button small{font-size:12px;font-weight:400;opacity:.85}
 .lab-event .le-opts button[disabled]{opacity:.5}
+
+.hud .lab-tier{grid-column:1/-1;display:grid;gap:6px;margin-top:4px}
+.hud .lab-tier .lt-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
+.hud .lab-tier .lt-row b{font-size:14px;color:#e8f3ff}
+.hud .lab-tier .lt-row span{font-size:12px;color:#9fb4c4}
+.hud .lab-tier .lt-bar{height:6px;border-radius:3px;background:rgba(160,190,215,.18);overflow:hidden}
+.hud .lab-tier .lt-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#5ee7ff,#7c8cff)}
