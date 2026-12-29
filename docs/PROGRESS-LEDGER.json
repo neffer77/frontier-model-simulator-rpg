@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "e366f213e57033ee7c979b8842d302bc8c40abe1",
+  "main_sha": "0e6b3bed1496849fc066429b58a1ef0f7c8e1765",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "e366f213e57033ee7c979b8842d302bc8c40abe1",
+  "latest_deployed_sha": "0e6b3bed1496849fc066429b58a1ef0f7c8e1765",
   "items": [
     {
       "id": "P5.0",
@@ -2125,6 +2125,17 @@
         "PR #356: league titles for finishing a season first, a champion line in the season recap, titles in lab records, and Code Lab bugs 819 to 825 with seven realism cards",
         "Claude reviewed 10 changed captures; the run-archive captures kept main's renders",
         "Live on Pages at e366f21 (deploy finished 16:52 UTC, 8:52 AM Pacific)"
+      ]
+    },
+    {
+      "id": "MIX.game-18-bugs-826-832",
+      "status": "verified",
+      "verified_sha": "0e6b3bed1496849fc066429b58a1ef0f7c8e1765",
+      "blockers": [],
+      "evidence": [
+        "PR #357: back-to-back titles pay double, a defending champion line, titles on the lab drawing, a Champion honor, and Code Lab bugs 826 to 832 with seven realism cards",
+        "Claude reviewed 75 changed captures; the run-archive captures kept main's renders",
+        "Live on Pages at 0e6b3be (deploy finished 17:33 UTC, 9:33 AM Pacific)"
       ]
     }
   ]
