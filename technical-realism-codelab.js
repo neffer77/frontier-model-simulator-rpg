@@ -1,6 +1,13 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      kaplan20:{title:'Kaplan et al. (2020): Scaling Laws for Neural Language Models',url:'https://arxiv.org/abs/2001.08361'},
+      liu24dora:{title:'Liu et al. (2024): DoRA, Weight-Decomposed Low-Rank Adaptation',url:'https://arxiv.org/abs/2402.09353'},
+      shi24mink:{title:'Shi et al. (2024): Detecting Pretraining Data from Large Language Models',url:'https://arxiv.org/abs/2310.16789'},
+      carlini21:{title:'Carlini et al. (2021): Extracting Training Data from Large Language Models',url:'https://arxiv.org/abs/2012.07805'},
+      kumar04:{title:'Kumar and Byrne (2004): Minimum Bayes-Risk Decoding for Statistical Machine Translation',url:'https://aclanthology.org/N04-1022/'},
+      freitag22:{title:'Freitag et al. (2022): High Quality Rather than High Model Probability, Minimum Bayes Risk Decoding with Neural Metrics',url:'https://arxiv.org/abs/2111.09388'},
+      penedo24:{title:'Penedo et al. (2024): The FineWeb Datasets, Decanting the Web for the Finest Text Data at Scale',url:'https://arxiv.org/abs/2406.17557'},
       huber64:{title:'Huber (1964): Robust Estimation of a Location Parameter',url:'https://doi.org/10.1214/aoms/1177703732'},
       girshick15:{title:'Girshick (2015): Fast R-CNN',url:'https://arxiv.org/abs/1504.08083'},
       zoph22:{title:'Zoph et al. (2022): ST-MoE, Designing Stable and Transferable Sparse Expert Models',url:'https://arxiv.org/abs/2202.08906'},
@@ -1202,6 +1209,13 @@
       {domain:'Log-loss clip',status:'grounded',claim:'The logarithmic score is unbounded when the true class gets probability 0.',note:'The eval in the Code Lab bug is illustrative.',sources:['gneiting07','nixon19']},
       {domain:'Token budget',status:'grounded',claim:'Iteration-level schedulers admit requests up to a per-step token budget.',note:'The server in the Code Lab bug is illustrative.',sources:['orca22','vllm23']},
       {domain:'Substring dedup',status:'grounded',claim:'ExactSubstr removes repeated spans of at least 50 tokens using a suffix array.',note:'The filter in the Code Lab bug is illustrative.',sources:['lee22dedup','raffel20']},
+      {domain:'SAM radius',status:'grounded',claim:'SAM perturbs weights by ρ·g/‖g‖₂ before taking the sharpness-aware gradient.',note:'The run in the Code Lab bug is illustrative.',sources:['sam21','asam21']},
+      {domain:'Chinchilla tokens',status:'grounded',claim:'Compute-optimal training uses about 20 tokens per parameter.',note:'The plan in the Code Lab bug is illustrative.',sources:['hoffmann22','kaplan20']},
+      {domain:'DoRA direction',status:'grounded',claim:'DoRA scales a column-normalized LoRA-updated direction by a learned magnitude.',note:'The merge in the Code Lab bug is illustrative.',sources:['liu24dora','lora']},
+      {domain:'Reduce-scatter',status:'grounded',claim:'Reduce-scatter leaves each rank a 1/world shard of the summed tensor, as ZeRO and FSDP use.',note:'The buffer in the Code Lab bug is illustrative.',sources:['zero20','fsdp23']},
+      {domain:'Min-K% prob',status:'grounded',claim:'Min-K% Prob averages the log-probabilities of the least likely k% of tokens to flag possible training data.',note:'The detector in the Code Lab bug is illustrative.',sources:['shi24mink','carlini21']},
+      {domain:'MBR decoding',status:'grounded',claim:'MBR decoding returns the candidate with the highest expected utility against the others.',note:'The run in the Code Lab bug is illustrative.',sources:['kumar04','freitag22']},
+      {domain:'Classifier cutoff',status:'grounded',claim:'DCLM keeps about the top 10% of documents by a fastText quality score.',note:'The filter in the Code Lab bug is illustrative.',sources:['dclm24','penedo24']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
