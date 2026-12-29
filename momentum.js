@@ -527,4 +527,18 @@ labRecords=function(){const rows=licRecords();rows.push(['Models licensed',Numbe
 function paintsUnlocked(a,b){return LAB_PAINTS.filter(x=>x[2]>a&&x[2]<=b).map(x=>x[1])}
 const paintClaimHonor=claimHonor;
 claimHonor=function(id){const a=honorsClaimed();paintClaimHonor(id);const b=honorsClaimed();const n=paintsUnlocked(a,b);if(!n.length)return;log(`🎨 New lab color unlocked: ${n.join(', ')}. Pick it under your lab drawing.`);save();render()};
+// Season history: each finished season leaves a row in lab records.
+function recordSeason(r){if(!r||!Number(r.n))return false;const h=state.seasonHistory ||= [];if(h.some(x=>x.n===r.n))return false;h.push({n:r.n,models:Number(r.models)||0,best:Number(r.best)||0,rank:Number(r.rank)||0});if(h.length>12)h.splice(0,h.length-12);return true}
+const historyCheckSeason=checkSeason;
+checkSeason=function(){const out=historyCheckSeason.apply(this,arguments);if(state.seasonRecap)recordSeason(state.seasonRecap);return out};
+function seasonHistoryHtml(){const h=state.seasonHistory||[];if(!h.length)return '';return `<table class="season-history"><caption>Season history</caption><thead><tr><th scope="col">Season</th><th scope="col">Models</th><th scope="col">Best</th><th scope="col">League</th></tr></thead><tbody>${h.slice().reverse().map(r=>`<tr><td>${r.n}</td><td>${r.models}</td><td>${r.best||'–'}</td><td>${r.rank?`#${r.rank}`:'–'}</td></tr>`).join('')}</tbody></table>`}
+const historyRecordsHtml=labRecordsHtml;
+labRecordsHtml=function(){const h=historyRecordsHtml(),t=seasonHistoryHtml();return h&&t?h.replace(/<\/details>$/,`${t}</details>`):h};
+// The weekly recap says what it takes to move up the league.
+const gapRecapLine=recapLeagueLine;
+recapLeagueLine=function(){const h=gapRecapLine(),g=leagueGapLine();return h&&g?h.replace(/<\/p>$/,` · ${g}</p>`):h};
+// A license boost that runs out says so in the log.
+function endLeagueBoosts(){const b=state.leagueBoost;if(!b)return false;const w=weekNumber(state.day);let n=0;for(const [lab,v] of Object.entries(b)){if(w>Number(v.until)){delete b[lab];log(`📉 ${lab}'s license boost ended; its league score is back to its own work.`);n++}}return n>0}
+const boostRender=render;
+render=function(){if(state.started&&endLeagueBoosts())save();boostRender()};
 ensureMomentum();save();render();
