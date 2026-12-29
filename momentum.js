@@ -307,4 +307,9 @@ render=function(){storyRender();if(!state.started)return;const honors=document.q
 function recapNextEventLine(){const r=state.weekRecap;if(!r)return '';const w=(Number(r.week)||1)+2;return `<p class="wr-next">Next week’s event: ${eventFor(w).title}</p>`}
 const recapNextHtml=weekRecapHtml;
 weekRecapHtml=function(){const html=recapNextHtml();if(!html)return html;return html.replace(/<\/div>$/,recapNextEventLine()+'</div>')};
+// Ship moments in the lab story: the first model to beat Helix, and the 5th, 10th, 25th and 50th model shipped.
+const STORY_SHIPS=[5,10,25,50];
+function shipStory(){const ms=state.models||[],m=ms[ms.length-1];if(!m)return 0;let n=0;const beats=x=>Number.isFinite(Number(x.rival))&&Number(x.score)>Number(x.rival);if(beats(m)&&ms.filter(beats).length===1){addStory(`${m.name||'A model'} beat Helix for the first time`);n++}if(STORY_SHIPS.includes(ms.length)){addStory(`Shipped model number ${ms.length}`);n++}return n}
+const storyCompleteRun=completeRun;
+completeRun=function(){const before=(state.models||[]).length;const out=storyCompleteRun.apply(this,arguments);if((state.models||[]).length>before&&shipStory())save();return out};
 ensureMomentum();save();render();

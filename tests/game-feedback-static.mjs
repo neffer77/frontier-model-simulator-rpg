@@ -617,6 +617,15 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   const st2={weekRecap:{week:3}};const r2=new Function('state','weekRecapHtml',`${evs}\n${grab(mom,'eventFor')}\n${grab(mom,'recapNextEventLine')}\n${line('const recapNextHtml=')}\n${line('weekRecapHtml=function(){const html=recapNextHtml()')};return ()=>weekRecapHtml()`)(st2,()=>'<div class="week-recap">x</div>');
   assert.equal(r2(),'<div class="week-recap">x<p class="wr-next">Next week’s event: A public compute grant opens</p></div>','the recap names the event two weeks after the recapped week');
   assert(/\.week-recap \.wr-next\{margin:6px 0 0;font-size:13px/.test(mcss))}
+{const mom=read('momentum.js');const src=[grab(mom,'addStory'),mom.slice(mom.indexOf('const STORY_SHIPS='),mom.indexOf('\n',mom.indexOf('const STORY_SHIPS='))),grab(mom,'shipStory')].join('\n');
+  const state={day:1,models:[]};const api=new Function('state','weekNumber',`${src};return {shipStory}`)(state,d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1);
+  assert.equal(api.shipStory(),0,'no model, no moment');
+  state.models.push({name:'Nova-1',score:40,rival:50});assert.equal(api.shipStory(),0,'a loss is no moment');
+  state.models.push({name:'Nova-2',score:60,rival:50});state.day=12;assert.equal(api.shipStory(),1);assert.deepEqual(state.story[0],{w:2,text:'Nova-2 beat Helix for the first time'});
+  state.models.push({name:'Nova-3',score:70,rival:50});assert.equal(api.shipStory(),0,'only the first win is a moment');
+  state.models.push({name:'Nova-4',score:1,rival:5},{name:'Nova-5',score:80,rival:60});assert.equal(api.shipStory(),1);assert.equal(state.story[0].text,'Shipped model number 5');
+  state.models=[{name:'Solo',score:9,rival:1}];state.story=[];state.models.length=1;for(let i=0;i<4;i++)state.models.push({name:'x',score:1,rival:2});state.models[4]={name:'Five',score:9,rival:2};state.models[0].score=0;assert.equal(api.shipStory(),2,'a first win on the fifth ship tells both');
+  assert(mom.includes("if((state.models||[]).length>before&&shipStory())save();return out};"),'ship moments are kept when a run completes')}
 console.log('run call streak checks passed');
 
 
