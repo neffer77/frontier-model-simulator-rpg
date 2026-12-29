@@ -553,7 +553,7 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   assert(mom.includes("if(html)hud.insertAdjacentHTML('afterend',html)"),'the tray sits right under the header');
   assert(/\.decision-tray\{display:flex[^}]*min-height:48px/.test(mcss),'the tray is a full-width tap target')}
 {const mom=read('momentum.js'),mcss=read('momentum.css');const line=n=>{const i=mom.indexOf(n);assert(i>=0,n);return mom.slice(i,mom.indexOf('\n',i))};
-  const src=[line('const LAB_TIERS='),grab(mom,'labTier'),line('const SPECIALISTS='),...['specialistsOpen','hasSpecialist','roleName','aRole','isPromoted','promotionsOpen','specialistHiredHtml','promoteSpecialist','specialistsHtml','hireSpecialist','specialistShipBonus'].map(n=>grab(mom,n)),line('const specialistCompleteRun='),line('completeRun=function(){const before=(state.models||[]).length;const out=specialistCompleteRun')].join('\n');
+  const src=[line('const LAB_TIERS='),grab(mom,'labTier'),line('const SPECIALISTS='),...['specialistReady','specialistsOpen','hasSpecialist','roleName','aRole','isPromoted','promotionsOpen','specialistHiredHtml','promoteSpecialist','specialistsHtml','hireSpecialist','specialistShipBonus'].map(n=>grab(mom,n)),line('const specialistCompleteRun='),line('completeRun=function(){const before=(state.models||[]).length;const out=specialistCompleteRun')].join('\n');
   const state={day:3,reputation:4,cashM:1,research:0,compute:0,employees:10,models:[],feed:[]};let ships=0;const base=()=>{ships++;state.models.push({})};
   const api=new Function('state','log','save','render','money','fmt','completeRun',`${src};return {specialistsOpen,specialistsHtml,hireSpecialist,promoteSpecialist,ship:()=>completeRun()}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},v=>'$'+Number(v).toFixed(2)+'M',v=>Number(v).toLocaleString('en-US'),base);
   assert.equal(api.specialistsOpen(),false,'a Garage startup cannot hire specialists yet');assert.equal(api.specialistsHtml(),'');api.hireSpecialist('pr');assert.equal(state.specialists,undefined);
@@ -717,6 +717,15 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   let h=f(3);assert.equal((h.match(/class="on/g)||[]).length,3);assert.match(h,/aria-label="Return day 3 of 7 toward the \+3 day"/);assert.equal((h.match(/ big"/g)||[]).length,1,'the seventh dot is the big one');
   assert.equal((f(7).match(/class="on/g)||[]).length,7);assert.equal((f(8).match(/class="on/g)||[]).length,1,'day 8 starts a new week of dots');
   assert(mom.includes("return h.replace(/<\\/div>$/,visitDotsHtml(state.returnVisit.n)+'</div>')"))}
+{const mom=read('momentum.js');const line=k=>{const i=mom.indexOf(k);return mom.slice(i,mom.indexOf('\n',i))};
+  const evs=mom.slice(mom.indexOf('const LAB_EVENTS=['),mom.indexOf('];',mom.indexOf('const LAB_EVENTS=['))+2);
+  const state={day:36,reputation:3,employees:10,cashM:1,compute:0,research:0,labEvent:{id:'leak',week:6},specialists:{safety:1},feed:[]};let saves=0;
+  const api=new Function('state','log','save','render','money','fmt',`${evs};${line('const EVENT_WORDS=')};${grab(mom,'eventPhrase')};${grab(mom,'canAfford')};${grab(mom,'isPromoted')};const hasSpecialist=id=>!!state.specialists?.[id];${grab(mom,'answerLabEvent')};${line('const safetyAnswer=')};${line('answerLabEvent=function(c){const e=state.labEvent&&LAB_EVENTS.find(x=>x.id===state.labEvent.id);if(c!==')};return {answerLabEvent}`)(state,m=>state.feed.unshift(m),()=>{saves++},()=>{},v=>'$'+Number(v).toFixed(2)+'M',v=>Number(v).toLocaleString('en-US'));
+  api.answerLabEvent('pass');assert.equal(state.reputation,3,'the safety lead covers the reputation a pass would cost');assert.equal(state.labEvent,null);assert.match(state.feed[0],/^🧑‍💼 Your safety lead covered the cost of passing\.$/);
+  state.labEvent={id:'poach',week:10};state.promoted={safety:1};api.answerLabEvent('pass');assert.deepEqual([state.employees,state.reputation],[10,4],'promoted, it also pays +1 reputation');assert.match(state.feed[0],/covered the cost of passing and earned \+1 reputation\.$/);
+  state.labEvent={id:'vendor',week:11};api.answerLabEvent('take');assert.deepEqual([state.cashM,state.compute],[.7,3000],'taking an event is unchanged');
+  const sp=new Function('state',`${line('const LAB_TIERS=')};${grab(mom,'labTier')};${line('const SPECIALISTS=')};${grab(mom,'specialistReady')};return SPECIALISTS.filter(specialistReady).map(s=>s[0])`);
+  assert.deepEqual(sp({reputation:5}),['scientist','infra','pr'],'the safety lead waits for Established lab');assert.deepEqual(sp({reputation:30}),['scientist','infra','pr','safety'])}
 console.log('run call streak checks passed');
 
 
