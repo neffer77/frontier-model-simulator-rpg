@@ -206,7 +206,7 @@
 .contract .le-opts button b{font-size:14px}
 .contract .le-opts button small{font-size:12px;font-weight:400;opacity:.85}
 .lab-hq{margin:10px 0 4px;padding:8px 10px 6px;border:1px solid rgba(160,190,215,.18);border-radius:12px;background:linear-gradient(180deg,rgba(26,44,66,.55),rgba(10,18,28,.4))}
-.lab-hq svg{display:block;width:100%;height:auto;max-height:110px}
+.lab-hq svg{display:block;width:100%;height:auto;max-height:150px}
 .lab-hq .hq-ground{fill:rgba(120,150,175,.22)}
 .lab-hq .hq-main{fill:#22384f;stroke:#4d7194;stroke-width:1}
 .lab-hq .hq-win{fill:#e5c27a;opacity:.85}
@@ -224,7 +224,7 @@
 .whats-new{margin:12px 0 0;padding:12px 14px;border:1px solid rgba(120,231,187,.4);border-radius:12px;background:rgba(18,40,38,.55)}
 .whats-new .wn-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .whats-new .wn-head span{font-size:11px;letter-spacing:.08em;color:#78e7bb}
-.whats-new .wn-head button{min-height:44px;padding:6px 14px}
+.whats-new .wn-head button{flex:0 0 auto;width:auto;white-space:nowrap;min-height:44px;padding:6px 14px}
 .whats-new ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px;font-size:13px;color:#d8ece6}
 .lab-records{margin:8px 0 0;border:1px solid rgba(160,190,215,.18);border-radius:10px;background:rgba(14,24,34,.5)}
 .lab-records summary{display:grid;gap:2px;min-height:44px;padding:8px 12px;cursor:pointer;list-style:none;align-content:center}
@@ -236,3 +236,4 @@
 .lab-records dt{font-size:12px;color:#9fb4c4}
 .lab-records dd{margin:0;font-size:13px;color:#e8f3ff;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lab-hq .hq-sign{font-size:8px;font-weight:600;fill:#cfe3f3;letter-spacing:.04em}
+.lab-hq .hq-star{fill:#cfe3f3;opacity:.6}
