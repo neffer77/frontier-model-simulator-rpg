@@ -1,3 +1,4 @@
 {
-  "keys": ["wide/realism-audit", "wide/run-archive", "desktop/run-archive", "phone-portrait/run-archive", "phone-landscape/run-archive"]
+  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early", "phone-portrait/route-training"],
+  "focus": [".race-line", ".tier-ship"]
 }

@@ -7,14 +7,14 @@
   "responsiveMatrixVersion": 1,
   "playwrightVersion": "1.54.2",
   "expectedCaptureCount": 255,
-  "generatedAt": "2026-12-29T13:52:40Z",
-  "promotedAt": "2026-12-29T13:52:40.000Z",
+  "generatedAt": "2026-12-29T14:08:26Z",
+  "promotedAt": "2026-12-29T14:08:26.000Z",
   "promotion": {
     "item": "13.17",
     "reviewed": true,
     "reviewedBy": "Claude (AI reviewer)",
     "candidateSha256": "bc70e1cb42764caaffcce946621c1c1cdb60d8ab5bc4c00f65149b617a14dd8f",
-    "candidateFile": "CI run for 3ceec9a (screenshot regression)"
+    "candidateFile": "CI run for c17a342 (screenshot regression)"
   },
   "capturePolicy": {
     "routes": "Every visual-qa/inventory.json screen in graduated empty state",
@@ -3280,10 +3280,10 @@
       "screenId": null
     },
     "wide/realism-audit": {
-      "sha256": "67488a960588e20df71d072a0fb8c1bce45e4c5f582dcb531c813ead79032d65",
+      "sha256": "5b692c69045c05a5270b4debadb6ce143981b3867bc928547eb24d96a024acb5",
       "width": 1920,
-      "height": 83967,
-      "bytes": 17440956,
+      "height": 84586,
+      "bytes": 17381703,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
