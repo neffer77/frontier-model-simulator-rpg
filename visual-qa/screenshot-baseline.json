@@ -7,14 +7,14 @@
   "responsiveMatrixVersion": 1,
   "playwrightVersion": "1.54.2",
   "expectedCaptureCount": 255,
-  "generatedAt": "2026-12-29T11:44:21Z",
-  "promotedAt": "2026-12-29T11:44:21.000Z",
+  "generatedAt": "2026-12-29T11:53:07Z",
+  "promotedAt": "2026-12-29T11:53:07.000Z",
   "promotion": {
     "item": "13.17",
     "reviewed": true,
     "reviewedBy": "Claude (AI reviewer)",
     "candidateSha256": "bc70e1cb42764caaffcce946621c1c1cdb60d8ab5bc4c00f65149b617a14dd8f",
-    "candidateFile": "CI run for cbe3ee2 (screenshot regression)"
+    "candidateFile": "CI run for 823ce34 (screenshot regression)"
   },
   "capturePolicy": {
     "routes": "Every visual-qa/inventory.json screen in graduated empty state",
@@ -1980,7 +1980,7 @@
       "screenId": null
     },
     "tablet/run-archive": {
-      "sha256": "be0c7157a31740123038a8122d80346a279d5bbe2d4dd8417b0783103583d851",
+      "sha256": "6ae12792ef73dfbe0ecb271286412d16801bedbd38ea2019561978a5edb0d6b4",
       "width": 834,
       "height": 1112,
       "bytes": 179497,
@@ -3280,10 +3280,10 @@
       "screenId": null
     },
     "wide/realism-audit": {
-      "sha256": "9517a1ea1e9faed25b83c72821b1178aa41bd61754ca4b4ea608aef128abd53c",
+      "sha256": "2a587710e54a43a9c48d741b062f97551a5ab2cd836669600acf5b1f124cada9",
       "width": 1920,
-      "height": 82458,
-      "bytes": 16935273,
+      "height": 83099,
+      "bytes": 16947330,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
@@ -3292,10 +3292,10 @@
       "screenId": null
     },
     "wide/run-archive": {
-      "sha256": "08f24331f298d1578a8fd40f6926ca45ed697f96944963b32219541487e70f34",
+      "sha256": "8ab59d031e350bed5e40a8b9342b64500c9f384dbf839eb50ed2fcdd93a4dc62",
       "width": 1920,
       "height": 1080,
-      "bytes": 311652,
+      "bytes": 311657,
       "label": "Run Archive / New Game+",
       "stateClasses": [
         "empty",
