@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "5a6d02eb98c7d410d7fe3a5228a10a2e0b2c17f4",
+  "main_sha": "20254b71ae4d9fce8533baebfb16d3935ef66609",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "5a6d02eb98c7d410d7fe3a5228a10a2e0b2c17f4",
+  "latest_deployed_sha": "20254b71ae4d9fce8533baebfb16d3935ef66609",
   "items": [
     {
       "id": "P5.0",
@@ -1993,6 +1993,17 @@
         "PR #344: an all-nighter, a record against Helix, investor offers, a compute market, seasons, partnerships, a decision tray, two honors, and Code Lab bugs 714 to 727 with fourteen realism cards",
         "Claude reviewed the new realism cards, the models panel and the research tree in phone-size crops, and accepted the changed captures",
         "Live on Pages at 5a6d02e (deploy finished 03:10 UTC, 7:10 PM Pacific)"
+      ]
+    },
+    {
+      "id": "MIX.game-6-bugs-728-741",
+      "status": "verified",
+      "verified_sha": "20254b71ae4d9fce8533baebfb16d3935ef66609",
+      "blockers": [],
+      "evidence": [
+        "PR #345: Code Lab bugs 728 to 741 with fourteen realism cards, selling compute, an eight-week price trend, specialists to hire and a season line in the weekly recap",
+        "Claude reviewed the realism cards and the compute market and specialists cards at phone, tablet, desktop and wide sizes, fixed squeezed Buy and Sell buttons, and accepted the changed captures",
+        "Live on Pages at 20254b7 (deploy finished 04:55 UTC, 8:55 PM Pacific)"
       ]
     }
   ]

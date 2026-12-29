@@ -1,6 +1,11 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      smith19onecycle:{title:'Smith and Topin (2019): Super-Convergence, Very Fast Training of Neural Networks Using Large Learning Rates',url:'https://arxiv.org/abs/1708.07120'},
+      deepseekmoe24:{title:'Dai et al. (2024): DeepSeekMoE, Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models',url:'https://arxiv.org/abs/2401.06066'},
+      cpo24:{title:'Xu et al. (2024): Contrastive Preference Optimization, Pushing the Boundaries of LLM Performance in Machine Translation',url:'https://arxiv.org/abs/2401.08417'},
+      popovic15:{title:'Popović (2015): chrF, character n-gram F-score for automatic MT evaluation',url:'https://aclanthology.org/W15-3049/'},
+      hfgenutils:{title:'Hugging Face (2024): Transformers generation utilities, MinNewTokensLengthLogitsProcessor',url:'https://huggingface.co/docs/transformers/internal/generation_utils'},
       sophia23:{title:'Liu et al. (2023): Sophia, A Scalable Stochastic Second-order Optimizer for Language Model Pre-training',url:'https://arxiv.org/abs/2305.14342'},
       ye20dual:{title:'Ye et al. (2020): Mastering Complex Control in MOBA Games with Deep Reinforcement Learning',url:'https://arxiv.org/abs/1912.09729'},
       pearson1895:{title:'Pearson (1895): Notes on Regression and Inheritance in the Case of Two Parents',url:'https://doi.org/10.1098/rspl.1895.0041'},
@@ -1178,6 +1183,13 @@
       {domain:'Pearson r',status:'grounded',claim:'Pearson’s r divides the covariance of centered series by the product of their spreads.',note:'The eval in the Code Lab bug is illustrative.',sources:['pearson1895','spearman04']},
       {domain:'Frequency penalty',status:'grounded',claim:'A frequency penalty subtracts a multiple of each token’s count from its logit.',note:'The sampler in the Code Lab bug is illustrative.',sources:['openaipenalty','ctrl']},
       {domain:'Short-line ratio',status:'grounded',claim:'FineWeb drops documents where most lines are shorter than 30 characters.',note:'The filter in the Code Lab bug is illustrative.',sources:['fineweb24','fineweb2']},
+      {domain:'One-cycle peak',status:'grounded',claim:'One-cycle warms the learning rate to its peak early, by default after 30% of steps, then anneals.',note:'The run in the Code Lab bug is illustrative.',sources:['smith19onecycle','sgdr']},
+      {domain:'Shared experts',status:'grounded',claim:'DeepSeekMoE adds always-active shared experts to gated routed experts.',note:'The layer in the Code Lab bug is illustrative.',sources:['deepseekmoe24','dsv2']},
+      {domain:'CPO NLL term',status:'grounded',claim:'CPO adds a negative log-likelihood term on the preferred answer to a reference-free preference loss.',note:'The run in the Code Lab bug is illustrative.',sources:['cpo24','dpo']},
+      {domain:'DDP buckets',status:'grounded',claim:'PyTorch DDP all-reduces gradients bucket by bucket, about 25 MB each by default.',note:'The planner in the Code Lab bug is illustrative.',sources:['ptdist20','narayanan21']},
+      {domain:'chrF beta',status:'grounded',claim:'chrF is a character n-gram F-score with β = 2.',note:'The scorer in the Code Lab bug is illustrative.',sources:['popovic15','sacrebleu']},
+      {domain:'Min new tokens',status:'grounded',claim:'min_new_tokens masks the end-of-sequence token until that many tokens are generated.',note:'The sampler in the Code Lab bug is illustrative.',sources:['hfgenutils','hfgenconfig']},
+      {domain:'C4 JavaScript rule',status:'grounded',claim:'C4 removes lines that contain the word javascript.',note:'The filter in the Code Lab bug is illustrative.',sources:['raffel20','dodge21']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
