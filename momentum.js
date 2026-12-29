@@ -498,7 +498,8 @@ function leagueBoost(n,w){const b=state.leagueBoost?.[n];return b&&w<=Number(b.u
 // License offers: every fourth week, while you lead the league, a rival asks to license your best model.
 const LICENSE_CASH_M=.4,LICENSE_PTS=4,LICENSE_WEEKS=4;
 function checkLicenseOffer(){const w=weekNumber(state.day),o=state.licenseOffer;if(o&&o.week<w){state.licenseOffer=null;return true}if(o||w%4!==0||(Number(state.licenseWeek)||0)>=w||leagueRank()!==1)return false;state.licenseWeek=w;state.licenseOffer={week:w,lab:LEAGUE_LABS[(w/4-1)%LEAGUE_LABS.length][0]};return true}
-function licenseHtml(){const o=state.licenseOffer;if(!o)return '';return `<div class="license-offer" data-license="${esc(o.lab)}"><div class="lo-head"><span>WEEK ${o.week} OFFER</span><b>${esc(o.lab)} wants to license your best model</b></div><div class="lo-opts"><button data-testid="license-take" onclick="answerLicense('take')"><b>License it</b><small>+${money(LICENSE_CASH_M)} now, and ${esc(o.lab)} gains ${LICENSE_PTS} points for ${LICENSE_WEEKS} weeks</small></button><button data-testid="license-pass" onclick="answerLicense('pass')"><b>Keep it</b><small>Nothing changes</small></button></div></div>`}
+function licenseLead(lab){const rows=leagueRows(),me=rows.find(r=>r[2]),them=rows.find(r=>r[0]===lab);if(!me||!them)return '';const d=me[1]-them[1];if(d<=0)return `You are level with ${esc(lab)}, so the boost would put them past you.`;return d>LICENSE_PTS?`You lead ${esc(lab)} by ${d}, so the boost leaves you ahead.`:`You lead ${esc(lab)} by ${d}, so the boost could put them past you.`}
+function licenseHtml(){const o=state.licenseOffer;if(!o)return '';const lead=licenseLead(o.lab);return `<div class="license-offer" data-license="${esc(o.lab)}"><div class="lo-head"><span>WEEK ${o.week} OFFER</span><b>${esc(o.lab)} wants to license your best model</b></div>${lead?`<p class="lo-lead">${lead}</p>`:''}<div class="lo-opts"><button data-testid="license-take" onclick="answerLicense('take')"><b>License it</b><small>+${money(LICENSE_CASH_M)} now, and ${esc(o.lab)} gains ${LICENSE_PTS} points for ${LICENSE_WEEKS} weeks</small></button><button data-testid="license-pass" onclick="answerLicense('pass')"><b>Keep it</b><small>Nothing changes</small></button></div></div>`}
 function answerLicense(c){const o=state.licenseOffer;if(!o||(c!=='take'&&c!=='pass'))return;if(c==='take'){state.cashM=Math.round(((Number(state.cashM)||0)+LICENSE_CASH_M)*100)/100;state.leagueBoost ||= {};state.leagueBoost[o.lab]={pts:LICENSE_PTS,until:o.week+LICENSE_WEEKS-1};state.licenses=(Number(state.licenses)||0)+1;log(`🤝 Licensed your best model to ${o.lab}: +${money(LICENSE_CASH_M)}. ${o.lab} gains ${LICENSE_PTS} league points until week ${o.week+LICENSE_WEEKS-1}.`)}else log(`🤝 You kept your best model to yourself; ${o.lab} looks elsewhere.`);state.licenseOffer=null;save();render()}
 DECISION_SELECTORS.push('.license-offer');
 const licenseRender=render;
@@ -531,7 +532,7 @@ claimHonor=function(id){const a=honorsClaimed();paintClaimHonor(id);const b=hono
 function recordSeason(r){if(!r||!Number(r.n))return false;const h=state.seasonHistory ||= [];if(h.some(x=>x.n===r.n))return false;h.push({n:r.n,models:Number(r.models)||0,best:Number(r.best)||0,rank:Number(r.rank)||0});if(h.length>12)h.splice(0,h.length-12);return true}
 const historyCheckSeason=checkSeason;
 checkSeason=function(){const out=historyCheckSeason.apply(this,arguments);if(state.seasonRecap)recordSeason(state.seasonRecap);return out};
-function seasonHistoryHtml(){const h=state.seasonHistory||[];if(!h.length)return '';return `<table class="season-history"><caption>Season history</caption><thead><tr><th scope="col">Season</th><th scope="col">Models</th><th scope="col">Best</th><th scope="col">League</th></tr></thead><tbody>${h.slice().reverse().map(r=>`<tr><td>${r.n}</td><td>${r.models}</td><td>${r.best||'–'}</td><td>${r.rank?`#${r.rank}`:'–'}</td></tr>`).join('')}</tbody></table>`}
+function seasonHistoryHtml(){const h=state.seasonHistory||[];if(!h.length)return '';return `<table class="season-history"><caption>Season history</caption><thead><tr><th scope="col">Season</th><th scope="col">Models</th><th scope="col">Best</th><th scope="col">League</th></tr></thead><tbody>${h.slice().reverse().map(r=>`<tr${r.best&&r.best===Math.max(...h.map(x=>x.best))?' class="best"':''}><td>${r.n}</td><td>${r.models}</td><td>${r.best||'–'}</td><td>${r.rank?`#${r.rank}`:'–'}</td></tr>`).join('')}</tbody></table>`}
 const historyRecordsHtml=labRecordsHtml;
 labRecordsHtml=function(){const h=historyRecordsHtml(),t=seasonHistoryHtml();return h&&t?h.replace(/<\/details>$/,`${t}</details>`):h};
 // The weekly recap says what it takes to move up the league.
@@ -541,4 +542,11 @@ recapLeagueLine=function(){const h=gapRecapLine(),g=leagueGapLine();return h&&g?
 function endLeagueBoosts(){const b=state.leagueBoost;if(!b)return false;const w=weekNumber(state.day);let n=0;for(const [lab,v] of Object.entries(b)){if(w>Number(v.until)){delete b[lab];log(`📉 ${lab}'s license boost ended; its league score is back to its own work.`);n++}}return n>0}
 const boostRender=render;
 render=function(){if(state.started&&endLeagueBoosts())save();boostRender()};
+// League promotion: four weeks at the top brings a stronger lab into the league.
+const AURORA=['Aurora Research',1.05,4];
+function checkAurora(){if(state.auroraJoined||(Number(state.weeksTop)||0)<4)return false;state.auroraJoined=true;log(`🌅 ${AURORA[0]} joins the lab league after your four weeks on top. They start strong.`);return true}
+const auroraRows=leagueRows;
+leagueRows=function(){const rows=auroraRows();if(!state.auroraJoined||!rows.length)return rows;const hx=rows.find(r=>r[0]==='Helix');const base=hx?hx[1]:rows[0][1];const w=weekNumber(state.day);rows.push([AURORA[0],Math.round(base*AURORA[1])+(w%AURORA[2]),false]);return rows.sort((a,b)=>b[1]-a[1]||(b[2]?1:0)-(a[2]?1:0))};
+const auroraRender=render;
+render=function(){if(state.started&&checkAurora())save();auroraRender()};
 ensureMomentum();save();render();
