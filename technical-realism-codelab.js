@@ -1,6 +1,15 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      mixout20:{title:'Lee et al. (2020): Mixout, Effective Regularization to Finetune Large-scale Pretrained Language Models',url:'https://arxiv.org/abs/1909.11299'},
+      deltanet24:{title:'Yang et al. (2024): Parallelizing Linear Transformers with the Delta Rule over Sequence Length',url:'https://arxiv.org/abs/2406.06484'},
+      fastweights21:{title:'Schlag et al. (2021): Linear Transformers Are Secretly Fast Weight Programmers',url:'https://arxiv.org/abs/2102.11174'},
+      odin24:{title:'Chen et al. (2024): ODIN, Disentangled Reward Mitigates Hacking in RLHF',url:'https://arxiv.org/abs/2402.07319'},
+      gspmd21:{title:'Xu et al. (2021): GSPMD, General and Scalable Parallelization for ML Computation Graphs',url:'https://arxiv.org/abs/2105.04663'},
+      meshtf18:{title:'Shazeer et al. (2018): Mesh-TensorFlow, Deep Learning for Supercomputers',url:'https://arxiv.org/abs/1811.02084'},
+      bertscore20:{title:'Zhang et al. (2020): BERTScore, Evaluating Text Generation with BERT',url:'https://arxiv.org/abs/1904.09675'},
+      hydra24:{title:'Ankner et al. (2024): Hydra, Sequentially-Dependent Draft Heads for Medusa Decoding',url:'https://arxiv.org/abs/2402.05109'},
+      deita24:{title:'Liu et al. (2024): What Makes Good Data for Alignment? A Comprehensive Study of Automatic Data Selection in Instruction Tuning',url:'https://arxiv.org/abs/2312.15685'},
       bitnet158:{title:'Ma et al. (2024): The Era of 1-bit LLMs, All Large Language Models are in 1.58 Bits',url:'https://arxiv.org/abs/2402.17764'},
       bitnet23:{title:'Wang et al. (2023): BitNet, Scaling 1-bit Transformers for Large Language Models',url:'https://arxiv.org/abs/2310.11453'},
       xlstm24:{title:'Beck et al. (2024): xLSTM, Extended Long Short-Term Memory',url:'https://arxiv.org/abs/2405.04517'},
