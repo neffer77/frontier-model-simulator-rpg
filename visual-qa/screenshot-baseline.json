@@ -7,14 +7,14 @@
   "responsiveMatrixVersion": 1,
   "playwrightVersion": "1.54.2",
   "expectedCaptureCount": 255,
-  "generatedAt": "2026-12-29T12:54:45Z",
-  "promotedAt": "2026-12-29T12:54:45.000Z",
+  "generatedAt": "2026-12-29T13:03:06Z",
+  "promotedAt": "2026-12-29T13:03:06.000Z",
   "promotion": {
     "item": "13.17",
     "reviewed": true,
     "reviewedBy": "Claude (AI reviewer)",
     "candidateSha256": "bc70e1cb42764caaffcce946621c1c1cdb60d8ab5bc4c00f65149b617a14dd8f",
-    "candidateFile": "CI run for cc7a6c8 (screenshot regression)"
+    "candidateFile": "CI run for 4727a33 (screenshot regression)"
   },
   "capturePolicy": {
     "routes": "Every visual-qa/inventory.json screen in graduated empty state",
@@ -1980,7 +1980,7 @@
       "screenId": null
     },
     "tablet/run-archive": {
-      "sha256": "be0c7157a31740123038a8122d80346a279d5bbe2d4dd8417b0783103583d851",
+      "sha256": "6ae12792ef73dfbe0ecb271286412d16801bedbd38ea2019561978a5edb0d6b4",
       "width": 834,
       "height": 1112,
       "bytes": 179497,
@@ -3230,10 +3230,10 @@
       "screenId": null
     },
     "wide/training-incident": {
-      "sha256": "7ad0b9c645806a434b3a52c2bd9ec0a663788129fc9126a422a66233424567c6",
+      "sha256": "ae53653144577f3bb0be9a3cb67f8d4f4a6239827285fd4d7dfefdbd860b0029",
       "width": 1920,
       "height": 5298,
-      "bytes": 2690556,
+      "bytes": 2698823,
       "label": "Training incident investigation",
       "stateClasses": [
         "error",
@@ -3243,10 +3243,10 @@
       "screenId": null
     },
     "wide/technical-explainer": {
-      "sha256": "917ece8752a26cf5f08c0da41f935f931b759e31584335b879403d7cf686a1b4",
+      "sha256": "3abc2b41a488879ccb3ec667f5db5404a77c739665a4b083a617e11539296ec7",
       "width": 1920,
       "height": 5451,
-      "bytes": 2626243,
+      "bytes": 2634999,
       "label": "Technical explainer modal",
       "stateClasses": [
         "populated"
@@ -3255,10 +3255,10 @@
       "screenId": null
     },
     "wide/milestone": {
-      "sha256": "f64d0245288cb7976413d1996dba4bed0512632e667e6c3d7f6d0b2a3102bc6d",
+      "sha256": "3b20c1fa55c5555ee72ae32596a9cc3cea21143f04f1a3469e02eb7156e54fae",
       "width": 1920,
       "height": 5451,
-      "bytes": 2592467,
+      "bytes": 2602880,
       "label": "Milestone celebration overlay",
       "stateClasses": [
         "populated"
@@ -3267,10 +3267,10 @@
       "screenId": null
     },
     "wide/company-priority": {
-      "sha256": "f64b46de82622bdc3ae56368a7c55b6d5d771b7c51752a8ead6f832c09ed9a0c",
+      "sha256": "121e41b3da19c25108c0fdd8a91c5b6d63afd6bb8ebc58121376b5b050e38afb",
       "width": 1920,
       "height": 5451,
-      "bytes": 2630684,
+      "bytes": 2640151,
       "label": "Company priority decision",
       "stateClasses": [
         "populated",
@@ -3280,10 +3280,10 @@
       "screenId": null
     },
     "wide/realism-audit": {
-      "sha256": "2a587710e54a43a9c48d741b062f97551a5ab2cd836669600acf5b1f124cada9",
+      "sha256": "67488a960588e20df71d072a0fb8c1bce45e4c5f582dcb531c813ead79032d65",
       "width": 1920,
-      "height": 83099,
-      "bytes": 16947330,
+      "height": 83967,
+      "bytes": 17440956,
       "label": "Technical Realism Audit",
       "stateClasses": [
         "populated"
@@ -3292,10 +3292,10 @@
       "screenId": null
     },
     "wide/run-archive": {
-      "sha256": "08f24331f298d1578a8fd40f6926ca45ed697f96944963b32219541487e70f34",
+      "sha256": "8ab59d031e350bed5e40a8b9342b64500c9f384dbf839eb50ed2fcdd93a4dc62",
       "width": 1920,
       "height": 1080,
-      "bytes": 311652,
+      "bytes": 311657,
       "label": "Run Archive / New Game+",
       "stateClasses": [
         "empty",
