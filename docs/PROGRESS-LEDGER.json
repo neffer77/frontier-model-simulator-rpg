@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "51f988e1c6ba8db5461c590fabfdfe2f646b958c",
+  "main_sha": "fd2f2a511c37ffe978c938d3659ad2104146defd",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "51f988e1c6ba8db5461c590fabfdfe2f646b958c",
+  "latest_deployed_sha": "fd2f2a511c37ffe978c938d3659ad2104146defd",
   "items": [
     {
       "id": "P5.0",
@@ -2147,6 +2147,17 @@
         "PR #358: season rivals, a Rival tag and line on the league card, a lead streak, a Rivalry honor, rivals in lab records, and Code Lab bugs 833 to 839",
         "PR #359: passing your rival pays an insight, the rival gap on the league card, a rival row in the season recap, the longest lead streak record, and Code Lab bugs 840 to 846",
         "#358's deploy stopped on a timing-sensitive save-migration check; #359 waits for the layers before asserting, and both went live at 51f988e (19:18 UTC, 11:18 AM Pacific)"
+      ]
+    },
+    {
+      "id": "MIX.game-21-bugs-847-853",
+      "status": "verified",
+      "verified_sha": "fd2f2a511c37ffe978c938d3659ad2104146defd",
+      "blockers": [],
+      "evidence": [
+        "PR #360: Code Lab fixes add up to 3 league points a week, an edge line on the league card, a Scholar honor, and Code Lab bugs 847 to 853 with seven realism cards",
+        "Realism cards split into technical-realism-codelab.js and technical-realism-codelab-2.js to stay under the 300 KB per-file budget; Claude reviewed 75 changed captures",
+        "Live on Pages at fd2f2a5 (deploy finished 19:46 UTC, 11:46 AM Pacific)"
       ]
     }
   ]
