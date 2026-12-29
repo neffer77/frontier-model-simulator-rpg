@@ -801,6 +801,15 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   assert.match(mom,/\{id:'league',name:'League leader',goal:'Lead the lab league',need:1,stat:'league',insight:2,rep:3\}/);assert.match(mom,/\{id:'challenger',name:'Challenger',goal:'Win 2 Helix challenges',need:2,stat:'challenges',insight:3,rep:3\}/);
   assert.ok(mom.includes("if(k==='league')return state.leagueTop?1:0;if(k==='challenges')return Number(state.challengesWon)||0;"));assert.ok(mom.includes('s.beat=true;state.challengesWon=(Number(state.challengesWon)||0)+1;'));
   for(const sel of ['.run-crunch.tired .team-dinner','.lab-hq .hq-pennant path:not(.hq-line)'])assert.ok(mcss.includes(sel+'{'),sel);assert.ok(mcss.includes('@media (min-width:480px){.lab-focus .lf-opts{grid-template-columns:repeat(2,minmax(0,1fr))}'));assert.ok(mcss.includes('@media (min-width:720px){.lab-focus .lf-opts{grid-template-columns:repeat(4,minmax(0,1fr))}}'))}
+{const mom=read('momentum.js');const line=k=>{const i=mom.indexOf(k);assert.ok(i>=0,k);return mom.slice(i,mom.indexOf('\n',i))};
+  const money=n=>`$${Number(n).toFixed(2)}M`,weekNumber=x=>Math.floor(Math.max(0,(Number(x)||1)-1)/7)+1;
+  const st={company:'Orbit',day:3,cashM:1,models:[{score:90,rival:80}],feed:[]};
+  const api=new Function('state','log','weekNumber','money',`${line('const LEAGUE_LABS=')};${line('const LEAGUE_PRIZE_M=')};${grab(mom,'leagueRows')};${grab(mom,'leagueRank')};${grab(mom,'leagueNewsLine')};${grab(mom,'payLeague')};return {leagueNewsLine,payLeague}`)(st,m=>st.feed.unshift(m),weekNumber,money);
+  assert.equal(api.leagueNewsLine(2),'📰 Northwind AI shipped a model scoring 76.');assert.equal(api.payLeague(),false,'the first look starts the week count');assert.equal(st.leagueWeek,1);
+  st.day=8;assert.equal(api.payLeague(),true);assert.equal(st.cashM,1.1);assert.deepEqual(st.feed.slice(0,2),['🏆 League prize for week 2: +$0.10M for #1.','📰 Northwind AI shipped a model scoring 77.']);assert.equal(api.payLeague(),false,'once a week');
+  st.models.push({score:60,rival:95});st.day=15;api.payLeague();assert.equal(st.feed[0],'📰 Quill Labs shipped a model scoring 84.','third place pays nothing');assert.equal(st.cashM,1.1);
+  st.models=[];st.day=22;assert.equal(api.payLeague(),false,'no league before the first model');
+  assert.ok(mom.includes("head.textContent+=` · #1 pays ${money(LEAGUE_PRIZE_M[0])} a week, #2 ${money(LEAGUE_PRIZE_M[1])}`"))}
 console.log('run call streak checks passed');
 
 

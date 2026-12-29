@@ -478,4 +478,10 @@ labHqParts=function(){const p=pennantHqParts();p.leader=leagueRank()===1;return 
 function hqPennantSvg(p){if(!p.leader)return '';const w=140+p.tier*16,x=160-w/2,y=96-(42+p.tier*7),px=x+w-32;return `<g class="hq-pennant" data-hq="leader"><path class="hq-line" d="M${px} ${y}v-12"/><path d="M${px} ${y-12}l12 3.5-12 3.5z"/></g>`}
 const pennantHqSvg=labHqSvg;
 labHqSvg=function(p){return pennantHqSvg(p).replace(/<\/svg>$/,hqPennantSvg(p)+'</svg>')};
+// League week: each new week one rival lab's latest score makes the news, and the top two places pay prize money.
+const LEAGUE_PRIZE_M=[.1,.05];
+function leagueNewsLine(w){const rows=leagueRows();if(!rows.length)return '';const lab=LEAGUE_LABS[w%LEAGUE_LABS.length][0],row=rows.find(r=>r[0]===lab);return row?`📰 ${lab} shipped a model scoring ${row[1]}.`:''}
+function payLeague(){const w=weekNumber(state.day),last=Number(state.leagueWeek);if(!leagueRows().length)return false;if(!Number.isFinite(last)){state.leagueWeek=w;return false}if(w<=last)return false;state.leagueWeek=w;const news=leagueNewsLine(w);if(news)log(news);const k=leagueRank(),prize=LEAGUE_PRIZE_M[k-1]||0;if(prize){state.cashM=Math.round(((Number(state.cashM)||0)+prize)*100)/100;log(`🏆 League prize for week ${w}: +${money(prize)} for #${k}.`)}return true}
+const leagueWeekRender=render;
+render=function(){if(state.started&&payLeague())save();leagueWeekRender();if(!state.started)return;const head=document.querySelector('.game-shell .lab-league .lg-head span');if(head&&!head.dataset.prize){head.dataset.prize='1';head.textContent+=` · #1 pays ${money(LEAGUE_PRIZE_M[0])} a week, #2 ${money(LEAGUE_PRIZE_M[1])}`}};
 ensureMomentum();save();render();
