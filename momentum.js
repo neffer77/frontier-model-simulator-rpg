@@ -236,4 +236,16 @@ function seasonHtml(){const s=state.season;if(!s)return '';const [,need,label]=s
 function claimSeason(){const s=state.season;if(!s||s.claimed||seasonProgress()<seasonGoal(s.n)[1])return;s.claimed=true;state.research=(Number(state.research)||0)+SEASON_REWARD.research;state.cashM=Math.round(((Number(state.cashM)||0)+SEASON_REWARD.cashM)*100)/100;state.seasonsWon=(Number(state.seasonsWon)||0)+1;log(`🏁 Season ${s.n} goal met: +${SEASON_REWARD.research} insight and +${money(SEASON_REWARD.cashM)}.`);save();render()}
 const seasonRender=render;
 render=function(){if(state.started&&checkSeason())save();seasonRender();if(!state.started)return;const goals=document.querySelector('.game-shell .week-goals');if(goals&&!document.querySelector('.game-shell .season-goal'))goals.insertAdjacentHTML('beforebegin',seasonHtml())};
+// Partnerships: once the lab is Established, it picks one long-term partner. The choice lasts the whole game.
+const PARTNERS={cloud:['Cloud provider','Compute market prices 20% lower for good'],academic:['University lab','+1 research insight on every accepted paper']};
+function partnerOffered(){return !state.partner&&labTier(state.reputation)>=3}
+function partnerHtml(){if(!partnerOffered())return '';return `<div class="partner-offer"><div class="po-head"><span>PARTNERSHIP · CHOOSE ONCE</span><b>Established labs take on one long-term partner.</b></div><div class="po-opts">${Object.entries(PARTNERS).map(([id,[name,gain]])=>`<button data-testid="partner-${id}" onclick="choosePartner('${id}')"><b>${name}</b><small>${gain}</small></button>`).join('')}</div></div>`}
+function choosePartner(id){if(!partnerOffered()||!PARTNERS[id])return;state.partner=id;log(`🤝 New partner: ${PARTNERS[id][0]}. ${PARTNERS[id][1]}.`);save();render()}
+function partnerBadge(){const p=PARTNERS[state.partner];return p?`<p class="partner-badge">Partner: <b>${p[0]}</b> · ${p[1].charAt(0).toLowerCase()+p[1].slice(1)}</p>`:''}
+const partnerPrice=computePrice;
+computePrice=function(day){const p=partnerPrice(day);return state.partner==='cloud'?Math.round(p*.8*100)/100:p};
+const partnerPaper=submitPaper;
+submitPaper=function(v){const before=Number(state.papers?.accepted)||0;partnerPaper(v);if(state.partner==='academic'&&(Number(state.papers?.accepted)||0)>before){state.research=(Number(state.research)||0)+1;log('🎓 Your university partner co-wrote it: +1 research insight.');save();render()}};
+const partnerRender=render;
+render=function(){partnerRender();if(!state.started)return;const goals=document.querySelector('.game-shell .week-goals');if(goals&&partnerOffered()&&!document.querySelector('.game-shell .partner-offer'))goals.insertAdjacentHTML('afterend',partnerHtml());const tier=document.querySelector('.game-shell .hud .lab-tier');if(tier&&state.partner&&!document.querySelector('.game-shell .partner-badge'))tier.insertAdjacentHTML('beforeend',partnerBadge())};
 ensureMomentum();save();render();

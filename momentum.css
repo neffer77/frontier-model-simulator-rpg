@@ -134,3 +134,12 @@
 .season-goal .sg-bar i{display:block;height:100%;background:#6fb8f0}
 .season-goal p{margin:0;font-size:13px;color:#b5c7d6}
 .season-goal button{min-height:48px;justify-self:start;padding:8px 16px}
+.partner-offer{margin:12px 0;padding:14px;border:1px solid rgba(170,150,255,.35);border-radius:14px;background:rgba(34,28,60,.55)}
+.partner-offer .po-head{display:grid;gap:2px;margin-bottom:10px}
+.partner-offer .po-head span{font-size:12px;letter-spacing:.06em;color:#c4b5ff}
+.partner-offer .po-head b{font-size:15px;color:#f1edff}
+.partner-offer .po-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.partner-offer .po-opts button{min-height:52px;display:grid;gap:2px;text-align:left;padding:8px 12px}
+.partner-offer .po-opts button b{font-size:14px;line-height:1.3}
+.partner-offer .po-opts button small{font-size:12px;font-weight:400;opacity:.85}
+.hud .lab-tier .partner-badge{margin:0;font-size:12px;color:#b9b0e6}

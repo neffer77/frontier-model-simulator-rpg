@@ -523,6 +523,19 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
   state.reputation=11;api.claimSeason();assert.deepEqual([state.seasonsWon,state.research],[2,6]);
   assert(mom.includes("if(goals&&!document.querySelector('.game-shell .season-goal'))goals.insertAdjacentHTML('beforebegin',seasonHtml())"),'the season card sits above the week goals');
   assert(/\.season-goal button\{min-height:48px/.test(mcss),'the claim button is a large tap target')}
+{const mom=read('momentum.js'),mcss=read('momentum.css');const line=n=>{const i=mom.indexOf(n);assert(i>=0,n);return mom.slice(i,mom.indexOf('\n',i))};
+  const tiers=line('const LAB_TIERS=');const src=[tiers,line('const COMPUTE_PRICES='),grab(mom,'labTier'),grab(mom,'computePrice'),line('const PARTNERS='),...['partnerOffered','partnerHtml','choosePartner','partnerBadge'].map(n=>grab(mom,n)),line('const partnerPrice='),line('computePrice=function'),line('const partnerPaper='),line('submitPaper=function')].join('\n');
+  const state={day:1,reputation:29,research:0,papers:{accepted:0},feed:[]};const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;
+  const paper=v=>{if(v==='workshop')state.papers.accepted++};
+  const api=new Function('state','log','save','render','weekNumber','submitPaper',`${src};return {partnerOffered,partnerHtml,choosePartner,partnerBadge,price:d=>computePrice(d),paper:v=>submitPaper(v)}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},weekNumber,paper);
+  assert.equal(api.partnerOffered(),false,'a Rising lab gets no partner offer');assert.equal(api.partnerHtml(),'');
+  state.reputation=30;assert.match(api.partnerHtml(),/PARTNERSHIP · CHOOSE ONCE[\s\S]*Cloud provider<\/b><small>Compute market prices 20% lower for good[\s\S]*University lab<\/b><small>\+1 research insight on every accepted paper/);
+  assert.equal(api.price(1),.08);api.choosePartner('bank');assert.equal(state.partner,undefined,'an unknown partner changes nothing');
+  api.choosePartner('cloud');assert.equal(state.partner,'cloud');assert.match(state.feed[0],/^🤝 New partner: Cloud provider\. Compute market prices 20% lower for good\.$/);assert.equal(api.price(1),.06);assert.equal(api.price(8),.1);
+  api.choosePartner('academic');assert.equal(state.partner,'cloud','the choice lasts');assert.equal(api.partnerHtml(),'');assert.match(api.partnerBadge(),/Partner: <b>Cloud provider<\/b> · compute market prices 20% lower for good/);
+  api.paper('workshop');assert.equal(state.research,0,'the cloud partner adds nothing to papers');
+  state.partner='academic';api.paper('workshop');assert.equal(state.research,1);assert.match(state.feed[0],/^🎓 Your university partner co-wrote it: \+1 research insight\.$/);api.paper('skip');assert.equal(state.research,1,'no paper, no bonus');assert.equal(api.price(1),.08);
+  assert(/\.partner-offer \.po-opts button\{min-height:52px/.test(mcss),'partner choices are large tap targets')}
 console.log('run call streak checks passed');
 
 
