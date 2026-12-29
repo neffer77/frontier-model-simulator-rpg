@@ -639,6 +639,32 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   api.promoteSpecialist('pr');assert.equal(state.story,undefined,'no promotion before a hire');
   api.hireSpecialist('pr');api.hireSpecialist('pr');assert.deepEqual(state.story,[{w:3,text:'Hired a PR lead'}],'a hire is told once');
   api.promoteSpecialist('pr');api.promoteSpecialist('pr');assert.equal(state.story[0].text,'Promoted the PR lead');assert.equal(state.story.length,2,'a promotion is told once');assert.equal(saves,2);api.hireSpecialist('infra');assert.equal(state.story[0].text,'Hired an infra lead','an before a vowel')}
+{const mom=read('momentum.js'),mcss=read('momentum.css');const line=k=>{const i=mom.indexOf(k);return mom.slice(i,mom.indexOf('\n',i))};
+  const src=[line('const LAB_TIERS='),grab(mom,'labTier'),line('const EVENT_WORDS='),grab(mom,'eventPhrase'),line('const LAB_UPGRADES='),...['upgradesOpen','hasUpgrade','upgradesHtml','buyUpgrade','payUpgrades'].map(n=>grab(mom,n))].join('\n');
+  const state={day:3,reputation:10,cashM:2,research:0,compute:0,feed:[]};const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;
+  const api=new Function('state','log','save','render','money','fmt','weekNumber',`${src};return {upgradesOpen,upgradesHtml,buyUpgrade,payUpgrades}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},v=>'$'+Number(v).toFixed(2)+'M',v=>Number(v).toLocaleString('en-US'),weekNumber);
+  assert.equal(api.upgradesHtml(),'','a Seed-stage lab cannot build upgrades');api.buyUpgrade('evals');assert.equal(state.upgrades,undefined);
+  state.reputation=15;assert.match(api.upgradesHtml(),/GPU cluster wing<\/b><small>\$1\.00M · \+1,500 H100h every week[\s\S]*In-house eval suite<\/b><small>\$0\.80M · \+1 research insight every week[\s\S]*Comms team<\/b><small>\$0\.60M · \+1 reputation every week/);
+  assert.equal(api.payUpgrades(),false,'nothing to pay before the first build');
+  api.buyUpgrade('evals');assert.deepEqual([state.cashM,state.upgrades.evals,state.upgradeWeek],[1.2,1,1]);assert.match(state.feed[0],/^🏗️ Built the in-house eval suite for \$0\.80M: \+1 research insight every week\.$/);
+  api.buyUpgrade('evals');assert.equal(state.cashM,1.2,'each upgrade is built once');assert.match(api.upgradesHtml(),/data-upgrade="evals"><b>In-house eval suite<\/b><small>Built/);
+  assert.equal(api.payUpgrades(),false,'the build week pays nothing');state.day=8;assert.equal(api.payUpgrades(),true);assert.equal(state.research,1);assert.match(state.feed[0],/^🏗️ Lab upgrades paid for week 2: \+1 insight\.$/);assert.equal(api.payUpgrades(),false,'a week pays once');
+  api.buyUpgrade('cluster');state.day=22;api.payUpgrades();assert.deepEqual([state.research,state.compute],[3,3000],'two missed weeks both pay');
+  assert(mom.includes("anchor.insertAdjacentHTML('afterend',upgradesHtml())"));assert(/\.lab-upgrades \.sp-opts button,\.lab-upgrades \.sp-hired\{min-height:52px/.test(mcss))}
+{const mom=read('momentum.js'),mcss=read('momentum.css');const line=k=>{const i=mom.indexOf(k);return mom.slice(i,mom.indexOf('\n',i))};
+  const src=[line('const LAB_TIERS='),grab(mom,'labTier'),...['contractFor','offerContract','contractHtml','answerContract','deliverContract'].map(n=>grab(mom,n))].join('\n');
+  const state={day:3,reputation:15,cashM:1,models:[],feed:[]};const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;const story=[];
+  const api=new Function('state','log','save','render','money','weekNumber','bestModelScore','addStory',`${src};return {offerContract,contractHtml,answerContract,deliverContract}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},v=>'$'+Number(v).toFixed(2)+'M',weekNumber,()=>state.models.reduce((m,x)=>Math.max(m,x.score),0),t=>story.unshift(t));
+  state.day=15;assert.equal(api.offerContract(),false,'no contract before the first model');state.models.push({name:'Nova-1',score:61.6});
+  state.day=8;assert.equal(api.offerContract(),false,'week 2 offers no contract');state.day=15;assert.equal(api.offerContract(),true);assert.deepEqual(state.contract,{week:3,until:5,need:65,rewardM:.6,status:'offered'});assert.equal(api.offerContract(),false,'one at a time');
+  let html=api.contractHtml();assert.match(html,/class="contract contract-offer"[\s\S]*WEEK 3 CONTRACT<\/span><b>A client wants a model scoring 65 or more by the end of week 5<\/b>[\s\S]*Take the contract<\/b><small>Pays \$0\.60M on delivery · nothing lost if you miss/);
+  api.answerContract('bogus');assert.equal(state.contract.status,'offered');api.answerContract('take');assert.equal(state.contract.status,'active');assert.match(api.contractHtml(),/contract-active[\s\S]*UNTIL WEEK 5<\/span><b>Ship a model scoring 65 or more<\/b><\/div><p>Pays \$0\.60M when it ships\. Your best so far is 62\.<\/p>/);
+  state.models.push({name:'Nova-2',score:64});assert.equal(api.deliverContract(),false,'a model below the bar does not deliver');
+  state.models.push({name:'Nova-3',score:66});assert.equal(api.deliverContract(),true);assert.deepEqual([state.cashM,state.contract,state.contractsDone],[1.6,null,1]);assert.match(state.feed[0],/^📝 Contract delivered: Nova-3 scored 66\. \+\$0\.60M\.$/);assert.equal(story[0],'Delivered a contract with Nova-3');
+  state.day=36;api.offerContract();assert.equal(state.contract.need,69);api.answerContract('take');state.day=50;assert.equal(api.offerContract(),false,'the last week still counts');state.day=57;assert.equal(api.offerContract(),true);assert.equal(state.contract,null,'a missed contract lapses');assert.match(state.feed[0],/^📝 The contract for a 69-score model lapsed\. No penalty\.$/);assert.equal(state.cashM,1.6,'missing costs nothing');
+  api.offerContract();assert.equal(state.contract.week,9);api.answerContract('pass');assert.equal(state.contract,null);state.day=59;assert.equal(api.offerContract(),false,'a passed week does not offer again');
+  state.day=78;api.offerContract();state.day=85;api.offerContract();assert.equal(state.contract,null,'an unanswered offer expires after its week');
+  assert(mom.includes("DECISION_SELECTORS.push('.contract-offer');"),'an open offer counts as a waiting decision');assert(/\.contract \.le-opts button\{min-height:52px/.test(mcss))}
 console.log('run call streak checks passed');
 
 
