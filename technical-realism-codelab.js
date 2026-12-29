@@ -1,6 +1,13 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      hayou24:{title:'Hayou et al. (2024): LoRA+, Efficient Low Rank Adaptation of Large Models',url:'https://arxiv.org/abs/2402.12354'},
+      pagnoni24:{title:'Pagnoni et al. (2024): Byte Latent Transformer, Patches Scale Better Than Tokens',url:'https://arxiv.org/abs/2412.09871'},
+      lai24stepdpo:{title:'Lai et al. (2024): Step-DPO, Step-wise Preference Optimization for Long-chain Reasoning of LLMs',url:'https://arxiv.org/abs/2406.18629'},
+      zhang16stale:{title:'Zhang et al. (2016): Staleness-aware Async-SGD for Distributed Deep Learning',url:'https://arxiv.org/abs/1511.05950'},
+      rein23gpqa:{title:'Rein et al. (2023): GPQA, A Graduate-Level Google-Proof Q&A Benchmark',url:'https://arxiv.org/abs/2311.12022'},
+      scissor23:{title:'Liu et al. (2023): Scissorhands, Exploiting the Persistence of Importance Hypothesis for LLM KV Cache Compression at Test Time',url:'https://arxiv.org/abs/2305.17118'},
+      sachdeva24:{title:'Sachdeva et al. (2024): How to Train Data-Efficient LLMs',url:'https://arxiv.org/abs/2402.09668'},
       sanyal23:{title:'Sanyal et al. (2023): Early Weight Averaging meets High Learning Rates for LLM Pre-training',url:'https://arxiv.org/abs/2306.03241'},
       kaddour22:{title:'Kaddour (2022): Stop Wasting My Time! Saving Days of ImageNet and BERT Training with Latest Weight Averaging',url:'https://arxiv.org/abs/2209.14981'},
       raposo24:{title:'Raposo et al. (2024): Mixture-of-Depths, Dynamically allocating compute in transformer-based language models',url:'https://arxiv.org/abs/2404.02258'},
@@ -1285,6 +1292,13 @@
       {domain:'MMLU-Pro chance',status:'grounded',claim:'MMLU-Pro uses ten answer options, so random guessing scores 10%.',note:'The report in the Code Lab bug is illustrative.',sources:['wang24mmlupro','hendrycks21']},
       {domain:'TOVA eviction',status:'grounded',claim:'TOVA evicts the KV entry with the lowest attention from the current query when the cache is full.',note:'The run in the Code Lab bug is illustrative.',sources:['oren24tova','h2o23']},
       {domain:'QuRating sample',status:'grounded',claim:'QuRating samples documents with probability proportional to exp(rating / τ).',note:'The sampler in the Code Lab bug is illustrative.',sources:['wettig24','dclm24']},
+      {domain:'LoRA+ rates',status:'grounded',claim:'LoRA+ sets the learning rate of LoRA’s B matrix a fixed ratio, about 16, above A’s.',note:'The run in the Code Lab bug is illustrative.',sources:['hayou24','lora']},
+      {domain:'BLT patches',status:'grounded',claim:'The Byte Latent Transformer starts a new byte patch where next-byte entropy exceeds a threshold.',note:'The run in the Code Lab bug is illustrative.',sources:['pagnoni24','byt5']},
+      {domain:'Step-DPO prefix',status:'grounded',claim:'Step-DPO pairs a correct and a wrong step k after a prefix of the correct steps before it.',note:'The run in the Code Lab bug is illustrative.',sources:['lai24stepdpo','dpo']},
+      {domain:'Stale gradients',status:'grounded',claim:'Staleness-aware async SGD divides the learning rate by the gradient’s staleness.',note:'The run in the Code Lab bug is illustrative.',sources:['zhang16stale','mnih16']},
+      {domain:'GPQA Diamond',status:'grounded',claim:'GPQA Diamond keeps questions both experts answered correctly and most non-experts answered wrong.',note:'The filter in the Code Lab bug is illustrative.',sources:['rein23gpqa','hendrycks21']},
+      {domain:'Scissorhands',status:'grounded',claim:'Scissorhands evicts the KV entries with the lowest importance counts over a history window.',note:'The run in the Code Lab bug is illustrative.',sources:['scissor23','h2o23']},
+      {domain:'Ask-LLM score',status:'grounded',claim:'Ask-LLM scores training examples by a proxy LLM’s probability of answering yes to a quality prompt.',note:'The scorer in the Code Lab bug is illustrative.',sources:['sachdeva24','wettig24']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
