@@ -915,6 +915,13 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   assert.equal(api.payFinale(3),0,'not a finale');assert.equal(api.payFinale(4),.1);assert.equal(st.cashM,1.1);assert.equal(st.finaleWins,1);assert.equal(st.feed[0],'🎉 Season finale: the week 4 league prize pays double, +$0.10M more for #1.');
   st.leagueWeekRank=2;assert.equal(api.payFinale(8),.05);assert.equal(st.finaleWins,1,'second place is no finale win');st.leagueWeekRank=4;assert.equal(api.payFinale(12),0,'no prize below second');
   assert.match(mom,/\{id:'finisher',name:'Finisher',goal:'Top the league in 2 season finale weeks',need:2,stat:'finales',insight:3,rep:4\}/);assert.ok(mom.includes('<p class="lg-finale">Season finale week: league prizes pay double</p><ol>'));assert.ok(read('momentum.css').includes('.lab-league .lg-finale{'))}
+{const mom=read('momentum.js');const line=k=>{const i=mom.indexOf(k);assert.ok(i>=0,k);return mom.slice(i,mom.indexOf('\n',i))};
+  const wn=d=>Math.floor((Number(d)-1)/7)+1;const st={day:22,codeLab:{rewarded:{a:22,b:23,c:24,d:25,e:26,f:27,g:3}}};
+  const api=new Function('state','weekNumber',`${line('const EDGE_MAX=')};${line('const FINALE_EDGE_MAX=')};${grab(mom,'isFinaleWeek')};${grab(mom,'codeLabEdge')};${grab(mom,'edgeLine')};${grab(mom,'finaleSoon')};${line('const rallyCodeLabEdge=')};${line('codeLabEdge=function')};${line('const rallyEdgeLine=')};${line('edgeLine=function')};return {codeLabEdge:()=>codeLabEdge(),edgeLine:e=>edgeLine(e),finaleSoon}`)(st,wn);
+  assert.equal(api.codeLabEdge(),5,'finale week edge caps at +5');assert.equal(api.edgeLine(5),'Finale rally: Code Lab edge +5, the most a finale can add');assert.equal(api.edgeLine(2),'Finale rally: Code Lab edge +2 · fix 3 more for +5');assert.equal(api.edgeLine(0),'Finale rally: each bug fixed this week adds +1, up to +5');
+  st.day=15;st.codeLab.rewarded={a:15,b:16,c:17,d:18,e:19};assert.equal(api.codeLabEdge(),3,'other weeks still cap at +3');assert.equal(api.edgeLine(3),'Code Lab edge: +3 this week, the most a week can add');
+  assert.equal(api.finaleSoon(3),true);assert.equal(api.finaleSoon(4),false);assert.equal(api.finaleSoon(7),true);assert.equal(api.finaleSoon(0),false);
+  assert.ok(mom.includes('<p class="lg-finale">Season finale next week: prizes pay double</p><ol>'));assert.ok(mom.includes("rows.push(['Season finales won',Number(state.finaleWins)||0])"))}
 console.log('run call streak checks passed');
 
 

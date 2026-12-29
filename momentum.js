@@ -624,4 +624,15 @@ const finalePayLeague=payLeague;
 payLeague=function(){const w0=Number(state.leagueWeek);const out=finalePayLeague.apply(this,arguments);if(out!==false&&Number(state.leagueWeek)>w0)payFinale(w0);return out};
 const finaleLeagueHtml=leagueHtml;
 leagueHtml=function(){const h=finaleLeagueHtml();return h&&isFinaleWeek(weekNumber(state.day))?h.replace('<ol>','<p class="lg-finale">Season finale week: league prizes pay double</p><ol>'):h};
+// Finale rally: in a season finale week the Code Lab edge can add up to +5, and the week before says the finale is coming.
+const FINALE_EDGE_MAX=5;
+const rallyCodeLabEdge=codeLabEdge;
+codeLabEdge=function(){const w=weekNumber(state.day);if(!isFinaleWeek(w))return rallyCodeLabEdge();const r=(state.codeLab&&state.codeLab.rewarded)||{};let n=0;for(const k in r){if(weekNumber(Number(r[k])||1)===w)n++}return Math.min(FINALE_EDGE_MAX,n)};
+const rallyEdgeLine=edgeLine;
+edgeLine=function(e){if(!isFinaleWeek(weekNumber(state.day)))return rallyEdgeLine(e);const m=FINALE_EDGE_MAX;return e>=m?`Finale rally: Code Lab edge +${e}, the most a finale can add`:e>0?`Finale rally: Code Lab edge +${e} · fix ${m-e} more for +${m}`:`Finale rally: each bug fixed this week adds +1, up to +${m}`};
+function finaleSoon(w){return Number(w)>0&&isFinaleWeek(Number(w)+1)}
+const soonLeagueHtml=leagueHtml;
+leagueHtml=function(){const h=soonLeagueHtml();return h&&finaleSoon(weekNumber(state.day))?h.replace('<ol>','<p class="lg-finale">Season finale next week: prizes pay double</p><ol>'):h};
+const finaleRecords=labRecords;
+labRecords=function(){const rows=finaleRecords();rows.push(['Season finales won',Number(state.finaleWins)||0]);return rows};
 ensureMomentum();save();render();
