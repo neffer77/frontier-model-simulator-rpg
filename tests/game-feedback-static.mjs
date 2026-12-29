@@ -850,6 +850,15 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   const api=new Function(`${line('const LAB_PAINTS=')};${grab(mom,'paintsUnlocked')};return {paintsUnlocked}`)();
   assert.deepEqual(api.paintsUnlocked(3,4),['Forest']);assert.deepEqual(api.paintsUnlocked(4,5),[]);assert.deepEqual(api.paintsUnlocked(7,12),['Crimson','Gold']);
   assert.ok(mom.includes("log(`🎨 New lab color unlocked: ${n.join(', ')}. Pick it under your lab drawing.`)"))}
+{const mom=read('momentum.js'),mcss=read('momentum.css');const weekNumber=x=>Math.floor(Math.max(0,(Number(x)||1)-1)/7)+1;
+  const st={day:50,feed:[],leagueBoost:{'Northwind AI':{pts:4,until:7},'Quill Labs':{pts:4,until:9}}};
+  const api=new Function('state','log','weekNumber',`${grab(mom,'recordSeason')};${grab(mom,'seasonHistoryHtml')};${grab(mom,'endLeagueBoosts')};return {recordSeason,seasonHistoryHtml,endLeagueBoosts}`)(st,m=>st.feed.unshift(m),weekNumber);
+  assert.equal(api.seasonHistoryHtml(),'');assert.equal(api.recordSeason({n:1,models:3,best:72,rank:2}),true);assert.equal(api.recordSeason({n:1,models:3,best:72,rank:2}),false,'one row per season');api.recordSeason({n:2,models:1,best:0,rank:0});
+  assert.equal(api.seasonHistoryHtml(),'<table class="season-history"><caption>Season history</caption><thead><tr><th scope="col">Season</th><th scope="col">Models</th><th scope="col">Best</th><th scope="col">League</th></tr></thead><tbody><tr><td>2</td><td>1</td><td>–</td><td>–</td></tr><tr><td>1</td><td>3</td><td>72</td><td>#2</td></tr></tbody></table>');
+  for(let n=3;n<=14;n++)api.recordSeason({n,models:1,best:60,rank:1});assert.equal(st.seasonHistory.length,12,'keeps the last twelve seasons');assert.equal(st.seasonHistory[0].n,3);
+  assert.equal(api.endLeagueBoosts(),true);assert.deepEqual(Object.keys(st.leagueBoost),['Quill Labs']);assert.equal(st.feed[0],"📉 Northwind AI's license boost ended; its league score is back to its own work.");assert.equal(api.endLeagueBoosts(),false);
+  assert.ok(mom.includes("h.replace(/<\\/p>$/,` · ${g}</p>`)"));assert.ok(mom.includes("if(state.seasonRecap)recordSeason(state.seasonRecap);"));
+  for(const sel of ['.season-history','.season-history caption','.season-history th,.season-history td'])assert.ok(mcss.includes(sel+'{'),sel)}
 console.log('run call streak checks passed');
 
 

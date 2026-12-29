@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 29 December 2026 | 77 | 125 | #347 live at `1692671` (12:30 AM), #348 live at `641fc48` (1:05 AM), #349 and #350 live together at `225bfcf` (3:20 AM), #351 live at `80cdadb` (4:31 AM) |
+| 29 December 2026 | 89 | 145 | #347 live at `1692671` (12:30 AM), #348 live at `641fc48` (1:05 AM), #349 and #350 live together at `225bfcf` (3:20 AM), #351 live at `80cdadb` (4:31 AM), #352 live at `b005841` (5:39 AM) |
 | 28 December 2026 | 246 | 430 | #329 live at `449af29` (3:11 AM), #330 live at `3506ee0` (4:35 AM), #331 live at `407b518` (4:59 AM), #332 live at `e837c7b` (5:35 AM), #333 live at `fa90949` (6:00 AM), #334 live at `8bfe787` (6:25 AM), #335 live at `d040eb9` (7:02 AM), #336 live at `6daa332` (8:21 AM), #337 live at `cb07074` (8:35 AM), #338 live at `e9269d2` (9:34 AM), #339 live at `89b5b92` (10:16 AM), #340 live at `af28eae` (12:49 PM), #341 live at `e4dc875` (3:03 PM), #342 live at `fcbfe1b` (4:46 PM), #343 live at `79aa3ba` (6:29 PM), #344 live at `5a6d02e` (7:10 PM), #345 live at `20254b7` (8:55 PM), #346 live at `8111232` (11:32 PM) |
 | 27 December 2026 | 0 | 0 | No builds; the build paused on the weekly usage limit from 26 December 10:36 AM to 28 December 3 AM |
 | 26 December 2026 | 130 | 221 | #316 live at `d6f75eb` (12:21 AM), #317 live at `964fde2` (12:45 AM), #318 live at `97fb220` (1:15 AM), #319 and #320 live at `b20bbe6` (2:21 AM), #321 live at `e0d0f39` (3:09 AM), #322 live at `4e3b848` (3:27 AM), #323 live at `06b57f9` (5:47 AM), #324 live at `7cf5adc` (6:17 AM), #325 live at `2d6ac05` (7:11 AM), #326 live at `6d63209` (7:51 AM), #327 live at `fe71bd0` (8:09 AM), #328 live at `691af26` (8:38 AM) |
@@ -117,6 +117,21 @@ PR #351 (squash-merged as `80cdadb`, Pages `build-info.json` showed `gitSha` 80c
 75. **Code Lab bug 789: EAGLE draft inputs paired with the wrong token** · M · 2 · learning · PR #351
 76. **Code Lab bug 790: DSIR weights that favor text least like the target** · M · 2 · learning · PR #351
 77. **Realism audit: seven grounded cards for bugs 784 to 790** · S · 1 · learning · PR #351
+
+PR #352 (squash-merged as `b005841`, Pages `build-info.json` showed `gitSha` b005841bf4312a11be0a97bf2fb6687fed4ac556, deploy finished 5:39 AM Pacific).
+
+78. **Lab colors: paint the lab drawing, with Forest, Crimson and Gold opening at 4, 8 and 12 honors** · M · 2 · game · PR #352
+79. **The league card names the lab to pass next and by how many points** · S · 1 · game · PR #352
+80. **Lab records count models licensed** · S · 1 · game · PR #352
+81. **A claimed honor that opens a new lab color says so** · S · 1 · game · PR #352
+82. **Code Lab bug 791: Adam-mini taking the block's largest squared gradient** · M · 2 · learning · PR #352
+83. **Code Lab bug 792: an nGPT update that skips normalization** · M · 2 · learning · PR #352
+84. **Code Lab bug 793: self-rewarding pairs that mark the worst answer chosen** · M · 2 · learning · PR #352
+85. **Code Lab bug 794: ZeRO++ hpZ memory charged at 1/world** · M · 2 · learning · PR #352
+86. **Code Lab bug 795: a HELM win rate that counts the model as its own rival** · M · 2 · learning · PR #352
+87. **Code Lab bug 796: Flash-Decoding that averages chunks equally** · M · 2 · learning · PR #352
+88. **Code Lab bug 797: SemDeDup with the similarity test reversed** · M · 2 · learning · PR #352
+89. **Realism audit: seven grounded cards for bugs 791 to 797** · S · 1 · learning · PR #352
 
 ## 28 December 2026
 

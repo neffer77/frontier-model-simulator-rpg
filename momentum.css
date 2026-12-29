@@ -314,3 +314,7 @@
 .lab-hq[data-hq-paint="forest"] .hq-main{fill:#2f5a3f;stroke:#6fa585}
 .lab-hq[data-hq-paint="crimson"] .hq-main{fill:#6b2a33;stroke:#b36a74}
 .lab-hq[data-hq-paint="gold"] .hq-main{fill:#9a7a2a;stroke:#e0c06a}
+.season-history{width:100%;margin-top:8px;border-collapse:collapse;font-size:13px}
+.season-history caption{text-align:left;font-size:12px;letter-spacing:.04em;color:#9fb4c4;padding-bottom:4px}
+.season-history th,.season-history td{padding:6px 4px;text-align:left;border-top:1px solid rgba(160,190,215,.14);font-variant-numeric:tabular-nums}
+.season-history th{font-size:12px;font-weight:600;color:#9fb4c4}
