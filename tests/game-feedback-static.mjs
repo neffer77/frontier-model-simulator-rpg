@@ -552,6 +552,18 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   assert(mom.includes("(first.closest('.season-goal')||first).scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})"),'the jump respects reduced motion');
   assert(mom.includes("if(html)hud.insertAdjacentHTML('afterend',html)"),'the tray sits right under the header');
   assert(/\.decision-tray\{display:flex[^}]*min-height:48px/.test(mcss),'the tray is a full-width tap target')}
+{const mom=read('momentum.js'),mcss=read('momentum.css');const line=n=>{const i=mom.indexOf(n);assert(i>=0,n);return mom.slice(i,mom.indexOf('\n',i))};
+  const src=[line('const LAB_TIERS='),grab(mom,'labTier'),line('const SPECIALISTS='),...['specialistsOpen','hasSpecialist','specialistsHtml','hireSpecialist','specialistShipBonus'].map(n=>grab(mom,n)),line('const specialistCompleteRun='),line('completeRun=function(){const before=(state.models||[]).length;const out=specialistCompleteRun')].join('\n');
+  const state={day:3,reputation:4,cashM:1,research:0,compute:0,employees:10,models:[],feed:[]};let ships=0;const base=()=>{ships++;state.models.push({})};
+  const api=new Function('state','log','save','render','money','completeRun',`${src};return {specialistsOpen,specialistsHtml,hireSpecialist,ship:()=>completeRun()}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},v=>'$'+Number(v).toFixed(2)+'M',base);
+  assert.equal(api.specialistsOpen(),false,'a Garage startup cannot hire specialists yet');assert.equal(api.specialistsHtml(),'');api.hireSpecialist('pr');assert.equal(state.specialists,undefined);
+  state.reputation=5;assert.match(api.specialistsHtml(),/Research scientist<\/b><small>\$0\.60M · \+1 research insight per shipped model[\s\S]*Infra lead<\/b><small>\$0\.50M · \+2,000 H100h back per shipped model[\s\S]*PR lead<\/b><small>\$0\.40M · \+1 reputation per shipped model/);
+  api.ship();assert.deepEqual([ships,state.research,state.feed.length],[1,0,0],'with no specialists a ship adds nothing extra');
+  api.hireSpecialist('scientist');assert.deepEqual([state.cashM,state.employees,state.specialists.scientist],[.4,11,3]);assert.match(state.feed[0],/^🧑‍💼 Hired a research scientist for \$0\.60M: \+1 research insight per shipped model\.$/);
+  api.hireSpecialist('scientist');assert.equal(state.cashM,.4,'each specialist is hired once');api.hireSpecialist('infra');assert.equal(state.specialists.infra,undefined,'too little cash');assert.match(api.specialistsHtml(),/data-specialist="scientist"><b>Research scientist<\/b><small>Hired[\s\S]*data-testid="hire-infra" onclick="hireSpecialist\('infra'\)" disabled/);
+  api.hireSpecialist('pr');api.ship();assert.deepEqual([state.research,state.reputation,state.compute],[1,6,0]);assert.match(state.feed[0],/^🧑‍💼 Your specialists added \+1 research insight, \+1 reputation\.$/);
+  state.cashM=1;api.hireSpecialist('infra');api.ship();assert.deepEqual([state.research,state.reputation,state.compute],[2,7,2000]);
+  assert(mom.includes("anchor.insertAdjacentHTML('afterend',specialistsHtml())"),'specialists sit under the compute market');assert(/\.specialists \.sp-opts button,\.specialists \.sp-hired\{min-height:52px/.test(mcss))}
 console.log('run call streak checks passed');
 
 

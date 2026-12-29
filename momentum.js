@@ -261,4 +261,15 @@ function decisionTrayHtml(n){return n<2?'':`<button class="decision-tray" data-t
 function jumpToDecision(){const first=waitingDecisions(document)[0];if(!first)return;const calm=!!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;(first.closest('.season-goal')||first).scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})}
 const trayRender=render;
 render=function(){trayRender();if(!state.started)return;const hud=document.querySelector('.game-shell .hud');if(!hud||document.querySelector('.game-shell .decision-tray'))return;const html=decisionTrayHtml(waitingDecisions(document).length);if(html)hud.insertAdjacentHTML('afterend',html)};
+// Specialists: from Seed-stage lab, hire up to three specialists once each. Each pays off on every model you ship.
+const SPECIALISTS=[['scientist','Research scientist',.6,'+1 research insight per shipped model'],['infra','Infra lead',.5,'+2,000 H100h back per shipped model'],['pr','PR lead',.4,'+1 reputation per shipped model']];
+function specialistsOpen(){return labTier(state.reputation)>=1}
+function hasSpecialist(id){return !!state.specialists?.[id]}
+function specialistsHtml(){if(!specialistsOpen())return '';const cash=Number(state.cashM)||0;return `<div class="specialists"><div class="sp-head"><b>Specialists</b><span>Hire each once. They pay off on every model you ship.</span></div><div class="sp-opts">${SPECIALISTS.map(([id,name,cost,gain])=>hasSpecialist(id)?`<div class="sp-hired" data-specialist="${id}"><b>${name}</b><small>Hired · ${gain}</small></div>`:`<button data-testid="hire-${id}" onclick="hireSpecialist('${id}')"${cash<cost?' disabled':''}><b>${name}</b><small>${money(cost)} · ${gain}</small></button>`).join('')}</div></div>`}
+function hireSpecialist(id){const s=SPECIALISTS.find(x=>x[0]===id);if(!s||!specialistsOpen()||hasSpecialist(id)||(Number(state.cashM)||0)<s[2])return;state.cashM=Math.round(((Number(state.cashM)||0)-s[2])*100)/100;state.specialists ||= {};state.specialists[id]=state.day||1;state.employees=(Number(state.employees)||0)+1;log(`🧑‍💼 Hired a ${s[1].toLowerCase()} for ${money(s[2])}: ${s[3]}.`);save();render()}
+function specialistShipBonus(){const parts=[];if(hasSpecialist('scientist')){state.research=(Number(state.research)||0)+1;parts.push('+1 research insight')}if(hasSpecialist('infra')){state.compute=(Number(state.compute)||0)+2000;parts.push('+2,000 H100h')}if(hasSpecialist('pr')){state.reputation=(Number(state.reputation)||0)+1;parts.push('+1 reputation')}if(parts.length)log(`🧑‍💼 Your specialists added ${parts.join(', ')}.`);return parts.length}
+const specialistCompleteRun=completeRun;
+completeRun=function(){const before=(state.models||[]).length;const out=specialistCompleteRun.apply(this,arguments);if((state.models||[]).length>before){specialistShipBonus();save()}return out};
+const specialistRender=render;
+render=function(){specialistRender();if(!state.started)return;const anchor=document.querySelector('.game-shell .compute-market');if(anchor&&specialistsOpen()&&!document.querySelector('.game-shell .specialists'))anchor.insertAdjacentHTML('afterend',specialistsHtml())};
 ensureMomentum();save();render();

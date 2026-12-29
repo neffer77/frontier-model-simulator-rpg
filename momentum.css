@@ -151,3 +151,12 @@
 .compute-market .cm-trend i{flex:1;max-width:22px;border-radius:3px 3px 0 0;background:rgba(160,190,215,.35)}
 .compute-market .cm-trend i.cheap{background:rgba(120,231,187,.6)}
 .compute-market .cm-trend i.now{outline:1px solid #e8f3ff;outline-offset:1px}
+.specialists{margin-top:12px;padding-top:12px;border-top:1px solid rgba(160,190,215,.18);display:grid;gap:8px}
+.specialists .sp-head{display:grid;gap:2px}
+.specialists .sp-head b{font-size:14px;color:#e8f3ff}
+.specialists .sp-head span{font-size:12px;color:#9fb4c4}
+.specialists .sp-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.specialists .sp-opts button,.specialists .sp-hired{min-height:52px;display:grid;gap:2px;text-align:left;padding:8px 12px}
+.specialists .sp-opts small,.specialists .sp-hired small{font-size:12px;font-weight:400;opacity:.85}
+.specialists .sp-opts button[disabled]{opacity:.5}
+.specialists .sp-hired{border:1px solid rgba(120,231,187,.4);border-radius:10px;color:#cfeee0}
