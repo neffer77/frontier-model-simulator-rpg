@@ -1,4 +1,4 @@
 {
-  "keys": ["*"],
-  "focus": [".lab-league", ".lab-focus", ".lab-hq", ".season-goal", ".run-crunch", ".hud .lab-tier", ".week-recap", ".whats-new"]
+  "keys": ["wide/company-populated", "wide/company-priority", "wide/milestone", "wide/technical-explainer", "wide/training-incident"],
+  "focus": [".lab-league", ".lab-focus"]
 }
