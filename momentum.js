@@ -441,4 +441,23 @@ const challengeSeasonHtml=seasonHtml;
 seasonHtml=function(){const h=challengeSeasonHtml();if(!h)return h;const c=helixChallengeHtml();return c?h.replace(/<\/div>$/,c+'</div>'):h};
 const challengeCompleteRun=completeRun;
 completeRun=function(){const before=(state.models||[]).length;if(state.season&&(state.models||[]).length)seasonTarget();const out=challengeCompleteRun.apply(this,arguments);const ms=state.models||[];if(ms.length>before&&checkHelixChallenge(ms[ms.length-1]))save();return out};
+// Season recap: when a season ends, one card sums it up until Done.
+const recapCheckSeason=checkSeason;
+checkSeason=function(){const old=state.season?Object.assign({},state.season):null;const out=recapCheckSeason.apply(this,arguments);if(out&&old&&Number(old.n)&&state.season&&state.season.n>old.n){state.seasonRecap={n:old.n,models:Math.max(0,(state.models||[]).length-(Number(old.models)||0)),reputation:(Number(state.reputation)||0)-(Number(old.reputation)||0),goal:!!old.claimed,helix:!!old.beat,rank:leagueRank()||0}}return out};
+function seasonRecapHtml(){const r=state.seasonRecap;if(!r)return '';const items=[['Models shipped',String(r.models)],['Reputation',signed(r.reputation)],['Season goal',r.goal?'Claimed':'Not claimed'],['Helix challenge',r.helix?'Won':'Missed']];if(r.rank)items.push(['League rank',`#${r.rank}`]);return `<div class="season-recap" data-season-recap="${r.n}"><div class="sr-head"><span>SEASON ${r.n} RECAP</span><button data-testid="season-recap-close" onclick="closeSeasonRecap()" aria-label="Close the season ${r.n} recap">Done</button></div><dl>${items.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>`}
+function closeSeasonRecap(){if(!state.seasonRecap)return;state.seasonRecap=null;save();render()}
+const seasonRecapRender=render;
+render=function(){seasonRecapRender();if(!state.started||!state.seasonRecap)return;const goal=document.querySelector('.game-shell .season-goal');if(goal&&!document.querySelector('.game-shell .season-recap'))goal.insertAdjacentHTML('beforebegin',seasonRecapHtml())};
+// The weekly recap shows your lab league place.
+function recapLeagueLine(){const n=leagueRows().length;if(!n)return '';const k=leagueRank();return `<p class="wr-league">Lab league: ${k===1?'you lead':`#${k} of ${n}`}</p>`}
+const recapLeagueHtml=weekRecapHtml;
+weekRecapHtml=function(){const html=recapLeagueHtml();if(!html)return html;const line=recapLeagueLine();return line?html.replace(/<\/div>$/,line+'</div>'):html};
+// An unchosen lab focus counts as a waiting decision.
+DECISION_SELECTORS.push('.lab-focus[data-focus=""]');
+// Lab records keep your best league place.
+function trackLeagueBest(){const k=leagueRank();if(!k)return false;const b=Number(state.leagueBest);if(b&&b<=k)return false;state.leagueBest=k;return true}
+const leagueRecords=labRecords;
+labRecords=function(){const rows=leagueRecords();const b=Number(state.leagueBest);rows.push(['Best lab league place',b?`#${b}`:'None yet']);return rows};
+const leagueBestRender=render;
+render=function(){if(state.started&&trackLeagueBest())save();leagueBestRender()};
 ensureMomentum();save();render();

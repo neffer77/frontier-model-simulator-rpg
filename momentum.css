@@ -269,3 +269,12 @@
 .lab-hq .hq-trophy path,.lab-hq .hq-trophy rect{fill:#f5c451}
 .season-goal .sg-helix{color:#c9b8ff}
 .season-goal .sg-helix[data-beat]{color:#9fe7b8}
+.season-recap{margin:12px 0;padding:14px;border:1px solid rgba(201,184,255,.4);border-radius:14px;background:rgba(40,30,70,.45);display:grid;gap:10px}
+.season-recap .sr-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.season-recap .sr-head span{font-size:12px;letter-spacing:.06em;color:#c9b8ff}
+.season-recap .sr-head button{flex:0 0 auto;width:auto;min-height:44px;padding:8px 16px;white-space:nowrap}
+.season-recap dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+.season-recap dl div{display:grid;gap:2px}
+.season-recap dt{font-size:12px;color:#a99fc9}
+.season-recap dd{margin:0;font-size:15px;font-weight:600;color:#f1ecff}
+.week-recap .wr-league{margin:8px 0 0;font-size:13px;color:#9fd8ff}

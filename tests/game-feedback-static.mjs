@@ -763,6 +763,20 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   assert.equal(hc.checkHelixChallenge({name:'Orbit-2',score:64}),false,'tying the target is not enough');assert.equal(hc.checkHelixChallenge({name:'Orbit-3',score:65}),true);assert.equal(hs.reputation,3);assert.equal(hs.feed[0],'⚔️ Helix challenge won: Orbit-3 scored above 64. +2 reputation.');assert.equal(hc.checkHelixChallenge({name:'x',score:99}),false,'once a season');
   assert.equal(hc.helixChallengeHtml(),'<p class="sg-helix" data-target="64" data-beat="1">Helix challenge won: you shipped a model above 64.</p>');
   for(const sel of ['.hud .lab-tier .lt-next','.lab-league li.me','.lab-focus .lf-opts button[aria-pressed="true"]','.lab-hq .hq-trophy path','.season-goal .sg-helix'])assert.ok(mcss.includes(sel+'{')||mcss.includes(sel+','),sel)}
+{const mom=read('momentum.js'),mcss=read('momentum.css');const line=k=>{const i=mom.indexOf(k);assert.ok(i>=0,k);return mom.slice(i,mom.indexOf('\n',i))};
+  const signed=(v)=>(v>0?'+':'')+v;let saves=0;
+  const sr={seasonRecap:{n:2,models:3,reputation:5,goal:true,helix:false,rank:2}};const api=new Function('state','signed','save','render',`${grab(mom,'seasonRecapHtml')};${grab(mom,'closeSeasonRecap')};return {seasonRecapHtml,closeSeasonRecap}`)(sr,signed,()=>{saves++},()=>{});
+  const h=api.seasonRecapHtml();assert.match(h,/^<div class="season-recap" data-season-recap="2"><div class="sr-head"><span>SEASON 2 RECAP<\/span><button data-testid="season-recap-close"/);
+  assert.ok(h.includes('<div><dt>Models shipped</dt><dd>3</dd></div><div><dt>Reputation</dt><dd>+5</dd></div><div><dt>Season goal</dt><dd>Claimed</dd></div><div><dt>Helix challenge</dt><dd>Missed</dd></div><div><dt>League rank</dt><dd>#2</dd></div>'));
+  api.closeSeasonRecap();assert.equal(sr.seasonRecap,null);assert.equal(saves,1);assert.equal(api.seasonRecapHtml(),'');
+  assert.ok(mom.includes("state.seasonRecap={n:old.n,models:Math.max(0,(state.models||[]).length-(Number(old.models)||0)),reputation:(Number(state.reputation)||0)-(Number(old.reputation)||0),goal:!!old.claimed,helix:!!old.beat,rank:leagueRank()||0}"),'the recap reads the season that just ended');
+  const ws={company:'Orbit',day:8,models:[{score:70,rival:80}]};const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;
+  const lg=new Function('state','weekNumber',`${line('const LEAGUE_LABS=')};${grab(mom,'leagueRows')};${grab(mom,'leagueRank')};${grab(mom,'recapLeagueLine')};${grab(mom,'trackLeagueBest')};return {recapLeagueLine,trackLeagueBest}`)(ws,weekNumber);
+  assert.equal(lg.recapLeagueLine(),'<p class="wr-league">Lab league: #4 of 4</p>');assert.equal(lg.trackLeagueBest(),true);assert.equal(ws.leagueBest,4);assert.equal(lg.trackLeagueBest(),false,'the same place is not a new best');
+  ws.models.push({score:90,rival:80});assert.equal(lg.recapLeagueLine(),'<p class="wr-league">Lab league: you lead</p>');assert.equal(lg.trackLeagueBest(),true);assert.equal(ws.leagueBest,1);
+  ws.models=[];assert.equal(lg.recapLeagueLine(),'');assert.equal(lg.trackLeagueBest(),false);
+  assert.ok(mom.includes(`DECISION_SELECTORS.push('.lab-focus[data-focus=""]');`));assert.ok(mom.includes("rows.push(['Best lab league place',b?`#${b}`:'None yet'])"));
+  for(const sel of ['.season-recap .sr-head button','.week-recap .wr-league'])assert.ok(mcss.includes(sel+'{'),sel)}
 console.log('run call streak checks passed');
 
 
