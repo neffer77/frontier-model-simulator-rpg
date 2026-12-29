@@ -1,6 +1,17 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      bitnet158:{title:'Ma et al. (2024): The Era of 1-bit LLMs, All Large Language Models are in 1.58 Bits',url:'https://arxiv.org/abs/2402.17764'},
+      bitnet23:{title:'Wang et al. (2023): BitNet, Scaling 1-bit Transformers for Large Language Models',url:'https://arxiv.org/abs/2310.11453'},
+      xlstm24:{title:'Beck et al. (2024): xLSTM, Extended Long Short-Term Memory',url:'https://arxiv.org/abs/2405.04517'},
+      reinforcepp25:{title:'Hu (2025): REINFORCE++, Stabilizing Critic-Free Policy Optimization with Global Advantage Normalization',url:'https://arxiv.org/abs/2501.03262'},
+      hogwild11:{title:'Niu et al. (2011): HOGWILD!, A Lock-Free Approach to Parallelizing Stochastic Gradient Descent',url:'https://arxiv.org/abs/1106.5730'},
+      asgd15:{title:'Lian et al. (2015): Asynchronous Parallel Stochastic Gradient for Nonconvex Optimization',url:'https://arxiv.org/abs/1506.08272'},
+      winogrande20:{title:'Sakaguchi et al. (2020): WinoGrande, An Adversarial Winograd Schema Challenge at Scale',url:'https://arxiv.org/abs/1907.10641'},
+      trinh18:{title:'Trinh and Le (2018): A Simple Method for Commonsense Reasoning',url:'https://arxiv.org/abs/1806.02847'},
+      tot23:{title:'Yao et al. (2023): Tree of Thoughts, Deliberate Problem Solving with Large Language Models',url:'https://arxiv.org/abs/2305.10601'},
+      alpagasus24:{title:'Chen et al. (2024): AlpaGasus, Training A Better Alpaca with Fewer Data',url:'https://arxiv.org/abs/2307.08701'},
+      lima23:{title:'Zhou et al. (2023): LIMA, Less Is More for Alignment',url:'https://arxiv.org/abs/2305.11206'},
       novograd19:{title:'Ginsburg et al. (2019): Stochastic Gradient Methods with Layer-wise Adaptive Moments for Training of Deep Networks',url:'https://arxiv.org/abs/1905.11286'},
       hyena23:{title:'Poli et al. (2023): Hyena Hierarchy, Towards Larger Convolutional Language Models',url:'https://arxiv.org/abs/2302.10866'},
       s4_22:{title:'Gu et al. (2022): Efficiently Modeling Long Sequences with Structured State Spaces',url:'https://arxiv.org/abs/2111.00396'},
