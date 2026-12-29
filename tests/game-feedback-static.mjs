@@ -684,6 +684,13 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   const st2={day:9,cashM:1,marketWeek:2,marketLots:0};const cheap=new Function('state',`const COMPUTE_PRICES=[.08,.12,.1,.07,.13,.09,.11,.06],COMPUTE_LOTS_PER_WEEK=2;const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;${grab(mom,'computeMood')};${grab(mom,'lotsLeft')};const computePrice=d=>COMPUTE_PRICES[(weekNumber(d)-1)%8];${grab(mom,'cheapComputeNow')};return cheapComputeNow`)(st2);
   assert.equal(cheap(),false,'week 2 at $0.12M is not cheap');st2.day=22;assert.equal(cheap(),true,'week 4 at $0.07M is cheap');st2.marketWeek=4;st2.marketLots=2;assert.equal(cheap(),false,'no lots left');st2.marketLots=0;st2.cashM=.05;assert.equal(cheap(),false,'too little cash');
   assert(mom.includes("DECISION_SELECTORS.push('.compute-market.cheap-now');"));assert(/\.whats-new \.wn-head button\{min-height:44px/.test(mcss))}
+{const mom=read('momentum.js');const line=k=>{const i=mom.indexOf(k);return mom.slice(i,mom.indexOf('\n',i))};
+  const state={day:113,models:[1,2],reputation:40,codeLab:{rewarded:{a:1,b:1}}};const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;
+  const api=new Function('state','weekNumber',`${line('const SEASON_GOALS=')};${grab(mom,'seasonOf')};${grab(mom,'checkSeason')};${grab(mom,'seasonGoal')};${grab(mom,'seasonProgress')};${grab(mom,'recapSeasonLine')};return {checkSeason,seasonGoal,seasonProgress,recapSeasonLine}`)(state,weekNumber);
+  assert.equal(api.seasonGoal(5)[2],'Fix 5 new Code Lab bugs');assert.equal(api.seasonGoal(7)[0],'bugs');assert.equal(api.seasonGoal(8)[2],'Ship 2 models','the goals cycle after seven seasons');
+  api.checkSeason();assert.deepEqual(state.season,{n:5,models:2,reputation:40,bugs:2,claimed:false});assert.equal(api.seasonProgress(),0);
+  state.codeLab.rewarded.c=1;state.codeLab.rewarded.d=1;state.reputation=50;assert.equal(api.seasonProgress(),2,'only new Code Lab fixes count toward a bug season');
+  assert.equal(api.recapSeasonLine(),'<p class="wr-season">Season 5: fix 5 new Code Lab bugs · 2 of 5 · 28 days left</p>','the recap keeps Code Lab capitalized')}
 console.log('run call streak checks passed');
 
 

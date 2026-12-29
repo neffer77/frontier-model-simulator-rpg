@@ -236,12 +236,12 @@ function sellCompute(){const p=sellPrice(state.day),w=weekNumber(state.day);if(s
 const marketRender=render;
 render=function(){marketRender();if(!state.started)return;const ex=document.querySelector('.game-shell .insight-trades');if(ex&&!document.querySelector('.game-shell .compute-market'))ex.insertAdjacentHTML('afterend',computeMarketHtml())};
 // Seasons: every four weeks is a season with one goal. Meet it before the season ends to claim 3 insight and $0.30M.
-const SEASON_GOALS=[['models',2,'Ship 2 models'],['reputation',6,'Gain 6 reputation'],['models',3,'Ship 3 models'],['reputation',10,'Gain 10 reputation']];
+const SEASON_GOALS=[['models',2,'Ship 2 models'],['reputation',6,'Gain 6 reputation'],['models',3,'Ship 3 models'],['reputation',10,'Gain 10 reputation'],['bugs',5,'Fix 5 new Code Lab bugs'],['models',4,'Ship 4 models'],['bugs',8,'Fix 8 new Code Lab bugs']];
 const SEASON_REWARD={research:3,cashM:.3};
 function seasonOf(day){return Math.floor((weekNumber(day)-1)/4)+1}
-function checkSeason(){const n=seasonOf(state.day),s=state.season;if(s&&s.n===n)return false;state.season={n,models:(state.models||[]).length,reputation:Number(state.reputation)||0,claimed:false};return true}
+function checkSeason(){const n=seasonOf(state.day),s=state.season;if(s&&s.n===n)return false;state.season={n,models:(state.models||[]).length,reputation:Number(state.reputation)||0,bugs:Object.keys(state.codeLab?.rewarded||{}).length,claimed:false};return true}
 function seasonGoal(n){return SEASON_GOALS[(n-1)%SEASON_GOALS.length]}
-function seasonProgress(){const s=state.season;if(!s)return 0;const [kind]=seasonGoal(s.n);return Math.max(0,kind==='models'?(state.models||[]).length-s.models:(Number(state.reputation)||0)-s.reputation)}
+function seasonProgress(){const s=state.season;if(!s)return 0;const [kind]=seasonGoal(s.n);return Math.max(0,kind==='models'?(state.models||[]).length-s.models:kind==='bugs'?Object.keys(state.codeLab?.rewarded||{}).length-(Number(s.bugs)||0):(Number(state.reputation)||0)-s.reputation)}
 function seasonHtml(){const s=state.season;if(!s)return '';const [,need,label]=seasonGoal(s.n),have=Math.min(need,seasonProgress()),left=s.n*28-(Number(state.day)||1)+1,done=have>=need;return `<div class="season-goal" data-season="${s.n}"><div class="sg-head"><span>SEASON ${s.n} · ${left} ${left===1?'day':'days'} left</span><b>${label}</b></div><div class="sg-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${need}" aria-valuenow="${have}"><i style="width:${Math.round(have/need*100)}%"></i></div><p>${have} of ${need} · reward ${SEASON_REWARD.research} insight and ${money(SEASON_REWARD.cashM)}</p>${s.claimed?'<p class="sg-done">Claimed. A new goal comes with the next season.</p>':done?`<button data-testid="claim-season" onclick="claimSeason()">Claim the season reward</button>`:''}</div>`}
 function claimSeason(){const s=state.season;if(!s||s.claimed||seasonProgress()<seasonGoal(s.n)[1])return;s.claimed=true;state.research=(Number(state.research)||0)+SEASON_REWARD.research;state.cashM=Math.round(((Number(state.cashM)||0)+SEASON_REWARD.cashM)*100)/100;state.seasonsWon=(Number(state.seasonsWon)||0)+1;log(`🏁 Season ${s.n} goal met: +${SEASON_REWARD.research} insight and +${money(SEASON_REWARD.cashM)}.`);save();render()}
 const seasonRender=render;
@@ -284,7 +284,7 @@ completeRun=function(){const before=(state.models||[]).length;const out=speciali
 const specialistRender=render;
 render=function(){specialistRender();if(!state.started)return;const anchor=document.querySelector('.game-shell .compute-market');if(anchor&&specialistsOpen()&&!document.querySelector('.game-shell .specialists'))anchor.insertAdjacentHTML('afterend',specialistsHtml())};
 // The weekly recap also says where the season goal stands, so the next week has a target.
-function recapSeasonLine(){const s=state.season;if(!s)return '';const [,need,label]=seasonGoal(s.n),have=Math.min(need,seasonProgress()),left=s.n*28-(Number(state.day)||1)+1;return `<p class="wr-season">${s.claimed?`Season ${s.n} reward claimed.`:have>=need?`Season ${s.n} goal met: claim the reward.`:`Season ${s.n}: ${label.toLowerCase()} · ${have} of ${need} · ${left} ${left===1?'day':'days'} left`}</p>`}
+function recapSeasonLine(){const s=state.season;if(!s)return '';const [,need,label]=seasonGoal(s.n),have=Math.min(need,seasonProgress()),left=s.n*28-(Number(state.day)||1)+1;return `<p class="wr-season">${s.claimed?`Season ${s.n} reward claimed.`:have>=need?`Season ${s.n} goal met: claim the reward.`:`Season ${s.n}: ${label.charAt(0).toLowerCase()+label.slice(1)} · ${have} of ${need} · ${left} ${left===1?'day':'days'} left`}</p>`}
 const recapSeasonHtml=weekRecapHtml;
 weekRecapHtml=function(){const html=recapSeasonHtml();if(!html)return html;return html.replace(/<\/div>$/,recapSeasonLine()+'</div>')};
 // Return visits: the first open on each new calendar day pays a research insight, and every seventh return day pays 3. Days are counted, never lost.
