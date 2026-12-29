@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "80cdadb81b38b90cb356ee6d6328d10f9ce6ecd6",
+  "main_sha": "b005841bf4312a11be0a97bf2fb6687fed4ac556",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "80cdadb81b38b90cb356ee6d6328d10f9ce6ecd6",
+  "latest_deployed_sha": "b005841bf4312a11be0a97bf2fb6687fed4ac556",
   "items": [
     {
       "id": "P5.0",
@@ -2070,6 +2070,17 @@
         "PR #351: license offers that trade cash for a rival's league points, a Long reign honor, a morale caption on the lab drawing, a weeks-leading record and Code Lab bugs 784 to 790 with seven realism cards",
         "Claude reviewed 79 changed captures across three screenshot runs; the run archive's tablet and wide captures alternate between two known renders",
         "Live on Pages at 80cdadb (deploy finished 12:31 UTC, 4:31 AM Pacific)"
+      ]
+    },
+    {
+      "id": "MIX.game-13-bugs-791-797",
+      "status": "verified",
+      "verified_sha": "b005841bf4312a11be0a97bf2fb6687fed4ac556",
+      "blockers": [],
+      "evidence": [
+        "PR #352: lab colors unlocked by honors, a league gap line, a models-licensed record, unlock announcements and Code Lab bugs 791 to 797 with seven realism cards",
+        "CI's phone checks caught labels that did not fit the first swatch design and an Unavailable badge on locked colors; both were fixed before merge, and Claude reviewed 79 changed captures",
+        "Live on Pages at b005841 (deploy finished 13:39 UTC, 5:39 AM Pacific)"
       ]
     }
   ]
