@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "1692671df0ccd5ae87e4ed35c325bee46f541e46",
+  "main_sha": "641fc4857b5c549c94e3917d590a4b9d3e437b4b",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "1692671df0ccd5ae87e4ed35c325bee46f541e46",
+  "latest_deployed_sha": "641fc4857b5c549c94e3917d590a4b9d3e437b4b",
   "items": [
     {
       "id": "P5.0",
@@ -2026,6 +2026,17 @@
         "PR #347: a lab HQ drawing, cheap compute weeks in the decision tray, a what's-new card, Code Lab season goals, two-model contracts, lab records, a full-team bonus and Code Lab bugs 756 to 762 with seven realism cards",
         "Claude reviewed the lab drawing, the new cards and the realism cards at phone, tablet, desktop and wide sizes, fixed a small drawing and a squeezed Got it button, and accepted the changed captures",
         "Live on Pages at 1692671 (deploy finished 08:30 UTC, 12:30 AM Pacific)"
+      ]
+    },
+    {
+      "id": "MIX.game-9",
+      "status": "verified",
+      "verified_sha": "641fc4857b5c549c94e3917d590a4b9d3e437b4b",
+      "blockers": [],
+      "evidence": [
+        "PR #348: later seasons pay more, upgrade expansions, return-day dots on the welcome-back card, a safety lead specialist and a larger lab drawing",
+        "Claude reviewed 65 changed captures at phone, tablet, desktop and wide sizes and accepted them",
+        "Live on Pages at 641fc48 (deploy finished 09:05 UTC, 1:05 AM Pacific)"
       ]
     }
   ]
