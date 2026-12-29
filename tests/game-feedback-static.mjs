@@ -810,6 +810,15 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   st.models.push({score:60,rival:95});st.day=15;api.payLeague();assert.equal(st.feed[0],'📰 Quill Labs shipped a model scoring 84.','third place pays nothing');assert.equal(st.cashM,1.1);
   st.models=[];st.day=22;assert.equal(api.payLeague(),false,'no league before the first model');
   assert.ok(mom.includes("head.textContent+=` · #1 pays ${money(LEAGUE_PRIZE_M[0])} a week, #2 ${money(LEAGUE_PRIZE_M[1])}`"))}
+{const mom=read('momentum.js'),mcss=read('momentum.css');const line=k=>{const i=mom.indexOf(k);assert.ok(i>=0,k);return mom.slice(i,mom.indexOf('\n',i))};
+  const money=n=>`$${Number(n).toFixed(2)}M`;
+  const st={focusPaid:{research:3,cashM:.4,morale:0}};const fp=new Function('state','money',`${line('const FOCUS_UNITS=')};${grab(mom,'focusPaidLine')};return focusPaidLine`)(st,money);
+  assert.equal(fp(),'<p class="lf-paid">Paid so far: +3 insight, +$0.40M cash</p>');st.focusPaid={};assert.equal(fp(),'');
+  const ls={company:'Orbit',day:8,models:[{score:90,rival:80}],leagueWeekRank:3};const weekNumber=x=>Math.floor(Math.max(0,(Number(x)||1)-1)/7)+1;
+  const tr=new Function('state','weekNumber',`${line('const LEAGUE_LABS=')};${grab(mom,'leagueRows')};${grab(mom,'leagueRank')};${grab(mom,'leagueTrend')};return leagueTrend`)(ls,weekNumber);
+  assert.equal(tr(),'▲2');ls.leagueWeekRank=1;assert.equal(tr(),'');ls.models.push({score:60,rival:95});assert.equal(tr(),'▼2');
+  assert.ok(mom.includes('state.leagueWeek=w;state.leagueWeekRank=leagueRank();'));assert.ok(mom.includes("state.focusPaid ||= {};"));
+  for(const sel of ['.lab-focus .lf-paid','.lab-league .lg-trend.up'])assert.ok(mcss.includes(sel+'{'),sel)}
 console.log('run call streak checks passed');
 
 

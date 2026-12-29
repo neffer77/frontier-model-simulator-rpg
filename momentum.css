@@ -284,3 +284,7 @@
 .run-crunch.tired .team-dinner small{font-size:12px;font-weight:400;opacity:.85}
 .lab-hq .hq-pennant path:not(.hq-line){fill:#f5c451}
 @media (min-width:720px){.lab-focus .lf-opts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.lab-focus .lf-paid{margin:0;font-size:12px;color:#9fe7b8}
+.lab-league li.has-trend{grid-template-columns:22px minmax(0,1fr) auto auto}
+.lab-league .lg-trend{font-style:normal;font-size:12px;font-variant-numeric:tabular-nums}
+.lab-league .lg-trend.up{color:#9fe7b8}.lab-league .lg-trend.down{color:#ffb38a}
