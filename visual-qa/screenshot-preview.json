@@ -1,4 +1,23 @@
 {
-  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early", "phone-portrait/route-training"],
-  "focus": [".race-line", ".tier-ship"]
+  "keys": [
+    "*"
+  ],
+  "focus": [
+    ".realism-grid>.realism-card:nth-child(738)",
+    ".realism-grid>.realism-card:nth-child(739)",
+    ".realism-grid>.realism-card:nth-child(740)",
+    ".realism-grid>.realism-card:nth-child(741)",
+    ".realism-grid>.realism-card:nth-child(742)",
+    ".realism-grid>.realism-card:nth-child(743)",
+    ".realism-grid>.realism-card:nth-child(744)",
+    ".realism-grid>.realism-card:nth-child(745)",
+    ".realism-grid>.realism-card:nth-child(746)",
+    ".realism-grid>.realism-card:nth-child(747)",
+    ".realism-grid>.realism-card:nth-child(748)",
+    ".realism-grid>.realism-card:nth-child(749)",
+    ".realism-grid>.realism-card:nth-child(750)",
+    ".realism-grid>.realism-card:nth-child(751)",
+    ".models.panel .honors",
+    ".lab-upgrades"
+  ]
 }
