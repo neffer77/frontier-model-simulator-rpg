@@ -508,4 +508,19 @@ const moraleHqHtml=labHqHtml;
 labHqHtml=function(){const h=moraleHqHtml(),m=morale();if(m>=MORALE_MAX)return h;const add=` · morale ${m} of ${MORALE_MAX}`;return h.replace(/(aria-label="Your lab: [^"]*)"/,`$1${add}"`).replace(/<\/p><\/div>$/,`${add}</p></div>`)};
 const topRecords=labRecords;
 labRecords=function(){const rows=topRecords();rows.push(['Weeks leading the league',Number(state.weeksTop)||0]);return rows};
+// League gap: the league card names the lab to pass next, or how far behind the nearest chaser is.
+function leagueGapLine(){const rows=leagueRows();const i=rows.findIndex(r=>r[2]);if(i<0||rows.length<2)return '';if(i===0){const d=rows[0][1]-rows[1][1];return d>0?`${esc(String(rows[1][0]).slice(0,18))} is ${d} ${d===1?'point':'points'} behind you`:`${esc(String(rows[1][0]).slice(0,18))} is level with you`}const d=rows[i-1][1]-rows[i][1]+1;return `Pass ${esc(String(rows[i-1][0]).slice(0,18))}: ${d} more ${d===1?'point':'points'}`}
+const gapLeagueHtml=leagueHtml;
+leagueHtml=function(){const h=gapLeagueHtml(),g=leagueGapLine();return h&&g?h.replace('</div><ol>',`</div><p class="lg-gap">${g}</p><ol>`):h};
+// Lab colors: paint the lab drawing; more colors unlock with claimed honors.
+const LAB_PAINTS=[['night','Night',0],['sand','Sandstone',0],['forest','Forest',4],['crimson','Crimson',8],['gold','Gold',12]];
+function honorsClaimed(){return Object.keys(state.honors?.claimed||{}).length}
+function paintOf(){const id=state.labPaint;const p=LAB_PAINTS.find(x=>x[0]===id);return p&&honorsClaimed()>=p[2]?p[0]:'night'}
+function paintLab(id){const p=LAB_PAINTS.find(x=>x[0]===id);if(!p||honorsClaimed()<p[2]||paintOf()===id)return false;state.labPaint=id;log(`🎨 You painted the lab ${p[1].toLowerCase()}.`);save();render();return true}
+function paintsHtml(){const n=honorsClaimed(),cur=paintOf();return `<div class="hq-paints" role="group" aria-label="Lab color">${LAB_PAINTS.map(([id,name,need])=>{const open=n>=need;return `<button class="hq-paint${id===cur?' on':''}" data-paint="${id}" aria-pressed="${id===cur}" aria-label="${name}${open?'':`, unlocks at ${need} honors`}"${open?` onclick="paintLab('${id}')"`:' disabled'}><i></i><small>${open?name:`${need} honors`}</small></button>`}).join('')}</div>`}
+const paintHqHtml=labHqHtml;
+labHqHtml=function(){const h=paintHqHtml();return h.replace('<div class="lab-hq"',`<div class="lab-hq" data-hq-paint="${paintOf()}"`).replace(/<\/div>$/,`${paintsHtml()}</div>`)};
+// Records count licensed models.
+const licRecords=labRecords;
+labRecords=function(){const rows=licRecords();rows.push(['Models licensed',Number(state.licenses)||0]);return rows};
 ensureMomentum();save();render();

@@ -834,6 +834,17 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   assert.ok(mom.includes("DECISION_SELECTORS.push('.license-offer');"));assert.ok(mom.includes('if(k===1)state.weeksTop=(Number(state.weeksTop)||0)+1;'));assert.match(mom,/\{id:'reign',name:'Long reign',goal:'Lead the lab league for 4 weeks',need:4,stat:'weeksTop',insight:3,rep:4\}/);
   assert.ok(mom.includes("const add=` · morale ${m} of ${MORALE_MAX}`;"));assert.ok(mom.includes("rows.push(['Weeks leading the league',Number(state.weeksTop)||0])"));
   for(const sel of ['.license-offer .lo-opts button','.license-offer .lo-head b'])assert.ok(mcss.includes(sel+'{'),sel)}
+{const mom=read('momentum.js'),mcss=read('momentum.css');const line=k=>{const i=mom.indexOf(k);assert.ok(i>=0,k);return mom.slice(i,mom.indexOf('\n',i))};
+  const weekNumber=x=>Math.floor(Math.max(0,(Number(x)||1)-1)/7)+1,esc=x=>String(x);let saves=0,renders=0;
+  const st={company:'Orbit',day:22,models:[{score:70,rival:80}],feed:[],honors:{claimed:{}}};
+  const api=new Function('state','log','weekNumber','esc','save','render',`${line('const LEAGUE_LABS=')};${grab(mom,'leagueBoost')};${grab(mom,'leagueRows')};${grab(mom,'leagueGapLine')};${line('const LAB_PAINTS=')};${grab(mom,'honorsClaimed')};${grab(mom,'paintOf')};${grab(mom,'paintLab')};${grab(mom,'paintsHtml')};return {leagueRows,leagueGapLine,paintOf,paintLab,paintsHtml}`)(st,m=>st.feed.unshift(m),weekNumber,esc,()=>{saves++},()=>{renders++});
+  assert.deepEqual(api.leagueRows().map(r=>r[0]),['Helix','Northwind AI','Quill Labs','Orbit']);assert.equal(api.leagueGapLine(),'Pass Quill Labs: 2 more points','Quill Labs has 70 + 4 % 3 = 71, so you need 72');
+  st.models[0].score=99;assert.equal(api.leagueGapLine(),'Helix is 19 points behind you');st.models[0].score=80;assert.equal(api.leagueGapLine(),'Helix is level with you','ties list you first');
+  assert.equal(api.paintOf(),'night');assert.equal(api.paintLab('forest'),false,'forest needs 4 honors');assert.equal(api.paintLab('sand'),true);assert.equal(st.labPaint,'sand');assert.equal(st.feed[0],'🎨 You painted the lab sandstone.');assert.equal(saves,1);assert.equal(api.paintLab('sand'),false,'already that color');
+  const h=api.paintsHtml();assert.match(h,/^<div class="hq-paints" role="group" aria-label="Lab color">/);assert.ok(h.includes(`<button class="hq-paint on" data-paint="sand" aria-pressed="true" aria-label="Sandstone" onclick="paintLab('sand')"><i></i><small>Sandstone</small></button>`));assert.ok(h.includes('<button class="hq-paint" data-paint="forest" aria-pressed="false" aria-label="Forest, unlocks at 4 honors" disabled><i></i><small>4 honors</small></button>'));
+  st.honors.claimed={a:1,b:1,c:1,d:1};assert.equal(api.paintLab('forest'),true);st.labPaint='gold';assert.equal(api.paintOf(),'night','a locked color falls back to night');
+  assert.ok(mom.includes("h.replace('</div><ol>',`</div><p class=\"lg-gap\">${g}</p><ol>`)"));assert.ok(mom.includes("rows.push(['Models licensed',Number(state.licenses)||0])"));
+  for(const sel of ['.lab-league .lg-gap','.hq-paints','.hq-paint','.hq-paint.on','.lab-hq[data-hq-paint="gold"] .hq-main'])assert.ok(mcss.includes(sel+'{'),sel)}
 console.log('run call streak checks passed');
 
 
