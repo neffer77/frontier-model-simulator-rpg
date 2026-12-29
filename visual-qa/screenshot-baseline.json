@@ -1980,7 +1980,7 @@
       "screenId": null
     },
     "tablet/run-archive": {
-      "sha256": "be0c7157a31740123038a8122d80346a279d5bbe2d4dd8417b0783103583d851",
+      "sha256": "6ae12792ef73dfbe0ecb271286412d16801bedbd38ea2019561978a5edb0d6b4",
       "width": 834,
       "height": 1112,
       "bytes": 179497,
@@ -3292,10 +3292,10 @@
       "screenId": null
     },
     "wide/run-archive": {
-      "sha256": "8ab59d031e350bed5e40a8b9342b64500c9f384dbf839eb50ed2fcdd93a4dc62",
+      "sha256": "08f24331f298d1578a8fd40f6926ca45ed697f96944963b32219541487e70f34",
       "width": 1920,
       "height": 1080,
-      "bytes": 311657,
+      "bytes": 311652,
       "label": "Run Archive / New Game+",
       "stateClasses": [
         "empty",
