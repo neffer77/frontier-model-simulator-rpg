@@ -928,6 +928,11 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   assert.equal(api.payPremier(),.05);assert.equal(st.cashM,1.05);assert.equal(st.premierPrizes,1);assert.equal(st.feed[0],'⭐ Premier bonus: +$0.05M on top of the #1 league prize.');
   st.leagueWeekRank=2;assert.equal(api.payPremier(),.03);st.leagueWeekRank=3;assert.equal(api.payPremier(),0,'no bonus without a prize');assert.equal(st.premierPrizes,2);
   assert.match(mom,/\{id:'premier',name:'Top flight',goal:'Reach the Premier division',need:1,stat:'premier',insight:2,rep:3\}/);assert.ok(mom.includes("if(k==='premier')return state.division==='premier'?1:0;"));assert.ok(mom.includes("awardTitle=function(r){const out=premierAwardTitle.apply(this,arguments);if(out)promote();return out}"));assert.ok(mom.includes("'<b>Lab league · Premier division</b>'"));assert.ok(mom.includes("rows.push(['Premier bonuses won',Number(state.premierPrizes)||0])"))}
+{const mom=read('momentum.js');
+  const st={lastFinale:{w:8,rank:1}};const api=new Function('state',`${grab(mom,'finaleRow')};return {finaleRow}`)(st);
+  assert.deepEqual(api.finaleRow({n:2}),['Season finale','#1 · double prize']);assert.equal(api.finaleRow({n:3}),null,'another season shows no finale row');
+  st.lastFinale={w:12,rank:3};assert.deepEqual(api.finaleRow({n:3}),['Season finale','#3']);assert.equal(api.finaleRow(null),null);
+  assert.ok(mom.includes("if(k===1)addStory(`Topped the season ${Math.floor((Number(w0)-1)/4)+1} finale`)"));assert.ok(mom.includes("if(out)addStory('Promoted to the Premier division')"));assert.ok(mom.includes("state.lastFinale={w:Number(w0),rank:k}"))}
 console.log('run call streak checks passed');
 
 

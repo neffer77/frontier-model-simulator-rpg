@@ -648,4 +648,12 @@ const premierLeagueHtml=leagueHtml;
 leagueHtml=function(){const h=premierLeagueHtml();return h&&isPremier()?h.replace('<b>Lab league</b>','<b>Lab league · Premier division</b>'):h};
 const premierRecords=labRecords;
 labRecords=function(){const rows=premierRecords();rows.push(['Premier bonuses won',Number(state.premierPrizes)||0]);return rows};
+// Finale moments: each finale result is kept, a topped finale and a Premier promotion join the lab story, and the season recap shows the finale.
+const finaleStoryPay=payFinale;
+payFinale=function(w0){const k=Number(state.leagueWeekRank)||0;const out=finaleStoryPay.apply(this,arguments);if(isFinaleWeek(w0)){state.lastFinale={w:Number(w0),rank:k};if(k===1)addStory(`Topped the season ${Math.floor((Number(w0)-1)/4)+1} finale`)}return out};
+const premierStoryPromote=promote;
+promote=function(){const out=premierStoryPromote.apply(this,arguments);if(out)addStory('Promoted to the Premier division');return out};
+function finaleRow(r){const f=state.lastFinale;if(!r||!f||Math.floor((Number(f.w)-1)/4)+1!==Number(r.n)||!Number(f.rank))return null;return ['Season finale',`#${f.rank}${f.rank<=2?' · double prize':''}`]}
+const finaleRowRecapHtml=seasonRecapHtml;
+seasonRecapHtml=function(){const h=finaleRowRecapHtml(),row=finaleRow(state.seasonRecap);return h&&row?h.replace('</dl>',`<div><dt>${row[0]}</dt><dd>${row[1]}</dd></div></dl>`):h};
 ensureMomentum();save();render();
