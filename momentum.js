@@ -366,7 +366,7 @@ DECISION_SELECTORS.push('.compute-market.cheap-now');
 const cheapRender=render;
 render=function(){cheapRender();if(!state.started)return;const m=document.querySelector('.game-shell .compute-market');if(m)m.classList.toggle('cheap-now',cheapComputeNow())};
 // What's new: a returning lab sees one card listing what this update added, until it taps Got it.
-const WHATS_NEW={id:'lab-life',items:['Contracts: every third week a client pays for a model that beats your best score','Lab upgrades that pay every week, and specialist promotions','Your lab story and a drawing of your lab on the models panel','Each new day you open the game pays a research insight']};
+const WHATS_NEW={id:'lab-league',items:['A lab league against Helix, Northwind AI and Quill Labs: leading it the first time pays +2 reputation','Lab focus: pick research, revenue or reputation, and each new week pays it','Team morale: an all-nighter costs morale, which comes back 1 a week','A Helix challenge each season, bigger rewards in later seasons, and upgrade expansions']};
 function whatsNewDue(){return !!state.started&&state.seenNew!==WHATS_NEW.id&&((state.models||[]).length>0||(Number(state.day)||1)>1)}
 function whatsNewHtml(){if(!whatsNewDue())return '';return `<div class="whats-new" data-new="${WHATS_NEW.id}"><div class="wn-head"><span>NEW IN THIS UPDATE</span><button data-testid="new-close" onclick="closeWhatsNew()" aria-label="Close what's new">Got it</button></div><ul>${WHATS_NEW.items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
 function closeWhatsNew(){state.seenNew=WHATS_NEW.id;save();render()}
@@ -389,4 +389,75 @@ returnVisitHtml=function(){const h=dotsVisitHtml();if(!h||!state.returnVisit)ret
 // A safety lead covers the cost of passing a lab event; promoted, a pass also pays +1 reputation.
 const safetyAnswer=answerLabEvent;
 answerLabEvent=function(c){const e=state.labEvent&&LAB_EVENTS.find(x=>x.id===state.labEvent.id);if(c!=='pass'||!e||!hasSpecialist('safety'))return safetyAnswer.apply(this,arguments);const keep={};for(const k of Object.keys(e.skip||{}))keep[k]=state[k];const out=safetyAnswer.apply(this,arguments);for(const [k,v] of Object.entries(keep))state[k]=v;const bonus=isPromoted('safety')?1:0;if(bonus)state.reputation=(Number(state.reputation)||0)+1;if(e.skip||bonus){log(`🧑‍💼 Your safety lead ${e.skip?'covered the cost of passing':'handled the pass'}${bonus?' and earned +1 reputation':''}.`);save()}return out};
+// Next standing: the lab tier shows what the next standing pays and opens.
+function nextUnlocks(t){const out=[];if(t===2)out.push('lab upgrades');const sp=SPECIALISTS.filter(s=>(Number(s[5])||1)===t);if(sp.length>1)out.push('specialists to hire');else if(sp.length)out.push(aRole(sp[0][1]));return out}
+function nextStandingHtml(){const t=labTier(state.reputation),n=LAB_TIERS[t+1];if(!n)return '';const u=nextUnlocks(t+1);return `<p class="lt-next" data-next-tier="${t+1}">At ${n[1]}: +${t+1} research insight${u.length?` and ${u.join(' and ')}`:''}</p>`}
+const nextTierHtml=labTierHtml;
+labTierHtml=function(){const h=nextTierHtml();const extra=nextStandingHtml();return extra?h.replace(/<\/div>$/,extra+'</div>'):h};
+// Team morale: an all-nighter costs 2 of 5 morale, morale comes back 1 a week, and a tired team cannot pull another.
+const MORALE_MAX=5,MORALE_CRUNCH=2;
+function morale(){const m=Number(state.morale);return Number.isFinite(m)?Math.max(0,Math.min(MORALE_MAX,m)):MORALE_MAX}
+function restMorale(){const w=weekNumber(state.day),last=Number(state.moraleWeek);if(!Number.isFinite(last)){state.moraleWeek=w;return false}if(w<=last)return false;state.moraleWeek=w;const before=morale();state.morale=Math.min(MORALE_MAX,before+(w-last));if(state.morale>before&&before<MORALE_MAX)log(`🙂 Team morale is back to ${state.morale} of ${MORALE_MAX}.`);return true}
+const moraleCanCrunch=canCrunch;
+canCrunch=function(r){return moraleCanCrunch(r)&&morale()>=MORALE_CRUNCH};
+const moraleCrunchHtml=crunchHtml;
+crunchHtml=function(r){if(moraleCanCrunch(r)&&morale()<MORALE_CRUNCH)return `<div class="run-crunch tired" data-run-crunch data-morale="${morale()}"><button data-testid="run-crunch" disabled><b>Team is tired</b><small>Morale ${morale()} of ${MORALE_MAX}. An all-nighter needs ${MORALE_CRUNCH}, and morale comes back 1 a week.</small></button></div>`;const h=moraleCrunchHtml(r);return h?h.replace('</small>',` · morale ${morale()} of ${MORALE_MAX}</small>`):h};
+const moraleCrunchRun=crunchRun;
+crunchRun=function(){const before=Number(state.crunches)||0;const out=moraleCrunchRun.apply(this,arguments);if((Number(state.crunches)||0)>before){if(!Number.isFinite(Number(state.moraleWeek)))state.moraleWeek=weekNumber(state.day);state.morale=Math.max(0,morale()-MORALE_CRUNCH);log(`😮‍💨 Team morale fell to ${state.morale} of ${MORALE_MAX}. It comes back 1 a week.`);save();render()}return out};
+const moraleRender=render;
+render=function(){if(state.started&&restMorale())save();moraleRender()};
+// Lab league: your best model against Helix and two other labs whose scores follow Helix week by week.
+const LEAGUE_LABS=[['Northwind AI',.94,5],['Quill Labs',.88,3]];
+function leagueRows(){const ms=(state.models||[]).filter(m=>Number.isFinite(Number(m.score)));if(!ms.length)return [];const you=Math.round(ms.reduce((a,m)=>Math.max(a,Number(m.score)),0));const riv=ms.filter(m=>Number.isFinite(Number(m.rival)));const helix=Math.round(riv.length?Number(riv[riv.length-1].rival):you);const w=weekNumber(state.day);const rows=[[state.company||'Your lab',you,true],['Helix',helix,false],...LEAGUE_LABS.map(([n,k,p])=>[n,Math.round(helix*k)+(w%p),false])];return rows.sort((a,b)=>b[1]-a[1]||(b[2]?1:0)-(a[2]?1:0))}
+function leagueRank(){const rows=leagueRows();return rows.findIndex(r=>r[2])+1}
+function leagueHtml(){const rows=leagueRows();if(!rows.length)return '';const k=leagueRank();return `<div class="lab-league" data-rank="${k}"><div class="lg-head"><b>Lab league</b><span>${k===1?'You lead the league':`You are #${k} of ${rows.length}`}${state.leagueTop?'':' · first time at #1 pays +2 reputation'}</span></div><ol>${rows.map(([n,s,me],i)=>`<li${me?' class="me"':''}><span>${i+1}</span><b>${esc(String(n).slice(0,18))}</b><i>${s}</i></li>`).join('')}</ol></div>`}
+function checkLeagueTop(){if(state.leagueTop||leagueRank()!==1)return false;state.leagueTop=true;state.reputation=(Number(state.reputation)||0)+2;log(`🏆 ${state.company||'Your lab'} leads the lab league for the first time: +2 reputation.`);return true}
+const leagueCompleteRun=completeRun;
+completeRun=function(){const before=(state.models||[]).length;const out=leagueCompleteRun.apply(this,arguments);if((state.models||[]).length>before&&checkLeagueTop())save();return out};
+const leagueRender=render;
+render=function(){if(state.started&&checkLeagueTop())save();leagueRender();if(!state.started)return;const at=document.querySelector('.game-shell .models.panel .h2h')||document.querySelector('.game-shell .models.panel .lab-hq');if(at&&!document.querySelector('.game-shell .lab-league')){const html=leagueHtml();if(html)at.insertAdjacentHTML('afterend',html)}};
+// Weekly focus: pick what the lab leans into, and each new week pays it.
+const LAB_FOCI=[['research','Research','+1 research insight a week',{research:1}],['revenue','Revenue','+$0.20M cash a week',{cashM:.2}],['reputation','Reputation','+1 reputation a week',{reputation:1}]];
+function focusOf(){return LAB_FOCI.find(f=>f[0]===state.labFocus)||null}
+function payFocus(){const f=focusOf(),w=weekNumber(state.day),last=Number(state.focusWeek);if(!f)return false;if(!Number.isFinite(last)){state.focusWeek=w;return false}if(w<=last)return false;const weeks=w-last;state.focusWeek=w;const add={};for(const [k,v] of Object.entries(f[3]))add[k]=Math.round(v*weeks*100)/100;for(const [k,v] of Object.entries(add))state[k]=Math.round(((Number(state[k])||0)+v)*100)/100;log(`🎯 ${f[1]} focus paid for week ${w}: ${eventPhrase(add,'+')}.`);return true}
+function chooseFocus(id){const f=LAB_FOCI.find(x=>x[0]===id);if(!f||state.labFocus===id)return;const first=!state.labFocus;state.labFocus=id;if(first||!Number.isFinite(Number(state.focusWeek)))state.focusWeek=weekNumber(state.day);log(`🎯 Lab focus set to ${f[1].toLowerCase()}: ${f[2]}.`);save();render()}
+function focusHtml(){if(!(state.models||[]).length)return '';const cur=focusOf();return `<div class="lab-focus" data-focus="${cur?cur[0]:''}"><div class="lf-head"><b>Lab focus</b><span>${cur?`${cur[1]}: pays at the start of each week. You can switch any time.`:'Pick one. It pays at the start of each week.'}</span></div><div class="lf-opts">${LAB_FOCI.map(f=>`<button data-testid="focus-${f[0]}" aria-pressed="${cur&&cur[0]===f[0]?'true':'false'}" onclick="chooseFocus('${f[0]}')"><b>${f[1]}</b><small>${f[2]}</small></button>`).join('')}</div></div>`}
+const focusRender=render;
+render=function(){if(state.started&&payFocus())save();focusRender();if(!state.started)return;const goals=document.querySelector('.game-shell .week-goals');if(goals&&!document.querySelector('.game-shell .lab-focus')){const html=focusHtml();if(html)goals.insertAdjacentHTML('afterend',html)}};
+// Trophy shelf: each claimed honor puts a small cup on the lab's roof, up to six.
+const shelfHqParts=labHqParts;
+labHqParts=function(){const p=shelfHqParts();p.trophies=Math.min(6,Object.keys(state.honors?.claimed||{}).length);return p};
+function hqTrophiesSvg(p){const n=Number(p.trophies)||0;if(!n)return '';const y=96-(42+p.tier*7);let g='';for(let i=0;i<n;i++){const cx=160+(i-(n-1)/2)*11;g+=`<g class="hq-trophy"><path d="M${cx-3.5} ${y-9}h7v2.5a3.5 3.5 0 0 1-7 0z"/><rect x="${cx-1}" y="${y-4}" width="2" height="2"/><rect x="${cx-3}" y="${y-2}" width="6" height="2" rx=".5"/></g>`}return `<g class="hq-trophies" data-hq-trophies="${n}">${g}</g>`}
+const shelfHqSvg=labHqSvg;
+labHqSvg=function(p){return shelfHqSvg(p).replace(/<\/svg>$/,hqTrophiesSvg(p)+'</svg>')};
+const shelfHqHtml=labHqHtml;
+labHqHtml=function(){const h=shelfHqHtml(),n=Math.min(6,Object.keys(state.honors?.claimed||{}).length);if(!n)return h;const add=` · ${n} ${n===1?'honor':'honors'}`;return h.replace(/(aria-label="Your lab: [^"]*)"/,`$1${add}"`).replace(/<\/p><\/div>$/,`${add}</p></div>`)};
+// Helix challenge: each season Helix posts a score; ship a model above it that season for +2 reputation.
+function bestScore(){return Math.round((state.models||[]).reduce((a,m)=>Math.max(a,Number(m.score)||0),0))}
+function seasonTarget(){const s=state.season;if(!s)return null;if(!Number.isFinite(Number(s.target)))s.target=bestScore()+3;return Number(s.target)}
+function helixChallengeHtml(){const s=state.season;if(!s||!(state.models||[]).length)return '';const t=seasonTarget();return `<p class="sg-helix" data-target="${t}"${s.beat?' data-beat="1"':''}>${s.beat?`Helix challenge won: you shipped a model above ${t}.`:`Helix challenge: ship a model above ${t} this season for +2 reputation.`}</p>`}
+function checkHelixChallenge(m){const s=state.season;if(!s||s.beat||!m)return false;const t=seasonTarget();if(!(Number(m.score)>t))return false;s.beat=true;state.reputation=(Number(state.reputation)||0)+2;log(`⚔️ Helix challenge won: ${m.name||'your model'} scored above ${t}. +2 reputation.`);return true}
+const challengeSeasonHtml=seasonHtml;
+seasonHtml=function(){const h=challengeSeasonHtml();if(!h)return h;const c=helixChallengeHtml();return c?h.replace(/<\/div>$/,c+'</div>'):h};
+const challengeCompleteRun=completeRun;
+completeRun=function(){const before=(state.models||[]).length;if(state.season&&(state.models||[]).length)seasonTarget();const out=challengeCompleteRun.apply(this,arguments);const ms=state.models||[];if(ms.length>before&&checkHelixChallenge(ms[ms.length-1]))save();return out};
+// Season recap: when a season ends, one card sums it up until Done.
+const recapCheckSeason=checkSeason;
+checkSeason=function(){const old=state.season?Object.assign({},state.season):null;const out=recapCheckSeason.apply(this,arguments);if(out&&old&&Number(old.n)&&state.season&&state.season.n>old.n){state.seasonRecap={n:old.n,models:Math.max(0,(state.models||[]).length-(Number(old.models)||0)),reputation:(Number(state.reputation)||0)-(Number(old.reputation)||0),goal:!!old.claimed,helix:!!old.beat,rank:leagueRank()||0}}return out};
+function seasonRecapHtml(){const r=state.seasonRecap;if(!r)return '';const items=[['Models shipped',String(r.models)],['Reputation',signed(r.reputation)],['Season goal',r.goal?'Claimed':'Not claimed'],['Helix challenge',r.helix?'Won':'Missed']];if(r.rank)items.push(['League rank',`#${r.rank}`]);return `<div class="season-recap" data-season-recap="${r.n}"><div class="sr-head"><span>SEASON ${r.n} RECAP</span><button data-testid="season-recap-close" onclick="closeSeasonRecap()" aria-label="Close the season ${r.n} recap">Done</button></div><dl>${items.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>`}
+function closeSeasonRecap(){if(!state.seasonRecap)return;state.seasonRecap=null;save();render()}
+const seasonRecapRender=render;
+render=function(){seasonRecapRender();if(!state.started||!state.seasonRecap)return;const goal=document.querySelector('.game-shell .season-goal');if(goal&&!document.querySelector('.game-shell .season-recap'))goal.insertAdjacentHTML('beforebegin',seasonRecapHtml())};
+// The weekly recap shows your lab league place.
+function recapLeagueLine(){const n=leagueRows().length;if(!n)return '';const k=leagueRank();return `<p class="wr-league">Lab league: ${k===1?'you lead':`#${k} of ${n}`}</p>`}
+const recapLeagueHtml=weekRecapHtml;
+weekRecapHtml=function(){const html=recapLeagueHtml();if(!html)return html;const line=recapLeagueLine();return line?html.replace(/<\/div>$/,line+'</div>'):html};
+// An unchosen lab focus counts as a waiting decision.
+DECISION_SELECTORS.push('.lab-focus[data-focus=""]');
+// Lab records keep your best league place.
+function trackLeagueBest(){const k=leagueRank();if(!k)return false;const b=Number(state.leagueBest);if(b&&b<=k)return false;state.leagueBest=k;return true}
+const leagueRecords=labRecords;
+labRecords=function(){const rows=leagueRecords();const b=Number(state.leagueBest);rows.push(['Best lab league place',b?`#${b}`:'None yet']);return rows};
+const leagueBestRender=render;
+render=function(){if(state.started&&trackLeagueBest())save();leagueBestRender()};
 ensureMomentum();save();render();
