@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "af28eaed20dd207738504d2569dea54c9d27b518",
+  "main_sha": "e4dc875d9e78d8c63b1d55f52f4ac677cb000bcd",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "af28eaed20dd207738504d2569dea54c9d27b518",
+  "latest_deployed_sha": "e4dc875d9e78d8c63b1d55f52f4ac677cb000bcd",
   "items": [
     {
       "id": "P5.0",
@@ -1949,6 +1949,17 @@
         "PR #340: Lab honors (12 claimable one-time goals), mid-run business decisions at 50% of each run, and a launch strategy for every shipped model",
         "Claude reviewed the honors block in close crops on all 65 changed company and training captures and accepted them",
         "Live on Pages at af28eae (deploy finished 20:49 UTC, 12:49 PM Pacific)"
+      ]
+    },
+    {
+      "id": "MIX.bugs-679-685-game-2",
+      "status": "verified",
+      "verified_sha": "e4dc875d9e78d8c63b1d55f52f4ac677cb000bcd",
+      "blockers": [],
+      "evidence": [
+        "PR #341: Code Lab bugs 679 to 685 (Shampoo, BPE merges, Self-Instruct, hierarchical all-reduce, eval sample size, LoRA size, alphanumeric share) with seven realism cards and two log lines; eight mid-run decisions, a failing-node crash, launch badges, three new honors, whitespace-tolerant grading and a top fold button",
+        "Claude reviewed the new realism cards in phone-size crops, the picker at 685 bugs and the honors block at 15 honors, and accepted the changed captures",
+        "Live on Pages at e4dc875 (deploy finished 23:03 UTC, 3:03 PM Pacific)"
       ]
     }
   ]

@@ -431,6 +431,37 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
   state.day=36;api.offerLabEvent();assert.equal(state.labEvent.id,'leak');assert.match(api.labEventHtml(),/<b>Pass<\/b><small>−1 reputation/);state.reputation=3;api.answerLabEvent('pass');assert.equal(state.reputation,2,'passing on a leak costs reputation');
   state.day=43;api.offerLabEvent();assert.equal(state.labEvent.id,'license','events cycle through the list');
   assert(/\.lab-event \.le-opts button\{min-height:52px/.test(mcss),'event buttons are large tap targets')}
+// Reputation lifts the lab through named tiers; each new tier pays insight once and shows on the header.
+{const mom=read('momentum.js'),mcss=read('momentum.css');const list=mom.slice(mom.indexOf('const LAB_TIERS='),mom.indexOf('\n',mom.indexOf('const LAB_TIERS=')));const src=['labTier','checkLabTier','labTierHtml'].map(n=>grab(mom,n)).join('\n');
+  const state={company:'Nova Frontier',reputation:3,research:0,feed:[]};const api=new Function('state','log','esc',`${list}\n${src};return {LAB_TIERS,labTier,checkLabTier,labTierHtml}`)(state,m=>state.feed.unshift(m),x=>String(x));
+  assert.equal(api.LAB_TIERS.length,7);assert.deepEqual([api.labTier(0),api.labTier(4),api.labTier(5),api.labTier(119),api.labTier(500)],[0,0,1,5,6]);
+  assert.equal(api.checkLabTier(),false,'a lab still at its first tier gets nothing');assert.equal(state.tierSeen,0);
+  let html=api.labTierHtml();assert.match(html,/<b>Garage startup<\/b><span>2 reputation to Seed-stage lab<\/span>/);assert.match(html,/aria-valuenow="60"/);
+  state.reputation=16;assert.equal(api.checkLabTier(),true);assert.equal(state.research,2,'jumping two tiers pays the new tier once');assert.match(state.feed[0],/^⭐ Nova Frontier is now a Rising lab: \+2 research insight\. Next: Established lab at 30 reputation\.$/);
+  assert.equal(api.checkLabTier(),false,'a tier pays once');state.reputation=50;api.checkLabTier();assert.match(state.feed[0],/is now a Frontier contender: \+4/);
+  state.reputation=130;api.checkLabTier();assert.match(state.feed[0],/Field leader: \+6 research insight\. That is the top standing\.$/);assert.match(api.labTierHtml(),/Top standing/);
+  {const s2={company:'Old Lab',reputation:40,research:0,feed:[]};const a2=new Function('state','log','esc',`${list}\n${src};return {checkLabTier}`)(s2,m=>s2.feed.unshift(m),x=>String(x));s2.tierSeen=undefined;assert.equal(a2.checkLabTier(),true,'a saved game without a seen tier is paid for the tier it has reached');}
+  assert(/\.hud \.lab-tier \.lt-bar\{height:6px/.test(mcss),'the standing bar is styled');assert(mcss.includes('.hud .lab-tier{grid-column:1/-1;align-self:stretch;min-width:min(100%,260px);'),'the standing bar spans the header column on tablets and keeps a usable width beside the stats on desktop')}
+// Paid API launches earn cash at the start of each new week.
+{const mom=read('momentum.js');const src=['apiModels','payApiRevenue'].map(n=>grab(mom,n)).join('\n');assert(mom.includes('const API_WEEKLY_M=.05;'));
+  const state={day:3,cashM:1,models:[{name:'NOVA-1',launch:'api'},{name:'NOVA-2',launch:'open'}],feed:[]};const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;
+  const api=new Function('state','log','money','weekNumber',`const API_WEEKLY_M=.05;\n${src};return {payApiRevenue}`)(state,m=>state.feed.unshift(m),v=>'$'+Number(v).toFixed(2)+'M',weekNumber);
+  assert.equal(api.payApiRevenue(),false,'the first look only notes the week');assert.equal(state.revenueWeek,1);assert.equal(api.payApiRevenue(),false,'nothing within the same week');
+  state.day=8;assert.equal(api.payApiRevenue(),true);assert.equal(state.cashM,1.05);assert.match(state.feed[0],/^💳 API revenue for week 2: \+\$0\.05M from 1 paid model\. \$0\.05M so far\.$/);
+  state.models.push({name:'NOVA-3',launch:'api'});state.day=22;api.payApiRevenue();assert.equal(state.cashM,1.25,'two weeks of two models');assert.match(state.feed[0],/\+\$0\.20M from 2 paid models\. \$0\.25M so far\./);
+  state.models=[];state.day=29;assert.equal(api.payApiRevenue(),false,'no paid models pay nothing');assert.equal(state.revenueWeek,5);
+  assert(mom.includes("cash, then ${money(.05)} a week"),'the launch choice says a paid API keeps paying')}
+{const mcss=read('momentum.css');assert(mcss.includes('.insight-trades .it-opts button b{font-size:14px')||mcss.includes(',.insight-trades .it-opts button b{font-size:14px;line-height:1.3}'),'choice-card labels share one size')}
+// When a new week starts, a recap card sums up the last one.
+{const mom=read('momentum.js'),mcss=read('momentum.css');const src=['weekSnapshot','checkWeekRecap','signed','weekRecapHtml','closeWeekRecap'].map(n=>grab(mom,n)).join('\n');
+  const state={day:2,models:[],research:1,reputation:0,cashM:2.4,codeLab:{rewarded:{}}};let saves=0;const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;
+  const api=new Function('state','save','render','money','weekNumber',`${src};return {checkWeekRecap,weekRecapHtml,closeWeekRecap}`)(state,()=>{saves++},()=>{},v=>'$'+Number(v).toFixed(2)+'M',weekNumber);
+  assert.equal(api.checkWeekRecap(),false,'the first look only takes a snapshot');assert.equal(state.weekSnap.week,1);assert.equal(api.weekRecapHtml(),'');
+  state.models.push({name:'NOVA-1'});state.research=4;state.reputation=6;state.cashM=1.9;state.codeLab.rewarded={oom:1,amp:1};state.day=6;assert.equal(api.checkWeekRecap(),false,'no recap within the week');
+  state.day=9;assert.equal(api.checkWeekRecap(),true);assert.deepEqual(state.weekRecap,{week:1,models:1,research:3,reputation:6,cashM:-.5,bugs:2});
+  const html=api.weekRecapHtml();assert.match(html,/WEEK 1 RECAP/);assert.match(html,/<dt>Research insight<\/dt><dd>\+3<\/dd>/);assert.match(html,/<dt>Cash<\/dt><dd>−\$0\.50M<\/dd>/);assert.match(html,/<dt>Code Lab fixes<\/dt><dd>2<\/dd>/);
+  assert.equal(api.checkWeekRecap(),false,'one recap per week');api.closeWeekRecap();assert.equal(state.weekRecap,null);assert.equal(saves,1);
+  assert(mom.includes("goals.insertAdjacentHTML('beforebegin',weekRecapHtml())"),'the recap sits above the week goals');assert(/\.week-recap \.wr-head button\{min-height:40px/.test(mcss),'the Done button is a fair tap target')}
 console.log('run call streak checks passed');
 
 
