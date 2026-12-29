@@ -158,7 +158,9 @@ const LAB_EVENTS=[
   {id:'leak',title:'A benchmark you report on leaked online',take:'Audit your scores for 1 insight',cost:{research:1},gain:{reputation:2},skip:{reputation:-1}},
   {id:'license',title:'A publisher offers a data license',take:'License it for $0.25M',cost:{cashM:.25},gain:{research:2}},
   {id:'audit',title:'A regulator asks for a safety audit',take:'Fund the audit for $0.20M',cost:{cashM:.2},gain:{reputation:2},skip:{reputation:-2}},
-  {id:'keynote',title:'A conference invites you to give a keynote',take:'Present your results for 1 insight',cost:{research:1},gain:{reputation:3}}];
+  {id:'keynote',title:'A conference invites you to give a keynote',take:'Present your results for 1 insight',cost:{research:1},gain:{reputation:3}},
+  {id:'poach',title:'A rival lab tries to poach an engineer',take:'Match their offer for $0.30M',cost:{cashM:.3},gain:{reputation:1},skip:{employees:-1}},
+  {id:'opensource',title:'The community asks you to open an older model',take:'Release its weights for 2,000 H100h',cost:{compute:2000},gain:{reputation:2,research:1}}];
 const EVENT_WORDS={cashM:v=>money(v),compute:v=>`${fmt(v,0)} H100h`,research:v=>`${v} insight`,reputation:v=>`${v} reputation`,employees:v=>`${v} ${v===1?'person':'people'}`};
 function eventFor(week){return LAB_EVENTS[(Math.max(2,week)-2)%LAB_EVENTS.length]}
 function eventPhrase(o,sign){return Object.entries(o||{}).map(([k,v])=>`${sign}${EVENT_WORDS[k](Math.abs(v))}`).join(', ')}
@@ -288,4 +290,21 @@ render=function(){if(state.started&&checkReturnVisit(localDayKey()))save();visit
 function scoreChartHtml(){const ms=(state.models||[]).filter(m=>Number.isFinite(Number(m.score))&&Number.isFinite(Number(m.rival))).slice(-8);if(ms.length<2)return '';const max=Math.max(...ms.map(m=>Math.max(Number(m.score),Number(m.rival))))||1,pct=v=>Math.round(Number(v)/max*100);const cols=ms.map(m=>{const win=Number(m.score)>Number(m.rival);return `<div class="sc-col${win?' win':''}" title="${esc(m.name||'Model')}: ${Math.round(m.score)} vs Helix ${Math.round(m.rival)}"><i class="sc-bar" style="height:${pct(m.score)}%"></i><i class="sc-tick" style="bottom:${pct(m.rival)}%"></i></div>`}).join('');return `<div class="score-chart" role="img" aria-label="Last ${ms.length} models: ${ms.filter(m=>Number(m.score)>Number(m.rival)).length} beat the Helix score they shipped against">${cols}</div><p class="sc-key">Bars: your models · ticks: Helix when each shipped</p>`}
 const chartRecordHtml=helixRecordHtml;
 helixRecordHtml=function(){const h=chartRecordHtml();return h?h+scoreChartHtml():h};
+// Lab story: the moments that change the lab (a new standing, a season goal, an honor, a partner) are kept with their week, newest first.
+function addStory(text){if(!Array.isArray(state.story))state.story=[];state.story.unshift({w:weekNumber(state.day),text});state.story=state.story.slice(0,20)}
+function labStoryHtml(){const s=Array.isArray(state.story)?state.story:[];if(!s.length)return '';const rows=s.slice(0,8).map(x=>`<li><span>Week ${Number(x.w)||1}</span>${esc(x.text)}</li>`).join('');return `<details class="lab-story"><summary><b>Lab story</b><span>${s.length} ${s.length===1?'moment':'moments'} · latest: ${esc(s[0].text)}</span></summary><ol>${rows}</ol></details>`}
+const storyTier=checkLabTier;
+checkLabTier=function(){const out=storyTier.apply(this,arguments);if(out){const n=LAB_TIERS[state.tierSeen][1];addStory(`Became ${/^[AEIOU]/.test(n)?'an':'a'} ${n}`)}return out};
+const storySeason=claimSeason;
+claimSeason=function(){const s=state.season,was=!!(s&&s.claimed);storySeason.apply(this,arguments);if(s&&!was&&s.claimed){addStory(`Met the season ${s.n} goal`);save();render()}};
+const storyHonor=claimHonor;
+claimHonor=function(id){const before=Object.keys((state.honors&&state.honors.claimed)||{}).length;storyHonor.apply(this,arguments);const h=LAB_HONORS.find(x=>x.id===id);if(h&&Object.keys((state.honors&&state.honors.claimed)||{}).length>before){addStory(`Earned the ${h.name} honor`);save();render()}};
+const storyPartner=choosePartner;
+choosePartner=function(id){const had=state.partner;storyPartner.apply(this,arguments);if(!had&&state.partner&&PARTNERS[state.partner]){addStory(`Partnered with ${PARTNERS[state.partner][0]}`);save();render()}};
+const storyRender=render;
+render=function(){storyRender();if(!state.started)return;const honors=document.querySelector('.game-shell .models.panel .honors');if(honors&&!document.querySelector('.game-shell .lab-story')){const html=labStoryHtml();if(html)honors.insertAdjacentHTML('beforebegin',html)}};
+// The weekly recap names next week's lab event, so there is something to plan for.
+function recapNextEventLine(){const r=state.weekRecap;if(!r)return '';const w=(Number(r.week)||1)+2;return `<p class="wr-next">Next week’s event: ${eventFor(w).title}</p>`}
+const recapNextHtml=weekRecapHtml;
+weekRecapHtml=function(){const html=recapNextHtml();if(!html)return html;return html.replace(/<\/div>$/,recapNextEventLine()+'</div>')};
 ensureMomentum();save();render();
