@@ -284,4 +284,8 @@ function returnVisitHtml(){const r=state.returnVisit;if(!r)return '';const next=
 function closeReturnVisit(){state.returnVisit=null;save();render()}
 const visitRender=render;
 render=function(){if(state.started&&checkReturnVisit(localDayKey()))save();visitRender();if(!state.started||!state.returnVisit)return;const goals=document.querySelector('.game-shell .week-goals');if(goals&&!document.querySelector('.game-shell .return-visit'))goals.insertAdjacentHTML('beforebegin',returnVisitHtml())};
+// Score chart: beside the record against Helix, the last eight models as bars, each with a tick for the Helix score it shipped against.
+function scoreChartHtml(){const ms=(state.models||[]).filter(m=>Number.isFinite(Number(m.score))&&Number.isFinite(Number(m.rival))).slice(-8);if(ms.length<2)return '';const max=Math.max(...ms.map(m=>Math.max(Number(m.score),Number(m.rival))))||1,pct=v=>Math.round(Number(v)/max*100);const cols=ms.map(m=>{const win=Number(m.score)>Number(m.rival);return `<div class="sc-col${win?' win':''}" title="${esc(m.name||'Model')}: ${Math.round(m.score)} vs Helix ${Math.round(m.rival)}"><i class="sc-bar" style="height:${pct(m.score)}%"></i><i class="sc-tick" style="bottom:${pct(m.rival)}%"></i></div>`}).join('');return `<div class="score-chart" role="img" aria-label="Last ${ms.length} models: ${ms.filter(m=>Number(m.score)>Number(m.rival)).length} beat the Helix score they shipped against">${cols}</div><p class="sc-key">Bars: your models · ticks: Helix when each shipped</p>`}
+const chartRecordHtml=helixRecordHtml;
+helixRecordHtml=function(){const h=chartRecordHtml();return h?h+scoreChartHtml():h};
 ensureMomentum();save();render();

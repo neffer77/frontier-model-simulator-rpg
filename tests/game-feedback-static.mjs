@@ -584,6 +584,17 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   api.checkReturnVisit('2027-01-01');assert.equal(state.visitDays,7,'a clock set back pays nothing');
   api.closeReturnVisit();assert.equal(api.returnVisitHtml(),'');
   assert(mom.includes("goals.insertAdjacentHTML('beforebegin',returnVisitHtml())"),'the card sits above the week goals');assert(/\.return-visit \.rv-head button\{min-height:40px/.test(mcss))}
+{const mom=read('momentum.js'),mcss=read('momentum.css');const line=n=>{const i=mom.indexOf(n);assert(i>=0,n);return mom.slice(i,mom.indexOf('\n',i))};
+  const src=[grab(mom,'helixRecord'),grab(mom,'helixRecordHtml'),grab(mom,'scoreChartHtml'),line('const chartRecordHtml='),line('helixRecordHtml=function')].join('\n');
+  const state={models:[{name:'NOVA-1',score:40,rival:50}]};const api=new Function('state','esc',`${src};return {html:()=>helixRecordHtml(),chart:scoreChartHtml}`)(state,esc);
+  assert.equal(api.chart(),'','one model needs no chart');assert(!api.html().includes('score-chart'));
+  state.models.push({name:'NOVA-2',score:60,rival:55},{name:'NOVA-3',score:80,rival:58});const ch=api.chart();
+  assert.match(ch,/aria-label="Last 3 models: 2 beat the Helix score they shipped against"/);
+  const cols=[...ch.matchAll(/<div class="sc-col( win)?" title="([^"]+)"><i class="sc-bar" style="height:(\d+)%"><\/i><i class="sc-tick" style="bottom:(\d+)%"><\/i><\/div>/g)];
+  assert.deepEqual(cols.map(c=>[!!c[1],c[2],c[3],c[4]]),[[false,'NOVA-1: 40 vs Helix 50','50','63'],[true,'NOVA-2: 60 vs Helix 55','75','69'],[true,'NOVA-3: 80 vs Helix 58','100','73']]);
+  assert.match(api.html(),/Against Helix: 2 wins, 1 loss<\/b> · 2 in a row<\/p><div class="score-chart"/);
+  for(let k=4;k<=11;k++)state.models.push({name:'NOVA-'+k,score:80+k,rival:70});assert.equal([...api.chart().matchAll(/class="sc-col/g)].length,8,'the chart shows the last eight models');
+  assert(/\.score-chart\{display:flex[^}]*height:72px/.test(mcss))}
 console.log('run call streak checks passed');
 
 

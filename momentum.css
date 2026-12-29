@@ -168,3 +168,9 @@
 .return-visit .rv-head span{font-size:12px;letter-spacing:.06em;color:#f2c98d}
 .return-visit .rv-head button{min-height:40px;padding:6px 14px}
 .return-visit p{margin:6px 0 0;font-size:14px;color:#f6e6cc}
+.score-chart{display:flex;align-items:flex-end;gap:6px;height:72px;margin:8px 0 2px;padding:0 2px;border-bottom:1px solid rgba(160,190,215,.25)}
+.score-chart .sc-col{position:relative;flex:1;max-width:28px;height:100%}
+.score-chart .sc-bar{position:absolute;left:0;right:0;bottom:0;border-radius:3px 3px 0 0;background:rgba(229,168,93,.7)}
+.score-chart .sc-col.win .sc-bar{background:rgba(120,231,187,.75)}
+.score-chart .sc-tick{position:absolute;left:-2px;right:-2px;height:2px;background:#e8f3ff}
+.sc-key{margin:0 0 8px;font-size:12px;color:#9fb4c4}
