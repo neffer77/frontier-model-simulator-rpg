@@ -988,6 +988,13 @@
     LIB.c.GPQADIAMOND,
     LIB.c.SCISSORHANDS,
     LIB.c.ASKLLM,
+    LIB.c.GROKFAST,
+    LIB.c.PERILN,
+    LIB.c.VINEPPO,
+    LIB.c.DUALPIPE,
+    LIB.c.BOXEDLAST,
+    LIB.c.SPECTREE,
+    LIB.c.NEMOCC,
     LIB.c.DDP,
   ].filter(Boolean).map(Object.freeze));
   const BY_ID=new Map(CONCEPTS.map(c=>[c.id,c])),BY_TERM=new Map(CONCEPTS.map(c=>[c.term,c]));
@@ -1868,6 +1875,13 @@
     GPQADIAMOND:LIB.r.GPQADIAMOND,
     SCISSORHANDS:LIB.r.SCISSORHANDS,
     ASKLLM:LIB.r.ASKLLM,
+    GROKFAST:LIB.r.GROKFAST,
+    PERILN:LIB.r.PERILN,
+    VINEPPO:LIB.r.VINEPPO,
+    DUALPIPE:LIB.r.DUALPIPE,
+    BOXEDLAST:LIB.r.BOXEDLAST,
+    SPECTREE:LIB.r.SPECTREE,
+    NEMOCC:LIB.r.NEMOCC,
     DEDUP:[
       {id:'dedup-shard',prompt:'Dedup runs separately on each of 512 shards. Which duplicates can it never remove?',
         options:[['cross','Copies that sit in different shards'],['exact','Exact copies in the same shard'],['near','Near copies in the same shard']],answer:'cross',
