@@ -945,6 +945,11 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   assert.equal(api.checkFieldOfWeek(),true,'a week-7 data fix pays');assert.equal(st.research,2);assert.equal(st.fieldWeeks,1);assert.equal(st.feed[0],'🎯 Field of the week: a Data fix in week 7. +1 research insight.');assert.equal(api.checkFieldOfWeek(),false,'once a week');
   st.day=50;st.codeLab.rewarded.c=50;assert.equal(api.checkFieldOfWeek(),false,'week 8 wants training, an evals fix does not pay');st.codeLab.rewarded.a=51;assert.equal(api.checkFieldOfWeek(),true);assert.equal(st.fieldWeeks,2);
   assert.ok(mom.includes("rows.push(['Fields of the week won',Number(state.fieldWeeks)||0])"));assert.ok(mom.includes("<span class=\"lg-fow\">${done?`${FIELD_NAMES[f]} bonus won`:`${FIELD_NAMES[f]} fixes pay +1 insight`}</span>"));assert.ok(read('momentum.css').includes('.lab-league .lg-fow{white-space:nowrap}'))}
+{const mom=read('momentum.js');const line=k=>{const i=mom.indexOf(k);assert.ok(i>=0,k);return mom.slice(i,mom.indexOf('\n',i))};
+  const st={day:20,morale:2,feed:[],codeLab:{rewarded:{a:19}}};const api=new Function('state','log',`${line('const MORALE_MAX=')};${grab(mom,'morale')};${grab(mom,'fixesOnDay')};${grab(mom,'checkStudy')};return {checkStudy}`)(st,m=>st.feed.unshift(m));
+  assert.equal(api.checkStudy(),false,'no fix today');st.codeLab.rewarded.b=20;assert.equal(api.checkStudy(),true);assert.equal(st.morale,3);assert.equal(st.studySessions,1);assert.equal(st.feed[0],'📖 Team study session: a Code Lab fix lifts morale to 3 of 5.');
+  assert.equal(api.checkStudy(),false,'once a day');st.day=21;st.morale=5;st.codeLab.rewarded.c=21;assert.equal(api.checkStudy(),false,'a rested team needs no study');st.morale=4;assert.equal(api.checkStudy(),true);assert.equal(st.morale,5);
+  assert.ok(mom.includes("'and morale comes back 1 a week, or 1 a day from a Code Lab fix.</small>'"));assert.ok(mom.includes("rows.push(['Team study sessions',Number(state.studySessions)||0])"))}
 console.log('run call streak checks passed');
 
 

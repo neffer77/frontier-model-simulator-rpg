@@ -676,4 +676,13 @@ const fowEdgeLine=edgeLine;
 edgeLine=function(e){const w=weekNumber(state.day),f=fieldOfWeek(w),done=Number(state.fieldWeekPaid)===w;return `${fowEdgeLine(e)} · <span class="lg-fow">${done?`${FIELD_NAMES[f]} bonus won`:`${FIELD_NAMES[f]} fixes pay +1 insight`}</span>`};
 const fowRecords=labRecords;
 labRecords=function(){const rows=fowRecords();rows.push(['Fields of the week won',Number(state.fieldWeeks)||0]);return rows};
+// Team study: while the team is tired, the first Code Lab fix of a day lifts morale by 1.
+function fixesOnDay(d){const r=(state.codeLab&&state.codeLab.rewarded)||{};let n=0;for(const k in r)if(Number(r[k])===Number(d))n++;return n}
+function checkStudy(){const d=Number(state.day)||1;if(Number(state.studyDay)===d||morale()>=MORALE_MAX||!fixesOnDay(d))return false;state.studyDay=d;state.morale=Math.min(MORALE_MAX,morale()+1);state.studySessions=(Number(state.studySessions)||0)+1;log(`📖 Team study session: a Code Lab fix lifts morale to ${state.morale} of ${MORALE_MAX}.`);return true}
+const studyRender=render;
+render=function(){if(state.started&&checkStudy())save();studyRender()};
+const studyCrunchHtml=crunchHtml;
+crunchHtml=function(r){const h=studyCrunchHtml(r);return h?h.replace('and morale comes back 1 a week.</small>','and morale comes back 1 a week, or 1 a day from a Code Lab fix.</small>'):h};
+const studyRecords=labRecords;
+labRecords=function(){const rows=studyRecords();rows.push(['Team study sessions',Number(state.studySessions)||0]);return rows};
 ensureMomentum();save();render();
