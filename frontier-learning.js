@@ -1058,6 +1058,13 @@
     LIB.c.ALPACALC,
     LIB.c.SPLITWISE,
     LIB.c.INSTAG,
+    LIB.c.ADOPT,
+    LIB.c.RWKV,
+    LIB.c.RAFT,
+    LIB.c.PETALS,
+    LIB.c.FACTSCORE,
+    LIB.c.BILD,
+    LIB.c.SUPERFILTER,
     LIB.c.DDP,
   ].filter(Boolean).map(Object.freeze));
   const BY_ID=new Map(CONCEPTS.map(c=>[c.id,c])),BY_TERM=new Map(CONCEPTS.map(c=>[c.term,c]));
@@ -2008,6 +2015,13 @@
     ALPACALC:LIB.r.ALPACALC,
     SPLITWISE:LIB.r.SPLITWISE,
     INSTAG:LIB.r.INSTAG,
+    ADOPT:LIB.r.ADOPT,
+    RWKV:LIB.r.RWKV,
+    RAFT:LIB.r.RAFT,
+    PETALS:LIB.r.PETALS,
+    FACTSCORE:LIB.r.FACTSCORE,
+    BILD:LIB.r.BILD,
+    SUPERFILTER:LIB.r.SUPERFILTER,
     DEDUP:[
       {id:'dedup-shard',prompt:'Dedup runs separately on each of 512 shards. Which duplicates can it never remove?',
         options:[['cross','Copies that sit in different shards'],['exact','Exact copies in the same shard'],['near','Near copies in the same shard']],answer:'cross',

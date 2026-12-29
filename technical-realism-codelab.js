@@ -1,6 +1,15 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      adopt24:{title:'Taniguchi et al. (2024): ADOPT, Modified Adam Can Converge with Any β₂ with the Optimal Rate',url:'https://arxiv.org/abs/2411.02853'},
+      amsgrad18:{title:'Reddi et al. (2018): On the Convergence of Adam and Beyond',url:'https://arxiv.org/abs/1904.09237'},
+      rwkv23:{title:'Peng et al. (2023): RWKV, Reinventing RNNs for the Transformer Era',url:'https://arxiv.org/abs/2305.13048'},
+      linattn20:{title:'Katharopoulos et al. (2020): Transformers are RNNs, Fast Autoregressive Transformers with Linear Attention',url:'https://arxiv.org/abs/2006.16236'},
+      raft23:{title:'Dong et al. (2023): RAFT, Reward rAnked FineTuning for Generative Foundation Model Alignment',url:'https://arxiv.org/abs/2304.06767'},
+      petals23:{title:'Borzunov et al. (2023): Petals, Collaborative Inference and Fine-tuning of Large Models',url:'https://arxiv.org/abs/2209.01188'},
+      factscore23:{title:'Min et al. (2023): FActScore, Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation',url:'https://arxiv.org/abs/2305.14251'},
+      bild23:{title:'Kim et al. (2023): Speculative Decoding with Big Little Decoder',url:'https://arxiv.org/abs/2302.07863'},
+      superfilter24:{title:'Li et al. (2024): Superfiltering, Weak-to-Strong Data Filtering for Fast Instruction-Tuning',url:'https://arxiv.org/abs/2402.00530'},
       loftq23:{title:'Li et al. (2023): LoftQ, LoRA-Fine-Tuning-Aware Quantization for Large Language Models',url:'https://arxiv.org/abs/2310.08659'},
       griffin24:{title:'De et al. (2024): Griffin, Mixing Gated Linear Recurrences with Local Attention for Efficient Language Models',url:'https://arxiv.org/abs/2402.19427'},
       lru23:{title:'Orvieto et al. (2023): Resurrecting Recurrent Neural Networks for Long Sequences',url:'https://arxiv.org/abs/2303.06349'},

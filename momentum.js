@@ -666,4 +666,14 @@ function fieldsReady(){return typeof codeScenarioTopic==='function'&&typeof wind
 render=function(){if(state.started&&fieldsReady()){const n=Object.keys((state.codeLab&&state.codeLab.rewarded)||{}).length;if(n!==Number(state.fieldSeen)){state.fieldSeen=n;checkFieldMilestones();save()}}fieldRender()};
 const fieldRecords=labRecords;
 labRecords=function(){const rows=fieldRecords(),m=state.domainMilestones||{};rows.push(['Field milestones',Object.values(m).reduce((a,v)=>a+(Number(v)||0),0)]);return rows};
+// Field of the week: each league week puts one Code Lab field in focus, and the first fix in that field that week pays +1 research insight.
+const FIELD_ORDER=['training','pretraining','post-training','distributed','evals','inference','data'];
+function fieldOfWeek(w){const n=Math.max(1,Number(w)||1);return FIELD_ORDER[(n-1)%FIELD_ORDER.length]}
+function checkFieldOfWeek(){const w=weekNumber(state.day);if(Number(state.fieldWeekPaid)===w||!fieldsReady())return false;const f=fieldOfWeek(w),r=(state.codeLab&&state.codeLab.rewarded)||{};for(const id in r){if(weekNumber(Number(r[id])||1)===w&&codeScenarioTopic(id)===f){state.fieldWeekPaid=w;state.fieldWeeks=(Number(state.fieldWeeks)||0)+1;state.research=(Number(state.research)||0)+1;log(`🎯 Field of the week: a ${FIELD_NAMES[f]} fix in week ${w}. +1 research insight.`);return true}}return false}
+const fowRender=render;
+render=function(){if(state.started&&checkFieldOfWeek())save();fowRender()};
+const fowEdgeLine=edgeLine;
+edgeLine=function(e){const w=weekNumber(state.day),f=fieldOfWeek(w),done=Number(state.fieldWeekPaid)===w;return `${fowEdgeLine(e)} · <span class="lg-fow">${done?`${FIELD_NAMES[f]} bonus won`:`${FIELD_NAMES[f]} fixes pay +1 insight`}</span>`};
+const fowRecords=labRecords;
+labRecords=function(){const rows=fowRecords();rows.push(['Fields of the week won',Number(state.fieldWeeks)||0]);return rows};
 ensureMomentum();save();render();
