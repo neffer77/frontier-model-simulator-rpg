@@ -495,16 +495,20 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
   state.reputation=30;api.checkLabTier();assert.equal(state.fundingOffer.cashM,1.8);assert.match(api.fundingHtml(),/now an Established lab/);api.answerFunding('pass');assert.equal(state.reputation,32);assert.match(state.feed[0],/stayed independent: \+2 reputation\.$/);
   assert(/\.funding-offer \.fo-opts button\{min-height:52px/.test(mcss),'offer buttons are large tap targets')}
 {const mom=read('momentum.js'),mcss=read('momentum.css');const line=n=>{const i=mom.indexOf(n);assert(i>=0,n);return mom.slice(i,mom.indexOf('\n',i))};
-  const src=[line('const COMPUTE_PRICES='),line('const COMPUTE_LOTS_PER_WEEK='),...['computePrice','computeMood','lotsLeft','computeMarketHtml','buyCompute'].map(n=>grab(mom,n))].join('\n');
+  const src=[line('const COMPUTE_PRICES='),line('const COMPUTE_LOTS_PER_WEEK='),...['computePrice','computeMood','lotsLeft','computeMarketHtml','buyCompute','sellPrice','salesLeft','sellComputeHtml','sellCompute'].map(n=>grab(mom,n))].join('\n');
   const state={day:1,cashM:.2,compute:0,feed:[]};const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;
-  const api=new Function('state','log','save','render','money','weekNumber',`${src};return {computePrice,computeMood,lotsLeft,computeMarketHtml,buyCompute}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},v=>'$'+Number(v).toFixed(2)+'M',weekNumber);
+  const api=new Function('state','log','save','render','money','weekNumber',`${src};return {computePrice,computeMood,lotsLeft,computeMarketHtml,buyCompute,sellPrice,salesLeft,sellCompute}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},v=>'$'+Number(v).toFixed(2)+'M',weekNumber);
   assert.equal(api.computePrice(1),.08);assert.equal(api.computePrice(8),.12);assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   assert.deepEqual([.06,.07,.1,.12,.13].map(api.computeMood),['cheap','cheap','usual','pricey','pricey']);
-  assert.match(api.computeMarketHtml(),/Week 1: 1,000 H100h costs \$0\.08M, about the usual price\. Next week \$0\.12M\.[\s\S]*2 of 2 lots left this week/);
+  assert.match(api.computeMarketHtml(),/Week 1: 1,000 H100h costs \$0\.08M, about the usual price\. Next week \$0\.12M\.[\s\S]*2 of 2 lots left this week/);assert.match(api.computeMarketHtml(),/<div class="cm-opts">[\s\S]*data-testid="sell-compute" onclick="sellCompute\(\)" disabled><b>Sell 1,000 H100h<\/b><small>\+\$0\.06M · 2 of 2 sales left this week/,'with no compute the sell button is disabled');
   api.buyCompute();assert.deepEqual([state.cashM,state.compute,state.marketLots,state.marketWeek],[.12,1000,1,1]);assert.match(state.feed[0],/^🛒 Bought 1,000 H100h for \$0\.08M in week 1\.$/);
   api.buyCompute();assert.deepEqual([state.cashM,state.compute,api.lotsLeft()],[.04,2000,0]);api.buyCompute();assert.equal(state.compute,2000,'only two lots a week');assert.match(api.computeMarketHtml(),/disabled[\s\S]*0 of 2 lots left/);
   state.day=22;assert.equal(api.lotsLeft(),2,'a new week brings two new lots');assert.match(api.computeMarketHtml(),/costs \$0\.07M, cheaper than usual[\s\S]*data-testid="buy-compute" onclick="buyCompute\(\)" disabled/,'too little cash disables the button');
   state.cashM=1;assert.equal(state.cheapWeeks,undefined,'week 1 was not cheap');api.buyCompute();assert.deepEqual([state.marketWeek,state.marketLots,state.compute,state.cheapWeeks],[4,1,3000,[4]]);api.buyCompute();assert.deepEqual(state.cheapWeeks,[4],'a cheap week counts once');
+  assert.deepEqual([api.sellPrice(1),api.sellPrice(22),api.sellPrice(29)],[.06,.05,.11],'selling earns $0.02M under the week\'s price');
+  state.day=29;const c0=state.compute,m0=state.cashM;api.sellCompute();assert.deepEqual([state.compute,Math.round((state.cashM-m0)*100)/100,state.sellLots,state.sellWeek],[c0-1000,.11,1,5]);assert.match(state.feed[0],/^💱 Sold 1,000 H100h for \$0\.11M in week 5\.$/);
+  api.sellCompute();api.sellCompute();assert.equal(state.compute,c0-2000,'two sales a week');assert.equal(api.salesLeft(),0);
+  state.day=43;state.compute=500;assert.equal(api.salesLeft(),2);api.sellCompute();assert.equal(state.compute,500,'no sale without 1,000 H100h');
   assert(mom.includes("const ex=document.querySelector('.game-shell .insight-trades');if(ex&&!document.querySelector('.game-shell .compute-market'))ex.insertAdjacentHTML('afterend',computeMarketHtml())"),'the market sits under the insight exchange');
   assert(/\.compute-market button\{min-height:52px/.test(mcss),'the buy button is a large tap target')}
 {const mom=read('momentum.js'),mcss=read('momentum.css');const line=n=>{const i=mom.indexOf(n);assert(i>=0,n);return mom.slice(i,mom.indexOf('\n',i))};
