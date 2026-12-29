@@ -57,10 +57,12 @@ const LAB_HONORS=[
   {id:'customers',name:'Paying customers',goal:'Launch 2 models as a paid API',need:2,stat:'api',insight:2,rep:2},
   {id:'decisive',name:'Decisive',goal:'Answer 5 mid-run decisions',need:5,stat:'decisions',insight:3,rep:3},
   {id:'published',name:'Published',goal:'Get 3 papers accepted',need:3,stat:'papers',insight:3,rep:4},
-  {id:'events',name:'Steady hand',goal:'Answer 4 lab events',need:4,stat:'events',insight:2,rep:3}
+  {id:'events',name:'Steady hand',goal:'Answer 4 lab events',need:4,stat:'events',insight:2,rep:3},
+  {id:'seasons',name:'Season champion',goal:'Meet 2 season goals',need:2,stat:'seasons',insight:3,rep:4},
+  {id:'bargain',name:'Bargain hunter',goal:'Buy compute in 3 cheap weeks',need:3,stat:'cheapWeeks',insight:2,rep:2}
 ];
 function ensureHonors(){state.honors ||= {claimed:{}};state.honors.claimed ||= {};return state.honors}
-function honorStat(k){if(k==='models')return (state.models||[]).length;if(k==='bugs')return Object.keys(state.codeLab?.rewarded||{}).length;if(k==='tech')return (state.tech||[]).length;if(k==='infra')return Number(state.infra)||0;if(k==='team')return Math.max(Number(state.employees)||0,(state.npcEmployees||[]).length);if(k==='weeks')return Math.max(Number(state.weekGoals?.best)||0,Number(state.weekGoals?.streak)||0);if(k==='open'||k==='api')return Number(state.launchPlans?.[k])||0;if(k==='decisions')return Number(state.dilemmasAnswered)||0;if(k==='papers')return Number(state.papers?.accepted)||0;if(k==='events')return Number(state.eventsAnswered)||0;if(k==='beatHelix')return (state.models||[]).some(m=>Number.isFinite(Number(m.rival))&&Number(m.score)>Number(m.rival))?1:0;return 0}
+function honorStat(k){if(k==='models')return (state.models||[]).length;if(k==='bugs')return Object.keys(state.codeLab?.rewarded||{}).length;if(k==='tech')return (state.tech||[]).length;if(k==='infra')return Number(state.infra)||0;if(k==='team')return Math.max(Number(state.employees)||0,(state.npcEmployees||[]).length);if(k==='weeks')return Math.max(Number(state.weekGoals?.best)||0,Number(state.weekGoals?.streak)||0);if(k==='open'||k==='api')return Number(state.launchPlans?.[k])||0;if(k==='decisions')return Number(state.dilemmasAnswered)||0;if(k==='papers')return Number(state.papers?.accepted)||0;if(k==='events')return Number(state.eventsAnswered)||0;if(k==='seasons')return Number(state.seasonsWon)||0;if(k==='cheapWeeks')return (state.cheapWeeks||[]).length;if(k==='beatHelix')return (state.models||[]).some(m=>Number.isFinite(Number(m.rival))&&Number(m.score)>Number(m.rival))?1:0;return 0}
 function honorStatus(h){const c=ensureHonors().claimed,v=Math.min(h.need,honorStat(h.stat));return {have:v,claimed:!!c[h.id],ready:!c[h.id]&&v>=h.need,share:v/h.need}}
 function claimHonor(id){const h=LAB_HONORS.find(x=>x.id===id);if(!h)return;const st=honorStatus(h);if(!st.ready)return;ensureHonors().claimed[id]={day:state.day||1};const bonus=typeof hasTech==='function'&&hasTech('curation')?1:0;state.research=(Number(state.research)||0)+h.insight+bonus;state.reputation=(Number(state.reputation)||0)+h.rep;const done=Object.keys(state.honors.claimed).length;log(`🏅 Honor claimed: ${h.name}. +${h.insight+bonus} research insight${bonus?' (Data Curation +1)':''}, +${h.rep} reputation. ${done} of ${LAB_HONORS.length} honors.`);ensureMomentum();addMilestone('honor',`${h.name} honor`);state.momentum.overlay={kind:'honor',name:h.name,goal:h.goal,insight:h.insight+bonus,rep:h.rep,done,total:LAB_HONORS.length};save();render()}
 function honorRow(h){const st=honorStatus(h),pct=Math.round(st.share*100);return `<li class="honor${st.ready?' ready':''}${st.claimed?' claimed':''}" data-honor="${h.id}"><div class="honor-txt"><b>${esc(h.name)}</b><span>${esc(h.goal)} · ${st.claimed?'claimed':`${st.have}/${h.need}`}</span>${st.claimed?'':`<i class="honor-bar"><em style="width:${pct}%"></em></i>`}</div>${st.ready?`<button class="primary honor-claim" data-testid="claim-honor" onclick="claimHonor('${h.id}')">Claim +${h.insight}</button>`:st.claimed?'<span class="honor-tick" aria-label="claimed">✓</span>':`<span class="honor-reward">+${h.insight}</span>`}</li>`}
@@ -154,7 +156,9 @@ const LAB_EVENTS=[
   {id:'outage',title:'A cloud outage hits a neighbouring lab',take:'Lend 2,000 H100h',cost:{compute:2000},gain:{reputation:3}},
   {id:'grant',title:'A public compute grant opens',take:'Apply with 1 insight',cost:{research:1},gain:{compute:5000}},
   {id:'leak',title:'A benchmark you report on leaked online',take:'Audit your scores for 1 insight',cost:{research:1},gain:{reputation:2},skip:{reputation:-1}},
-  {id:'license',title:'A publisher offers a data license',take:'License it for $0.25M',cost:{cashM:.25},gain:{research:2}}];
+  {id:'license',title:'A publisher offers a data license',take:'License it for $0.25M',cost:{cashM:.25},gain:{research:2}},
+  {id:'audit',title:'A regulator asks for a safety audit',take:'Fund the audit for $0.20M',cost:{cashM:.2},gain:{reputation:2},skip:{reputation:-2}},
+  {id:'keynote',title:'A conference invites you to give a keynote',take:'Present your results for 1 insight',cost:{research:1},gain:{reputation:3}}];
 const EVENT_WORDS={cashM:v=>money(v),compute:v=>`${fmt(v,0)} H100h`,research:v=>`${v} insight`,reputation:v=>`${v} reputation`,employees:v=>`${v} ${v===1?'person':'people'}`};
 function eventFor(week){return LAB_EVENTS[(Math.max(2,week)-2)%LAB_EVENTS.length]}
 function eventPhrase(o,sign){return Object.entries(o||{}).map(([k,v])=>`${sign}${EVENT_WORDS[k](Math.abs(v))}`).join(', ')}
@@ -188,4 +192,67 @@ function weekRecapHtml(){const r=state.weekRecap;if(!r)return '';const cells=[['
 function closeWeekRecap(){if(!state.weekRecap)return;state.weekRecap=null;save();render()}
 const recapRender=render;
 render=function(){if(state.started&&checkWeekRecap())save();recapRender();if(!state.started||!state.weekRecap)return;const goals=document.querySelector('.game-shell .week-goals');if(goals&&!document.querySelector('.game-shell .week-recap'))goals.insertAdjacentHTML('beforebegin',weekRecapHtml())};
+
+// Crunch: once per run, pay for an all-nighter that pushes the run 8% forward.
+const CRUNCH_COST_M=.1,CRUNCH_GAIN=8;
+function canCrunch(r){return !!r&&!r.crunched&&!r.dilemma&&!r.incident&&(Number(r.progress)||0)<90}
+function crunchHtml(r){if(!canCrunch(r))return '';const short=(Number(state.cashM)||0)<CRUNCH_COST_M;return `<div class="run-crunch" data-run-crunch><button data-testid="run-crunch" onclick="crunchRun()"${short?' disabled':''}><b>Pull an all-nighter</b><small>${short?`Needs ${money(CRUNCH_COST_M)} cash`:`+${CRUNCH_GAIN}% progress for ${money(CRUNCH_COST_M)} · once per run`}</small></button></div>`}
+function crunchRun(){const r=state.activeRun;if(!canCrunch(r)||(Number(state.cashM)||0)<CRUNCH_COST_M)return;state.cashM=Math.round(((Number(state.cashM)||0)-CRUNCH_COST_M)*100)/100;r.progress=Math.min(99,(Number(r.progress)||0)+CRUNCH_GAIN);r.crunched=true;state.crunches=(Number(state.crunches)||0)+1;log(`🌙 ${r.name}: the team pulled an all-nighter. +${CRUNCH_GAIN}% progress for ${money(CRUNCH_COST_M)}.`);save();render()}
+const crunchRender=render;
+render=function(){crunchRender();if(!state.started)return;const r=state.activeRun,host=document.querySelector('.game-shell .run-progress');if(r&&host&&canCrunch(r)&&!document.querySelector('.game-shell .run-crunch'))host.insertAdjacentHTML('afterend',crunchHtml(r))};
+
+// Head-to-head: the lineage keeps your record against Helix at each ship, and your current run of wins.
+function helixRecord(){const ms=(state.models||[]).filter(m=>Number.isFinite(Number(m.rival))&&Number.isFinite(Number(m.score)));let wins=0,streak=0;for(const m of ms){if(Number(m.score)>Number(m.rival)){wins++;streak++}else streak=0}return {wins,losses:ms.length-wins,streak,total:ms.length}}
+function helixRecordHtml(){const r=helixRecord();if(!r.total)return '';return `<p class="h2h" data-h2h="${r.wins}-${r.losses}"><b>Against Helix: ${r.wins} ${r.wins===1?'win':'wins'}, ${r.losses} ${r.losses===1?'loss':'losses'}</b>${r.streak>1?` · ${r.streak} in a row`:''}</p>`}
+const h2hRender=render;
+render=function(){h2hRender();if(!state.started)return;const honors=document.querySelector('.game-shell .models.panel .honors');if(honors&&!document.querySelector('.game-shell .h2h')){const html=helixRecordHtml();if(html)honors.insertAdjacentHTML('beforebegin',html)}};
+
+// Investor offers: reaching a new lab standing from Rising lab up brings an offer: take the money or stay independent.
+function fundingOffer(tier){return {tier,cashM:Math.round(tier*.6*100)/100,rep:2}}
+function fundingHtml(){const o=state.fundingOffer;if(!o)return '';const name=LAB_TIERS[o.tier]?.[1]||'your new standing';return `<div class="funding-offer" data-funding="${o.tier}"><div class="fo-head"><span>INVESTOR OFFER</span><b>Investors noticed you are now ${/^[AEIOU]/.test(name)?'an':'a'} ${name}.</b></div><div class="fo-opts"><button data-testid="funding-take" onclick="answerFunding('take')"><b>Take the round</b><small>+${money(o.cashM)} cash</small></button><button data-testid="funding-pass" onclick="answerFunding('pass')"><b>Stay independent</b><small>+${o.rep} reputation</small></button></div></div>`}
+function answerFunding(c){const o=state.fundingOffer;if(!o||(c!=='take'&&c!=='pass'))return;state.fundingOffer=null;if(c==='take'){state.cashM=Math.round(((Number(state.cashM)||0)+o.cashM)*100)/100;state.rounds=(Number(state.rounds)||0)+1;log(`💼 Investors closed a round: +${money(o.cashM)} cash.`)}else{state.reputation=(Number(state.reputation)||0)+o.rep;log(`🧭 You turned down the investors and stayed independent: +${o.rep} reputation.`)}save();render()}
+const fundingTierCheck=checkLabTier;
+checkLabTier=function(){const before=Number(state.tierSeen)||0,had=Number.isFinite(Number(state.tierSeen)),paid=fundingTierCheck();if(paid&&had&&state.tierSeen>before&&state.tierSeen>=2)state.fundingOffer=fundingOffer(state.tierSeen);return paid};
+const fundingRender=render;
+render=function(){fundingRender();if(!state.started||!state.fundingOffer)return;const goals=document.querySelector('.game-shell .week-goals');if(goals&&!document.querySelector('.game-shell .funding-offer'))goals.insertAdjacentHTML('afterend',fundingHtml())};
+// Compute market: the price of 1,000 H100h moves each week. Buy up to two lots a week, so a cheap week is worth catching.
+const COMPUTE_PRICES=[.08,.12,.1,.07,.13,.09,.11,.06];
+const COMPUTE_LOTS_PER_WEEK=2;
+function computePrice(day){return COMPUTE_PRICES[(weekNumber(day)-1)%COMPUTE_PRICES.length]}
+function computeMood(p){return p<=.07?'cheap':p>=.12?'pricey':'usual'}
+function lotsLeft(){const w=weekNumber(state.day);return state.marketWeek===w?Math.max(0,COMPUTE_LOTS_PER_WEEK-(Number(state.marketLots)||0)):COMPUTE_LOTS_PER_WEEK}
+function computeMarketHtml(){const p=computePrice(state.day),mood=computeMood(p),left=lotsLeft(),cash=Number(state.cashM)||0,can=left>0&&cash>=p;const next=computePrice((Number(state.day)||1)+7);return `<div class="compute-market" data-market="${mood}"><div class="cm-head"><b>Compute market</b><span>Week ${weekNumber(state.day)}: 1,000 H100h costs ${money(p)}, ${mood==='usual'?'about the usual price':mood==='cheap'?'cheaper than usual':'more than usual'}. Next week ${money(next)}.</span></div><button data-testid="buy-compute" onclick="buyCompute()"${can?'':' disabled'}><b>Buy 1,000 H100h</b><small>${money(p)} · ${left} of ${COMPUTE_LOTS_PER_WEEK} lots left this week</small></button></div>`}
+function buyCompute(){const p=computePrice(state.day),w=weekNumber(state.day);if(lotsLeft()<1||(Number(state.cashM)||0)<p)return;if(state.marketWeek!==w){state.marketWeek=w;state.marketLots=0}state.marketLots=(Number(state.marketLots)||0)+1;if(computeMood(p)==='cheap'){state.cheapWeeks ||= [];if(!state.cheapWeeks.includes(w))state.cheapWeeks.push(w)}state.cashM=Math.round(((Number(state.cashM)||0)-p)*100)/100;state.compute=(Number(state.compute)||0)+1000;log(`🛒 Bought 1,000 H100h for ${money(p)} in week ${w}.`);save();render()}
+const marketRender=render;
+render=function(){marketRender();if(!state.started)return;const ex=document.querySelector('.game-shell .insight-trades');if(ex&&!document.querySelector('.game-shell .compute-market'))ex.insertAdjacentHTML('afterend',computeMarketHtml())};
+// Seasons: every four weeks is a season with one goal. Meet it before the season ends to claim 3 insight and $0.30M.
+const SEASON_GOALS=[['models',2,'Ship 2 models'],['reputation',6,'Gain 6 reputation'],['models',3,'Ship 3 models'],['reputation',10,'Gain 10 reputation']];
+const SEASON_REWARD={research:3,cashM:.3};
+function seasonOf(day){return Math.floor((weekNumber(day)-1)/4)+1}
+function checkSeason(){const n=seasonOf(state.day),s=state.season;if(s&&s.n===n)return false;state.season={n,models:(state.models||[]).length,reputation:Number(state.reputation)||0,claimed:false};return true}
+function seasonGoal(n){return SEASON_GOALS[(n-1)%SEASON_GOALS.length]}
+function seasonProgress(){const s=state.season;if(!s)return 0;const [kind]=seasonGoal(s.n);return Math.max(0,kind==='models'?(state.models||[]).length-s.models:(Number(state.reputation)||0)-s.reputation)}
+function seasonHtml(){const s=state.season;if(!s)return '';const [,need,label]=seasonGoal(s.n),have=Math.min(need,seasonProgress()),left=s.n*28-(Number(state.day)||1)+1,done=have>=need;return `<div class="season-goal" data-season="${s.n}"><div class="sg-head"><span>SEASON ${s.n} · ${left} ${left===1?'day':'days'} left</span><b>${label}</b></div><div class="sg-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${need}" aria-valuenow="${have}"><i style="width:${Math.round(have/need*100)}%"></i></div><p>${have} of ${need} · reward ${SEASON_REWARD.research} insight and ${money(SEASON_REWARD.cashM)}</p>${s.claimed?'<p class="sg-done">Claimed. A new goal comes with the next season.</p>':done?`<button data-testid="claim-season" onclick="claimSeason()">Claim the season reward</button>`:''}</div>`}
+function claimSeason(){const s=state.season;if(!s||s.claimed||seasonProgress()<seasonGoal(s.n)[1])return;s.claimed=true;state.research=(Number(state.research)||0)+SEASON_REWARD.research;state.cashM=Math.round(((Number(state.cashM)||0)+SEASON_REWARD.cashM)*100)/100;state.seasonsWon=(Number(state.seasonsWon)||0)+1;log(`🏁 Season ${s.n} goal met: +${SEASON_REWARD.research} insight and +${money(SEASON_REWARD.cashM)}.`);save();render()}
+const seasonRender=render;
+render=function(){if(state.started&&checkSeason())save();seasonRender();if(!state.started)return;const goals=document.querySelector('.game-shell .week-goals');if(goals&&!document.querySelector('.game-shell .season-goal'))goals.insertAdjacentHTML('beforebegin',seasonHtml())};
+// Partnerships: once the lab is Established, it picks one long-term partner. The choice lasts the whole game.
+const PARTNERS={cloud:['Cloud provider','Compute market prices 20% lower for good'],academic:['University lab','+1 research insight on every accepted paper']};
+function partnerOffered(){return !state.partner&&labTier(state.reputation)>=3}
+function partnerHtml(){if(!partnerOffered())return '';return `<div class="partner-offer"><div class="po-head"><span>PARTNERSHIP · CHOOSE ONCE</span><b>Established labs take on one long-term partner.</b></div><div class="po-opts">${Object.entries(PARTNERS).map(([id,[name,gain]])=>`<button data-testid="partner-${id}" onclick="choosePartner('${id}')"><b>${name}</b><small>${gain}</small></button>`).join('')}</div></div>`}
+function choosePartner(id){if(!partnerOffered()||!PARTNERS[id])return;state.partner=id;log(`🤝 New partner: ${PARTNERS[id][0]}. ${PARTNERS[id][1]}.`);save();render()}
+function partnerBadge(){const p=PARTNERS[state.partner];return p?`<p class="partner-badge">Partner: <b>${p[0]}</b> · ${p[1].charAt(0).toLowerCase()+p[1].slice(1)}</p>`:''}
+const partnerPrice=computePrice;
+computePrice=function(day){const p=partnerPrice(day);return state.partner==='cloud'?Math.round(p*.8*100)/100:p};
+const partnerPaper=submitPaper;
+submitPaper=function(v){const before=Number(state.papers?.accepted)||0;partnerPaper(v);if(state.partner==='academic'&&(Number(state.papers?.accepted)||0)>before){state.research=(Number(state.research)||0)+1;log('🎓 Your university partner co-wrote it: +1 research insight.');save();render()}};
+const partnerRender=render;
+render=function(){partnerRender();if(!state.started)return;const goals=document.querySelector('.game-shell .week-goals');if(goals&&partnerOffered()&&!document.querySelector('.game-shell .partner-offer'))goals.insertAdjacentHTML('afterend',partnerHtml());const tier=document.querySelector('.game-shell .hud .lab-tier');if(tier&&state.partner&&!document.querySelector('.game-shell .partner-badge'))tier.insertAdjacentHTML('beforeend',partnerBadge())};
+// Decision tray: when two or more choices wait on the home screen, a button under the header counts them and jumps to the first.
+const DECISION_SELECTORS=['.launch-plan','.paper-choice','.lab-event','.funding-offer','.partner-offer','.season-goal [data-testid="claim-season"]'];
+function waitingDecisions(root){return DECISION_SELECTORS.map(q=>root.querySelector('.game-shell '+q)).filter(Boolean)}
+function decisionTrayHtml(n){return n<2?'':`<button class="decision-tray" data-testid="decision-tray" data-decisions="${n}" onclick="jumpToDecision()"><b>${n} decisions waiting</b><span>Go to the first ↓</span></button>`}
+function jumpToDecision(){const first=waitingDecisions(document)[0];if(!first)return;const calm=!!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;(first.closest('.season-goal')||first).scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})}
+const trayRender=render;
+render=function(){trayRender();if(!state.started)return;const hud=document.querySelector('.game-shell .hud');if(!hud||document.querySelector('.game-shell .decision-tray'))return;const html=decisionTrayHtml(waitingDecisions(document).length);if(html)hud.insertAdjacentHTML('afterend',html)};
 ensureMomentum();save();render();

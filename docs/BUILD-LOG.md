@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 28 December 2026 | 129 | 220 | #329 live at `449af29` (3:11 AM), #330 live at `3506ee0` (4:35 AM), #331 live at `407b518` (4:59 AM), #332 live at `e837c7b` (5:35 AM), #333 live at `fa90949` (6:00 AM), #334 live at `8bfe787` (6:25 AM), #335 live at `d040eb9` (7:02 AM), #336 live at `6daa332` (8:21 AM), #337 live at `cb07074` (8:35 AM), #338 live at `e9269d2` (9:34 AM), #339 live at `89b5b92` (10:16 AM), #340 live at `af28eae` (12:49 PM), #341 live at `e4dc875` (3:03 PM) |
+| 28 December 2026 | 153 | 263 | #329 live at `449af29` (3:11 AM), #330 live at `3506ee0` (4:35 AM), #331 live at `407b518` (4:59 AM), #332 live at `e837c7b` (5:35 AM), #333 live at `fa90949` (6:00 AM), #334 live at `8bfe787` (6:25 AM), #335 live at `d040eb9` (7:02 AM), #336 live at `6daa332` (8:21 AM), #337 live at `cb07074` (8:35 AM), #338 live at `e9269d2` (9:34 AM), #339 live at `89b5b92` (10:16 AM), #340 live at `af28eae` (12:49 PM), #341 live at `e4dc875` (3:03 PM), #342 live at `fcbfe1b` (4:46 PM) |
 | 27 December 2026 | 0 | 0 | No builds; the build paused on the weekly usage limit from 26 December 10:36 AM to 28 December 3 AM |
 | 26 December 2026 | 130 | 221 | #316 live at `d6f75eb` (12:21 AM), #317 live at `964fde2` (12:45 AM), #318 live at `97fb220` (1:15 AM), #319 and #320 live at `b20bbe6` (2:21 AM), #321 live at `e0d0f39` (3:09 AM), #322 live at `4e3b848` (3:27 AM), #323 live at `06b57f9` (5:47 AM), #324 live at `7cf5adc` (6:17 AM), #325 live at `2d6ac05` (7:11 AM), #326 live at `6d63209` (7:51 AM), #327 live at `fe71bd0` (8:09 AM), #328 live at `691af26` (8:38 AM) |
 | 25 December 2026 | 287 | 485 | #288 and #289 live together at `4b34969` (9:05 AM), #290 live at `685068e` (9:28 AM), #291 live at `0653a3c` (9:51 AM), #292 live at `219984e` (10:13 AM), #293 live at `14269dd` (10:37 AM), #294 live at `5ab9df6` (11:02 AM), #295 live at `abafd05` (11:23 AM), #296 live at `1ce4e8b` (11:47 AM), #297 live at `0d12143` (12:09 PM), #298 live at `23d600a` (12:40 PM), #299 live at `211a262` (1:05 PM), #300 live at `fcfd342` (1:35 PM), #301 live at `28b11fa` (2:33 PM), #302 live at `0581b70` (3:21 PM), #303 live at `b9cef4a` (3:43 PM), #304 live at `fd3a27f` (4:13 PM), #305 live at `9531249` (4:36 PM), #306 live at `421ee64` (5:14 PM), #307 live at `1934680` (5:37 PM), #308 live at `7825870` (6:20 PM), #309 live at `00962e4` (7:40 PM), #310 live at `825d53a` (8:05 PM), #311 live at `65f6cda` (8:34 PM), #312 live at `da0f607` (8:55 PM), #313 live at `8f19261` (9:16 PM), #314 live at `84b4b5e` (9:36 PM), #315 live at `63d2c6b` (10:00 PM) |
@@ -27,6 +27,33 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 28 December 2026
+
+PR #342 (squash-merged as `fcbfe1b`, Pages `build-info.json` showed `gitSha` fcbfe1b, deploy finished 4:46 PM Pacific). A paired release: two Code Lab batches and a game batch.
+
+130. **Code Lab bug 686: a Kahan update that adds the step into the compensation buffer** · M · 2 · learning · PR #342
+131. **Code Lab bug 687: a μP output head that multiplies its logits by the width multiplier** · M · 2 · learning · PR #342
+132. **Code Lab bug 688: a SPIN loss that prefers the model’s own responses** · M · 2 · learning · PR #342
+133. **Code Lab bug 689: a pipeline plan that uses the average stage time** · M · 2 · learning · PR #342
+134. **Code Lab bug 690: Fleiss’ kappa that assumes labels are spread evenly** · M · 2 · learning · PR #342
+135. **Code Lab bug 691: a quantized size that charges a full scale per weight** · M · 2 · learning · PR #342
+136. **Code Lab bug 692: a C4 dedup step that builds one-sentence spans** · M · 2 · learning · PR #342
+137. **Realism audit: seven grounded cards for bugs 686 to 692** · S · 1 · learning · PR #342
+138. **Code Lab bug 693: a clip coefficient that can exceed 1** · M · 2 · learning · PR #342
+139. **Code Lab bug 694: a padding report that shows the useful share as waste** · M · 2 · learning · PR #342
+140. **Code Lab bug 695: a best-of-n win rate written as (n − 1)/n** · M · 2 · learning · PR #342
+141. **Code Lab bug 696: an offload planner that counts bytes as bits** · M · 2 · learning · PR #342
+142. **Code Lab bug 697: an arena rating that multiplies Bradley–Terry scores by ln 10** · M · 2 · learning · PR #342
+143. **Code Lab bug 698: a prefill model that charges 6N FLOPs per token** · M · 2 · learning · PR #342
+144. **Code Lab bug 699: a C4 filter that needs both lorem ipsum and a curly bracket** · M · 2 · learning · PR #342
+145. **Realism audit: seven grounded cards for bugs 693 to 699** · S · 1 · learning · PR #342
+146. **Three research nodes: Data Curation, Eval Harness and Speculative Decoding** · M · 2 · game · PR #342
+147. **Helix moves: answer each Helix ship with a poach, a press push or heads-down work** · M · 2 · game · PR #342
+148. **An insight exchange: spare insight buys reputation, cash or compute at a rising price** · M · 2 · game · PR #342
+149. **Research papers after each launch: a sure workshop or the main conference** · M · 2 · game · PR #342
+150. **The next-step line points at a waiting launch choice, honor, paper or lab event** · S · 1 · game · PR #342
+151. **A new lab sees shipping its first model as its first honor** · S · 1 · game · PR #342
+152. **Lab events: from week 2, one outside event a week asks for a choice** · M · 2 · game · PR #342
+153. **Two honors for papers and lab events, seventeen in all** · S · 1 · game · PR #342
 
 PR #341 (squash-merged as `e4dc875`, Pages `build-info.json` showed `gitSha` e4dc875, deploy finished 3:03 PM Pacific). With GitHub runners queued for up to 40 minutes, this release pairs a Code Lab batch with a game batch (my call).
 

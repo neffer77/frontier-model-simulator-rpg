@@ -301,19 +301,20 @@ assert(read('debt-consequences.js').includes('Withdrew the accepted technical-de
   const src=['ensureHonors','honorStat','honorStatus','claimHonor','honorRow','honorsPanel','honorOverlay'].map(n=>grab(mom,n)).join('\n');
   const make=()=>{const state={day:4,research:0,reputation:0,models:[],tech:[],infra:1,employees:5,codeLab:{rewarded:{}},weekGoals:{best:0,streak:0},feed:[],momentum:{milestones:[]}};let renders=0;
     const api=new Function('state','log','esc','save','render','ensureMomentum','addMilestone',`${list}\n${src};return {LAB_HONORS,honorStatus,claimHonor,honorsPanel,honorOverlay}`)(state,m=>state.feed.unshift(m),esc,()=>{},()=>{renders++},()=>{},(t,x)=>state.momentum.milestones.unshift({t,x}));return {state,api,renders:()=>renders}};
-  const t=make();assert.equal(t.api.LAB_HONORS.length,17,'seventeen honors');assert.equal(new Set(t.api.LAB_HONORS.map(h=>h.id)).size,17,'honor ids are unique');assert.equal(t.api.LAB_HONORS.find(h=>h.id==='program').need,(lab.match(/TECH_TREE=\[(.*?)\];/)[1].match(/\{id:/g)||[]).length,'the research honor asks for the whole tree, no more');
-  let html=t.api.honorsPanel();assert.match(html,/data-honors="0" data-honors-ready="0"/);assert.match(html,/<h3>Next honors<\/h3>/);assert.match(html,/0\/17/);assert.doesNotMatch(html,/data-testid="claim-honor"/,'nothing to claim on a new run');assert.match(html.split('<ul class="honor-list">')[1].split('</li>')[0],/First light/,'a new lab sees shipping its first model as the first honor');
+  const t=make();assert.equal(t.api.LAB_HONORS.length,19,'nineteen honors');assert.equal(new Set(t.api.LAB_HONORS.map(h=>h.id)).size,19,'honor ids are unique');assert.equal(t.api.LAB_HONORS.find(h=>h.id==='program').need,(lab.match(/TECH_TREE=\[(.*?)\];/)[1].match(/\{id:/g)||[]).length,'the research honor asks for the whole tree, no more');
+  let html=t.api.honorsPanel();assert.match(html,/data-honors="0" data-honors-ready="0"/);assert.match(html,/<h3>Next honors<\/h3>/);assert.match(html,/0\/19/);assert.doesNotMatch(html,/data-testid="claim-honor"/,'nothing to claim on a new run');assert.match(html.split('<ul class="honor-list">')[1].split('</li>')[0],/First light/,'a new lab sees shipping its first model as the first honor');
   t.api.claimHonor('first-model');assert.equal(t.state.research,0,'an unearned honor cannot be claimed');assert.equal(t.state.feed.length,0);
   t.state.models.push({score:50});html=t.api.honorsPanel();assert.match(html,/data-honors-ready="1"/);assert.match(html,/<h3>1 honor to claim<\/h3>/);assert.match(html,/onclick="claimHonor\('first-model'\)">Claim \+2<\/button>/);
-  t.api.claimHonor('first-model');assert.equal(t.state.research,2);assert.equal(t.state.reputation,2);assert.match(t.state.feed[0],/^🏅 Honor claimed: First light\. \+2 research insight, \+2 reputation\. 1 of 17 honors\.$/);
-  assert.deepEqual(t.state.momentum.overlay,{kind:'honor',name:'First light',goal:'Ship your first model',insight:2,rep:2,done:1,total:17});assert.match(t.api.honorOverlay(t.state.momentum.overlay),/LAB HONOR · 1 OF 17/);
+  t.api.claimHonor('first-model');assert.equal(t.state.research,2);assert.equal(t.state.reputation,2);assert.match(t.state.feed[0],/^🏅 Honor claimed: First light\. \+2 research insight, \+2 reputation\. 1 of 19 honors\.$/);
+  assert.deepEqual(t.state.momentum.overlay,{kind:'honor',name:'First light',goal:'Ship your first model',insight:2,rep:2,done:1,total:19});assert.match(t.api.honorOverlay(t.state.momentum.overlay),/LAB HONOR · 1 OF 19/);
   t.api.claimHonor('first-model');assert.equal(t.state.research,2,'an honor pays once');assert.equal(t.state.feed.length,1);
-  html=t.api.honorsPanel();assert.match(html,/data-honors="1" data-honors-ready="0"/);assert.match(html,/1\/17/);assert.match(html,/Ship your first model · claimed/);
+  html=t.api.honorsPanel();assert.match(html,/data-honors="1" data-honors-ready="0"/);assert.match(html,/1\/19/);assert.match(html,/Ship your first model · claimed/);
   for(let i=0;i<10;i++)t.state.codeLab.rewarded['b'+i]=1;t.state.tech.push('a','b','c');html=t.api.honorsPanel();assert.match(html,/<h3>2 honors to claim<\/h3>/,'bugs and research honors are ready together');
   t.state.models.push({score:40,rival:52},{score:61,rival:55});assert.equal(t.api.honorStatus(t.api.LAB_HONORS.find(h=>h.id==='overtake')).ready,true,'beating Helix with a shipped model earns Overtake Helix');
   const u=make();u.state.models.push({score:40,rival:52});assert.equal(u.api.honorStatus(u.api.LAB_HONORS.find(h=>h.id==='overtake')).ready,false,'a model behind Helix does not');
   u.state.employees=5;u.state.npcEmployees=Array(50).fill({});assert.equal(u.api.honorStatus(u.api.LAB_HONORS.find(h=>h.id==='fifty')).have,50,'the team honor counts people as the header does');
   u.state.weekGoals.best=2;assert.equal(u.api.honorStatus(u.api.LAB_HONORS.find(h=>h.id==='steady')).ready,true,'two full weeks running earn Steady weeks');
+  u.state.seasonsWon=2;assert.equal(u.api.honorStatus(u.api.LAB_HONORS.find(h=>h.id==='seasons')).ready,true,'two met season goals earn Season champion');u.state.cheapWeeks=[1,4];assert.equal(u.api.honorStatus(u.api.LAB_HONORS.find(h=>h.id==='bargain')).have,2);u.state.cheapWeeks.push(12);assert.equal(u.api.honorStatus(u.api.LAB_HONORS.find(h=>h.id==='bargain')).ready,true,'buying in three cheap weeks earns Bargain hunter');
   assert(mom.includes("models.insertAdjacentHTML('beforeend',honorsPanel())"),'the honors sit inside the model lineage card, under the models');assert(/if\(Number\.isFinite\(state\.momentum\.overlay\.rival\)\)m\.rival=state\.momentum\.overlay\.rival;/.test(mom),'a shipped model keeps the Helix score it shipped against');
   assert(mcss.includes('.honors .honor.ready{'),'a ready honor is highlighted');assert(/\.honors \.honor-claim\{min-height:40px/.test(mcss),'the claim button is a comfortable tap target')}
 // A run offers one optional business decision at its halfway mark; it never blocks the run.
@@ -385,6 +386,8 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
 {const eng=read('engagement.js');const i=eng.indexOf('function nextFocusThread(){'),j=eng.indexOf('\n}\n',i)+2;const src=eng.slice(i,j);
   const run=(st,honors=[])=>new Function('state','INCIDENTS','LAB_HONORS','honorStatus','TECH_TREE','MODEL_TIERS','hasTech','tierAvailable','masteryTarget',`${src};return nextFocusThread()`)(st,[],honors,h=>({ready:!!h.ready}),[],[],()=>false,()=>false,()=>'GRAD');
   assert.equal(run({models:[{}],launchChoice:{model:'NOVA-2'},activeRun:null,prefix:'NOVA',research:0,tech:[]}),'Choose how NOVA-2 launches');assert.equal(run({models:[{}],paperChoice:{model:'NOVA-2'},activeRun:null,prefix:'NOVA',research:0,tech:[]}),'Decide where the NOVA-2 paper goes');assert.equal(run({models:[{}],labEvent:{id:'vendor',week:3},activeRun:null,prefix:'NOVA',research:0,tech:[]}),'Answer the week 3 lab event');
+  {const sf=st=>new Function('state','INCIDENTS','LAB_HONORS','honorStatus','TECH_TREE','MODEL_TIERS','hasTech','tierAvailable','masteryTarget','seasonProgress','seasonGoal',`${src};return nextFocusThread()`)(st,[],[],()=>({}),[],[],()=>false,()=>false,()=>'GRAD',()=>st.have,()=>['models',2,'Ship 2 models']);
+    assert.equal(sf({models:[{}],season:{n:2,claimed:false},have:2,activeRun:null,prefix:'NOVA',research:0,tech:[]}),'Claim the season 2 reward');assert.notEqual(sf({models:[{}],season:{n:2,claimed:false},have:1,activeRun:null,prefix:'NOVA',research:0,tech:[]}),'Claim the season 2 reward');assert.notEqual(sf({models:[{}],season:{n:2,claimed:true},have:2,activeRun:null,prefix:'NOVA',research:0,tech:[]}),'Claim the season 2 reward')}
   assert.equal(run({models:[{}],activeRun:null,prefix:'NOVA',research:0,tech:[]},[{name:'First light',insight:2,ready:true}]),'Claim the First light honor for +2 research insight');
   assert.match(run({models:[{}],launchChoice:{model:'NOVA-2'},activeRun:{name:'NOVA-3',progress:40},prefix:'NOVA',research:0,tech:[]},[{name:'First light',insight:2,ready:true}]),/^Advance NOVA-3 · 40% complete$/,'a running model comes before an honor')}
 // Each Helix ship opens one answer: poach, a press push or heads-down work.
@@ -422,14 +425,14 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
 {const mom=read('momentum.js'),mcss=read('momentum.css');const a=mom.indexOf('const LAB_EVENTS=['),b=mom.indexOf('\n',mom.indexOf('const EVENT_WORDS='));const list=mom.slice(a,b);const src=['eventFor','eventPhrase','canAfford','offerLabEvent','labEventHtml','answerLabEvent'].map(n=>grab(mom,n)).join('\n');
   const state={day:3,cashM:1,compute:1000,research:0,reputation:0,employees:10,feed:[]};const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;
   const api=new Function('state','log','save','render','money','fmt','weekNumber',`${list}\n${src};return {LAB_EVENTS,eventFor,offerLabEvent,labEventHtml,answerLabEvent}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},v=>'$'+Number(v).toFixed(2)+'M',v=>Number(v).toLocaleString('en-US'),weekNumber);
-  assert.equal(api.LAB_EVENTS.length,6);assert.equal(new Set(api.LAB_EVENTS.map(e=>e.id)).size,6,'event ids are unique');
+  assert.equal(api.LAB_EVENTS.length,8);assert.equal(new Set(api.LAB_EVENTS.map(e=>e.id)).size,8,'event ids are unique');
   assert.equal(api.offerLabEvent(),false,'no event in week 1');state.day=8;assert.equal(api.offerLabEvent(),true);assert.deepEqual(state.labEvent,{id:'vendor',week:2});assert.equal(api.offerLabEvent(),false,'one event at a time');
   let html=api.labEventHtml();assert.match(html,/WEEK 2 EVENT<\/span><b>A GPU vendor offers a discount/);assert.match(html,/Buy 3,000 H100h for \$0\.30M<\/b><small>\+3,000 H100h/);
   api.answerLabEvent('bogus');assert(state.labEvent,'an unknown answer changes nothing');api.answerLabEvent('take');assert.deepEqual([state.cashM,state.compute,state.labEvent,state.eventsAnswered],[.7,4000,null,1]);assert.match(state.feed[0],/^📣 A GPU vendor offers a discount: buy 3,000 H100h for \$0\.30M\. \+3,000 H100h\.$/);
   assert.equal(api.offerLabEvent(),false,'the same week offers no second event');state.day=15;api.offerLabEvent();assert.equal(state.labEvent.id,'star');state.cashM=.2;assert.match(api.labEventHtml(),/disabled[^>]*><b>Hire them[\s\S]*You can’t cover it right now/);api.answerLabEvent('take');assert(state.labEvent,'an event you cannot afford cannot be taken');
   api.answerLabEvent('pass');assert.equal(state.labEvent,null);assert.match(state.feed[0],/^📣 A star researcher is on the market: you passed\.$/);
   state.day=36;api.offerLabEvent();assert.equal(state.labEvent.id,'leak');assert.match(api.labEventHtml(),/<b>Pass<\/b><small>−1 reputation/);state.reputation=3;api.answerLabEvent('pass');assert.equal(state.reputation,2,'passing on a leak costs reputation');
-  state.day=43;api.offerLabEvent();assert.equal(state.labEvent.id,'license','events cycle through the list');
+  state.day=43;api.offerLabEvent();assert.equal(state.labEvent.id,'license','events cycle through the list');api.answerLabEvent('pass');state.day=50;api.offerLabEvent();assert.equal(state.labEvent.id,'audit');assert.match(api.labEventHtml(),/<b>Pass<\/b><small>−2 reputation/);api.answerLabEvent('pass');state.day=57;api.offerLabEvent();assert.equal(state.labEvent.id,'keynote');api.answerLabEvent('pass');state.day=64;api.offerLabEvent();assert.equal(state.labEvent.id,'vendor','after eight weeks the list starts again');
   assert(/\.lab-event \.le-opts button\{min-height:52px/.test(mcss),'event buttons are large tap targets')}
 // Reputation lifts the lab through named tiers; each new tier pays insight once and shows on the header.
 {const mom=read('momentum.js'),mcss=read('momentum.css');const list=mom.slice(mom.indexOf('const LAB_TIERS='),mom.indexOf('\n',mom.indexOf('const LAB_TIERS=')));const src=['labTier','checkLabTier','labTierHtml'].map(n=>grab(mom,n)).join('\n');
@@ -462,6 +465,88 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
   const html=api.weekRecapHtml();assert.match(html,/WEEK 1 RECAP/);assert.match(html,/<dt>Research insight<\/dt><dd>\+3<\/dd>/);assert.match(html,/<dt>Cash<\/dt><dd>−\$0\.50M<\/dd>/);assert.match(html,/<dt>Code Lab fixes<\/dt><dd>2<\/dd>/);
   assert.equal(api.checkWeekRecap(),false,'one recap per week');api.closeWeekRecap();assert.equal(state.weekRecap,null);assert.equal(saves,1);
   assert(mom.includes("goals.insertAdjacentHTML('beforebegin',weekRecapHtml())"),'the recap sits above the week goals');assert(/\.week-recap \.wr-head button\{min-height:40px/.test(mcss),'the Done button is a fair tap target')}
+// Once per run, an all-nighter pushes the run 8% forward for cash.
+{const mom=read('momentum.js'),mcss=read('momentum.css');const src=['canCrunch','crunchHtml','crunchRun'].map(n=>grab(mom,n)).join('\n');assert(mom.includes('const CRUNCH_COST_M=.1,CRUNCH_GAIN=8;'));
+  const state={cashM:.3,activeRun:{name:'NOVA-2',progress:20},feed:[]};let renders=0;
+  const api=new Function('state','log','save','render','money',`const CRUNCH_COST_M=.1,CRUNCH_GAIN=8;\n${src};return {canCrunch,crunchHtml,crunchRun}`)(state,m=>state.feed.unshift(m),()=>{},()=>{renders++},v=>'$'+Number(v).toFixed(2)+'M');
+  assert.match(api.crunchHtml(state.activeRun),/Pull an all-nighter<\/b><small>\+8% progress for \$0\.10M · once per run/);
+  api.crunchRun();assert.deepEqual([state.activeRun.progress,state.cashM,state.activeRun.crunched,state.crunches],[28,.2,true,1]);assert.match(state.feed[0],/^🌙 NOVA-2: the team pulled an all-nighter\. \+8% progress for \$0\.10M\.$/);
+  api.crunchRun();assert.equal(state.activeRun.progress,28,'once per run');assert.equal(api.crunchHtml(state.activeRun),'');
+  state.activeRun={name:'NOVA-3',progress:95};assert.equal(api.canCrunch(state.activeRun),false,'not in the last stretch');state.activeRun={name:'NOVA-3',progress:40,dilemma:'gpus'};assert.equal(api.canCrunch(state.activeRun),false,'not while a decision waits');
+  state.activeRun={name:'NOVA-3',progress:89};api.crunchRun();assert.equal(state.activeRun.progress,97);
+  state.activeRun={name:'NOVA-4',progress:10};state.cashM=.05;assert.match(api.crunchHtml(state.activeRun),/disabled[\s\S]*Needs \$0\.10M cash/);api.crunchRun();assert.equal(state.activeRun.progress,10,'no all-nighter without the cash');
+  assert(/\.run-crunch button\{width:100%;min-height:48px/.test(mcss),'the crunch button is a large tap target')}
+// The lineage keeps a head-to-head record against Helix.
+{const mom=read('momentum.js');const src=['helixRecord','helixRecordHtml'].map(n=>grab(mom,n)).join('\n');const state={models:[{score:44}]};
+  const api=new Function('state',`${src};return {helixRecord,helixRecordHtml}`)(state);
+  assert.equal(api.helixRecordHtml(),'','no record before a ship with a Helix score');
+  state.models=[{score:44,rival:48},{score:52,rival:50},{score:57,rival:53},{score:61,rival:58}];assert.deepEqual(api.helixRecord(),{wins:3,losses:1,streak:3,total:4});
+  assert.match(api.helixRecordHtml(),/data-h2h="3-1"><b>Against Helix: 3 wins, 1 loss<\/b> · 3 in a row/);
+  state.models.push({score:59,rival:60});assert.match(api.helixRecordHtml(),/3 wins, 2 losses<\/b><\/p>$/,'a loss ends the run of wins');
+  assert(mom.includes("honors.insertAdjacentHTML('beforebegin',html)"),'the record sits above the honors')}
+// A new lab standing from Rising lab up brings an investor offer.
+{const mom=read('momentum.js'),mcss=read('momentum.css');const list=mom.slice(mom.indexOf('const LAB_TIERS='),mom.indexOf('\n',mom.indexOf('const LAB_TIERS=')));const src=['labTier','checkLabTier','fundingOffer','fundingHtml','answerFunding'].map(n=>grab(mom,n)).join('\n');
+  const i=mom.indexOf('const fundingTierCheck=checkLabTier;'),wrap=mom.slice(i,mom.indexOf('\n',mom.indexOf('checkLabTier=function',i)));
+  const state={company:'Nova',reputation:6,research:0,cashM:1,feed:[]};
+  const api=new Function('state','log','save','render','money',`${list}\n${src}\n${wrap};return {checkLabTier:()=>checkLabTier(),fundingHtml,answerFunding}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},v=>'$'+Number(v).toFixed(2)+'M');
+  api.checkLabTier();assert.equal(state.fundingOffer,undefined,'a first look at a saved game brings no offer');
+  state.reputation=16;api.checkLabTier();assert.deepEqual(state.fundingOffer,{tier:2,cashM:1.2,rep:2});assert.match(api.fundingHtml(),/now a Rising lab\.[\s\S]*Take the round<\/b><small>\+\$1\.20M cash[\s\S]*Stay independent<\/b><small>\+2 reputation/);
+  api.answerFunding('maybe');assert(state.fundingOffer,'an unknown answer changes nothing');api.answerFunding('take');assert.deepEqual([state.cashM,state.rounds,state.fundingOffer],[2.2,1,null]);assert.match(state.feed[0],/^💼 Investors closed a round: \+\$1\.20M cash\.$/);
+  state.reputation=30;api.checkLabTier();assert.equal(state.fundingOffer.cashM,1.8);assert.match(api.fundingHtml(),/now an Established lab/);api.answerFunding('pass');assert.equal(state.reputation,32);assert.match(state.feed[0],/stayed independent: \+2 reputation\.$/);
+  assert(/\.funding-offer \.fo-opts button\{min-height:52px/.test(mcss),'offer buttons are large tap targets')}
+{const mom=read('momentum.js'),mcss=read('momentum.css');const line=n=>{const i=mom.indexOf(n);assert(i>=0,n);return mom.slice(i,mom.indexOf('\n',i))};
+  const src=[line('const COMPUTE_PRICES='),line('const COMPUTE_LOTS_PER_WEEK='),...['computePrice','computeMood','lotsLeft','computeMarketHtml','buyCompute'].map(n=>grab(mom,n))].join('\n');
+  const state={day:1,cashM:.2,compute:0,feed:[]};const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;
+  const api=new Function('state','log','save','render','money','weekNumber',`${src};return {computePrice,computeMood,lotsLeft,computeMarketHtml,buyCompute}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},v=>'$'+Number(v).toFixed(2)+'M',weekNumber);
+  assert.equal(api.computePrice(1),.08);assert.equal(api.computePrice(8),.12);assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
+  assert.deepEqual([.06,.07,.1,.12,.13].map(api.computeMood),['cheap','cheap','usual','pricey','pricey']);
+  assert.match(api.computeMarketHtml(),/Week 1: 1,000 H100h costs \$0\.08M, about the usual price\. Next week \$0\.12M\.[\s\S]*2 of 2 lots left this week/);
+  api.buyCompute();assert.deepEqual([state.cashM,state.compute,state.marketLots,state.marketWeek],[.12,1000,1,1]);assert.match(state.feed[0],/^🛒 Bought 1,000 H100h for \$0\.08M in week 1\.$/);
+  api.buyCompute();assert.deepEqual([state.cashM,state.compute,api.lotsLeft()],[.04,2000,0]);api.buyCompute();assert.equal(state.compute,2000,'only two lots a week');assert.match(api.computeMarketHtml(),/disabled[\s\S]*0 of 2 lots left/);
+  state.day=22;assert.equal(api.lotsLeft(),2,'a new week brings two new lots');assert.match(api.computeMarketHtml(),/costs \$0\.07M, cheaper than usual[\s\S]*data-testid="buy-compute" onclick="buyCompute\(\)" disabled/,'too little cash disables the button');
+  state.cashM=1;assert.equal(state.cheapWeeks,undefined,'week 1 was not cheap');api.buyCompute();assert.deepEqual([state.marketWeek,state.marketLots,state.compute,state.cheapWeeks],[4,1,3000,[4]]);api.buyCompute();assert.deepEqual(state.cheapWeeks,[4],'a cheap week counts once');
+  assert(mom.includes("const ex=document.querySelector('.game-shell .insight-trades');if(ex&&!document.querySelector('.game-shell .compute-market'))ex.insertAdjacentHTML('afterend',computeMarketHtml())"),'the market sits under the insight exchange');
+  assert(/\.compute-market button\{min-height:52px/.test(mcss),'the buy button is a large tap target')}
+{const mom=read('momentum.js'),mcss=read('momentum.css');const line=n=>{const i=mom.indexOf(n);assert(i>=0,n);return mom.slice(i,mom.indexOf('\n',i))};
+  const src=[line('const SEASON_GOALS='),line('const SEASON_REWARD='),...['seasonOf','checkSeason','seasonGoal','seasonProgress','seasonHtml','claimSeason'].map(n=>grab(mom,n))].join('\n');
+  const state={day:1,models:[],reputation:4,research:0,cashM:1,feed:[]};const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;
+  const api=new Function('state','log','save','render','money','weekNumber',`${src};return {seasonOf,checkSeason,seasonProgress,seasonHtml,claimSeason}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},v=>'$'+Number(v).toFixed(2)+'M',weekNumber);
+  assert.deepEqual([1,28,29,57].map(api.seasonOf),[1,1,2,3]);
+  assert.equal(api.checkSeason(),true);assert.equal(api.checkSeason(),false,'the same season is not restarted');
+  assert.match(api.seasonHtml(),/SEASON 1 · 28 days left<\/span><b>Ship 2 models<\/b>[\s\S]*aria-valuenow="0"[\s\S]*0 of 2 · reward 3 insight and \$0\.30M/);assert(!api.seasonHtml().includes('claim-season'));
+  state.models.push({},{},{});state.day=27;assert.match(api.seasonHtml(),/2 days left[\s\S]*width:100%[\s\S]*2 of 2[\s\S]*Claim the season reward/,'progress is capped at the goal');
+  api.claimSeason();assert.deepEqual([state.research,state.cashM,state.seasonsWon,state.season.claimed],[3,1.3,1,true]);assert.match(state.feed[0],/^🏁 Season 1 goal met: \+3 insight and \+\$0\.30M\.$/);
+  api.claimSeason();assert.equal(state.research,3,'a season pays once');assert.match(api.seasonHtml(),/Claimed\. A new goal comes with the next season\./);
+  state.day=28;assert.match(api.seasonHtml(),/1 day left/);
+  state.day=29;assert.equal(api.checkSeason(),true);assert.deepEqual([state.season.n,state.season.models,state.season.reputation,state.season.claimed],[2,3,4,false]);
+  assert.match(api.seasonHtml(),/<b>Gain 6 reputation<\/b>/);state.reputation=8;assert.equal(api.seasonProgress(),4);api.claimSeason();assert.equal(state.season.claimed,false,'an unmet goal cannot be claimed');
+  state.reputation=11;api.claimSeason();assert.deepEqual([state.seasonsWon,state.research],[2,6]);
+  assert(mom.includes("if(goals&&!document.querySelector('.game-shell .season-goal'))goals.insertAdjacentHTML('beforebegin',seasonHtml())"),'the season card sits above the week goals');
+  assert(/\.season-goal button\{min-height:48px/.test(mcss),'the claim button is a large tap target')}
+{const mom=read('momentum.js'),mcss=read('momentum.css');const line=n=>{const i=mom.indexOf(n);assert(i>=0,n);return mom.slice(i,mom.indexOf('\n',i))};
+  const tiers=line('const LAB_TIERS=');const src=[tiers,line('const COMPUTE_PRICES='),grab(mom,'labTier'),grab(mom,'computePrice'),line('const PARTNERS='),...['partnerOffered','partnerHtml','choosePartner','partnerBadge'].map(n=>grab(mom,n)),line('const partnerPrice='),line('computePrice=function'),line('const partnerPaper='),line('submitPaper=function')].join('\n');
+  const state={day:1,reputation:29,research:0,papers:{accepted:0},feed:[]};const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;
+  const paper=v=>{if(v==='workshop')state.papers.accepted++};
+  const api=new Function('state','log','save','render','weekNumber','submitPaper',`${src};return {partnerOffered,partnerHtml,choosePartner,partnerBadge,price:d=>computePrice(d),paper:v=>submitPaper(v)}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},weekNumber,paper);
+  assert.equal(api.partnerOffered(),false,'a Rising lab gets no partner offer');assert.equal(api.partnerHtml(),'');
+  state.reputation=30;assert.match(api.partnerHtml(),/PARTNERSHIP · CHOOSE ONCE[\s\S]*Cloud provider<\/b><small>Compute market prices 20% lower for good[\s\S]*University lab<\/b><small>\+1 research insight on every accepted paper/);
+  assert.equal(api.price(1),.08);api.choosePartner('bank');assert.equal(state.partner,undefined,'an unknown partner changes nothing');
+  api.choosePartner('cloud');assert.equal(state.partner,'cloud');assert.match(state.feed[0],/^🤝 New partner: Cloud provider\. Compute market prices 20% lower for good\.$/);assert.equal(api.price(1),.06);assert.equal(api.price(8),.1);
+  api.choosePartner('academic');assert.equal(state.partner,'cloud','the choice lasts');assert.equal(api.partnerHtml(),'');assert.match(api.partnerBadge(),/Partner: <b>Cloud provider<\/b> · compute market prices 20% lower for good/);
+  api.paper('workshop');assert.equal(state.research,0,'the cloud partner adds nothing to papers');
+  state.partner='academic';api.paper('workshop');assert.equal(state.research,1);assert.match(state.feed[0],/^🎓 Your university partner co-wrote it: \+1 research insight\.$/);api.paper('skip');assert.equal(state.research,1,'no paper, no bonus');assert.equal(api.price(1),.08);
+  assert(/\.partner-offer \.po-opts button\{min-height:52px/.test(mcss),'partner choices are large tap targets')}
+{const mom=read('momentum.js'),mcss=read('momentum.css');const line=n=>{const i=mom.indexOf(n);assert(i>=0,n);return mom.slice(i,mom.indexOf('\n',i))};
+  const src=[line('const DECISION_SELECTORS='),grab(mom,'waitingDecisions'),grab(mom,'decisionTrayHtml')].join('\n');
+  const api=new Function(`${src};return {DECISION_SELECTORS,waitingDecisions,decisionTrayHtml}`)();
+  assert.equal(api.decisionTrayHtml(0),'');assert.equal(api.decisionTrayHtml(1),'','one choice needs no tray');
+  assert.match(api.decisionTrayHtml(3),/data-decisions="3" onclick="jumpToDecision\(\)"><b>3 decisions waiting<\/b><span>Go to the first ↓<\/span>/);
+  const present=new Set(['.game-shell .lab-event','.game-shell .partner-offer']);const root={querySelector:q=>present.has(q)?{q}:null};
+  assert.deepEqual(api.waitingDecisions(root).map(x=>x.q),['.game-shell .lab-event','.game-shell .partner-offer'],'the tray counts the cards on screen, in page order');
+  present.add('.game-shell .season-goal [data-testid="claim-season"]');assert.equal(api.waitingDecisions(root).length,3,'a claimable season counts, an unfinished one does not');
+  assert(mom.includes("(first.closest('.season-goal')||first).scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})"),'the jump respects reduced motion');
+  assert(mom.includes("if(html)hud.insertAdjacentHTML('afterend',html)"),'the tray sits right under the header');
+  assert(/\.decision-tray\{display:flex[^}]*min-height:48px/.test(mcss),'the tray is a full-width tap target')}
 console.log('run call streak checks passed');
 
 
