@@ -845,6 +845,10 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   st.honors.claimed={a:1,b:1,c:1,d:1};assert.equal(api.paintLab('forest'),true);st.labPaint='gold';assert.equal(api.paintOf(),'night','a locked color falls back to night');
   assert.ok(mom.includes("h.replace('</div><ol>',`</div><p class=\"lg-gap\">${g}</p><ol>`)"));assert.ok(mom.includes("rows.push(['Models licensed',Number(state.licenses)||0])"));
   for(const sel of ['.lab-league .lg-gap','.hq-paints','.hq-paint','.hq-paint.on','.lab-hq[data-hq-paint="gold"] .hq-main'])assert.ok(mcss.includes(sel+'{'),sel)}
+{const mom=read('momentum.js');const line=k=>{const i=mom.indexOf(k);assert.ok(i>=0,k);return mom.slice(i,mom.indexOf('\n',i))};
+  const api=new Function(`${line('const LAB_PAINTS=')};${grab(mom,'paintsUnlocked')};return {paintsUnlocked}`)();
+  assert.deepEqual(api.paintsUnlocked(3,4),['Forest']);assert.deepEqual(api.paintsUnlocked(4,5),[]);assert.deepEqual(api.paintsUnlocked(7,12),['Crimson','Gold']);
+  assert.ok(mom.includes("log(`🎨 New lab color unlocked: ${n.join(', ')}. Pick it under your lab drawing.`)"))}
 console.log('run call streak checks passed');
 
 

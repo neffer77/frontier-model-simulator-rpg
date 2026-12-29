@@ -523,4 +523,8 @@ labHqHtml=function(){const h=paintHqHtml();return h.replace('<div class="lab-hq"
 // Records count licensed models.
 const licRecords=labRecords;
 labRecords=function(){const rows=licRecords();rows.push(['Models licensed',Number(state.licenses)||0]);return rows};
+// A claimed honor that opens a new lab color says so.
+function paintsUnlocked(a,b){return LAB_PAINTS.filter(x=>x[2]>a&&x[2]<=b).map(x=>x[1])}
+const paintClaimHonor=claimHonor;
+claimHonor=function(id){const a=honorsClaimed();paintClaimHonor(id);const b=honorsClaimed();const n=paintsUnlocked(a,b);if(!n.length)return;log(`🎨 New lab color unlocked: ${n.join(', ')}. Pick it under your lab drawing.`);save();render()};
 ensureMomentum();save();render();
