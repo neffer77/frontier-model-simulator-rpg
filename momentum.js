@@ -583,7 +583,7 @@ function settleRival(rows,n){const rv=state.rival;if(!rv||rv.n!==n)return null;c
 const rivalCheckSeason=checkSeason;
 checkSeason=function(){const n0=state.season?Number(state.season.n):0;const out=rivalCheckSeason.apply(this,arguments);if(out&&n0&&state.season&&state.season.n>n0)settleRival(leagueRows(),n0);return out};
 const rivalLeagueHtml=leagueHtml;
-leagueHtml=function(){const h=rivalLeagueHtml(),rv=h?ensureRival():null;if(!rv)return h;return h.replace(`<b>${rv.name}`,`<b>${rv.name}<em class="lg-rival">Rival</em>`).replace('<ol>',`<p class="lg-rival-line">Season rival: ${rv.name} · ${rivalGapText(rivalGap())} · finish ahead for +${RIVAL_INSIGHT} insight</p><ol>`)};
+leagueHtml=function(){const h=rivalLeagueHtml(),rv=h?ensureRival():null;if(!rv)return h;return h.replace(`<b>${rv.name}`,`<b>${rv.name}<em class="lg-rival">Rival</em>`).replace('<ol>',`<p class="lg-rival-line"><span>Season rival: ${rv.name}</span> · <span>${rivalGapText(rivalGap())}</span> · <span>finish ahead for +${RIVAL_INSIGHT} insight</span></p><ol>`)};
 function rivalGap(){const rv=state.rival;if(!rv)return null;const rows=leagueRows(),me=rows.find(r=>r[2]),them=rows.find(r=>r[0]===rv.name);return me&&them?me[1]-them[1]:null}
 function rivalGapText(g){if(g===null||g===undefined)return 'no score yet';if(g===0)return 'level with you';return g>0?`${g} behind you`:`${-g} ahead of you`}
 // Lead streak: the league card counts consecutive weeks at the top.
