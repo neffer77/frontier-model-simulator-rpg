@@ -162,4 +162,46 @@
 .specialists .sp-opts small,.specialists .sp-hired small{font-size:12px;font-weight:400;opacity:.85}
 .specialists .sp-opts button[disabled]{opacity:.5}
 .specialists .sp-hired{border:1px solid rgba(120,231,187,.4);border-radius:10px;color:#cfeee0}
+.specialists .sp-hired.promoted{border-color:rgba(229,190,93,.6);color:#f2e2b8}
+.specialists .sp-hired .sp-promote{margin-top:6px;min-height:44px;padding:6px 12px;font-size:13px;justify-self:stretch;text-align:center}
+.specialists .sp-hired .sp-promote[disabled]{opacity:.5}
 .week-recap .wr-season{margin:8px 0 0;font-size:13px;color:#8fc4ef}
+.return-visit{margin:12px 0;padding:12px 14px;border:1px solid rgba(229,168,93,.45);border-radius:14px;background:rgba(56,40,18,.5)}
+.return-visit .rv-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.return-visit .rv-head span{font-size:12px;letter-spacing:.06em;color:#f2c98d}
+.return-visit .rv-head button{min-height:40px;padding:6px 14px}
+.return-visit p{margin:6px 0 0;font-size:14px;color:#f6e6cc}
+.score-chart{display:flex;align-items:flex-end;gap:6px;height:72px;margin:8px 0 2px;padding:0 2px;border-bottom:1px solid rgba(160,190,215,.25)}
+.score-chart .sc-col{position:relative;flex:1;max-width:28px;height:100%}
+.score-chart .sc-bar{position:absolute;left:0;right:0;bottom:0;border-radius:3px 3px 0 0;background:rgba(229,168,93,.7)}
+.score-chart .sc-col.win .sc-bar{background:rgba(120,231,187,.75)}
+.score-chart .sc-tick{position:absolute;left:-2px;right:-2px;height:2px;background:#e8f3ff}
+.sc-key{margin:0 0 8px;font-size:12px;color:#9fb4c4}
+.lab-story{margin:12px 0 0;border:1px solid rgba(160,190,215,.18);border-radius:10px;background:rgba(14,24,34,.5)}
+.lab-story summary{display:grid;gap:2px;min-height:44px;padding:8px 12px;cursor:pointer;list-style:none;align-content:center}
+.lab-story summary::-webkit-details-marker{display:none}
+.lab-story summary b{font-size:13px;color:#e8f3ff;font-weight:600}
+.lab-story summary span{font-size:12px;color:#9fb4c4;overflow-wrap:anywhere}
+.lab-story ol{margin:0;padding:0 12px 10px;list-style:none;display:grid;gap:6px}
+.lab-story li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px;font-size:13px;color:#dce9f4}
+.lab-story li span{color:#8fc4ef;white-space:nowrap;font-variant-numeric:tabular-nums}
+.week-recap .wr-next{margin:6px 0 0;font-size:13px;color:#cbb9f0}
+.lab-upgrades{margin-top:12px;padding-top:12px;border-top:1px solid rgba(160,190,215,.18);display:grid;gap:8px}
+.lab-upgrades .sp-head{display:grid;gap:2px}
+.lab-upgrades .sp-head b{font-size:14px;color:#e8f3ff}
+.lab-upgrades .sp-head span{font-size:12px;color:#9fb4c4}
+.lab-upgrades .sp-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.lab-upgrades .sp-opts button,.lab-upgrades .sp-hired{min-height:52px;display:grid;align-content:center;justify-items:start;justify-content:start;gap:2px;text-align:left;padding:8px 12px}
+.lab-upgrades .sp-opts button b,.lab-upgrades .sp-hired b{font-size:14px;line-height:1.3}
+.lab-upgrades .sp-opts small,.lab-upgrades .sp-hired small{font-size:12px;font-weight:400;opacity:.85}
+.lab-upgrades .sp-opts button[disabled]{opacity:.5}
+.lab-upgrades .sp-hired{border:1px solid rgba(120,231,187,.4);border-radius:10px;color:#cfeee0}
+.contract{margin:12px 0 0;padding:12px;border:1px solid rgba(143,196,239,.35);border-radius:12px;background:rgba(20,36,52,.6);display:grid;gap:10px}
+.contract .ct-head{display:grid;gap:3px}
+.contract .ct-head span{font-size:11px;letter-spacing:.08em;color:#8fc4ef}
+.contract .ct-head b{font-size:15px;line-height:1.35;color:#e8f3ff}
+.contract p{margin:0;font-size:13px;color:#cfdeea}
+.contract .le-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.contract .le-opts button{min-height:52px;display:grid;align-content:center;justify-items:start;justify-content:start;gap:2px;text-align:left;padding:8px 12px}
+.contract .le-opts button b{font-size:14px}
+.contract .le-opts button small{font-size:12px;font-weight:400;opacity:.85}
