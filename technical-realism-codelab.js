@@ -1,6 +1,15 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      novograd19:{title:'Ginsburg et al. (2019): Stochastic Gradient Methods with Layer-wise Adaptive Moments for Training of Deep Networks',url:'https://arxiv.org/abs/1905.11286'},
+      hyena23:{title:'Poli et al. (2023): Hyena Hierarchy, Towards Larger Convolutional Language Models',url:'https://arxiv.org/abs/2302.10866'},
+      s4_22:{title:'Gu et al. (2022): Efficiently Modeling Long Sequences with Structured State Spaces',url:'https://arxiv.org/abs/2111.00396'},
+      quietstar24:{title:'Zelikman et al. (2024): Quiet-STaR, Language Models Can Teach Themselves to Think Before Speaking',url:'https://arxiv.org/abs/2403.09629'},
+      localsgd19:{title:'Stich (2019): Local SGD Converges Fast and Communicates Little',url:'https://arxiv.org/abs/1805.09767'},
+      hellaswag19:{title:'Zellers et al. (2019): HellaSwag, Can a Machine Really Finish Your Sentence?',url:'https://arxiv.org/abs/1905.07830'},
+      jacobi23:{title:'Santilli et al. (2023): Accelerating Transformer Inference for Translation via Parallel Decoding',url:'https://arxiv.org/abs/2305.10427'},
+      lookahead24:{title:'Fu et al. (2024): Break the Sequential Dependency of LLM Inference Using Lookahead Decoding',url:'https://arxiv.org/abs/2402.02057'},
+      unimax23:{title:'Chung et al. (2023): UniMax, Fairer and More Effective Language Sampling for Large-Scale Multilingual Pretraining',url:'https://arxiv.org/abs/2304.09151'},
       adan22:{title:'Xie et al. (2022): Adan, Adaptive Nesterov Momentum Algorithm for Faster Optimizing Deep Models',url:'https://arxiv.org/abs/2208.06677'},
       cope24:{title:'Golovneva et al. (2024): Contextual Position Encoding, Learning to Count What’s Important',url:'https://arxiv.org/abs/2405.18719'},
       humpback23:{title:'Li et al. (2023): Self-Alignment with Instruction Backtranslation',url:'https://arxiv.org/abs/2308.06259'},
