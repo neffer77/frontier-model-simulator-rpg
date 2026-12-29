@@ -1,13 +1,4 @@
 {
-  "keys": [
-    "*"
-  ],
-  "focus": [
-    ".lab-hq",
-    ".lab-upgrades",
-    ".specialists",
-    ".return-visit",
-    ".season-goal",
-    ".week-recap"
-  ]
+  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early", "phone-portrait/route-training"],
+  "focus": [".race-line", ".tier-ship"]
 }
