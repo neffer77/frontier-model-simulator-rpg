@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "3e3a76d37080bdb64760d524b721c621fdebb18c",
+  "main_sha": "58deb8fcae54cad933c3eb5d848d74f014857e8b",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "3e3a76d37080bdb64760d524b721c621fdebb18c",
+  "latest_deployed_sha": "58deb8fcae54cad933c3eb5d848d74f014857e8b",
   "items": [
     {
       "id": "P5.0",
@@ -2202,6 +2202,17 @@
         "PR #364: field milestones pay +1 insight every 25 Code Lab fixes in a field, a Polymath honor, milestones in records and the lab story, and Code Lab bugs 882 to 888 with seven realism cards",
         "Claude reviewed 75 changed captures",
         "Live on Pages at 3e3a76d (deploy finished 21:57 UTC, 1:57 PM Pacific)"
+      ]
+    },
+    {
+      "id": "MIX.field-of-week-bugs-889-895",
+      "status": "verified",
+      "verified_sha": "58deb8fcae54cad933c3eb5d848d74f014857e8b",
+      "blockers": [],
+      "evidence": [
+        "PR #365: field of the week pays +1 insight for the first fix in that field each week, shown on the league card and counted in records, and Code Lab bugs 889 to 895 with seven realism cards",
+        "Claude reviewed 35 changed captures",
+        "Live on Pages at 58deb8f (deploy finished 22:19 UTC, 2:19 PM Pacific)"
       ]
     }
   ]

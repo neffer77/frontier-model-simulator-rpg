@@ -1,6 +1,15 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      layerdrop20:{title:'Fan et al. (2020): Reducing Transformer Depth on Demand with Structured Dropout',url:'https://arxiv.org/abs/1909.11556'},
+      ttt24:{title:'Sun et al. (2024): Learning to (Learn at Test Time), RNNs with Expressive Hidden States',url:'https://arxiv.org/abs/2407.04620'},
+      titans24:{title:'Behrouz et al. (2024): Titans, Learning to Memorize at Test Time',url:'https://arxiv.org/abs/2501.00663'},
+      reflexion23:{title:'Shinn et al. (2023): Reflexion, Language Agents with Verbal Reinforcement Learning',url:'https://arxiv.org/abs/2303.11366'},
+      expertchoice22:{title:'Zhou et al. (2022): Mixture-of-Experts with Expert Choice Routing',url:'https://arxiv.org/abs/2202.09368'},
+      selfcheck23:{title:'Manakul et al. (2023): SelfCheckGPT, Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models',url:'https://arxiv.org/abs/2303.08896'},
+      llmlingua23:{title:'Jiang et al. (2023): LLMLingua, Compressing Prompts for Accelerated Inference of Large Language Models',url:'https://arxiv.org/abs/2310.05736'},
+      selcontext23:{title:'Li et al. (2023): Compressing Context to Enhance Inference Efficiency of Large Language Models',url:'https://arxiv.org/abs/2310.06201'},
+      skillit23:{title:'Chen et al. (2023): Skill-it! A Data-Driven Skills Framework for Understanding and Training Language Models',url:'https://arxiv.org/abs/2307.14430'},
       adopt24:{title:'Taniguchi et al. (2024): ADOPT, Modified Adam Can Converge with Any β₂ with the Optimal Rate',url:'https://arxiv.org/abs/2411.02853'},
       amsgrad18:{title:'Reddi et al. (2018): On the Convergence of Adam and Beyond',url:'https://arxiv.org/abs/1904.09237'},
       rwkv23:{title:'Peng et al. (2023): RWKV, Reinventing RNNs for the Transformer Era',url:'https://arxiv.org/abs/2305.13048'},
