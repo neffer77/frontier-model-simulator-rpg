@@ -237,3 +237,10 @@
 .lab-records dd{margin:0;font-size:13px;color:#e8f3ff;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lab-hq .hq-sign{font-size:8px;font-weight:600;fill:#cfe3f3;letter-spacing:.04em}
 .lab-hq .hq-star{fill:#cfe3f3;opacity:.6}
+.lab-upgrades .sp-hired .sp-promote{margin-top:6px;min-height:44px;padding:6px 12px;font-size:13px;justify-self:stretch;text-align:center}
+.lab-upgrades .sp-hired .sp-promote[disabled]{opacity:.5}
+.lab-upgrades .sp-hired.promoted{border-color:rgba(229,190,93,.6);color:#f2e2b8}
+.return-visit .rv-dots{display:flex;gap:6px;align-items:center;margin-top:8px}
+.return-visit .rv-dots i{width:10px;height:10px;border-radius:50%;background:rgba(160,190,215,.22)}
+.return-visit .rv-dots i.on{background:#e5be5d}
+.return-visit .rv-dots i.big{width:14px;height:14px;box-shadow:0 0 0 2px rgba(229,190,93,.45)}

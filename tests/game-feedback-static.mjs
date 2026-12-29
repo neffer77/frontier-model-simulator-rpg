@@ -513,7 +513,7 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   assert(mom.includes("const ex=document.querySelector('.game-shell .insight-trades');if(ex&&!document.querySelector('.game-shell .compute-market'))ex.insertAdjacentHTML('afterend',computeMarketHtml())"),'the market sits under the insight exchange');
   assert(/\.compute-market \.cm-opts button\{min-height:52px;display:grid;align-content:center;justify-items:start/.test(mcss),'market buttons are large tap targets with the label above its detail, specific enough to beat the shared panel button style')}
 {const mom=read('momentum.js'),mcss=read('momentum.css');const line=n=>{const i=mom.indexOf(n);assert(i>=0,n);return mom.slice(i,mom.indexOf('\n',i))};
-  const src=[line('const SEASON_GOALS='),line('const SEASON_REWARD='),...['seasonOf','checkSeason','seasonGoal','seasonProgress','seasonHtml','claimSeason'].map(n=>grab(mom,n))].join('\n');
+  const src=[line('const SEASON_GOALS='),line('const SEASON_REWARD='),...['seasonReward','seasonOf','checkSeason','seasonGoal','seasonProgress','seasonHtml','claimSeason'].map(n=>grab(mom,n))].join('\n');
   const state={day:1,models:[],reputation:4,research:0,cashM:1,feed:[]};const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;
   const api=new Function('state','log','save','render','money','weekNumber',`${src};return {seasonOf,checkSeason,seasonProgress,seasonHtml,claimSeason}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},v=>'$'+Number(v).toFixed(2)+'M',weekNumber);
   assert.deepEqual([1,28,29,57].map(api.seasonOf),[1,1,2,3]);
@@ -521,7 +521,7 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   assert.match(api.seasonHtml(),/SEASON 1 · 28 days left<\/span><b>Ship 2 models<\/b>[\s\S]*aria-valuenow="0"[\s\S]*0 of 2 · reward 3 insight and \$0\.30M/);assert(!api.seasonHtml().includes('claim-season'));
   state.models.push({},{},{});state.day=27;assert.match(api.seasonHtml(),/2 days left[\s\S]*width:100%[\s\S]*2 of 2[\s\S]*Claim the season reward/,'progress is capped at the goal');
   api.claimSeason();assert.deepEqual([state.research,state.cashM,state.seasonsWon,state.season.claimed],[3,1.3,1,true]);assert.match(state.feed[0],/^🏁 Season 1 goal met: \+3 insight and \+\$0\.30M\.$/);
-  api.claimSeason();assert.equal(state.research,3,'a season pays once');assert.match(api.seasonHtml(),/Claimed\. A new goal comes with the next season\./);
+  api.claimSeason();assert.equal(state.research,3,'a season pays once');{const r=new Function(`${line('const SEASON_REWARD=')};${grab(mom,'seasonReward')};return seasonReward`)();assert.deepEqual([1,2,3,5,7,20].map(n=>r(n)),[{research:3,cashM:.3},{research:3,cashM:.4},{research:4,cashM:.5},{research:5,cashM:.7},{research:6,cashM:.9},{research:8,cashM:1}],'later seasons pay more, up to a cap')}assert.match(api.seasonHtml(),/Claimed\. A new goal comes with the next season\./);
   state.day=28;assert.match(api.seasonHtml(),/1 day left/);
   state.day=29;assert.equal(api.checkSeason(),true);assert.deepEqual([state.season.n,state.season.models,state.season.reputation,state.season.claimed],[2,3,4,false]);
   assert.match(api.seasonHtml(),/<b>Gain 6 reputation<\/b>/);state.reputation=8;assert.equal(api.seasonProgress(),4);api.claimSeason();assert.equal(state.season.claimed,false,'an unmet goal cannot be claimed');
@@ -553,7 +553,7 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   assert(mom.includes("if(html)hud.insertAdjacentHTML('afterend',html)"),'the tray sits right under the header');
   assert(/\.decision-tray\{display:flex[^}]*min-height:48px/.test(mcss),'the tray is a full-width tap target')}
 {const mom=read('momentum.js'),mcss=read('momentum.css');const line=n=>{const i=mom.indexOf(n);assert(i>=0,n);return mom.slice(i,mom.indexOf('\n',i))};
-  const src=[line('const LAB_TIERS='),grab(mom,'labTier'),line('const SPECIALISTS='),...['specialistsOpen','hasSpecialist','roleName','aRole','isPromoted','promotionsOpen','specialistHiredHtml','promoteSpecialist','specialistsHtml','hireSpecialist','specialistShipBonus'].map(n=>grab(mom,n)),line('const specialistCompleteRun='),line('completeRun=function(){const before=(state.models||[]).length;const out=specialistCompleteRun')].join('\n');
+  const src=[line('const LAB_TIERS='),grab(mom,'labTier'),line('const SPECIALISTS='),...['specialistReady','specialistsOpen','hasSpecialist','roleName','aRole','isPromoted','promotionsOpen','specialistHiredHtml','promoteSpecialist','specialistsHtml','hireSpecialist','specialistShipBonus'].map(n=>grab(mom,n)),line('const specialistCompleteRun='),line('completeRun=function(){const before=(state.models||[]).length;const out=specialistCompleteRun')].join('\n');
   const state={day:3,reputation:4,cashM:1,research:0,compute:0,employees:10,models:[],feed:[]};let ships=0;const base=()=>{ships++;state.models.push({})};
   const api=new Function('state','log','save','render','money','fmt','completeRun',`${src};return {specialistsOpen,specialistsHtml,hireSpecialist,promoteSpecialist,ship:()=>completeRun()}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},v=>'$'+Number(v).toFixed(2)+'M',v=>Number(v).toLocaleString('en-US'),base);
   assert.equal(api.specialistsOpen(),false,'a Garage startup cannot hire specialists yet');assert.equal(api.specialistsHtml(),'');api.hireSpecialist('pr');assert.equal(state.specialists,undefined);
@@ -640,9 +640,9 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   api.hireSpecialist('pr');api.hireSpecialist('pr');assert.deepEqual(state.story,[{w:3,text:'Hired a PR lead'}],'a hire is told once');
   api.promoteSpecialist('pr');api.promoteSpecialist('pr');assert.equal(state.story[0].text,'Promoted the PR lead');assert.equal(state.story.length,2,'a promotion is told once');assert.equal(saves,2);api.hireSpecialist('infra');assert.equal(state.story[0].text,'Hired an infra lead','an before a vowel')}
 {const mom=read('momentum.js'),mcss=read('momentum.css');const line=k=>{const i=mom.indexOf(k);return mom.slice(i,mom.indexOf('\n',i))};
-  const src=[line('const LAB_TIERS='),grab(mom,'labTier'),line('const EVENT_WORDS='),grab(mom,'eventPhrase'),line('const LAB_UPGRADES='),...['upgradesOpen','hasUpgrade','upgradesHtml','buyUpgrade','payUpgrades'].map(n=>grab(mom,n))].join('\n');
+  const src=[line('const LAB_TIERS='),grab(mom,'labTier'),line('const EVENT_WORDS='),grab(mom,'eventPhrase'),line('const LAB_UPGRADES='),...['upgradesOpen','hasUpgrade','expansionsOpen','isExpanded','upgradeBuiltHtml','expandUpgrade','upgradesHtml','buyUpgrade','payUpgrades'].map(n=>grab(mom,n))].join('\n');
   const state={day:3,reputation:10,cashM:2,research:0,compute:0,feed:[]};const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;
-  const api=new Function('state','log','save','render','money','fmt','weekNumber',`${src};return {upgradesOpen,upgradesHtml,buyUpgrade,payUpgrades}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},v=>'$'+Number(v).toFixed(2)+'M',v=>Number(v).toLocaleString('en-US'),weekNumber);
+  const api=new Function('state','log','save','render','money','fmt','weekNumber',`${src};return {upgradesOpen,upgradesHtml,buyUpgrade,payUpgrades,expandUpgrade}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},v=>'$'+Number(v).toFixed(2)+'M',v=>Number(v).toLocaleString('en-US'),weekNumber);
   assert.equal(api.upgradesHtml(),'','a Seed-stage lab cannot build upgrades');api.buyUpgrade('evals');assert.equal(state.upgrades,undefined);
   state.reputation=15;assert.match(api.upgradesHtml(),/GPU cluster wing<\/b><small>\$1\.00M · \+1,500 H100h every week[\s\S]*In-house eval suite<\/b><small>\$0\.80M · \+1 research insight every week[\s\S]*Comms team<\/b><small>\$0\.60M · \+1 reputation every week/);
   assert.equal(api.payUpgrades(),false,'nothing to pay before the first build');
@@ -650,6 +650,11 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   api.buyUpgrade('evals');assert.equal(state.cashM,1.2,'each upgrade is built once');assert.match(api.upgradesHtml(),/data-upgrade="evals"><b>In-house eval suite<\/b><small>Built/);
   assert.equal(api.payUpgrades(),false,'the build week pays nothing');state.day=8;assert.equal(api.payUpgrades(),true);assert.equal(state.research,1);assert.match(state.feed[0],/^🏗️ Lab upgrades paid for week 2: \+1 insight\.$/);assert.equal(api.payUpgrades(),false,'a week pays once');
   api.buyUpgrade('cluster');state.day=22;api.payUpgrades();assert.deepEqual([state.research,state.compute],[3,3000],'two missed weeks both pay');
+  assert.doesNotMatch(api.upgradesHtml(),/expand-/,'expansions wait for Frontier contender');api.expandUpgrade('evals');assert.equal(state.expanded,undefined);
+  state.reputation=50;state.cashM=1.6;assert.match(api.upgradesHtml(),/data-testid="expand-evals" onclick="expandUpgrade\('evals'\)">Expand for \$1\.60M<\/button>/);assert.match(api.upgradesHtml(),/data-testid="expand-cluster" onclick="expandUpgrade\('cluster'\)" disabled>Expand for \$2\.00M/);
+  api.expandUpgrade('evals');assert.deepEqual([state.cashM,state.expanded.evals],[0,4]);assert.match(state.feed[0],/^🏗️ Expanded the in-house eval suite for \$1\.60M: \+2 research insight every week\.$/);api.expandUpgrade('evals');assert.equal(state.cashM,0,'each upgrade is expanded once');
+  assert.match(api.upgradesHtml(),/<div class="sp-hired promoted" data-upgrade="evals"><b>In-house eval suite, expanded<\/b><small>Expanded · \+2 research insight every week/);
+  state.day=29;api.payUpgrades();assert.deepEqual([state.research,state.compute],[5,4500],'an expanded upgrade pays double');
   assert(mom.includes("anchor.insertAdjacentHTML('afterend',upgradesHtml())"));assert(/\.lab-upgrades \.sp-opts button,\.lab-upgrades \.sp-hired\{min-height:52px/.test(mcss))}
 {const mom=read('momentum.js'),mcss=read('momentum.css');const line=k=>{const i=mom.indexOf(k);return mom.slice(i,mom.indexOf('\n',i))};
   const src=[line('const LAB_TIERS='),grab(mom,'labTier'),...['contractFor','offerContract','contractHtml','answerContract','deliverContract'].map(n=>grab(mom,n))].join('\n');
@@ -676,7 +681,7 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   const big={reputation:130,upgrades:{cluster:1,evals:1,comms:1},specialists:{scientist:1,infra:1,pr:1},promoted:{infra:1},partner:'cloud'};const hq=make(big);html=hq.labHqHtml();
   for(const k of ['cluster','evals','comms','partner'])assert.match(html,new RegExp(`data-hq="${k}"`));assert.equal((html.match(/hq-person senior/g)||[]).length,1,'a promoted specialist stands out');assert.equal((html.match(/class="hq-win"/g)||[]).length,20,'a Field leader has four rows of five windows');
   const nums=[...html.matchAll(/(?:x|cx|y|cy)="(-?[\d.]+)"/g)].map(m=>Number(m[1]));assert(nums.every(v=>v>=0&&v<=320),'every shape stays inside the drawing');assert(/Field leader · 3 of 3 upgrades · 3 specialists · /.test(html));
-  const main=html.match(/class="hq-main" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/).slice(1).map(Number);assert.deepEqual(main,[44,14,232,82],'the main building grows with the standing');assert.doesNotMatch(html,/hq-sign/,'no sign without a company name');assert.match(make({reputation:5,company:'Nova <Frontier> Labs Incorporated'}).labHqHtml(),/<text class="hq-sign" x="160" y="[\d.]+" text-anchor="middle">Nova &lt;Frontier&gt; La<\/text>/,'the sign shows the first 18 characters of the name, escaped');
+  const main=html.match(/class="hq-main" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/).slice(1).map(Number);assert.deepEqual(main,[42,12,236,84],'the main building grows with the standing');assert.doesNotMatch(html,/hq-sign/,'no sign without a company name');assert.match(make({reputation:5,company:'Nova <Frontier> Labs Incorporated'}).labHqHtml(),/<text class="hq-sign" x="160" y="[\d.]+" text-anchor="middle">Nova &lt;Frontier&gt; La<\/text>/,'the sign shows the first 18 characters of the name, escaped');
   assert(mom.includes("title.insertAdjacentHTML('afterend',labHqHtml())"),'the lab sits under the models panel title');assert(/\.lab-hq svg\{display:block;width:100%;height:auto;max-height:150px\}/.test(mcss))}
 {const mom=read('momentum.js'),mcss=read('momentum.css');const line=k=>{const i=mom.indexOf(k);return mom.slice(i,mom.indexOf('\n',i))};
   const state={started:true,day:1,models:[]};let saves=0;
@@ -708,6 +713,19 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   assert.equal(api.fullTeam(),false);assert.equal(api.payTeamBonus(),false,'two specialists pay no team bonus');
   state.specialists.pr=1;assert.equal(api.payTeamBonus(),false,'the week the team completes only starts the count');assert.equal(state.teamBonusWeek,1);
   state.day=22;assert.equal(api.payTeamBonus(),true);assert.equal(state.research,3,'three weeks later pays three');assert.match(state.feed[0],/^🧑‍💼 Your full specialist team added \+3 research insight for week 4\.$/);assert.equal(api.payTeamBonus(),false,'once a week')}
+{const mom=read('momentum.js');const f=new Function(`${grab(mom,'visitDotsHtml')};return visitDotsHtml`)();
+  let h=f(3);assert.equal((h.match(/class="on/g)||[]).length,3);assert.match(h,/aria-label="Return day 3 of 7 toward the \+3 day"/);assert.equal((h.match(/ big"/g)||[]).length,1,'the seventh dot is the big one');
+  assert.equal((f(7).match(/class="on/g)||[]).length,7);assert.equal((f(8).match(/class="on/g)||[]).length,1,'day 8 starts a new week of dots');
+  assert(mom.includes("return h.replace(/<\\/div>$/,visitDotsHtml(state.returnVisit.n)+'</div>')"))}
+{const mom=read('momentum.js');const line=k=>{const i=mom.indexOf(k);return mom.slice(i,mom.indexOf('\n',i))};
+  const evs=mom.slice(mom.indexOf('const LAB_EVENTS=['),mom.indexOf('];',mom.indexOf('const LAB_EVENTS=['))+2);
+  const state={day:36,reputation:3,employees:10,cashM:1,compute:0,research:0,labEvent:{id:'leak',week:6},specialists:{safety:1},feed:[]};let saves=0;
+  const api=new Function('state','log','save','render','money','fmt',`${evs};${line('const EVENT_WORDS=')};${grab(mom,'eventPhrase')};${grab(mom,'canAfford')};${grab(mom,'isPromoted')};const hasSpecialist=id=>!!state.specialists?.[id];${grab(mom,'answerLabEvent')};${line('const safetyAnswer=')};${line('answerLabEvent=function(c){const e=state.labEvent&&LAB_EVENTS.find(x=>x.id===state.labEvent.id);if(c!==')};return {answerLabEvent}`)(state,m=>state.feed.unshift(m),()=>{saves++},()=>{},v=>'$'+Number(v).toFixed(2)+'M',v=>Number(v).toLocaleString('en-US'));
+  api.answerLabEvent('pass');assert.equal(state.reputation,3,'the safety lead covers the reputation a pass would cost');assert.equal(state.labEvent,null);assert.match(state.feed[0],/^🧑‍💼 Your safety lead covered the cost of passing\.$/);
+  state.labEvent={id:'poach',week:10};state.promoted={safety:1};api.answerLabEvent('pass');assert.deepEqual([state.employees,state.reputation],[10,4],'promoted, it also pays +1 reputation');assert.match(state.feed[0],/covered the cost of passing and earned \+1 reputation\.$/);
+  state.labEvent={id:'vendor',week:11};api.answerLabEvent('take');assert.deepEqual([state.cashM,state.compute],[.7,3000],'taking an event is unchanged');
+  const sp=new Function('state',`${line('const LAB_TIERS=')};${grab(mom,'labTier')};${line('const SPECIALISTS=')};${grab(mom,'specialistReady')};return SPECIALISTS.filter(specialistReady).map(s=>s[0])`);
+  assert.deepEqual(sp({reputation:5}),['scientist','infra','pr'],'the safety lead waits for Established lab');assert.deepEqual(sp({reputation:30}),['scientist','infra','pr','safety'])}
 console.log('run call streak checks passed');
 
 

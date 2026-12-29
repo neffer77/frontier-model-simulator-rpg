@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "20254b71ae4d9fce8533baebfb16d3935ef66609",
+  "main_sha": "811123267fca98ec5407b8715c5c79c866864a2f",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "20254b71ae4d9fce8533baebfb16d3935ef66609",
+  "latest_deployed_sha": "811123267fca98ec5407b8715c5c79c866864a2f",
   "items": [
     {
       "id": "P5.0",
@@ -2004,6 +2004,17 @@
         "PR #345: Code Lab bugs 728 to 741 with fourteen realism cards, selling compute, an eight-week price trend, specialists to hire and a season line in the weekly recap",
         "Claude reviewed the realism cards and the compute market and specialists cards at phone, tablet, desktop and wide sizes, fixed squeezed Buy and Sell buttons, and accepted the changed captures",
         "Live on Pages at 20254b7 (deploy finished 04:55 UTC, 8:55 PM Pacific)"
+      ]
+    },
+    {
+      "id": "MIX.game-7-bugs-742-755",
+      "status": "verified",
+      "verified_sha": "811123267fca98ec5407b8715c5c79c866864a2f",
+      "blockers": [],
+      "evidence": [
+        "PR #346: return visits, a score chart against Helix, a lab story, two lab events, contracts, lab upgrades, specialist promotions, two honors and Code Lab bugs 742 to 755 with fourteen realism cards",
+        "Claude reviewed the realism cards and the honors panel at phone, tablet, desktop and wide sizes and accepted the changed captures; CI caught a bug label that wrapped to three lines on phones and a concept file over its size limit, both fixed before merge",
+        "Live on Pages at 8111232 (deploy finished 07:32 UTC, 11:32 PM Pacific)"
       ]
     }
   ]
