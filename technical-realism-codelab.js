@@ -1,6 +1,13 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      ia3_22:{title:'Liu et al. (2022): Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning',url:'https://arxiv.org/abs/2205.05638'},
+      mrl22:{title:'Kusupati et al. (2022): Matryoshka Representation Learning',url:'https://arxiv.org/abs/2205.13147'},
+      rrhf23:{title:'Yuan et al. (2023): RRHF, Rank Responses to Align Language Models with Human Feedback without tears',url:'https://arxiv.org/abs/2304.05302'},
+      qsgd17:{title:'Alistarh et al. (2017): QSGD, Communication-Efficient SGD via Gradient Quantization and Encoding',url:'https://arxiv.org/abs/1610.02132'},
+      terngrad17:{title:'Wen et al. (2017): TernGrad, Ternary Gradients to Reduce Communication in Distributed Deep Learning',url:'https://arxiv.org/abs/1705.07878'},
+      sot23:{title:'Ning et al. (2023): Skeleton-of-Thought, Prompting LLMs for Efficient Parallel Generation',url:'https://arxiv.org/abs/2307.15337'},
+      tinystories23:{title:'Eldan and Li (2023): TinyStories, How Small Can Language Models Be and Still Speak Coherent English?',url:'https://arxiv.org/abs/2305.07759'},
       layerdrop20:{title:'Fan et al. (2020): Reducing Transformer Depth on Demand with Structured Dropout',url:'https://arxiv.org/abs/1909.11556'},
       ttt24:{title:'Sun et al. (2024): Learning to (Learn at Test Time), RNNs with Expressive Hidden States',url:'https://arxiv.org/abs/2407.04620'},
       titans24:{title:'Behrouz et al. (2024): Titans, Learning to Memorize at Test Time',url:'https://arxiv.org/abs/2501.00663'},
