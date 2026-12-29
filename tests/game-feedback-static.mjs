@@ -675,6 +675,15 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   const nums=[...html.matchAll(/(?:x|cx|y|cy)="(-?[\d.]+)"/g)].map(m=>Number(m[1]));assert(nums.every(v=>v>=0&&v<=320),'every shape stays inside the drawing');assert(/Field leader · 3 of 3 upgrades · 3 specialists · /.test(html));
   const main=html.match(/class="hq-main" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/).slice(1).map(Number);assert.deepEqual(main,[88,18,144,66],'the main building grows with the standing');
   assert(mom.includes("title.insertAdjacentHTML('afterend',labHqHtml())"),'the lab sits under the models panel title');assert(/\.lab-hq svg\{display:block;width:100%;height:auto;max-height:110px\}/.test(mcss))}
+{const mom=read('momentum.js'),mcss=read('momentum.css');const line=k=>{const i=mom.indexOf(k);return mom.slice(i,mom.indexOf('\n',i))};
+  const state={started:true,day:1,models:[]};let saves=0;
+  const api=new Function('state','save','render',`${line('const WHATS_NEW=')};${grab(mom,'whatsNewDue')};${grab(mom,'whatsNewHtml')};${grab(mom,'closeWhatsNew')};return {whatsNewHtml,closeWhatsNew}`)(state,()=>{saves++},()=>{});
+  assert.equal(api.whatsNewHtml(),'','a brand-new lab sees no update card');state.day=5;
+  const html=api.whatsNewHtml();assert.match(html,/^<div class="whats-new" data-new="lab-life"><div class="wn-head"><span>NEW IN THIS UPDATE<\/span><button data-testid="new-close" onclick="closeWhatsNew\(\)"/);assert.equal((html.match(/<li>/g)||[]).length,4);
+  api.closeWhatsNew();assert.equal(state.seenNew,'lab-life');assert.equal(api.whatsNewHtml(),'','Got it hides the card for good');assert.equal(saves,1);
+  const st2={day:9,cashM:1,marketWeek:2,marketLots:0};const cheap=new Function('state',`const COMPUTE_PRICES=[.08,.12,.1,.07,.13,.09,.11,.06],COMPUTE_LOTS_PER_WEEK=2;const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;${grab(mom,'computeMood')};${grab(mom,'lotsLeft')};const computePrice=d=>COMPUTE_PRICES[(weekNumber(d)-1)%8];${grab(mom,'cheapComputeNow')};return cheapComputeNow`)(st2);
+  assert.equal(cheap(),false,'week 2 at $0.12M is not cheap');st2.day=22;assert.equal(cheap(),true,'week 4 at $0.07M is cheap');st2.marketWeek=4;st2.marketLots=2;assert.equal(cheap(),false,'no lots left');st2.marketLots=0;st2.cashM=.05;assert.equal(cheap(),false,'too little cash');
+  assert(mom.includes("DECISION_SELECTORS.push('.compute-market.cheap-now');"));assert(/\.whats-new \.wn-head button\{min-height:44px/.test(mcss))}
 console.log('run call streak checks passed');
 
 

@@ -352,4 +352,16 @@ function labHqSvg(p){const w=60+p.tier*14,h=24+p.tier*7,x=160-w/2,y=84-h,rows=p.
 function labHqHtml(){const p=labHqParts(),name=LAB_TIERS[p.tier][1],sp=p.sps.length;const cap=`${name} · ${p.ups.length} of 3 upgrades · ${sp} ${sp===1?'specialist':'specialists'}${p.partner?` · ${PARTNERS[p.partner][0]}`:''}`;return `<div class="lab-hq" data-hq-tier="${p.tier}" role="img" aria-label="Your lab: ${cap}">${labHqSvg(p)}<p class="hq-cap">${cap}</p></div>`}
 const hqRender=render;
 render=function(){hqRender();if(!state.started)return;const title=document.querySelector('.game-shell .models.panel .panel-title');if(title&&!document.querySelector('.game-shell .lab-hq'))title.insertAdjacentHTML('afterend',labHqHtml())};
+// A cheap compute week you can still buy in counts as a waiting decision, so the tray points at it.
+function cheapComputeNow(){const p=computePrice(state.day);return computeMood(p)==='cheap'&&lotsLeft()>0&&(Number(state.cashM)||0)>=p}
+DECISION_SELECTORS.push('.compute-market.cheap-now');
+const cheapRender=render;
+render=function(){cheapRender();if(!state.started)return;const m=document.querySelector('.game-shell .compute-market');if(m)m.classList.toggle('cheap-now',cheapComputeNow())};
+// What's new: a returning lab sees one card listing what this update added, until it taps Got it.
+const WHATS_NEW={id:'lab-life',items:['Contracts: every third week a client pays for a model that beats your best score','Lab upgrades that pay every week, and specialist promotions','Your lab story and a drawing of your lab on the models panel','Each new day you open the game pays a research insight']};
+function whatsNewDue(){return !!state.started&&state.seenNew!==WHATS_NEW.id&&((state.models||[]).length>0||(Number(state.day)||1)>1)}
+function whatsNewHtml(){if(!whatsNewDue())return '';return `<div class="whats-new" data-new="${WHATS_NEW.id}"><div class="wn-head"><span>NEW IN THIS UPDATE</span><button data-testid="new-close" onclick="closeWhatsNew()" aria-label="Close what's new">Got it</button></div><ul>${WHATS_NEW.items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
+function closeWhatsNew(){state.seenNew=WHATS_NEW.id;save();render()}
+const newRender=render;
+render=function(){newRender();if(!whatsNewDue())return;const goals=document.querySelector('.game-shell .week-goals');if(goals&&!document.querySelector('.game-shell .whats-new'))goals.insertAdjacentHTML('beforebegin',whatsNewHtml())};
 ensureMomentum();save();render();
