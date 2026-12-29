@@ -303,7 +303,7 @@
 .hq-paint i{display:block;width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.35)}
 .hq-paint b{font-size:12px;line-height:1;font-weight:600}
 .hq-paint.on{border-color:#f5c451}
-.hq-paint:disabled{opacity:.5}
+.hq-paint.locked{opacity:.5}
 .hq-paint-cap{margin:4px 0 0;font-size:12px;color:#9fb4c4;text-align:center}
 .hq-paint[data-paint="night"] i{background:#22384f}
 .hq-paint[data-paint="sand"] i{background:#8a6f4a}
