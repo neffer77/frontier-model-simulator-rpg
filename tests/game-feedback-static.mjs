@@ -301,14 +301,14 @@ assert(read('debt-consequences.js').includes('Withdrew the accepted technical-de
   const src=['ensureHonors','honorStat','honorStatus','claimHonor','honorRow','honorsPanel','honorOverlay'].map(n=>grab(mom,n)).join('\n');
   const make=()=>{const state={day:4,research:0,reputation:0,models:[],tech:[],infra:1,employees:5,codeLab:{rewarded:{}},weekGoals:{best:0,streak:0},feed:[],momentum:{milestones:[]}};let renders=0;
     const api=new Function('state','log','esc','save','render','ensureMomentum','addMilestone',`${list}\n${src};return {LAB_HONORS,honorStatus,claimHonor,honorsPanel,honorOverlay}`)(state,m=>state.feed.unshift(m),esc,()=>{},()=>{renders++},()=>{},(t,x)=>state.momentum.milestones.unshift({t,x}));return {state,api,renders:()=>renders}};
-  const t=make();assert.equal(t.api.LAB_HONORS.length,34,'thirty-four honors');assert.equal(new Set(t.api.LAB_HONORS.map(h=>h.id)).size,34,'honor ids are unique');assert.equal(t.api.LAB_HONORS.find(h=>h.id==='program').need,(lab.match(/TECH_TREE=\[(.*?)\];/)[1].match(/\{id:/g)||[]).length,'the research honor asks for the whole tree, no more');
-  let html=t.api.honorsPanel();assert.match(html,/data-honors="0" data-honors-ready="0"/);assert.match(html,/<h3>Next honors<\/h3>/);assert.match(html,/0\/34/);assert.doesNotMatch(html,/data-testid="claim-honor"/,'nothing to claim on a new run');assert.match(html.split('<ul class="honor-list">')[1].split('</li>')[0],/First light/,'a new lab sees shipping its first model as the first honor');
+  const t=make();assert.equal(t.api.LAB_HONORS.length,35,'thirty-five honors');assert.equal(new Set(t.api.LAB_HONORS.map(h=>h.id)).size,35,'honor ids are unique');assert.equal(t.api.LAB_HONORS.find(h=>h.id==='program').need,(lab.match(/TECH_TREE=\[(.*?)\];/)[1].match(/\{id:/g)||[]).length,'the research honor asks for the whole tree, no more');
+  let html=t.api.honorsPanel();assert.match(html,/data-honors="0" data-honors-ready="0"/);assert.match(html,/<h3>Next honors<\/h3>/);assert.match(html,/0\/35/);assert.doesNotMatch(html,/data-testid="claim-honor"/,'nothing to claim on a new run');assert.match(html.split('<ul class="honor-list">')[1].split('</li>')[0],/First light/,'a new lab sees shipping its first model as the first honor');
   t.api.claimHonor('first-model');assert.equal(t.state.research,0,'an unearned honor cannot be claimed');assert.equal(t.state.feed.length,0);
   t.state.models.push({score:50});html=t.api.honorsPanel();assert.match(html,/data-honors-ready="1"/);assert.match(html,/<h3>1 honor to claim<\/h3>/);assert.match(html,/onclick="claimHonor\('first-model'\)">Claim \+2<\/button>/);
-  t.api.claimHonor('first-model');assert.equal(t.state.research,2);assert.equal(t.state.reputation,2);assert.match(t.state.feed[0],/^🏅 Honor claimed: First light\. \+2 research insight, \+2 reputation\. 1 of 34 honors\.$/);
-  assert.deepEqual(t.state.momentum.overlay,{kind:'honor',name:'First light',goal:'Ship your first model',insight:2,rep:2,done:1,total:34});assert.match(t.api.honorOverlay(t.state.momentum.overlay),/LAB HONOR · 1 OF 34/);
+  t.api.claimHonor('first-model');assert.equal(t.state.research,2);assert.equal(t.state.reputation,2);assert.match(t.state.feed[0],/^🏅 Honor claimed: First light\. \+2 research insight, \+2 reputation\. 1 of 35 honors\.$/);
+  assert.deepEqual(t.state.momentum.overlay,{kind:'honor',name:'First light',goal:'Ship your first model',insight:2,rep:2,done:1,total:35});assert.match(t.api.honorOverlay(t.state.momentum.overlay),/LAB HONOR · 1 OF 35/);
   t.api.claimHonor('first-model');assert.equal(t.state.research,2,'an honor pays once');assert.equal(t.state.feed.length,1);
-  html=t.api.honorsPanel();assert.match(html,/data-honors="1" data-honors-ready="0"/);assert.match(html,/1\/34/);assert.match(html,/Ship your first model · claimed/);
+  html=t.api.honorsPanel();assert.match(html,/data-honors="1" data-honors-ready="0"/);assert.match(html,/1\/35/);assert.match(html,/Ship your first model · claimed/);
   for(let i=0;i<10;i++)t.state.codeLab.rewarded['b'+i]=1;t.state.tech.push('a','b','c');html=t.api.honorsPanel();assert.match(html,/<h3>2 honors to claim<\/h3>/,'bugs and research honors are ready together');
   t.state.models.push({score:40,rival:52},{score:61,rival:55});assert.equal(t.api.honorStatus(t.api.LAB_HONORS.find(h=>h.id==='overtake')).ready,true,'beating Helix with a shipped model earns Overtake Helix');
   const u=make();u.state.models.push({score:40,rival:52});assert.equal(u.api.honorStatus(u.api.LAB_HONORS.find(h=>h.id==='overtake')).ready,false,'a model behind Helix does not');
@@ -966,6 +966,15 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   m=5;assert.equal(api.payRested(5),true);assert.equal(st.reputation,5);assert.equal(st.restedShips,1);assert.equal(st.feed[0],'🌿 Team recharged: the first ship back at full morale adds +1 reputation.');assert.equal(api.payRested(5),false,'only the first ship back pays');
   assert.ok(mom.includes("{id:'rested',name:'Recharged',goal:'Ship 3 models right after the team gets back to full morale',need:3,stat:'restedShips',insight:2,rep:3}"));assert.ok(mom.includes("if(k==='restedShips')return Number(state.restedShips)||0;"));assert.ok(mom.includes("rows.push(['Recharged ships',Number(state.restedShips)||0])"));
   assert.ok(mom.includes('const before=(state.models||[]).length,m0=morale();'),'morale is read before the ship')}
+{const mom=read('momentum.js');const line=k=>{const i=mom.indexOf(k);assert.ok(i>=0,k);return mom.slice(i,mom.indexOf('\n',i))};
+  const st={research:2,models:[],feed:[]};const api=new Function('state','log',`${line('const COMEBACK_INSIGHT=')};${grab(mom,'beatsRival')};${grab(mom,'lostRival')};${grab(mom,'payComeback')};return {payComeback}`)(st,x=>st.feed.unshift(x));
+  st.models.push({score:60,rival:50});assert.equal(api.payComeback(),false,'a first win is not a comeback');
+  st.models.push({score:62,rival:55});assert.equal(api.payComeback(),false,'two wins in a row are not a comeback');
+  st.models.push({score:40,rival:52});assert.equal(api.payComeback(),false,'a loss pays nothing');assert.equal(st.research,2);
+  st.models.push({score:58,rival:52});assert.equal(api.payComeback(),true);assert.equal(st.research,3);assert.equal(st.comebacks,1);assert.equal(st.feed[0],'🔁 Comeback: this model beat Helix right after a loss, +1 research insight.');
+  st.models.push({score:50,rival:50},{score:51,rival:50});assert.equal(api.payComeback(),true,'a tie counts as a loss before the comeback');assert.equal(st.comebacks,2);
+  st.models.push({score:40},{score:60,rival:50});assert.equal(api.payComeback(),false,'a model with no Helix score is not a loss');
+  assert.ok(mom.includes("{id:'comeback',name:'Comeback',goal:'Beat Helix 3 times right after a model that lost to it',need:3,stat:'comebacks',insight:2,rep:3}"));assert.ok(mom.includes("if(k==='comebacks')return Number(state.comebacks)||0;"));assert.ok(mom.includes("rows.push(['Comebacks',Number(state.comebacks)||0])"))}
 console.log('run call streak checks passed');
 
 
