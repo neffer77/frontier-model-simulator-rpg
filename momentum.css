@@ -160,3 +160,4 @@
 .specialists .sp-opts small,.specialists .sp-hired small{font-size:12px;font-weight:400;opacity:.85}
 .specialists .sp-opts button[disabled]{opacity:.5}
 .specialists .sp-hired{border:1px solid rgba(120,231,187,.4);border-radius:10px;color:#cfeee0}
+.week-recap .wr-season{margin:8px 0 0;font-size:13px;color:#8fc4ef}

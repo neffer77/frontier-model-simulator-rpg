@@ -272,4 +272,8 @@ const specialistCompleteRun=completeRun;
 completeRun=function(){const before=(state.models||[]).length;const out=specialistCompleteRun.apply(this,arguments);if((state.models||[]).length>before){specialistShipBonus();save()}return out};
 const specialistRender=render;
 render=function(){specialistRender();if(!state.started)return;const anchor=document.querySelector('.game-shell .compute-market');if(anchor&&specialistsOpen()&&!document.querySelector('.game-shell .specialists'))anchor.insertAdjacentHTML('afterend',specialistsHtml())};
+// The weekly recap also says where the season goal stands, so the next week has a target.
+function recapSeasonLine(){const s=state.season;if(!s)return '';const [,need,label]=seasonGoal(s.n),have=Math.min(need,seasonProgress()),left=s.n*28-(Number(state.day)||1)+1;return `<p class="wr-season">${s.claimed?`Season ${s.n} reward claimed.`:have>=need?`Season ${s.n} goal met: claim the reward.`:`Season ${s.n}: ${label.toLowerCase()} · ${have} of ${need} · ${left} ${left===1?'day':'days'} left`}</p>`}
+const recapSeasonHtml=weekRecapHtml;
+weekRecapHtml=function(){const html=recapSeasonHtml();if(!html)return html;return html.replace(/<\/div>$/,recapSeasonLine()+'</div>')};
 ensureMomentum();save();render();

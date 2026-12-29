@@ -564,6 +564,13 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   api.hireSpecialist('pr');api.ship();assert.deepEqual([state.research,state.reputation,state.compute],[1,6,0]);assert.match(state.feed[0],/^🧑‍💼 Your specialists added \+1 research insight, \+1 reputation\.$/);
   state.cashM=1;api.hireSpecialist('infra');api.ship();assert.deepEqual([state.research,state.reputation,state.compute],[2,7,2000]);
   assert(mom.includes("anchor.insertAdjacentHTML('afterend',specialistsHtml())"),'specialists sit under the compute market');assert(/\.specialists \.sp-opts button,\.specialists \.sp-hired\{min-height:52px/.test(mcss))}
+{const mom=read('momentum.js');const line=n=>{const i=mom.indexOf(n);assert(i>=0,n);return mom.slice(i,mom.indexOf('\n',i))};
+  const src=[line('const SEASON_GOALS='),grab(mom,'seasonGoal'),grab(mom,'seasonProgress'),grab(mom,'recapSeasonLine'),line('const recapSeasonHtml='),line('weekRecapHtml=function')].join('\n');
+  const state={day:10,models:[{},{}],reputation:0,season:{n:1,models:1,reputation:0,claimed:false}};let base='<div class="week-recap"><dl></dl></div>';
+  const api=new Function('state','weekRecapHtml',`${src};return {recap:()=>weekRecapHtml()}`)(state,()=>base);
+  assert.equal(api.recap(),'<div class="week-recap"><dl></dl><p class="wr-season">Season 1: ship 2 models · 1 of 2 · 19 days left</p></div>');
+  state.models.push({});assert.match(api.recap(),/Season 1 goal met: claim the reward\.<\/p><\/div>$/);state.season.claimed=true;assert.match(api.recap(),/Season 1 reward claimed\./);
+  base='';assert.equal(api.recap(),'','no recap, no line')}
 console.log('run call streak checks passed');
 
 
