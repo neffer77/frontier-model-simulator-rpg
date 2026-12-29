@@ -1002,6 +1002,13 @@
     LIB.c.BFCL,
     LIB.c.JAMBAKV,
     LIB.c.MAGPIE,
+    LIB.c.SPAMCLIP,
+    LIB.c.NSAGATE,
+    LIB.c.COCONUT,
+    LIB.c.SDILOCO,
+    LIB.c.SIMPLEQA,
+    LIB.c.QUESTPAGE,
+    LIB.c.REGMIX,
     LIB.c.DDP,
   ].filter(Boolean).map(Object.freeze));
   const BY_ID=new Map(CONCEPTS.map(c=>[c.id,c])),BY_TERM=new Map(CONCEPTS.map(c=>[c.term,c]));
@@ -1896,6 +1903,13 @@
     BFCL:LIB.r.BFCL,
     JAMBAKV:LIB.r.JAMBAKV,
     MAGPIE:LIB.r.MAGPIE,
+    SPAMCLIP:LIB.r.SPAMCLIP,
+    NSAGATE:LIB.r.NSAGATE,
+    COCONUT:LIB.r.COCONUT,
+    SDILOCO:LIB.r.SDILOCO,
+    SIMPLEQA:LIB.r.SIMPLEQA,
+    QUESTPAGE:LIB.r.QUESTPAGE,
+    REGMIX:LIB.r.REGMIX,
     DEDUP:[
       {id:'dedup-shard',prompt:'Dedup runs separately on each of 512 shards. Which duplicates can it never remove?',
         options:[['cross','Copies that sit in different shards'],['exact','Exact copies in the same shard'],['near','Near copies in the same shard']],answer:'cross',
