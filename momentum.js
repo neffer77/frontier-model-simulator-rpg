@@ -248,4 +248,11 @@ const partnerPaper=submitPaper;
 submitPaper=function(v){const before=Number(state.papers?.accepted)||0;partnerPaper(v);if(state.partner==='academic'&&(Number(state.papers?.accepted)||0)>before){state.research=(Number(state.research)||0)+1;log('🎓 Your university partner co-wrote it: +1 research insight.');save();render()}};
 const partnerRender=render;
 render=function(){partnerRender();if(!state.started)return;const goals=document.querySelector('.game-shell .week-goals');if(goals&&partnerOffered()&&!document.querySelector('.game-shell .partner-offer'))goals.insertAdjacentHTML('afterend',partnerHtml());const tier=document.querySelector('.game-shell .hud .lab-tier');if(tier&&state.partner&&!document.querySelector('.game-shell .partner-badge'))tier.insertAdjacentHTML('beforeend',partnerBadge())};
+// Decision tray: when two or more choices wait on the home screen, a button under the header counts them and jumps to the first.
+const DECISION_SELECTORS=['.launch-plan','.paper-choice','.lab-event','.funding-offer','.partner-offer','.season-goal [data-testid="claim-season"]'];
+function waitingDecisions(root){return DECISION_SELECTORS.map(q=>root.querySelector('.game-shell '+q)).filter(Boolean)}
+function decisionTrayHtml(n){return n<2?'':`<button class="decision-tray" data-testid="decision-tray" data-decisions="${n}" onclick="jumpToDecision()"><b>${n} decisions waiting</b><span>Go to the first ↓</span></button>`}
+function jumpToDecision(){const first=waitingDecisions(document)[0];if(!first)return;const calm=!!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;(first.closest('.season-goal')||first).scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})}
+const trayRender=render;
+render=function(){trayRender();if(!state.started)return;const hud=document.querySelector('.game-shell .hud');if(!hud||document.querySelector('.game-shell .decision-tray'))return;const html=decisionTrayHtml(waitingDecisions(document).length);if(html)hud.insertAdjacentHTML('afterend',html)};
 ensureMomentum();save();render();

@@ -536,6 +536,17 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
   api.paper('workshop');assert.equal(state.research,0,'the cloud partner adds nothing to papers');
   state.partner='academic';api.paper('workshop');assert.equal(state.research,1);assert.match(state.feed[0],/^🎓 Your university partner co-wrote it: \+1 research insight\.$/);api.paper('skip');assert.equal(state.research,1,'no paper, no bonus');assert.equal(api.price(1),.08);
   assert(/\.partner-offer \.po-opts button\{min-height:52px/.test(mcss),'partner choices are large tap targets')}
+{const mom=read('momentum.js'),mcss=read('momentum.css');const line=n=>{const i=mom.indexOf(n);assert(i>=0,n);return mom.slice(i,mom.indexOf('\n',i))};
+  const src=[line('const DECISION_SELECTORS='),grab(mom,'waitingDecisions'),grab(mom,'decisionTrayHtml')].join('\n');
+  const api=new Function(`${src};return {DECISION_SELECTORS,waitingDecisions,decisionTrayHtml}`)();
+  assert.equal(api.decisionTrayHtml(0),'');assert.equal(api.decisionTrayHtml(1),'','one choice needs no tray');
+  assert.match(api.decisionTrayHtml(3),/data-decisions="3" onclick="jumpToDecision\(\)"><b>3 decisions waiting<\/b><span>Go to the first ↓<\/span>/);
+  const present=new Set(['.game-shell .lab-event','.game-shell .partner-offer']);const root={querySelector:q=>present.has(q)?{q}:null};
+  assert.deepEqual(api.waitingDecisions(root).map(x=>x.q),['.game-shell .lab-event','.game-shell .partner-offer'],'the tray counts the cards on screen, in page order');
+  present.add('.game-shell .season-goal [data-testid="claim-season"]');assert.equal(api.waitingDecisions(root).length,3,'a claimable season counts, an unfinished one does not');
+  assert(mom.includes("(first.closest('.season-goal')||first).scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})"),'the jump respects reduced motion');
+  assert(mom.includes("if(html)hud.insertAdjacentHTML('afterend',html)"),'the tray sits right under the header');
+  assert(/\.decision-tray\{display:flex[^}]*min-height:48px/.test(mcss),'the tray is a full-width tap target')}
 console.log('run call streak checks passed');
 
 
