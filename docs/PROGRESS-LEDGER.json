@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "1a93537f2db60530803ec6cd266b27471558a006",
+  "main_sha": "606c66f40665f5c1716aa752f49f991710ec308a",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "1a93537f2db60530803ec6cd266b27471558a006",
+  "latest_deployed_sha": "606c66f40665f5c1716aa752f49f991710ec308a",
   "items": [
     {
       "id": "P5.0",
@@ -2224,6 +2224,17 @@
         "PR #366: team study sessions lift a tired team's morale on the first Code Lab fix of a day, counted in records, and Code Lab bugs 896 to 902 with seven realism cards; scenarios split into a fourth file",
         "Claude reviewed 10 changed captures",
         "Live on Pages at 1a93537 (deploy finished 22:42 UTC, 2:42 PM Pacific)"
+      ]
+    },
+    {
+      "id": "MIX.stretch-goals-bugs-903-909",
+      "status": "verified",
+      "verified_sha": "606c66f40665f5c1716aa752f49f991710ec308a",
+      "blockers": [],
+      "evidence": [
+        "PR #367: season stretch goals pay +2 insight for doubling a claimed goal, with a decision-tray entry, a recap row, a story line, a record and an Overachiever honor, and Code Lab bugs 903 to 909 with seven realism cards",
+        "Claude reviewed 75 changed captures",
+        "Live on Pages at 606c66f (deploy finished 23:39 UTC, 3:39 PM Pacific)"
       ]
     }
   ]
