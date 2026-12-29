@@ -154,7 +154,9 @@ const LAB_EVENTS=[
   {id:'outage',title:'A cloud outage hits a neighbouring lab',take:'Lend 2,000 H100h',cost:{compute:2000},gain:{reputation:3}},
   {id:'grant',title:'A public compute grant opens',take:'Apply with 1 insight',cost:{research:1},gain:{compute:5000}},
   {id:'leak',title:'A benchmark you report on leaked online',take:'Audit your scores for 1 insight',cost:{research:1},gain:{reputation:2},skip:{reputation:-1}},
-  {id:'license',title:'A publisher offers a data license',take:'License it for $0.25M',cost:{cashM:.25},gain:{research:2}}];
+  {id:'license',title:'A publisher offers a data license',take:'License it for $0.25M',cost:{cashM:.25},gain:{research:2}},
+  {id:'audit',title:'A regulator asks for a safety audit',take:'Fund the audit for $0.20M',cost:{cashM:.2},gain:{reputation:2},skip:{reputation:-2}},
+  {id:'keynote',title:'A conference invites you to give a keynote',take:'Present your results for 1 insight',cost:{research:1},gain:{reputation:3}}];
 const EVENT_WORDS={cashM:v=>money(v),compute:v=>`${fmt(v,0)} H100h`,research:v=>`${v} insight`,reputation:v=>`${v} reputation`,employees:v=>`${v} ${v===1?'person':'people'}`};
 function eventFor(week){return LAB_EVENTS[(Math.max(2,week)-2)%LAB_EVENTS.length]}
 function eventPhrase(o,sign){return Object.entries(o||{}).map(([k,v])=>`${sign}${EVENT_WORDS[k](Math.abs(v))}`).join(', ')}
