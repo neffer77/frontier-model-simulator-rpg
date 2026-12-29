@@ -261,8 +261,9 @@
 .lab-focus .lf-head{display:grid;gap:2px}
 .lab-focus .lf-head b{font-size:14px;color:#e8f3ff}
 .lab-focus .lf-head span{font-size:12px;color:#9fb4c4}
-.lab-focus .lf-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.lab-focus .lf-opts button{min-height:52px;display:grid;align-content:center;justify-items:start;gap:2px;text-align:left;padding:8px 12px}
+.lab-focus .lf-opts{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.lab-focus .lf-opts button{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:8px 14px}
+@media (min-width:480px){.lab-focus .lf-opts{grid-template-columns:repeat(3,minmax(0,1fr))}.lab-focus .lf-opts button{min-height:52px;display:grid;align-content:center;justify-items:start;justify-content:start;gap:2px;padding:8px 12px}}
 .lab-focus .lf-opts button b{font-size:14px;line-height:1.3}
 .lab-focus .lf-opts button small{font-size:12px;font-weight:400;opacity:.85}
 .lab-focus .lf-opts button[aria-pressed="true"]{outline:2px solid #5ee7ff;outline-offset:-2px;background:rgba(94,231,255,.16)}

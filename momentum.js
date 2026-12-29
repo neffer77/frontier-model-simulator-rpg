@@ -415,7 +415,7 @@ function checkLeagueTop(){if(state.leagueTop||leagueRank()!==1)return false;stat
 const leagueCompleteRun=completeRun;
 completeRun=function(){const before=(state.models||[]).length;const out=leagueCompleteRun.apply(this,arguments);if((state.models||[]).length>before&&checkLeagueTop())save();return out};
 const leagueRender=render;
-render=function(){leagueRender();if(!state.started)return;const h2h=document.querySelector('.game-shell .models.panel .h2h');if(h2h&&!document.querySelector('.game-shell .lab-league')){const html=leagueHtml();if(html)h2h.insertAdjacentHTML('afterend',html)}};
+render=function(){leagueRender();if(!state.started)return;const at=document.querySelector('.game-shell .models.panel .h2h')||document.querySelector('.game-shell .models.panel .lab-hq');if(at&&!document.querySelector('.game-shell .lab-league')){const html=leagueHtml();if(html)at.insertAdjacentHTML('afterend',html)}};
 // Weekly focus: pick what the lab leans into, and each new week pays it.
 const LAB_FOCI=[['research','Research','+1 research insight a week',{research:1}],['revenue','Revenue','+$0.20M cash a week',{cashM:.2}],['reputation','Reputation','+1 reputation a week',{reputation:1}]];
 function focusOf(){return LAB_FOCI.find(f=>f[0]===state.labFocus)||null}
