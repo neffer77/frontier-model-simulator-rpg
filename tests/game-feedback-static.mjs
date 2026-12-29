@@ -301,14 +301,14 @@ assert(read('debt-consequences.js').includes('Withdrew the accepted technical-de
   const src=['ensureHonors','honorStat','honorStatus','claimHonor','honorRow','honorsPanel','honorOverlay'].map(n=>grab(mom,n)).join('\n');
   const make=()=>{const state={day:4,research:0,reputation:0,models:[],tech:[],infra:1,employees:5,codeLab:{rewarded:{}},weekGoals:{best:0,streak:0},feed:[],momentum:{milestones:[]}};let renders=0;
     const api=new Function('state','log','esc','save','render','ensureMomentum','addMilestone',`${list}\n${src};return {LAB_HONORS,honorStatus,claimHonor,honorsPanel,honorOverlay}`)(state,m=>state.feed.unshift(m),esc,()=>{},()=>{renders++},()=>{},(t,x)=>state.momentum.milestones.unshift({t,x}));return {state,api,renders:()=>renders}};
-  const t=make();assert.equal(t.api.LAB_HONORS.length,21,'twenty-one honors');assert.equal(new Set(t.api.LAB_HONORS.map(h=>h.id)).size,21,'honor ids are unique');assert.equal(t.api.LAB_HONORS.find(h=>h.id==='program').need,(lab.match(/TECH_TREE=\[(.*?)\];/)[1].match(/\{id:/g)||[]).length,'the research honor asks for the whole tree, no more');
-  let html=t.api.honorsPanel();assert.match(html,/data-honors="0" data-honors-ready="0"/);assert.match(html,/<h3>Next honors<\/h3>/);assert.match(html,/0\/21/);assert.doesNotMatch(html,/data-testid="claim-honor"/,'nothing to claim on a new run');assert.match(html.split('<ul class="honor-list">')[1].split('</li>')[0],/First light/,'a new lab sees shipping its first model as the first honor');
+  const t=make();assert.equal(t.api.LAB_HONORS.length,23,'twenty-three honors');assert.equal(new Set(t.api.LAB_HONORS.map(h=>h.id)).size,23,'honor ids are unique');assert.equal(t.api.LAB_HONORS.find(h=>h.id==='program').need,(lab.match(/TECH_TREE=\[(.*?)\];/)[1].match(/\{id:/g)||[]).length,'the research honor asks for the whole tree, no more');
+  let html=t.api.honorsPanel();assert.match(html,/data-honors="0" data-honors-ready="0"/);assert.match(html,/<h3>Next honors<\/h3>/);assert.match(html,/0\/23/);assert.doesNotMatch(html,/data-testid="claim-honor"/,'nothing to claim on a new run');assert.match(html.split('<ul class="honor-list">')[1].split('</li>')[0],/First light/,'a new lab sees shipping its first model as the first honor');
   t.api.claimHonor('first-model');assert.equal(t.state.research,0,'an unearned honor cannot be claimed');assert.equal(t.state.feed.length,0);
   t.state.models.push({score:50});html=t.api.honorsPanel();assert.match(html,/data-honors-ready="1"/);assert.match(html,/<h3>1 honor to claim<\/h3>/);assert.match(html,/onclick="claimHonor\('first-model'\)">Claim \+2<\/button>/);
-  t.api.claimHonor('first-model');assert.equal(t.state.research,2);assert.equal(t.state.reputation,2);assert.match(t.state.feed[0],/^🏅 Honor claimed: First light\. \+2 research insight, \+2 reputation\. 1 of 21 honors\.$/);
-  assert.deepEqual(t.state.momentum.overlay,{kind:'honor',name:'First light',goal:'Ship your first model',insight:2,rep:2,done:1,total:21});assert.match(t.api.honorOverlay(t.state.momentum.overlay),/LAB HONOR · 1 OF 21/);
+  t.api.claimHonor('first-model');assert.equal(t.state.research,2);assert.equal(t.state.reputation,2);assert.match(t.state.feed[0],/^🏅 Honor claimed: First light\. \+2 research insight, \+2 reputation\. 1 of 23 honors\.$/);
+  assert.deepEqual(t.state.momentum.overlay,{kind:'honor',name:'First light',goal:'Ship your first model',insight:2,rep:2,done:1,total:23});assert.match(t.api.honorOverlay(t.state.momentum.overlay),/LAB HONOR · 1 OF 23/);
   t.api.claimHonor('first-model');assert.equal(t.state.research,2,'an honor pays once');assert.equal(t.state.feed.length,1);
-  html=t.api.honorsPanel();assert.match(html,/data-honors="1" data-honors-ready="0"/);assert.match(html,/1\/21/);assert.match(html,/Ship your first model · claimed/);
+  html=t.api.honorsPanel();assert.match(html,/data-honors="1" data-honors-ready="0"/);assert.match(html,/1\/23/);assert.match(html,/Ship your first model · claimed/);
   for(let i=0;i<10;i++)t.state.codeLab.rewarded['b'+i]=1;t.state.tech.push('a','b','c');html=t.api.honorsPanel();assert.match(html,/<h3>2 honors to claim<\/h3>/,'bugs and research honors are ready together');
   t.state.models.push({score:40,rival:52},{score:61,rival:55});assert.equal(t.api.honorStatus(t.api.LAB_HONORS.find(h=>h.id==='overtake')).ready,true,'beating Helix with a shipped model earns Overtake Helix');
   const u=make();u.state.models.push({score:40,rival:52});assert.equal(u.api.honorStatus(u.api.LAB_HONORS.find(h=>h.id==='overtake')).ready,false,'a model behind Helix does not');
@@ -770,7 +770,7 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   const h=api.seasonRecapHtml();assert.match(h,/^<div class="season-recap" data-season-recap="2"><div class="sr-head"><span>SEASON 2 RECAP<\/span><button data-testid="season-recap-close"/);
   assert.ok(h.includes('<div><dt>Models shipped</dt><dd>3</dd></div><div><dt>Reputation</dt><dd>+5</dd></div><div><dt>Season goal</dt><dd>Claimed</dd></div><div><dt>Helix challenge</dt><dd>Missed</dd></div><div><dt>League rank</dt><dd>#2</dd></div>'));
   api.closeSeasonRecap();assert.equal(sr.seasonRecap,null);assert.equal(saves,1);assert.equal(api.seasonRecapHtml(),'');
-  assert.ok(mom.includes("state.seasonRecap={n:old.n,models:Math.max(0,(state.models||[]).length-(Number(old.models)||0)),reputation:(Number(state.reputation)||0)-(Number(old.reputation)||0),goal:!!old.claimed,helix:!!old.beat,rank:leagueRank()||0}"),'the recap reads the season that just ended');
+  assert.ok(mom.includes("state.seasonRecap={n:old.n,models:Math.max(0,(state.models||[]).length-(Number(old.models)||0)),reputation:(Number(state.reputation)||0)-(Number(old.reputation)||0),goal:!!old.claimed,helix:!!old.beat,rank:leagueRank()||0,best:Math.round((state.models||[]).slice(Number(old.models)||0).reduce((a,m)=>Math.max(a,Number(m.score)||0),0))}"),'the recap reads the season that just ended');
   const ws={company:'Orbit',day:8,models:[{score:70,rival:80}]};const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;
   const lg=new Function('state','weekNumber',`${line('const LEAGUE_LABS=')};${grab(mom,'leagueRows')};${grab(mom,'leagueRank')};${grab(mom,'recapLeagueLine')};${grab(mom,'trackLeagueBest')};return {recapLeagueLine,trackLeagueBest}`)(ws,weekNumber);
   assert.equal(lg.recapLeagueLine(),'<p class="wr-league">Lab league: #4 of 4</p>');assert.equal(lg.trackLeagueBest(),true);assert.equal(ws.leagueBest,4);assert.equal(lg.trackLeagueBest(),false,'the same place is not a new best');
@@ -778,6 +778,29 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   ws.models=[];assert.equal(lg.recapLeagueLine(),'');assert.equal(lg.trackLeagueBest(),false);
   assert.ok(mom.includes(`DECISION_SELECTORS.push('.lab-focus[data-focus=""]');`));assert.ok(mom.includes("rows.push(['Best lab league place',b?`#${b}`:'None yet'])"));
   for(const sel of ['.season-recap .sr-head button','.week-recap .wr-league'])assert.ok(mcss.includes(sel+'{'),sel)}
+{const mom=read('momentum.js'),mcss=read('momentum.css');const line=k=>{const i=mom.indexOf(k);assert.ok(i>=0,k);return mom.slice(i,mom.indexOf('\n',i))};
+  const money=n=>`$${Number(n).toFixed(2)}M`;let saves=0;
+  // Team dinner
+  const ds={morale:1,cashM:.5,feed:[]};const d=new Function('state','log','money','save','render',`${line('const MORALE_MAX=')};${grab(mom,'morale')};${line('const DINNER_COST_M=')};${grab(mom,'teamDinner')};${grab(mom,'dinnerHtml')};return {teamDinner,dinnerHtml}`)(ds,m=>ds.feed.unshift(m),money,()=>{saves++},()=>{});
+  assert.equal(d.dinnerHtml(),'<button class="team-dinner" data-testid="team-dinner" onclick="teamDinner()"><b>Team dinner</b><small>Morale back to 5 for $0.20M</small></button>');
+  d.teamDinner();assert.equal(ds.morale,5);assert.equal(ds.cashM,.3);assert.equal(ds.feed[0],'🍜 Team dinner for $0.20M: morale is back to 5 of 5.');assert.equal(saves,1);assert.equal(d.dinnerHtml(),'','a rested team needs no dinner');d.teamDinner();assert.equal(ds.cashM,.3,'no dinner at full morale');
+  ds.morale=0;ds.cashM=.1;assert.match(d.dinnerHtml(),/ disabled><b>Team dinner<\/b><small>Needs \$0\.20M cash<\/small>/);d.teamDinner();assert.equal(ds.morale,0,'no dinner without the cash');
+  // League moves
+  const ls={company:'Orbit',day:8,models:[{score:70,rival:80}],feed:[]};const weekNumber=x=>Math.floor(Math.max(0,(Number(x)||1)-1)/7)+1;
+  const lm=new Function('state','log','weekNumber',`${line('const LEAGUE_LABS=')};${grab(mom,'leagueRows')};${grab(mom,'leagueRank')};${grab(mom,'checkLeagueMove')};return checkLeagueMove`)(ls,m=>ls.feed.unshift(m),weekNumber);
+  assert.equal(lm(),true,'the first look stores your place');assert.equal(ls.leagueLast,4);assert.equal(ls.feed.length,0);assert.equal(lm(),false);
+  ls.models.push({score:90,rival:80});assert.equal(lm(),true);assert.equal(ls.feed[0],'📈 You moved up to #1 in the lab league.');
+  ls.models.push({score:60,rival:95});assert.equal(lm(),true);assert.equal(ls.feed[0],'📉 You slipped to #3 in the lab league.');
+  // Pennant
+  const pn=new Function(`${grab(mom,'hqPennantSvg')};return hqPennantSvg`)();assert.equal(pn({tier:0,leader:false}),'');assert.equal(pn({tier:0,leader:true}),'<g class="hq-pennant" data-hq="leader"><path class="hq-line" d="M198 54v-12"/><path d="M198 42l12 3.5-12 3.5z"/></g>');
+  // Talent focus
+  const fs={day:1,labFocus:'talent',feed:[]};const fo=new Function('state','log','weekNumber','eventPhrase',`${line('const MORALE_MAX=')};${grab(mom,'morale')};${line('const LAB_FOCI=')};${grab(mom,'focusOf')};${grab(mom,'payFocus')};return {payFocus,LAB_FOCI}`)(fs,m=>fs.feed.unshift(m),weekNumber,(o,sg)=>Object.entries(o).map(([k,v])=>sg+v+' '+k).join(', '));
+  assert.equal(fo.LAB_FOCI.length,4);fs.focusWeek=1;fs.day=8;assert.equal(fo.payFocus(),true);assert.equal(fs.morale,5,'an unset morale is full and stays at 5');
+  fs.morale=1;fs.day=22;fo.payFocus();assert.equal(fs.morale,3,'two weeks of talent focus bring back two');
+  // Honors
+  assert.match(mom,/\{id:'league',name:'League leader',goal:'Lead the lab league',need:1,stat:'league',insight:2,rep:3\}/);assert.match(mom,/\{id:'challenger',name:'Challenger',goal:'Win 2 Helix challenges',need:2,stat:'challenges',insight:3,rep:3\}/);
+  assert.ok(mom.includes("if(k==='league')return state.leagueTop?1:0;if(k==='challenges')return Number(state.challengesWon)||0;"));assert.ok(mom.includes('s.beat=true;state.challengesWon=(Number(state.challengesWon)||0)+1;'));
+  for(const sel of ['.run-crunch.tired .team-dinner','.lab-hq .hq-pennant path:not(.hq-line)'])assert.ok(mcss.includes(sel+'{'),sel);assert.ok(mcss.includes('@media (min-width:480px){.lab-focus .lf-opts{grid-template-columns:repeat(2,minmax(0,1fr))}'));assert.ok(mcss.includes('@media (min-width:720px){.lab-focus .lf-opts{grid-template-columns:repeat(4,minmax(0,1fr))}}'))}
 console.log('run call streak checks passed');
 
 
