@@ -1,6 +1,14 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      spam25:{title:'Huang et al. (2025): SPAM, Spike-Aware Adam with Momentum Reset for Stable LLM Training',url:'https://arxiv.org/abs/2501.06842'},
+      nsa25:{title:'Yuan et al. (2025): Native Sparse Attention, Hardware-Aligned and Natively Trainable Sparse Attention',url:'https://arxiv.org/abs/2502.11089'},
+      coconut24:{title:'Hao et al. (2024): Training Large Language Models to Reason in a Continuous Latent Space',url:'https://arxiv.org/abs/2412.06769'},
+      sdiloco25:{title:'Douillard et al. (2025): Streaming DiLoCo with overlapping communication, Towards a Distributed Free Lunch',url:'https://arxiv.org/abs/2501.18512'},
+      simpleqa24:{title:'Wei et al. (2024): Measuring short-form factuality in large language models',url:'https://arxiv.org/abs/2411.04368'},
+      truthfulqa22:{title:'Lin et al. (2022): TruthfulQA, Measuring How Models Mimic Human Falsehoods',url:'https://arxiv.org/abs/2109.07958'},
+      quest24:{title:'Tang et al. (2024): Quest, Query-Aware Sparsity for Efficient Long-Context LLM Inference',url:'https://arxiv.org/abs/2406.10774'},
+      regmix24:{title:'Liu et al. (2024): RegMix, Data Mixture as Regression for Language Model Pre-training',url:'https://arxiv.org/abs/2407.01492'},
       prodigy24:{title:'Mishchenko and Defazio (2024): Prodigy, An Expeditiously Adaptive Parameter-Free Learner',url:'https://arxiv.org/abs/2306.06101'},
       dadapt23:{title:'Defazio and Mishchenko (2023): Learning-Rate-Free Learning by D-Adaptation',url:'https://arxiv.org/abs/2301.07733'},
       sigmoidattn24:{title:'Ramapuram et al. (2024): Theory, Analysis, and Best Practices for Sigmoid Self-Attention',url:'https://arxiv.org/abs/2409.04431'},
@@ -1330,6 +1338,13 @@
       {domain:'BFCL AST match',status:'grounded',claim:'BFCL checks the function name and the presence of required parameters before comparing values.',note:'The checker in the Code Lab bug is illustrative.',sources:['bfcl24','gorilla23']},
       {domain:'Jamba KV layers',status:'grounded',claim:'Jamba uses one attention layer in every eight, and only those layers keep a KV cache.',note:'The planner in the Code Lab bug is illustrative.',sources:['jamba24','mamba23']},
       {domain:'Magpie prompt',status:'grounded',claim:'Magpie prompts an aligned model with only the template up to the user turn so it writes an instruction.',note:'The prompt builder in the Code Lab bug is illustrative.',sources:['magpie24','selfinstruct23']},
+      {domain:'SPAM spike test',status:'grounded',claim:'SPAM treats a gradient coordinate as a spike when its square exceeds θ times the second-moment estimate.',note:'The run in the Code Lab bug is illustrative.',sources:['spam25','adam']},
+      {domain:'NSA branch gates',status:'grounded',claim:'Native Sparse Attention combines compressed, selected and sliding-window branches with learned gates.',note:'The run in the Code Lab bug is illustrative.',sources:['nsa25','longformer']},
+      {domain:'Coconut latent step',status:'grounded',claim:'Coconut feeds the last hidden state back as the next input embedding during latent reasoning.',note:'The run in the Code Lab bug is illustrative.',sources:['coconut24','cot22']},
+      {domain:'Streaming DiLoCo',status:'grounded',claim:'Streaming DiLoCo syncs parameter fragments on staggered schedules to lower peak bandwidth.',note:'The schedule in the Code Lab bug is illustrative.',sources:['sdiloco25','diloco23']},
+      {domain:'SimpleQA F-score',status:'grounded',claim:'SimpleQA reports the harmonic mean of overall correct and correct given attempted.',note:'The report in the Code Lab bug is illustrative.',sources:['simpleqa24','truthfulqa22']},
+      {domain:'Quest page bound',status:'grounded',claim:'Quest bounds each page’s attention score with its elementwise min and max keys.',note:'The retrieval figure in the Code Lab bug is illustrative.',sources:['quest24','vllm23']},
+      {domain:'RegMix pick',status:'grounded',claim:'RegMix fits a regressor from data mixture to loss and trains on the mixture with the lowest predicted loss.',note:'The picker in the Code Lab bug is illustrative.',sources:['regmix24','doremi23']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
