@@ -1,6 +1,9 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      deepnet22:{title:'Wang et al. (2022): DeepNet, Scaling Transformers to 1,000 Layers',url:'https://arxiv.org/abs/2203.00555'},
+      garipov18:{title:'Garipov et al. (2018): Loss Surfaces, Mode Connectivity, and Fast Ensembling of DNNs',url:'https://arxiv.org/abs/1802.10026'},
+      rewardbench24:{title:'Lambert et al. (2024): RewardBench, Evaluating Reward Models for Language Modeling',url:'https://arxiv.org/abs/2403.13787'},
       zhang18mixup:{title:'Zhang et al. (2018): mixup, Beyond Empirical Risk Minimization',url:'https://arxiv.org/abs/1710.09412'},
       yun19cutmix:{title:'Yun et al. (2019): CutMix, Regularization Strategy to Train Strong Classifiers with Localizable Features',url:'https://arxiv.org/abs/1905.04899'},
       lingle24:{title:'Lingle (2024): A Large-Scale Exploration of μ-Transfer',url:'https://arxiv.org/abs/2404.05728'},
@@ -1158,6 +1161,13 @@
       {domain:'Edit similarity',status:'grounded',claim:'Normalized edit similarity divides the Levenshtein distance by the longer string’s length.',note:'The leaderboard in the Code Lab bug is illustrative.',sources:['yujian07','navarro01']},
       {domain:'Prefill chunks',status:'grounded',claim:'Chunked prefill splits long prompts into fixed-size chunks interleaved with decodes.',note:'The scheduler in the Code Lab bug is illustrative.',sources:['sarathi24','vllm23']},
       {domain:'fastText labels',status:'grounded',claim:'fastText reads supervised labels from a __label__ prefix, the format DCLM used for its quality classifier.',note:'The data in the Code Lab bug is illustrative.',sources:['joulin17','dclm24']},
+      {domain:'SWA running mean',status:'grounded',claim:'SWA keeps an equal-weight running mean of the weights it visits.',note:'The run in the Code Lab bug is illustrative.',sources:['swa18','garipov18']},
+      {domain:'DeepNorm alpha',status:'grounded',claim:'DeepNorm up-weights the residual by α = (2N)^¼ in an N-layer decoder.',note:'The model in the Code Lab bug is illustrative.',sources:['deepnet22','xiong20']},
+      {domain:'RM pair accuracy',status:'grounded',claim:'Reward models are scored by the share of pairs where the chosen answer outscores the rejected one.',note:'The eval in the Code Lab bug is illustrative.',sources:['instructgpt','rewardbench24']},
+      {domain:'Tokens per GPU',status:'grounded',claim:'MFU is computed from tokens per second per accelerator against its peak.',note:'The dashboard in the Code Lab bug is illustrative.',sources:['palm22','narayanan21']},
+      {domain:'BLEU mean',status:'grounded',claim:'BLEU combines its n-gram precisions with a geometric mean times a brevity penalty.',note:'The scorer in the Code Lab bug is illustrative.',sources:['bleu','sacrebleu']},
+      {domain:'KV block index',status:'grounded',claim:'PagedAttention maps token positions to KV blocks by integer division by the block size.',note:'The server in the Code Lab bug is illustrative.',sources:['vllm23','sglang24']},
+      {domain:'Word count split',status:'grounded',claim:'Gopher and C4 quality rules filter documents and lines by word counts.',note:'The filter in the Code Lab bug is illustrative.',sources:['gopher21','raffel20']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
