@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 29 December 2026 | 111 | 183 | #347 live at `1692671` (12:30 AM), #348 live at `641fc48` (1:05 AM), #349 and #350 live together at `225bfcf` (3:20 AM), #351 live at `80cdadb` (4:31 AM), #352 live at `b005841` (5:39 AM), #353 live at `aef4df0` (6:45 AM), #354 live at `f7ee480` (7:28 AM) |
+| 29 December 2026 | 121 | 201 | #347 live at `1692671` (12:30 AM), #348 live at `641fc48` (1:05 AM), #349 and #350 live together at `225bfcf` (3:20 AM), #351 live at `80cdadb` (4:31 AM), #352 live at `b005841` (5:39 AM), #353 live at `aef4df0` (6:45 AM), #354 live at `f7ee480` (7:28 AM), #355 live at `269c080` (8:15 AM) |
 | 28 December 2026 | 246 | 430 | #329 live at `449af29` (3:11 AM), #330 live at `3506ee0` (4:35 AM), #331 live at `407b518` (4:59 AM), #332 live at `e837c7b` (5:35 AM), #333 live at `fa90949` (6:00 AM), #334 live at `8bfe787` (6:25 AM), #335 live at `d040eb9` (7:02 AM), #336 live at `6daa332` (8:21 AM), #337 live at `cb07074` (8:35 AM), #338 live at `e9269d2` (9:34 AM), #339 live at `89b5b92` (10:16 AM), #340 live at `af28eae` (12:49 PM), #341 live at `e4dc875` (3:03 PM), #342 live at `fcbfe1b` (4:46 PM), #343 live at `79aa3ba` (6:29 PM), #344 live at `5a6d02e` (7:10 PM), #345 live at `20254b7` (8:55 PM), #346 live at `8111232` (11:32 PM) |
 | 27 December 2026 | 0 | 0 | No builds; the build paused on the weekly usage limit from 26 December 10:36 AM to 28 December 3 AM |
 | 26 December 2026 | 130 | 221 | #316 live at `d6f75eb` (12:21 AM), #317 live at `964fde2` (12:45 AM), #318 live at `97fb220` (1:15 AM), #319 and #320 live at `b20bbe6` (2:21 AM), #321 live at `e0d0f39` (3:09 AM), #322 live at `4e3b848` (3:27 AM), #323 live at `06b57f9` (5:47 AM), #324 live at `7cf5adc` (6:17 AM), #325 live at `2d6ac05` (7:11 AM), #326 live at `6d63209` (7:51 AM), #327 live at `fe71bd0` (8:09 AM), #328 live at `691af26` (8:38 AM) |
@@ -160,6 +160,19 @@ PR #354 (squash-merged as `f7ee480`, Pages `build-info.json` showed `gitSha` f7e
 109. **Code Lab bug 810: TOVA evicting the most-attended token** · M · 2 · learning · PR #354
 110. **Code Lab bug 811: QuRating sampling the lowest ratings most** · M · 2 · learning · PR #354
 111. **Realism audit: seven grounded cards for bugs 805 to 811** · S · 1 · learning · PR #354
+
+PR #355 (squash-merged as `269c080`, Pages `build-info.json` showed `gitSha` 269c0808b81f76c0df62807a4b706db16ceccf31, deploy finished 8:15 AM Pacific). Upkeep, not counted: the screenshot check's time limit rose from 8 to 10 minutes after a full run took 478 of its 480 seconds, Claude's call under the owner's standing rule on build settings. One planned bug, asynchronous checkpoints, repeated an existing lesson and was swapped for stale-gradient learning rates before merge.
+
+112. **Dawn breaker honor: lead a league week with Aurora Research in it** · S · 1 · game · PR #355
+113. **A New tag marks Aurora Research for its first two weeks in the league** · M · 2 · game · PR #355
+114. **Code Lab bug 812: LoRA+ giving A the larger learning rate** · M · 2 · learning · PR #355
+115. **Code Lab bug 813: BLT starting patches where entropy is low** · M · 2 · learning · PR #355
+116. **Code Lab bug 814: Step-DPO putting the wrong step in the prefix** · M · 2 · learning · PR #355
+117. **Code Lab bug 815: stale asynchronous gradients scaling the learning rate up** · M · 2 · learning · PR #355
+118. **Code Lab bug 816: GPQA Diamond keeping questions non-experts got right** · M · 2 · learning · PR #355
+119. **Code Lab bug 817: Scissorhands evicting the most persistent token** · M · 2 · learning · PR #355
+120. **Code Lab bug 818: Ask-LLM scoring with the probability of no** · M · 2 · learning · PR #355
+121. **Realism audit: seven grounded cards for bugs 812 to 818** · S · 1 · learning · PR #355
 
 ## 28 December 2026
 

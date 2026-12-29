@@ -1,6 +1,13 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      grokfast24:{title:'Lee et al. (2024): Grokfast, Accelerated Grokking by Amplifying Slow Gradients',url:'https://arxiv.org/abs/2405.20233'},
+      power22:{title:'Power et al. (2022): Grokking, Generalization Beyond Overfitting on Small Algorithmic Datasets',url:'https://arxiv.org/abs/2201.02177'},
+      periln25:{title:'Kim et al. (2025): Peri-LN, Revisiting Layer Normalization in the Transformer Architecture',url:'https://arxiv.org/abs/2502.02732'},
+      vineppo24:{title:'Kazemnejad et al. (2024): VinePPO, Unlocking RL Potential For LLM Reasoning Through Refined Credit Assignment',url:'https://arxiv.org/abs/2410.01679'},
+      hendrycks21math:{title:'Hendrycks et al. (2021): Measuring Mathematical Problem Solving With the MATH Dataset',url:'https://arxiv.org/abs/2103.03874'},
+      specinfer24:{title:'Miao et al. (2024): SpecInfer, Accelerating Large Language Model Serving with Tree-based Speculative Inference and Verification',url:'https://arxiv.org/abs/2305.09781'},
+      nemocc24:{title:'Su et al. (2024): Nemotron-CC, Transforming Common Crawl into a Refined Long-Horizon Pretraining Dataset',url:'https://arxiv.org/abs/2412.02595'},
       hayou24:{title:'Hayou et al. (2024): LoRA+, Efficient Low Rank Adaptation of Large Models',url:'https://arxiv.org/abs/2402.12354'},
       pagnoni24:{title:'Pagnoni et al. (2024): Byte Latent Transformer, Patches Scale Better Than Tokens',url:'https://arxiv.org/abs/2412.09871'},
       lai24stepdpo:{title:'Lai et al. (2024): Step-DPO, Step-wise Preference Optimization for Long-chain Reasoning of LLMs',url:'https://arxiv.org/abs/2406.18629'},
@@ -1299,6 +1306,13 @@
       {domain:'GPQA Diamond',status:'grounded',claim:'GPQA Diamond keeps questions both experts answered correctly and most non-experts answered wrong.',note:'The filter in the Code Lab bug is illustrative.',sources:['rein23gpqa','hendrycks21']},
       {domain:'Scissorhands',status:'grounded',claim:'Scissorhands evicts the KV entries with the lowest importance counts over a history window.',note:'The run in the Code Lab bug is illustrative.',sources:['scissor23','h2o23']},
       {domain:'Ask-LLM score',status:'grounded',claim:'Ask-LLM scores training examples by a proxy LLM’s probability of answering yes to a quality prompt.',note:'The scorer in the Code Lab bug is illustrative.',sources:['sachdeva24','wettig24']},
+      {domain:'Grokfast filter',status:'grounded',claim:'Grokfast adds λ times an exponential moving average of past gradients to each gradient.',note:'The run in the Code Lab bug is illustrative.',sources:['grokfast24','power22']},
+      {domain:'Peri-LN block',status:'grounded',claim:'Peri-LN applies layer normalization to both the input and the output of each sublayer.',note:'The run in the Code Lab bug is illustrative.',sources:['periln25','xiong20']},
+      {domain:'VinePPO value',status:'grounded',claim:'VinePPO estimates intermediate state values as the mean return of Monte Carlo rollouts from that state.',note:'The run in the Code Lab bug is illustrative.',sources:['vineppo24','ppo']},
+      {domain:'DualPipe feed',status:'grounded',claim:'DualPipe feeds micro-batches from both ends of the pipeline.',note:'The schedule in the Code Lab bug is illustrative.',sources:['dsv3','narayanan21']},
+      {domain:'Last boxed answer',status:'grounded',claim:'MATH-style graders extract the final answer from the last \\boxed{} in a solution.',note:'The grader in the Code Lab bug is illustrative.',sources:['hendrycks21math','lightman23']},
+      {domain:'Token tree size',status:'grounded',claim:'SpecInfer verifies a tree of speculated tokens in one pass with tree-based attention.',note:'The planner in the Code Lab bug is illustrative.',sources:['specinfer24','specdec']},
+      {domain:'Nemotron-CC score',status:'grounded',claim:'Nemotron-CC scores each document by the maximum of an ensemble of quality classifiers.',note:'The bucketer in the Code Lab bug is illustrative.',sources:['nemocc24','fineweb24']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},

@@ -559,4 +559,13 @@ const newCheckAurora=checkAurora;
 checkAurora=function(){const out=newCheckAurora();if(out)state.auroraWeek=weekNumber(state.day);return out};
 const newLeagueHtml=leagueHtml;
 leagueHtml=function(){const h=newLeagueHtml();return h&&auroraIsNew()?h.replace('<b>Aurora Research</b>','<b>Aurora Research</b><em class="lg-new">New</em>'):h};
+// League titles: finishing a season at the top of the league wins a title and +3 reputation.
+const TITLE_REP=3;
+function awardTitle(r){if(!r||r.rank!==1||(Number(state.titleSeason)||0)>=r.n)return false;state.titleSeason=r.n;state.leagueTitles=(Number(state.leagueTitles)||0)+1;state.reputation=(Number(state.reputation)||0)+TITLE_REP;log(`🏆 Season ${r.n} league champion: +${TITLE_REP} reputation. ${state.leagueTitles} ${state.leagueTitles===1?'title':'titles'} so far.`);return true}
+const titleCheckSeason=checkSeason;
+checkSeason=function(){const out=titleCheckSeason.apply(this,arguments);if(state.seasonRecap)awardTitle(state.seasonRecap);return out};
+const titleRecapHtml=seasonRecapHtml;
+seasonRecapHtml=function(){const h=titleRecapHtml(),r=state.seasonRecap;return h&&r&&r.rank===1?h.replace('<dl>','<p class="sr-title">League champion · +3 reputation</p><dl>'):h};
+const titleRecords=labRecords;
+labRecords=function(){const rows=titleRecords();rows.push(['League titles',Number(state.leagueTitles)||0]);return rows};
 ensureMomentum();save();render();
