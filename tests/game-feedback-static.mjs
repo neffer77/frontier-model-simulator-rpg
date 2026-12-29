@@ -571,6 +571,19 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   assert.equal(api.recap(),'<div class="week-recap"><dl></dl><p class="wr-season">Season 1: ship 2 models · 1 of 2 · 19 days left</p></div>');
   state.models.push({});assert.match(api.recap(),/Season 1 goal met: claim the reward\.<\/p><\/div>$/);state.season.claimed=true;assert.match(api.recap(),/Season 1 reward claimed\./);
   base='';assert.equal(api.recap(),'','no recap, no line')}
+{const mom=read('momentum.js'),mcss=read('momentum.css');
+  const src=['localDayKey','returnBonusFor','checkReturnVisit','returnVisitHtml','closeReturnVisit'].map(n=>grab(mom,n)).join('\n');
+  const state={research:0,feed:[]};const api=new Function('state','log','save','render',`${src};return {localDayKey,checkReturnVisit,returnVisitHtml,closeReturnVisit}`)(state,m=>state.feed.unshift(m),()=>{},()=>{});
+  assert.equal(api.localDayKey(new Date(2026,0,5,23,59)),'2026-01-05','the day is the player’s local calendar day');
+  assert.equal(api.checkReturnVisit('2026-12-28'),false,'the first open only records the day');assert.deepEqual([state.visitDays,state.research,api.returnVisitHtml()],[1,0,'']);
+  assert.equal(api.checkReturnVisit('2026-12-28'),false,'a second open the same day pays nothing');
+  assert.equal(api.checkReturnVisit('2026-12-29'),true);assert.deepEqual([state.visitDays,state.research],[2,1]);assert.match(state.feed[0],/^☀️ Welcome back: return day 2 paid \+1 research insight\.$/);
+  assert.match(api.returnVisitHtml(),/WELCOME BACK · DAY 2[\s\S]*<b>\+1 research insight<\/b> for coming back today\. Day 7 pays \+3\./);
+  api.checkReturnVisit('2027-01-10');assert.equal(state.visitDays,3,'a gap of days loses nothing: the count just goes on');
+  state.visitDays=5;api.checkReturnVisit('2027-01-11');assert.match(api.returnVisitHtml(),/Tomorrow’s visit pays \+3\./);api.checkReturnVisit('2027-01-12');assert.deepEqual([state.visitDays,state.returnVisit.bonus],[7,3],'every seventh return day pays 3');
+  api.checkReturnVisit('2027-01-01');assert.equal(state.visitDays,7,'a clock set back pays nothing');
+  api.closeReturnVisit();assert.equal(api.returnVisitHtml(),'');
+  assert(mom.includes("goals.insertAdjacentHTML('beforebegin',returnVisitHtml())"),'the card sits above the week goals');assert(/\.return-visit \.rv-head button\{min-height:40px/.test(mcss))}
 console.log('run call streak checks passed');
 
 

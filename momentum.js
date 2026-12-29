@@ -276,4 +276,12 @@ render=function(){specialistRender();if(!state.started)return;const anchor=docum
 function recapSeasonLine(){const s=state.season;if(!s)return '';const [,need,label]=seasonGoal(s.n),have=Math.min(need,seasonProgress()),left=s.n*28-(Number(state.day)||1)+1;return `<p class="wr-season">${s.claimed?`Season ${s.n} reward claimed.`:have>=need?`Season ${s.n} goal met: claim the reward.`:`Season ${s.n}: ${label.toLowerCase()} · ${have} of ${need} · ${left} ${left===1?'day':'days'} left`}</p>`}
 const recapSeasonHtml=weekRecapHtml;
 weekRecapHtml=function(){const html=recapSeasonHtml();if(!html)return html;return html.replace(/<\/div>$/,recapSeasonLine()+'</div>')};
+// Return visits: the first open on each new calendar day pays a research insight, and every seventh return day pays 3. Days are counted, never lost.
+function localDayKey(d){const x=d||new Date();return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`}
+function returnBonusFor(n){return n%7===0?3:1}
+function checkReturnVisit(today){const last=state.visitDay;if(!last){state.visitDay=today;state.visitDays=1;return false}if(today<=last)return false;state.visitDay=today;state.visitDays=(Number(state.visitDays)||1)+1;const n=state.visitDays,bonus=returnBonusFor(n);state.research=(Number(state.research)||0)+bonus;state.returnVisit={n,bonus};log(`☀️ Welcome back: return day ${n} paid +${bonus} research insight.`);return true}
+function returnVisitHtml(){const r=state.returnVisit;if(!r)return '';const next=r.n+1,nb=returnBonusFor(next),toSeven=7-(r.n%7);return `<div class="return-visit" data-visit="${r.n}"><div class="rv-head"><span>WELCOME BACK · DAY ${r.n}</span><button data-testid="visit-close" onclick="closeReturnVisit()" aria-label="Close the welcome back card">Done</button></div><p><b>+${r.bonus} research insight</b> for coming back today. ${nb>1?`Tomorrow’s visit pays +${nb}.`:`Day ${r.n+toSeven} pays +3.`}</p></div>`}
+function closeReturnVisit(){state.returnVisit=null;save();render()}
+const visitRender=render;
+render=function(){if(state.started&&checkReturnVisit(localDayKey()))save();visitRender();if(!state.started||!state.returnVisit)return;const goals=document.querySelector('.game-shell .week-goals');if(goals&&!document.querySelector('.game-shell .return-visit'))goals.insertAdjacentHTML('beforebegin',returnVisitHtml())};
 ensureMomentum();save();render();
