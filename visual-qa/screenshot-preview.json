@@ -1,4 +1,3 @@
 {
-  "keys": ["*"],
-  "focus": [".lab-records", ".week-recap"]
+  "keys": ["wide/realism-audit", "wide/run-archive", "desktop/run-archive", "phone-portrait/run-archive", "phone-landscape/run-archive"]
 }
