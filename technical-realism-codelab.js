@@ -1,6 +1,9 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      sophia23:{title:'Liu et al. (2023): Sophia, A Scalable Stochastic Second-order Optimizer for Language Model Pre-training',url:'https://arxiv.org/abs/2305.14342'},
+      ye20dual:{title:'Ye et al. (2020): Mastering Complex Control in MOBA Games with Deep Reinforcement Learning',url:'https://arxiv.org/abs/1912.09729'},
+      pearson1895:{title:'Pearson (1895): Notes on Regression and Inheritance in the Case of Two Parents',url:'https://doi.org/10.1098/rspl.1895.0041'},
       deepnet22:{title:'Wang et al. (2022): DeepNet, Scaling Transformers to 1,000 Layers',url:'https://arxiv.org/abs/2203.00555'},
       garipov18:{title:'Garipov et al. (2018): Loss Surfaces, Mode Connectivity, and Fast Ensembling of DNNs',url:'https://arxiv.org/abs/1802.10026'},
       rewardbench24:{title:'Lambert et al. (2024): RewardBench, Evaluating Reward Models for Language Modeling',url:'https://arxiv.org/abs/2403.13787'},
@@ -1168,6 +1171,13 @@
       {domain:'BLEU mean',status:'grounded',claim:'BLEU combines its n-gram precisions with a geometric mean times a brevity penalty.',note:'The scorer in the Code Lab bug is illustrative.',sources:['bleu','sacrebleu']},
       {domain:'KV block index',status:'grounded',claim:'PagedAttention maps token positions to KV blocks by integer division by the block size.',note:'The server in the Code Lab bug is illustrative.',sources:['vllm23','sglang24']},
       {domain:'Word count split',status:'grounded',claim:'Gopher and C4 quality rules filter documents and lines by word counts.',note:'The filter in the Code Lab bug is illustrative.',sources:['gopher21','raffel20']},
+      {domain:'Sophia clipping',status:'grounded',claim:'Sophia clips each coordinate of momentum over scaled curvature to ±1.',note:'The run in the Code Lab bug is illustrative.',sources:['sophia23','adamw19']},
+      {domain:'Sliding window mask',status:'grounded',claim:'Sliding-window attention lets each token attend only to the previous w positions.',note:'The model in the Code Lab bug is illustrative.',sources:['longformer','mistral']},
+      {domain:'PPO dual clip',status:'grounded',claim:'Dual-clip PPO bounds the objective at c·A for negative advantages.',note:'The run in the Code Lab bug is illustrative.',sources:['ye20dual','ppo']},
+      {domain:'Cluster MTBF',status:'grounded',claim:'Large training clusters see frequent interruptions; Llama 3 reported hundreds in 54 days.',note:'The planner in the Code Lab bug is illustrative.',sources:['llama3','young74']},
+      {domain:'Pearson r',status:'grounded',claim:'Pearson’s r divides the covariance of centered series by the product of their spreads.',note:'The eval in the Code Lab bug is illustrative.',sources:['pearson1895','spearman04']},
+      {domain:'Frequency penalty',status:'grounded',claim:'A frequency penalty subtracts a multiple of each token’s count from its logit.',note:'The sampler in the Code Lab bug is illustrative.',sources:['openaipenalty','ctrl']},
+      {domain:'Short-line ratio',status:'grounded',claim:'FineWeb drops documents where most lines are shorter than 30 characters.',note:'The filter in the Code Lab bug is illustrative.',sources:['fineweb24','fineweb2']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
