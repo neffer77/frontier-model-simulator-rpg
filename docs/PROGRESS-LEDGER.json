@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "fd2f2a511c37ffe978c938d3659ad2104146defd",
+  "main_sha": "dfc2f3ca6cede36b8ec051607dc427dd6549beac",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "fd2f2a511c37ffe978c938d3659ad2104146defd",
+  "latest_deployed_sha": "dfc2f3ca6cede36b8ec051607dc427dd6549beac",
   "items": [
     {
       "id": "P5.0",
@@ -2158,6 +2158,17 @@
         "PR #360: Code Lab fixes add up to 3 league points a week, an edge line on the league card, a Scholar honor, and Code Lab bugs 847 to 853 with seven realism cards",
         "Realism cards split into technical-realism-codelab.js and technical-realism-codelab-2.js to stay under the 300 KB per-file budget; Claude reviewed 75 changed captures",
         "Live on Pages at fd2f2a5 (deploy finished 19:46 UTC, 11:46 AM Pacific)"
+      ]
+    },
+    {
+      "id": "MIX.game-22-bugs-854-860",
+      "status": "verified",
+      "verified_sha": "dfc2f3ca6cede36b8ec051607dc427dd6549beac",
+      "blockers": [],
+      "evidence": [
+        "PR #361: comeback weeks pay +1 reputation, maxed Code Lab edge weeks are counted, a Sharp edge honor, the edge in the weekly recap, and Code Lab bugs 854 to 860 with seven realism cards",
+        "Claude reviewed 75 changed captures",
+        "Live on Pages at dfc2f3c (deploy finished 20:32 UTC, 12:32 PM Pacific)"
       ]
     }
   ]
