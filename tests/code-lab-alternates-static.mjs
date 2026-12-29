@@ -53,7 +53,7 @@ console.log(`code lab alternate fixes accepted: ${ALT.length} across ${new Set(A
   console.log('editor-fix explanation and per-bug job panel checks passed');}
 
 // The realism audit's Code Lab cards load on open from technical-realism-codelab.js; every card's sources must resolve across both files.
-{const main=fs.readFileSync('technical-realism.js','utf8'),part=fs.readFileSync('technical-realism-codelab.js','utf8');
+{const main=fs.readFileSync('technical-realism.js','utf8'),part=fs.readFileSync('technical-realism-codelab.js','utf8')+fs.readFileSync('technical-realism-codelab-2.js','utf8');
   const srcKeys=new Set([...main.matchAll(/^    ([A-Za-z0-9_]+):\{title:/gm),...part.matchAll(/^      ([A-Za-z0-9_]+):\{title:/gm)].map(m=>m[1]));
   const cards=[...main.matchAll(/^    \{domain:'[^\n]*$/gm),...part.matchAll(/^      \{domain:'[^\n]*$/gm)].map(m=>m[0]);
   const bad=cards.flatMap(c=>[...((c.match(/sources:\[([^\]]*)\]/)||[])[1]||'').matchAll(/'([^']+)'/g)].map(m=>m[1]).filter(k=>!srcKeys.has(k)));
