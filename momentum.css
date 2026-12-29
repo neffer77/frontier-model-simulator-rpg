@@ -244,3 +244,28 @@
 .return-visit .rv-dots i{width:10px;height:10px;border-radius:50%;background:rgba(160,190,215,.22)}
 .return-visit .rv-dots i.on{background:#e5be5d}
 .return-visit .rv-dots i.big{width:14px;height:14px;box-shadow:0 0 0 2px rgba(229,190,93,.45)}
+.hud .lab-tier .lt-next{margin:0;font-size:12px;line-height:1.35;color:#9fb4c4}
+.run-crunch.tired button b{color:#ffd08a}
+.models.panel .lab-league{margin-top:10px;display:grid;gap:6px}
+.lab-league .lg-head{display:grid;gap:2px}
+.lab-league .lg-head b{font-size:14px;color:#e8f3ff}
+.lab-league .lg-head span{font-size:12px;color:#9fb4c4}
+.lab-league ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.lab-league li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:30px;padding:4px 10px;border-radius:8px;background:rgba(160,190,215,.08);font-size:13px}
+.lab-league li span{color:#8fa6b8;font-variant-numeric:tabular-nums}
+.lab-league li b{font-weight:500;color:#dbe8f4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lab-league li i{font-style:normal;font-variant-numeric:tabular-nums;color:#e8f3ff}
+.lab-league li.me{background:rgba(94,231,255,.14);outline:1px solid rgba(94,231,255,.4)}
+.lab-league li.me b{color:#eafcff;font-weight:600}
+.lab-focus{margin:12px 0;padding:14px;border:1px solid rgba(140,200,255,.24);border-radius:14px;background:rgba(18,34,52,.45);display:grid;gap:8px}
+.lab-focus .lf-head{display:grid;gap:2px}
+.lab-focus .lf-head b{font-size:14px;color:#e8f3ff}
+.lab-focus .lf-head span{font-size:12px;color:#9fb4c4}
+.lab-focus .lf-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lab-focus .lf-opts button{min-height:52px;display:grid;align-content:center;justify-items:start;gap:2px;text-align:left;padding:8px 12px}
+.lab-focus .lf-opts button b{font-size:14px;line-height:1.3}
+.lab-focus .lf-opts button small{font-size:12px;font-weight:400;opacity:.85}
+.lab-focus .lf-opts button[aria-pressed="true"]{outline:2px solid #5ee7ff;outline-offset:-2px;background:rgba(94,231,255,.16)}
+.lab-hq .hq-trophy path,.lab-hq .hq-trophy rect{fill:#f5c451}
+.season-goal .sg-helix{color:#c9b8ff}
+.season-goal .sg-helix[data-beat]{color:#9fe7b8}
