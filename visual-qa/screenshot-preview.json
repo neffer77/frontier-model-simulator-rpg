@@ -1,4 +1,22 @@
 {
-  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early", "phone-portrait/route-training"],
-  "focus": [".race-line", ".tier-ship"]
+  "keys": [
+    "*"
+  ],
+  "focus": [
+    ".realism-grid>.realism-card:nth-child(752)",
+    ".realism-grid>.realism-card:nth-child(753)",
+    ".realism-grid>.realism-card:nth-child(754)",
+    ".realism-grid>.realism-card:nth-child(755)",
+    ".realism-grid>.realism-card:nth-child(756)",
+    ".realism-grid>.realism-card:nth-child(757)",
+    ".realism-grid>.realism-card:nth-child(758)",
+    ".lab-hq",
+    ".models.panel .lab-story",
+    ".whats-new",
+    ".lab-records",
+    ".contract",
+    ".week-recap",
+    ".specialists",
+    ".compute-market"
+  ]
 }
