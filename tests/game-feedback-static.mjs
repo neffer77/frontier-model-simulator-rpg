@@ -511,7 +511,7 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   api.sellCompute();api.sellCompute();assert.equal(state.compute,c0-2000,'two sales a week');assert.equal(api.salesLeft(),0);
   state.day=43;state.compute=500;assert.equal(api.salesLeft(),2);api.sellCompute();assert.equal(state.compute,500,'no sale without 1,000 H100h');
   assert(mom.includes("const ex=document.querySelector('.game-shell .insight-trades');if(ex&&!document.querySelector('.game-shell .compute-market'))ex.insertAdjacentHTML('afterend',computeMarketHtml())"),'the market sits under the insight exchange');
-  assert(/\.compute-market button\{min-height:52px/.test(mcss),'the buy button is a large tap target')}
+  assert(/\.compute-market \.cm-opts button\{min-height:52px;display:grid;align-content:center;justify-items:start/.test(mcss),'market buttons are large tap targets with the label above its detail, specific enough to beat the shared panel button style')}
 {const mom=read('momentum.js'),mcss=read('momentum.css');const line=n=>{const i=mom.indexOf(n);assert(i>=0,n);return mom.slice(i,mom.indexOf('\n',i))};
   const src=[line('const SEASON_GOALS='),line('const SEASON_REWARD='),...['seasonOf','checkSeason','seasonGoal','seasonProgress','seasonHtml','claimSeason'].map(n=>grab(mom,n))].join('\n');
   const state={day:1,models:[],reputation:4,research:0,cashM:1,feed:[]};const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;

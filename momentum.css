@@ -124,9 +124,10 @@
 .compute-market .cm-head span{font-size:12px;color:#9fb4c4}
 .compute-market[data-market="cheap"] .cm-head span{color:#9fe0b4}
 .compute-market .cm-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
-.compute-market button{min-height:52px;display:grid;gap:2px;text-align:left;padding:8px 12px}
-.compute-market button small{font-size:12px;font-weight:400;opacity:.85}
-.compute-market button[disabled]{opacity:.5}
+.compute-market .cm-opts button{min-height:52px;display:grid;align-content:center;justify-items:start;gap:2px;text-align:left;padding:8px 12px}
+.compute-market .cm-opts button b{font-size:14px;line-height:1.3}
+.compute-market .cm-opts button small{font-size:12px;font-weight:400;opacity:.85}
+.compute-market .cm-opts button[disabled]{opacity:.5}
 .season-goal{margin:12px 0;padding:14px;border:1px solid rgba(140,200,255,.3);border-radius:14px;background:rgba(18,34,52,.6);display:grid;gap:8px}
 .season-goal .sg-head{display:grid;gap:2px}
 .season-goal .sg-head span{font-size:12px;letter-spacing:.06em;color:#8fc4ef}
@@ -156,7 +157,8 @@
 .specialists .sp-head b{font-size:14px;color:#e8f3ff}
 .specialists .sp-head span{font-size:12px;color:#9fb4c4}
 .specialists .sp-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
-.specialists .sp-opts button,.specialists .sp-hired{min-height:52px;display:grid;gap:2px;text-align:left;padding:8px 12px}
+.specialists .sp-opts button,.specialists .sp-hired{min-height:52px;display:grid;align-content:center;justify-items:start;gap:2px;text-align:left;padding:8px 12px}
+.specialists .sp-opts button b,.specialists .sp-hired b{font-size:14px;line-height:1.3}
 .specialists .sp-opts small,.specialists .sp-hired small{font-size:12px;font-weight:400;opacity:.85}
 .specialists .sp-opts button[disabled]{opacity:.5}
 .specialists .sp-hired{border:1px solid rgba(120,231,187,.4);border-radius:10px;color:#cfeee0}
