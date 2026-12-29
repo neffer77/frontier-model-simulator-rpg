@@ -558,7 +558,7 @@ function auroraIsNew(){const j=Number(state.auroraWeek);return !!state.auroraJoi
 const newCheckAurora=checkAurora;
 checkAurora=function(){const out=newCheckAurora();if(out)state.auroraWeek=weekNumber(state.day);return out};
 const newLeagueHtml=leagueHtml;
-leagueHtml=function(){const h=newLeagueHtml();return h&&auroraIsNew()?h.replace('<b>Aurora Research</b>','<b>Aurora Research</b><em class="lg-new">New</em>'):h};
+leagueHtml=function(){const h=newLeagueHtml();return h&&auroraIsNew()?h.replace('<b>Aurora Research</b>','<b>Aurora Research<em class="lg-new">New</em></b>'):h};
 // League titles: finishing a season at the top of the league wins a title and +3 reputation.
 const TITLE_REP=3;
 function awardTitle(r){const last=Number(state.titleSeason)||0;if(!r||r.rank!==1||last>=r.n)return false;const twice=last>0&&last===r.n-1,gain=twice?TITLE_REP*2:TITLE_REP;state.titleSeason=r.n;state.titleRepeat=twice?r.n:0;state.leagueTitles=(Number(state.leagueTitles)||0)+1;state.reputation=(Number(state.reputation)||0)+gain;log(`🏆 Season ${r.n} league champion${twice?', back to back':''}: +${gain} reputation. ${state.leagueTitles} ${state.leagueTitles===1?'title':'titles'} so far.`);return true}
@@ -583,7 +583,7 @@ function settleRival(rows,n){const rv=state.rival;if(!rv||rv.n!==n)return null;c
 const rivalCheckSeason=checkSeason;
 checkSeason=function(){const n0=state.season?Number(state.season.n):0;const out=rivalCheckSeason.apply(this,arguments);if(out&&n0&&state.season&&state.season.n>n0)settleRival(leagueRows(),n0);return out};
 const rivalLeagueHtml=leagueHtml;
-leagueHtml=function(){const h=rivalLeagueHtml(),rv=h?ensureRival():null;if(!rv)return h;return h.replace(`<b>${rv.name}</b>`,`<b>${rv.name}</b><em class="lg-rival">Rival</em>`).replace('<ol>',`<p class="lg-rival-line">Season rival: ${rv.name} · finish ahead for +${RIVAL_INSIGHT} insight</p><ol>`)};
+leagueHtml=function(){const h=rivalLeagueHtml(),rv=h?ensureRival():null;if(!rv)return h;return h.replace(`<b>${rv.name}`,`<b>${rv.name}<em class="lg-rival">Rival</em>`).replace('<ol>',`<p class="lg-rival-line">Season rival: ${rv.name} · finish ahead for +${RIVAL_INSIGHT} insight</p><ol>`)};
 // Lead streak: the league card counts consecutive weeks at the top.
 const runPayLeague=payLeague;
 payLeague=function(){const w0=Number(state.leagueWeek);const out=runPayLeague.apply(this,arguments);if(out!==false&&Number(state.leagueWeek)>w0)state.topRun=state.leagueWeekRank===1?(Number(state.topRun)||0)+1:0;return out};

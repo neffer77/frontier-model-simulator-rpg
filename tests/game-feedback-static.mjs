@@ -867,7 +867,7 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   const st={day:29,auroraJoined:true,auroraWeek:5};const api=new Function('state','weekNumber',`${grab(mom,'auroraIsNew')};return {auroraIsNew}`)(st,weekNumber);
   assert.equal(api.auroraIsNew(),true,'week 5 is new');st.day=36;assert.equal(api.auroraIsNew(),true,'week 6 is new');st.day=43;assert.equal(api.auroraIsNew(),false,'week 7 is not');
   assert.match(mom,/\{id:'dawn',name:'Dawn breaker',goal:'Lead a week with Aurora Research in the league',need:1,stat:'auroraBeat',insight:3,rep:4\}/);assert.ok(mom.includes("state.leagueWeekRank===1)state.auroraBeat=(Number(state.auroraBeat)||0)+1"));
-  assert.ok(mom.includes(`h.replace('<b>Aurora Research</b>','<b>Aurora Research</b><em class="lg-new">New</em>')`));assert.ok(read('momentum.css').includes('.lab-league .lg-new{'))}
+  assert.ok(mom.includes(`h.replace('<b>Aurora Research</b>','<b>Aurora Research<em class="lg-new">New</em></b>')`));assert.ok(read('momentum.css').includes('.lab-league .lg-new{'))}
 {const mom=read('momentum.js');const line=k=>{const i=mom.indexOf(k);assert.ok(i>=0,k);return mom.slice(i,mom.indexOf('\n',i))};
   const st={reputation:10,feed:[]};const api=new Function('state','log',`${line('const TITLE_REP=')};${grab(mom,'awardTitle')};return {awardTitle}`)(st,m=>st.feed.unshift(m));
   assert.equal(api.awardTitle({n:1,rank:2}),false,'second place wins nothing');assert.equal(api.awardTitle({n:2,rank:1}),true);assert.equal(st.reputation,13);assert.equal(st.leagueTitles,1);assert.equal(st.feed[0],'🏆 Season 2 league champion: +3 reputation. 1 title so far.');
@@ -888,7 +888,7 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   assert.equal(api.settleRival(rows,3),null,'only the rival named for that season');
   assert.equal(api.leadRunText(),'You lead the league');st.topRun=1;assert.equal(api.leadRunText(),'You lead the league');st.topRun=3;assert.equal(api.leadRunText(),'You lead the league · 3 weeks running');
   assert.match(mom,/\{id:'rivalry',name:'Rivalry',goal:'Finish 3 seasons ahead of your season rival',need:3,stat:'rivals',insight:3,rep:4\}/);assert.ok(mom.includes("rows.push(['Season rivals beaten',Number(state.rivalsBeaten)||0])"));
-  assert.ok(mom.includes("state.topRun=state.leagueWeekRank===1?(Number(state.topRun)||0)+1:0"));const css=read('momentum.css');assert.ok(css.includes('.lab-league .lg-rival{'));assert.ok(css.includes('.lab-league .lg-rival-line{'))}
+  assert.ok(mom.includes("state.topRun=state.leagueWeekRank===1?(Number(state.topRun)||0)+1:0"));const css=read('momentum.css');assert.ok(css.includes('.lab-league .lg-rival{'));assert.ok(mom.includes('`<b>${rv.name}<em class="lg-rival">Rival</em>`'),'the tag sits inside the name so the score keeps its column');assert.ok(css.includes('.lab-league .lg-rival-line{'))}
 console.log('run call streak checks passed');
 
 
