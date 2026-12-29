@@ -325,4 +325,6 @@
 .lab-league .lg-champ{margin:4px 0 6px;font-size:13px;font-weight:600;color:#f5c451}
 .lab-league .lg-rival{margin-left:6px;padding:1px 6px;border-radius:999px;font-size:12px;font-style:normal;font-weight:600;background:rgba(240,110,90,.18);color:#f08a78}
 .lab-league .lg-rival-line{margin:4px 0 6px;font-size:13px;color:#c9d3e6;text-wrap:balance}
+.lab-league .lg-rival-line{margin:4px 0 6px;font-size:13px;color:#c9d3e6;text-wrap:balance}
 .lab-league .lg-rival-line span{white-space:nowrap}
+.lab-league .lg-edge{margin:0 0 6px;font-size:13px;color:#7fd8ea;text-wrap:balance}
