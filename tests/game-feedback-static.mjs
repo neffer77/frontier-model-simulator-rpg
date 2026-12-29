@@ -819,6 +819,7 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   assert.equal(tr(),'▲2');ls.leagueWeekRank=1;assert.equal(tr(),'');ls.models.push({score:60,rival:95});assert.equal(tr(),'▼2');
   assert.ok(mom.includes('state.leagueWeek=w;state.leagueWeekRank=leagueRank();'));assert.ok(mom.includes("state.focusPaid ||= {};"));
   for(const sel of ['.lab-focus .lf-paid','.lab-league .lg-trend.up'])assert.ok(mcss.includes(sel+'{'),sel)}
+{const rp=read('replayability.js');assert.ok(rp.includes('return out};if(state.started)ensure();requestAnimationFrame(decorateFounder);'),'a started save rebuilds its replay layer when the script loads, like the campaign, balance and realism layers, instead of waiting for the next render')}
 console.log('run call streak checks passed');
 
 
