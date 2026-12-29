@@ -226,3 +226,12 @@
 .whats-new .wn-head span{font-size:11px;letter-spacing:.08em;color:#78e7bb}
 .whats-new .wn-head button{min-height:44px;padding:6px 14px}
 .whats-new ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px;font-size:13px;color:#d8ece6}
+.lab-records{margin:8px 0 0;border:1px solid rgba(160,190,215,.18);border-radius:10px;background:rgba(14,24,34,.5)}
+.lab-records summary{display:grid;gap:2px;min-height:44px;padding:8px 12px;cursor:pointer;list-style:none;align-content:center}
+.lab-records summary::-webkit-details-marker{display:none}
+.lab-records summary b{font-size:13px;color:#e8f3ff;font-weight:600}
+.lab-records summary span{font-size:12px;color:#9fb4c4}
+.lab-records dl{margin:0;padding:0 12px 10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:6px 12px}
+.lab-records dl div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(160,190,215,.12);padding:4px 0}
+.lab-records dt{font-size:12px;color:#9fb4c4}
+.lab-records dd{margin:0;font-size:13px;color:#e8f3ff;font-variant-numeric:tabular-nums;white-space:nowrap}

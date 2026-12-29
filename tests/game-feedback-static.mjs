@@ -694,6 +694,14 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   api.checkSeason();assert.deepEqual(state.season,{n:5,models:2,reputation:40,bugs:2,claimed:false});assert.equal(api.seasonProgress(),0);
   state.codeLab.rewarded.c=1;state.codeLab.rewarded.d=1;state.reputation=50;assert.equal(api.seasonProgress(),2,'only new Code Lab fixes count toward a bug season');
   assert.equal(api.recapSeasonLine(),'<p class="wr-season">Season 5: fix 5 new Code Lab bugs · 2 of 5 · 28 days left</p>','the recap keeps Code Lab capitalized')}
+{const mom=read('momentum.js'),mcss=read('momentum.css');
+  const state={models:[],seasonsWon:2,contractsDone:1,honors:{claimed:{a:1,b:1,c:1}},codeLab:{rewarded:{x:1}}};
+  const api=new Function('state',`${grab(mom,'labRecords')};${grab(mom,'labRecordsHtml')};return {labRecords,labRecordsHtml}`)(state);
+  assert.equal(api.labRecordsHtml(),'','no records before the first model');
+  state.models=[{score:40,rival:50},{score:61.6,rival:50},{score:70,rival:60},{score:55,rival:65},{score:72,rival:70}];
+  assert.deepEqual(api.labRecords(),[['Models shipped',5],['Best model score',72],['Longest win run over Helix',2],['Seasons won',2],['Contracts delivered',1],['Honors claimed',3],['Code Lab bugs fixed',1]]);
+  const html=api.labRecordsHtml();assert.match(html,/^<details class="lab-records"><summary><b>Lab records<\/b><span>Best score 72 · 5 models shipped<\/span><\/summary><dl>/);assert.match(html,/<dt>Longest win run over Helix<\/dt><dd>2<\/dd>/);
+  assert(mom.includes("honors.insertAdjacentHTML('beforebegin',html)}};\nensureMomentum()")||mom.includes("const recordsRender=render;"));assert(/\.lab-records summary\{display:grid;gap:2px;min-height:44px/.test(mcss))}
 console.log('run call streak checks passed');
 
 

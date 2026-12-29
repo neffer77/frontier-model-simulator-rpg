@@ -364,4 +364,9 @@ function whatsNewHtml(){if(!whatsNewDue())return '';return `<div class="whats-ne
 function closeWhatsNew(){state.seenNew=WHATS_NEW.id;save();render()}
 const newRender=render;
 render=function(){newRender();if(!whatsNewDue())return;const goals=document.querySelector('.game-shell .week-goals');if(goals&&!document.querySelector('.game-shell .whats-new'))goals.insertAdjacentHTML('beforebegin',whatsNewHtml())};
+// Lab records: personal bests worked out from the save, folded under the lab story.
+function labRecords(){const ms=(state.models||[]);let best=0,run=0;for(const m of ms){if(Number.isFinite(Number(m.rival))&&Number(m.score)>Number(m.rival)){run++;best=Math.max(best,run)}else run=0}return [['Models shipped',ms.length],['Best model score',Math.round(ms.reduce((a,m)=>Math.max(a,Number(m.score)||0),0))],['Longest win run over Helix',best],['Seasons won',Number(state.seasonsWon)||0],['Contracts delivered',Number(state.contractsDone)||0],['Honors claimed',Object.keys(state.honors?.claimed||{}).length],['Code Lab bugs fixed',Object.keys(state.codeLab?.rewarded||{}).length]]}
+function labRecordsHtml(){const ms=state.models||[];if(!ms.length)return '';const rows=labRecords();return `<details class="lab-records"><summary><b>Lab records</b><span>Best score ${rows[1][1]} · ${rows[0][1]} ${rows[0][1]===1?'model':'models'} shipped</span></summary><dl>${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></details>`}
+const recordsRender=render;
+render=function(){recordsRender();if(!state.started)return;const honors=document.querySelector('.game-shell .models.panel .honors');if(honors&&!document.querySelector('.game-shell .lab-records')){const html=labRecordsHtml();if(html)honors.insertAdjacentHTML('beforebegin',html)}};
 ensureMomentum();save();render();
