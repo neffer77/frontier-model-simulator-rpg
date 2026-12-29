@@ -1,6 +1,10 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      dettmers22:{title:'Dettmers et al. (2022): 8-bit Optimizers via Block-wise Quantization',url:'https://arxiv.org/abs/2110.02861'},
+      rame24warm:{title:'Ramé et al. (2024): WARM, On the Benefits of Weight Averaged Reward Models',url:'https://arxiv.org/abs/2401.12187'},
+      zhou23ifeval:{title:'Zhou et al. (2023): Instruction-Following Evaluation for Large Language Models',url:'https://arxiv.org/abs/2311.07911'},
+      cai24medusa:{title:'Cai et al. (2024): Medusa, Simple LLM Inference Acceleration Framework with Multiple Decoding Heads',url:'https://arxiv.org/abs/2401.10774'},
       kaplan20:{title:'Kaplan et al. (2020): Scaling Laws for Neural Language Models',url:'https://arxiv.org/abs/2001.08361'},
       liu24dora:{title:'Liu et al. (2024): DoRA, Weight-Decomposed Low-Rank Adaptation',url:'https://arxiv.org/abs/2402.09353'},
       shi24mink:{title:'Shi et al. (2024): Detecting Pretraining Data from Large Language Models',url:'https://arxiv.org/abs/2310.16789'},
@@ -1216,6 +1220,13 @@
       {domain:'Min-K% prob',status:'grounded',claim:'Min-K% Prob averages the log-probabilities of the least likely k% of tokens to flag possible training data.',note:'The detector in the Code Lab bug is illustrative.',sources:['shi24mink','carlini21']},
       {domain:'MBR decoding',status:'grounded',claim:'MBR decoding returns the candidate with the highest expected utility against the others.',note:'The run in the Code Lab bug is illustrative.',sources:['kumar04','freitag22']},
       {domain:'Classifier cutoff',status:'grounded',claim:'DCLM keeps about the top 10% of documents by a fastText quality score.',note:'The filter in the Code Lab bug is illustrative.',sources:['dclm24','penedo24']},
+      {domain:'8-bit Adam blocks',status:'grounded',claim:'8-bit Adam quantizes optimizer states block-wise, each block scaled by its own absmax.',note:'The run in the Code Lab bug is illustrative.',sources:['dettmers22','adam']},
+      {domain:'Pre-LN block',status:'grounded',claim:'Pre-LN applies layer norm to each sublayer input, x + f(LN(x)), and trains without long warmup.',note:'The run in the Code Lab bug is illustrative.',sources:['xiong20','gpt2']},
+      {domain:'WARM merge',status:'grounded',claim:'WARM averages the weights of reward models fine-tuned from a shared initialization.',note:'The merge in the Code Lab bug is illustrative.',sources:['rame24warm','coste24']},
+      {domain:'Expert capacity',status:'grounded',claim:'Each expert’s buffer holds about capacity factor × tokens × k / experts slots under top-k routing.',note:'The plan in the Code Lab bug is illustrative.',sources:['gshard','fedus22']},
+      {domain:'IFEval loose',status:'grounded',claim:'IFEval’s loose accuracy passes a response if any transformed variant passes the check.',note:'The scorer in the Code Lab bug is illustrative.',sources:['zhou23ifeval','instructgpt']},
+      {domain:'Medusa heads',status:'grounded',claim:'Medusa’s k-th extra head predicts the token at position t + k + 1.',note:'The trainer in the Code Lab bug is illustrative.',sources:['cai24medusa','chen23spec']},
+      {domain:'C4 policy lines',status:'grounded',claim:'C4 removed lines containing boilerplate policy phrases such as “terms of use” and “uses cookies”.',note:'The filter in the Code Lab bug is illustrative.',sources:['raffel20','dodge21']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
