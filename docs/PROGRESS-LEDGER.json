@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "fcbfe1be23c43321bf6d7f226cd2a95e2278c0c5",
+  "main_sha": "79aa3bac028fee54128fbd2e8c7ba9f459323bfe",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "fcbfe1be23c43321bf6d7f226cd2a95e2278c0c5",
+  "latest_deployed_sha": "79aa3bac028fee54128fbd2e8c7ba9f459323bfe",
   "items": [
     {
       "id": "P5.0",
@@ -1971,6 +1971,17 @@
         "PR #342: Code Lab bugs 686 to 699 with fourteen realism cards; three research nodes, Helix moves, an insight exchange, research papers after each launch, a next-step line for waiting choices, First light as a new lab's first honor and weekly lab events",
         "Claude reviewed the new realism cards, the models panel and the research tree in phone-size crops, and accepted the changed captures",
         "Live on Pages at fcbfe1b (deploy finished 00:46 UTC, 4:46 PM Pacific)"
+      ]
+    },
+    {
+      "id": "MIX.bugs-700-706-game-4",
+      "status": "verified",
+      "verified_sha": "79aa3bac028fee54128fbd2e8c7ba9f459323bfe",
+      "blockers": [],
+      "evidence": [
+        "PR #343: Code Lab bugs 700 to 713 with fourteen realism cards; lab standing tiers on the header, weekly API revenue, and the fix for play-test B21",
+        "Claude reviewed the new realism cards, the models panel and the research tree in phone-size crops, and accepted the changed captures",
+        "Live on Pages at 79aa3ba (deploy finished 02:29 UTC, 6:29 PM Pacific)"
       ]
     }
   ]

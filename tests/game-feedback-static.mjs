@@ -495,18 +495,23 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
   state.reputation=30;api.checkLabTier();assert.equal(state.fundingOffer.cashM,1.8);assert.match(api.fundingHtml(),/now an Established lab/);api.answerFunding('pass');assert.equal(state.reputation,32);assert.match(state.feed[0],/stayed independent: \+2 reputation\.$/);
   assert(/\.funding-offer \.fo-opts button\{min-height:52px/.test(mcss),'offer buttons are large tap targets')}
 {const mom=read('momentum.js'),mcss=read('momentum.css');const line=n=>{const i=mom.indexOf(n);assert(i>=0,n);return mom.slice(i,mom.indexOf('\n',i))};
-  const src=[line('const COMPUTE_PRICES='),line('const COMPUTE_LOTS_PER_WEEK='),...['computePrice','computeMood','lotsLeft','computeMarketHtml','buyCompute'].map(n=>grab(mom,n))].join('\n');
+  const src=[line('const COMPUTE_PRICES='),line('const COMPUTE_LOTS_PER_WEEK='),...['computePrice','computeMood','lotsLeft','computeTrendHtml','computeMarketHtml','buyCompute','sellPrice','salesLeft','sellComputeHtml','sellCompute'].map(n=>grab(mom,n))].join('\n');
   const state={day:1,cashM:.2,compute:0,feed:[]};const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;
-  const api=new Function('state','log','save','render','money','weekNumber',`${src};return {computePrice,computeMood,lotsLeft,computeMarketHtml,buyCompute}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},v=>'$'+Number(v).toFixed(2)+'M',weekNumber);
-  assert.equal(api.computePrice(1),.08);assert.equal(api.computePrice(8),.12);assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
+  const api=new Function('state','log','save','render','money','weekNumber',`${src};return {computePrice,computeMood,lotsLeft,computeTrendHtml,computeMarketHtml,buyCompute,sellPrice,salesLeft,sellCompute}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},v=>'$'+Number(v).toFixed(2)+'M',weekNumber);
+  assert.equal(api.computePrice(1),.08);assert.equal(api.computePrice(8),.12);{const tr=api.computeTrendHtml(1),bars=[...tr.matchAll(/<i class="([^"]*)" style="height:(\d+)%" title="Week (\d+): \$([\d.]+)M"/g)];assert.equal(bars.length,8,'the trend shows the next eight weeks');assert.deepEqual(bars.map(b=>b[3]),['1','2','3','4','5','6','7','8']);assert.deepEqual(bars.map(b=>b[2]),['62','92','77','54','100','69','85','46']);assert.equal(bars[0][1],'now');assert.deepEqual(bars.filter(b=>b[1].includes('cheap')).map(b=>b[3]),['4','8'],'cheap weeks are marked');assert.match(tr,/aria-label="Price for the next 8 weeks, starting this week"/);assert(api.computeMarketHtml().includes('class="cm-trend"'),'the trend sits in the market card')}
+assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   assert.deepEqual([.06,.07,.1,.12,.13].map(api.computeMood),['cheap','cheap','usual','pricey','pricey']);
-  assert.match(api.computeMarketHtml(),/Week 1: 1,000 H100h costs \$0\.08M, about the usual price\. Next week \$0\.12M\.[\s\S]*2 of 2 lots left this week/);
+  assert.match(api.computeMarketHtml(),/Week 1: 1,000 H100h costs \$0\.08M, about the usual price\. Next week \$0\.12M\.[\s\S]*2 of 2 lots left this week/);assert.match(api.computeMarketHtml(),/<div class="cm-opts">[\s\S]*data-testid="sell-compute" onclick="sellCompute\(\)" disabled><b>Sell 1,000 H100h<\/b><small>\+\$0\.06M · 2 of 2 sales left this week/,'with no compute the sell button is disabled');
   api.buyCompute();assert.deepEqual([state.cashM,state.compute,state.marketLots,state.marketWeek],[.12,1000,1,1]);assert.match(state.feed[0],/^🛒 Bought 1,000 H100h for \$0\.08M in week 1\.$/);
   api.buyCompute();assert.deepEqual([state.cashM,state.compute,api.lotsLeft()],[.04,2000,0]);api.buyCompute();assert.equal(state.compute,2000,'only two lots a week');assert.match(api.computeMarketHtml(),/disabled[\s\S]*0 of 2 lots left/);
   state.day=22;assert.equal(api.lotsLeft(),2,'a new week brings two new lots');assert.match(api.computeMarketHtml(),/costs \$0\.07M, cheaper than usual[\s\S]*data-testid="buy-compute" onclick="buyCompute\(\)" disabled/,'too little cash disables the button');
   state.cashM=1;assert.equal(state.cheapWeeks,undefined,'week 1 was not cheap');api.buyCompute();assert.deepEqual([state.marketWeek,state.marketLots,state.compute,state.cheapWeeks],[4,1,3000,[4]]);api.buyCompute();assert.deepEqual(state.cheapWeeks,[4],'a cheap week counts once');
+  assert.deepEqual([api.sellPrice(1),api.sellPrice(22),api.sellPrice(29)],[.06,.05,.11],'selling earns $0.02M under the week\'s price');
+  state.day=29;const c0=state.compute,m0=state.cashM;api.sellCompute();assert.deepEqual([state.compute,Math.round((state.cashM-m0)*100)/100,state.sellLots,state.sellWeek],[c0-1000,.11,1,5]);assert.match(state.feed[0],/^💱 Sold 1,000 H100h for \$0\.11M in week 5\.$/);
+  api.sellCompute();api.sellCompute();assert.equal(state.compute,c0-2000,'two sales a week');assert.equal(api.salesLeft(),0);
+  state.day=43;state.compute=500;assert.equal(api.salesLeft(),2);api.sellCompute();assert.equal(state.compute,500,'no sale without 1,000 H100h');
   assert(mom.includes("const ex=document.querySelector('.game-shell .insight-trades');if(ex&&!document.querySelector('.game-shell .compute-market'))ex.insertAdjacentHTML('afterend',computeMarketHtml())"),'the market sits under the insight exchange');
-  assert(/\.compute-market button\{min-height:52px/.test(mcss),'the buy button is a large tap target')}
+  assert(/\.compute-market \.cm-opts button\{min-height:52px;display:grid;align-content:center;justify-items:start/.test(mcss),'market buttons are large tap targets with the label above its detail, specific enough to beat the shared panel button style')}
 {const mom=read('momentum.js'),mcss=read('momentum.css');const line=n=>{const i=mom.indexOf(n);assert(i>=0,n);return mom.slice(i,mom.indexOf('\n',i))};
   const src=[line('const SEASON_GOALS='),line('const SEASON_REWARD='),...['seasonOf','checkSeason','seasonGoal','seasonProgress','seasonHtml','claimSeason'].map(n=>grab(mom,n))].join('\n');
   const state={day:1,models:[],reputation:4,research:0,cashM:1,feed:[]};const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;
@@ -547,6 +552,25 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
   assert(mom.includes("(first.closest('.season-goal')||first).scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})"),'the jump respects reduced motion');
   assert(mom.includes("if(html)hud.insertAdjacentHTML('afterend',html)"),'the tray sits right under the header');
   assert(/\.decision-tray\{display:flex[^}]*min-height:48px/.test(mcss),'the tray is a full-width tap target')}
+{const mom=read('momentum.js'),mcss=read('momentum.css');const line=n=>{const i=mom.indexOf(n);assert(i>=0,n);return mom.slice(i,mom.indexOf('\n',i))};
+  const src=[line('const LAB_TIERS='),grab(mom,'labTier'),line('const SPECIALISTS='),...['specialistsOpen','hasSpecialist','specialistsHtml','hireSpecialist','specialistShipBonus'].map(n=>grab(mom,n)),line('const specialistCompleteRun='),line('completeRun=function(){const before=(state.models||[]).length;const out=specialistCompleteRun')].join('\n');
+  const state={day:3,reputation:4,cashM:1,research:0,compute:0,employees:10,models:[],feed:[]};let ships=0;const base=()=>{ships++;state.models.push({})};
+  const api=new Function('state','log','save','render','money','completeRun',`${src};return {specialistsOpen,specialistsHtml,hireSpecialist,ship:()=>completeRun()}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},v=>'$'+Number(v).toFixed(2)+'M',base);
+  assert.equal(api.specialistsOpen(),false,'a Garage startup cannot hire specialists yet');assert.equal(api.specialistsHtml(),'');api.hireSpecialist('pr');assert.equal(state.specialists,undefined);
+  state.reputation=5;assert.match(api.specialistsHtml(),/Research scientist<\/b><small>\$0\.60M · \+1 research insight per shipped model[\s\S]*Infra lead<\/b><small>\$0\.50M · \+2,000 H100h back per shipped model[\s\S]*PR lead<\/b><small>\$0\.40M · \+1 reputation per shipped model/);
+  api.ship();assert.deepEqual([ships,state.research,state.feed.length],[1,0,0],'with no specialists a ship adds nothing extra');
+  api.hireSpecialist('scientist');assert.deepEqual([state.cashM,state.employees,state.specialists.scientist],[.4,11,3]);assert.match(state.feed[0],/^🧑‍💼 Hired a research scientist for \$0\.60M: \+1 research insight per shipped model\.$/);
+  api.hireSpecialist('scientist');assert.equal(state.cashM,.4,'each specialist is hired once');api.hireSpecialist('infra');assert.equal(state.specialists.infra,undefined,'too little cash');assert.match(api.specialistsHtml(),/data-specialist="scientist"><b>Research scientist<\/b><small>Hired[\s\S]*data-testid="hire-infra" onclick="hireSpecialist\('infra'\)" disabled/);
+  api.hireSpecialist('pr');api.ship();assert.deepEqual([state.research,state.reputation,state.compute],[1,6,0]);assert.match(state.feed[0],/^🧑‍💼 Your specialists added \+1 research insight, \+1 reputation\.$/);
+  state.cashM=1;api.hireSpecialist('infra');api.ship();assert.deepEqual([state.research,state.reputation,state.compute],[2,7,2000]);
+  assert(mom.includes("anchor.insertAdjacentHTML('afterend',specialistsHtml())"),'specialists sit under the compute market');assert(/\.specialists \.sp-opts button,\.specialists \.sp-hired\{min-height:52px/.test(mcss))}
+{const mom=read('momentum.js');const line=n=>{const i=mom.indexOf(n);assert(i>=0,n);return mom.slice(i,mom.indexOf('\n',i))};
+  const src=[line('const SEASON_GOALS='),grab(mom,'seasonGoal'),grab(mom,'seasonProgress'),grab(mom,'recapSeasonLine'),line('const recapSeasonHtml='),line('weekRecapHtml=function')].join('\n');
+  const state={day:10,models:[{},{}],reputation:0,season:{n:1,models:1,reputation:0,claimed:false}};let base='<div class="week-recap"><dl></dl></div>';
+  const api=new Function('state','weekRecapHtml',`${src};return {recap:()=>weekRecapHtml()}`)(state,()=>base);
+  assert.equal(api.recap(),'<div class="week-recap"><dl></dl><p class="wr-season">Season 1: ship 2 models · 1 of 2 · 19 days left</p></div>');
+  state.models.push({});assert.match(api.recap(),/Season 1 goal met: claim the reward\.<\/p><\/div>$/);state.season.claimed=true;assert.match(api.recap(),/Season 1 reward claimed\./);
+  base='';assert.equal(api.recap(),'','no recap, no line')}
 console.log('run call streak checks passed');
 
 
