@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 28 December 2026 | 153 | 263 | #329 live at `449af29` (3:11 AM), #330 live at `3506ee0` (4:35 AM), #331 live at `407b518` (4:59 AM), #332 live at `e837c7b` (5:35 AM), #333 live at `fa90949` (6:00 AM), #334 live at `8bfe787` (6:25 AM), #335 live at `d040eb9` (7:02 AM), #336 live at `6daa332` (8:21 AM), #337 live at `cb07074` (8:35 AM), #338 live at `e9269d2` (9:34 AM), #339 live at `89b5b92` (10:16 AM), #340 live at `af28eae` (12:49 PM), #341 live at `e4dc875` (3:03 PM), #342 live at `fcbfe1b` (4:46 PM) |
+| 28 December 2026 | 174 | 301 | #329 live at `449af29` (3:11 AM), #330 live at `3506ee0` (4:35 AM), #331 live at `407b518` (4:59 AM), #332 live at `e837c7b` (5:35 AM), #333 live at `fa90949` (6:00 AM), #334 live at `8bfe787` (6:25 AM), #335 live at `d040eb9` (7:02 AM), #336 live at `6daa332` (8:21 AM), #337 live at `cb07074` (8:35 AM), #338 live at `e9269d2` (9:34 AM), #339 live at `89b5b92` (10:16 AM), #340 live at `af28eae` (12:49 PM), #341 live at `e4dc875` (3:03 PM), #342 live at `fcbfe1b` (4:46 PM), #343 live at `79aa3ba` (6:29 PM) |
 | 27 December 2026 | 0 | 0 | No builds; the build paused on the weekly usage limit from 26 December 10:36 AM to 28 December 3 AM |
 | 26 December 2026 | 130 | 221 | #316 live at `d6f75eb` (12:21 AM), #317 live at `964fde2` (12:45 AM), #318 live at `97fb220` (1:15 AM), #319 and #320 live at `b20bbe6` (2:21 AM), #321 live at `e0d0f39` (3:09 AM), #322 live at `4e3b848` (3:27 AM), #323 live at `06b57f9` (5:47 AM), #324 live at `7cf5adc` (6:17 AM), #325 live at `2d6ac05` (7:11 AM), #326 live at `6d63209` (7:51 AM), #327 live at `fe71bd0` (8:09 AM), #328 live at `691af26` (8:38 AM) |
 | 25 December 2026 | 287 | 485 | #288 and #289 live together at `4b34969` (9:05 AM), #290 live at `685068e` (9:28 AM), #291 live at `0653a3c` (9:51 AM), #292 live at `219984e` (10:13 AM), #293 live at `14269dd` (10:37 AM), #294 live at `5ab9df6` (11:02 AM), #295 live at `abafd05` (11:23 AM), #296 live at `1ce4e8b` (11:47 AM), #297 live at `0d12143` (12:09 PM), #298 live at `23d600a` (12:40 PM), #299 live at `211a262` (1:05 PM), #300 live at `fcfd342` (1:35 PM), #301 live at `28b11fa` (2:33 PM), #302 live at `0581b70` (3:21 PM), #303 live at `b9cef4a` (3:43 PM), #304 live at `fd3a27f` (4:13 PM), #305 live at `9531249` (4:36 PM), #306 live at `421ee64` (5:14 PM), #307 live at `1934680` (5:37 PM), #308 live at `7825870` (6:20 PM), #309 live at `00962e4` (7:40 PM), #310 live at `825d53a` (8:05 PM), #311 live at `65f6cda` (8:34 PM), #312 live at `da0f607` (8:55 PM), #313 live at `8f19261` (9:16 PM), #314 live at `84b4b5e` (9:36 PM), #315 live at `63d2c6b` (10:00 PM) |
@@ -27,6 +27,30 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
 
 ## 28 December 2026
+
+PR #343 (squash-merged as `79aa3ba`, Pages `build-info.json` showed `gitSha` 79aa3ba, deploy finished 6:29 PM Pacific).
+
+154. **Code Lab bug 700: a checkpoint plan that uses n/2 segments** · M · 2 · learning · PR #343
+155. **Code Lab bug 701: a loss forecast that rises with compute** · M · 2 · learning · PR #343
+156. **Code Lab bug 702: a KL-optimal reweighting that multiplies the reward by β** · M · 2 · learning · PR #343
+157. **Code Lab bug 703: a save-time plan that uses one node’s bandwidth** · M · 2 · learning · PR #343
+158. **Code Lab bug 704: a “95%” interval built with z = 1.645** · M · 2 · learning · PR #343
+159. **Code Lab bug 705: a batch limit that reserves one token of KV per sequence** · M · 2 · learning · PR #343
+160. **Code Lab bug 706: a byte budget that counts characters** · M · 2 · learning · PR #343
+161. **Realism audit: seven grounded cards for bugs 700 to 706** · S · 1 · learning · PR #343
+162. **Lab standing: seven named tiers from reputation, each paying insight once, on the header** · M · 2 · game · PR #343
+163. **Play-test B21: the job card after a launch explains the fixed bug** · S · 1 · learning · PR #343
+164. **API revenue: every paid API model earns $0.05M a week** · M · 2 · game · PR #343
+165. **Code Lab bug 707: an SGDR scheduler that adds T_mult to each period** · M · 2 · learning · PR #343
+166. **Code Lab bug 708: a cosine schedule that runs over twice the planned steps** · M · 2 · learning · PR #343
+167. **Code Lab bug 709: a PPO loss that adds the entropy bonus** · M · 2 · learning · PR #343
+168. **Code Lab bug 710: a network plan that reads Gb/s as GB/s** · M · 2 · learning · PR #343
+169. **Code Lab bug 711: a contamination check that matches 3-grams** · M · 2 · learning · PR #343
+170. **Code Lab bug 712: an acceptance estimate that sums max(p, q)** · M · 2 · learning · PR #343
+171. **Code Lab bug 713: an email redactor that replaces only the first address** · M · 2 · learning · PR #343
+172. **Realism audit: seven grounded cards for bugs 707 to 713** · S · 1 · learning · PR #343
+173. **Choice cards share one label size on wide screens** · S · 1 · game · PR #343
+174. **Weekly recap: a card sums up each finished week** · M · 2 · game · PR #343
 
 PR #342 (squash-merged as `fcbfe1b`, Pages `build-info.json` showed `gitSha` fcbfe1b, deploy finished 4:46 PM Pacific). A paired release: two Code Lab batches and a game batch.
 
