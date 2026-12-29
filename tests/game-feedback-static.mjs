@@ -950,6 +950,12 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   assert.equal(api.checkStudy(),false,'no fix today');st.codeLab.rewarded.b=20;assert.equal(api.checkStudy(),true);assert.equal(st.morale,3);assert.equal(st.studySessions,1);assert.equal(st.feed[0],'📖 Team study session: a Code Lab fix lifts morale to 3 of 5.');
   assert.equal(api.checkStudy(),false,'once a day');st.day=21;st.morale=5;st.codeLab.rewarded.c=21;assert.equal(api.checkStudy(),false,'a rested team needs no study');st.morale=4;assert.equal(api.checkStudy(),true);assert.equal(st.morale,5);
   assert.ok(mom.includes("'and morale comes back 1 a week, or 1 a day from a Code Lab fix.</small>'"));assert.ok(mom.includes("rows.push(['Team study sessions',Number(state.studySessions)||0])"))}
+{const mom=read('momentum.js');const line=k=>{const i=mom.indexOf(k);assert.ok(i>=0,k);return mom.slice(i,mom.indexOf('\n',i))};
+  let prog=4;const st={research:1,feed:[],season:{n:1,claimed:true}};const api=new Function('state','log','save','render','seasonGoal','seasonProgress',`${line('const STRETCH_INSIGHT=')};${grab(mom,'stretchNeed')};${grab(mom,'stretchHtml')};${grab(mom,'claimStretch')};return {stretchNeed,stretchHtml,claimStretch}`)(st,m=>st.feed.unshift(m),()=>{},()=>{},n=>['models',2,'Ship 2 models'],()=>prog);
+  assert.equal(api.stretchNeed(1),4);prog=3;assert.equal(api.claimStretch(),false,'not yet');assert.ok(api.stretchHtml().includes('Stretch goal: 3 of 4, double the target, for +2 insight'));assert.ok(!api.stretchHtml().includes('claim-stretch'));
+  prog=5;assert.ok(api.stretchHtml().includes('data-testid="claim-stretch"'));assert.ok(api.stretchHtml().includes('4 of 4'),'progress is capped at the target');assert.equal(api.claimStretch(),true);assert.equal(st.research,3);assert.equal(st.stretchesWon,1);assert.equal(st.feed[0],'🎯 Season 1 stretch goal met: +2 research insight.');
+  assert.equal(api.claimStretch(),false,'once a season');assert.ok(api.stretchHtml().includes('Stretch goal claimed too'));st.season={n:2,claimed:false};assert.equal(api.stretchHtml(),'','no stretch before the goal is claimed');
+  assert.ok(mom.includes("rows.push(['Stretch goals met',Number(state.stretchesWon)||0])"));assert.ok(read('momentum.css').includes('.season-goal .sg-stretch{'))}
 console.log('run call streak checks passed');
 
 

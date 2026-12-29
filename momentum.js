@@ -685,4 +685,13 @@ const studyCrunchHtml=crunchHtml;
 crunchHtml=function(r){const h=studyCrunchHtml(r);return h?h.replace('and morale comes back 1 a week.</small>','and morale comes back 1 a week, or 1 a day from a Code Lab fix.</small>'):h};
 const studyRecords=labRecords;
 labRecords=function(){const rows=studyRecords();rows.push(['Team study sessions',Number(state.studySessions)||0]);return rows};
+// Stretch goals: once a season goal is claimed, doubling it before the season ends pays +2 research insight.
+const STRETCH_INSIGHT=2;
+function stretchNeed(n){return seasonGoal(n)[1]*2}
+function stretchHtml(){const s=state.season;if(!s||!s.claimed)return '';if(s.stretch)return '<p class="sg-done">Stretch goal claimed too. A new goal comes with the next season.</p>';const need=stretchNeed(s.n),have=Math.min(need,seasonProgress());return `<p class="sg-stretch">Stretch goal: ${have} of ${need}, double the target, for +${STRETCH_INSIGHT} insight</p>${have>=need?'<button data-testid="claim-stretch" onclick="claimStretch()">Claim the stretch reward</button>':''}`}
+function claimStretch(){const s=state.season;if(!s||!s.claimed||s.stretch||seasonProgress()<stretchNeed(s.n))return false;s.stretch=true;state.research=(Number(state.research)||0)+STRETCH_INSIGHT;state.stretchesWon=(Number(state.stretchesWon)||0)+1;log(`🎯 Season ${s.n} stretch goal met: +${STRETCH_INSIGHT} research insight.`);save();render();return true}
+const stretchSeasonHtml=seasonHtml;
+seasonHtml=function(){const h=stretchSeasonHtml();return h&&state.season&&state.season.claimed?h.replace('<p class="sg-done">Claimed. A new goal comes with the next season.</p>','<p class="sg-done">Claimed.</p>'+stretchHtml()):h};
+const stretchRecords=labRecords;
+labRecords=function(){const rows=stretchRecords();rows.push(['Stretch goals met',Number(state.stretchesWon)||0]);return rows};
 ensureMomentum();save();render();
