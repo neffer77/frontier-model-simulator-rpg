@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 29 December 2026 | 169 | 281 | #347 live at `1692671` (12:30 AM), #348 live at `641fc48` (1:05 AM), #349 and #350 live together at `225bfcf` (3:20 AM), #351 live at `80cdadb` (4:31 AM), #352 live at `b005841` (5:39 AM), #353 live at `aef4df0` (6:45 AM), #354 live at `f7ee480` (7:28 AM), #355 live at `269c080` (8:15 AM), #356 live at `e366f21` (8:52 AM), #357 live at `0e6b3be` (9:33 AM), #358 and #359 live together at `51f988e` (11:18 AM) |
+| 29 December 2026 | 180 | 300 | #347 live at `1692671` (12:30 AM), #348 live at `641fc48` (1:05 AM), #349 and #350 live together at `225bfcf` (3:20 AM), #351 live at `80cdadb` (4:31 AM), #352 live at `b005841` (5:39 AM), #353 live at `aef4df0` (6:45 AM), #354 live at `f7ee480` (7:28 AM), #355 live at `269c080` (8:15 AM), #356 live at `e366f21` (8:52 AM), #357 live at `0e6b3be` (9:33 AM), #358 and #359 live together at `51f988e` (11:18 AM), #360 live at `fd2f2a5` (11:46 AM) |
 | 28 December 2026 | 246 | 430 | #329 live at `449af29` (3:11 AM), #330 live at `3506ee0` (4:35 AM), #331 live at `407b518` (4:59 AM), #332 live at `e837c7b` (5:35 AM), #333 live at `fa90949` (6:00 AM), #334 live at `8bfe787` (6:25 AM), #335 live at `d040eb9` (7:02 AM), #336 live at `6daa332` (8:21 AM), #337 live at `cb07074` (8:35 AM), #338 live at `e9269d2` (9:34 AM), #339 live at `89b5b92` (10:16 AM), #340 live at `af28eae` (12:49 PM), #341 live at `e4dc875` (3:03 PM), #342 live at `fcbfe1b` (4:46 PM), #343 live at `79aa3ba` (6:29 PM), #344 live at `5a6d02e` (7:10 PM), #345 live at `20254b7` (8:55 PM), #346 live at `8111232` (11:32 PM) |
 | 27 December 2026 | 0 | 0 | No builds; the build paused on the weekly usage limit from 26 December 10:36 AM to 28 December 3 AM |
 | 26 December 2026 | 130 | 221 | #316 live at `d6f75eb` (12:21 AM), #317 live at `964fde2` (12:45 AM), #318 live at `97fb220` (1:15 AM), #319 and #320 live at `b20bbe6` (2:21 AM), #321 live at `e0d0f39` (3:09 AM), #322 live at `4e3b848` (3:27 AM), #323 live at `06b57f9` (5:47 AM), #324 live at `7cf5adc` (6:17 AM), #325 live at `2d6ac05` (7:11 AM), #326 live at `6d63209` (7:51 AM), #327 live at `fe71bd0` (8:09 AM), #328 live at `691af26` (8:38 AM) |
@@ -230,6 +230,20 @@ PR #358 (squash-merged as `3390e58`) and PR #359 (squash-merged as `51f988e`) we
 167. **Code Lab bug 845: DuoAttention giving every head the short cache** · M · 2 · learning · PR #359
 168. **Code Lab bug 846: SoftDedup sampling common text most** · M · 2 · learning · PR #359
 169. **Realism audit: seven grounded cards for bugs 840 to 846** · S · 1 · learning · PR #359
+
+PR #360 (squash-merged as `fd2f2a5`, Pages `build-info.json` showed `gitSha` fd2f2a511c37ffe978c938d3659ad2104146defd, deploy finished 11:46 AM Pacific). Upkeep, not counted: the Code Lab realism cards file reached 302,694 bytes, so its last 300 cards moved to a second on-demand file that loads with the first, Claude's call under the owner's standing rule on build settings.
+
+170. **Code Lab edge: each bug fixed this week adds a league point, up to +3** · M · 2 · game · PR #360
+171. **The league card says what this week’s fixes add** · S · 1 · game · PR #360
+172. **Scholar honor for 50 Code Lab fixes, 28 honors in all** · S · 1 · game · PR #360
+173. **Code Lab bug 847: MARS correcting the gradient backward** · M · 2 · learning · PR #360
+174. **Code Lab bug 848: a layer that ignores the first layer’s values** · M · 2 · learning · PR #360
+175. **Code Lab bug 849: unlikelihood training that uses −log p** · M · 2 · learning · PR #360
+176. **Code Lab bug 850: DDP buckets in forward order** · M · 2 · learning · PR #360
+177. **Code Lab bug 851: an EvalPlus checker that reads only the base tests** · M · 2 · learning · PR #360
+178. **Code Lab bug 852: EAGLE-2 summing path confidences** · M · 2 · learning · PR #360
+179. **Code Lab bug 853: an inverted IFD score** · M · 2 · learning · PR #360
+180. **Realism audit: seven grounded cards for bugs 847 to 853** · S · 1 · learning · PR #360
 
 ## 28 December 2026
 

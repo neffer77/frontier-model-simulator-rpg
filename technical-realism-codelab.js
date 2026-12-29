@@ -1,6 +1,13 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      adan22:{title:'Xie et al. (2022): Adan, Adaptive Nesterov Momentum Algorithm for Faster Optimizing Deep Models',url:'https://arxiv.org/abs/2208.06677'},
+      cope24:{title:'Golovneva et al. (2024): Contextual Position Encoding, Learning to Count What’s Important',url:'https://arxiv.org/abs/2405.18719'},
+      humpback23:{title:'Li et al. (2023): Self-Alignment with Instruction Backtranslation',url:'https://arxiv.org/abs/2308.06259'},
+      swarm23:{title:'Ryabinin et al. (2023): SWARM Parallelism, Training Large Models Can Be Surprisingly Communication-Efficient',url:'https://arxiv.org/abs/2301.11913'},
+      bbh22:{title:'Suzgun et al. (2022): Challenging BIG-Bench Tasks and Whether Chain-of-Thought Can Solve Them',url:'https://arxiv.org/abs/2210.09261'},
+      pyramidkv24:{title:'Cai et al. (2024): PyramidKV, Dynamic KV Cache Compression based on Pyramidal Information Funneling',url:'https://arxiv.org/abs/2406.02069'},
+      wrap24:{title:'Maini et al. (2024): Rephrasing the Web, A Recipe for Compute and Data-Efficient Language Modeling',url:'https://arxiv.org/abs/2401.16380'},
       mars24:{title:'Yuan et al. (2024): MARS, Unleashing the Power of Variance Reduction for Training Large Models',url:'https://arxiv.org/abs/2411.10438'},
       resformer24:{title:'Zhou et al. (2024): Value Residual Learning For Alleviating Attention Concentration In Transformers',url:'https://arxiv.org/abs/2410.17897'},
       unlikelihood19:{title:'Welleck et al. (2019): Neural Text Generation with Unlikelihood Training',url:'https://arxiv.org/abs/1908.04319'},
