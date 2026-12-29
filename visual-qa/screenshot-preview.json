@@ -1,4 +1,4 @@
 {
-  "keys": ["*"],
-  "focus": [".license-offer", ".lab-league", ".lab-hq", ".code-lab"]
+  "keys": ["wide/realism-audit", "wide/run-archive", "desktop/run-archive", "phone-portrait/run-archive"],
+  "focus": [".lab-league"]
 }
