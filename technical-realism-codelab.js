@@ -1,6 +1,13 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      kendall18:{title:'Kendall, Gal and Cipolla (2018): Multi-Task Learning Using Uncertainty to Weigh Losses for Scene Geometry and Semantics',url:'https://arxiv.org/abs/1705.07115'},
+      liebel18:{title:'Liebel and Körner (2018): Auxiliary Tasks in Multi-task Learning',url:'https://arxiv.org/abs/1805.06334'},
+      smith18:{title:'Smith et al. (2018): Don’t Decay the Learning Rate, Increase the Batch Size',url:'https://arxiv.org/abs/1711.00489'},
+      espeholt18:{title:'Espeholt et al. (2018): IMPALA, Scalable Distributed Deep-RL with Importance Weighted Actor-Learner Architectures',url:'https://arxiv.org/abs/1802.01561'},
+      munos16:{title:'Munos et al. (2016): Safe and Efficient Off-Policy Reinforcement Learning',url:'https://arxiv.org/abs/1606.02647'},
+      gneiting07:{title:'Gneiting and Raftery (2007): Strictly Proper Scoring Rules, Prediction, and Estimation',url:'https://doi.org/10.1198/016214506000001437'},
+      dclm24:{title:'Li et al. (2024): DataComp-LM, In Search of the Next Generation of Training Sets for Language Models',url:'https://arxiv.org/abs/2406.11794'},
       duchi11:{title:'Duchi, Hazan and Singer (2011): Adaptive Subgradient Methods for Online Learning and Stochastic Optimization',url:'https://jmlr.org/papers/v12/duchi11a.html'},
       gorbatovski24:{title:'Gorbatovski et al. (2024): Learn Your Reference Model for Real Good Alignment',url:'https://arxiv.org/abs/2404.09656'},
       megascale24:{title:'Jiang et al. (2024): MegaScale, Scaling Large Language Model Training to More Than 10,000 GPUs',url:'https://arxiv.org/abs/2402.15627'},
@@ -1118,6 +1125,13 @@
       {domain:'Length-normalized choice',status:'grounded',claim:'acc_norm scores each multiple-choice option by log-likelihood divided by its length.',note:'The benchmark in the Code Lab bug is illustrative.',sources:['lmeval','lmevalh']},
       {domain:'Int4 scale',status:'grounded',claim:'Symmetric int4 codes run from −8 to 7, so the scale maps max|w| to 7.',note:'The model in the Code Lab bug is illustrative.',sources:['gptq','qlora']},
       {domain:'Repeated lines',status:'grounded',claim:'Web pipelines drop lines or paragraphs that repeat across many documents as boilerplate.',note:'The pages in the Code Lab bug are illustrative.',sources:['ccnet20','penedo23']},
+      {domain:'Uncertainty weighting',status:'grounded',claim:'Uncertainty weighting scales each task loss by a learned exp(−s) and adds s so the weights cannot collapse.',note:'The model in the Code Lab bug is illustrative.',sources:['kendall18','liebel18']},
+      {domain:'Batch-size ramp',status:'grounded',claim:'GPT-3 ramped its batch from 32k tokens to the full size over the first 4 to 12 billion tokens, then held it.',note:'The run in the Code Lab bug is illustrative.',sources:['gpt3','smith18']},
+      {domain:'Truncated IS weight',status:'grounded',claim:'V-trace truncates importance weights at a constant to keep off-policy corrections stable.',note:'The trainer in the Code Lab bug is illustrative.',sources:['espeholt18','munos16']},
+      {domain:'Scaling efficiency',status:'grounded',claim:'Parallel efficiency is the speedup divided by the number of processors, T₁ / (N · T_N).',note:'The cluster in the Code Lab bug is illustrative.',sources:['amdahl67','gustafson88']},
+      {domain:'Brier skill score',status:'grounded',claim:'A skill score compares a forecast’s Brier score with a reference: 1 − BS / BS_ref.',note:'The leaderboard in the Code Lab bug is illustrative.',sources:['brier50','gneiting07']},
+      {domain:'Weight memory',status:'grounded',claim:'Weights take parameters × bits / 8 bytes, about 140 GB for 70B parameters at 16 bits.',note:'The planner in the Code Lab bug is illustrative.',sources:['llmint8','pope23']},
+      {domain:'Top-share cutoff',status:'grounded',claim:'DCLM-Baseline keeps the top 10% of documents by a fastText quality score.',note:'The pool in the Code Lab bug is illustrative.',sources:['dclm24','fineweb24']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
