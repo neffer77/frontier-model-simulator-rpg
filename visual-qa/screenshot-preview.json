@@ -3,20 +3,7 @@
     "*"
   ],
   "focus": [
-    ".realism-grid>.realism-card:nth-child(724)",
-    ".realism-grid>.realism-card:nth-child(725)",
-    ".realism-grid>.realism-card:nth-child(726)",
-    ".realism-grid>.realism-card:nth-child(727)",
-    ".realism-grid>.realism-card:nth-child(728)",
-    ".realism-grid>.realism-card:nth-child(729)",
-    ".realism-grid>.realism-card:nth-child(730)",
-    ".realism-grid>.realism-card:nth-child(731)",
-    ".realism-grid>.realism-card:nth-child(732)",
-    ".realism-grid>.realism-card:nth-child(733)",
-    ".realism-grid>.realism-card:nth-child(734)",
-    ".realism-grid>.realism-card:nth-child(735)",
-    ".realism-grid>.realism-card:nth-child(736)",
-    ".realism-grid>.realism-card:nth-child(737)",
-    ".compute-market"
+    ".compute-market",
+    ".specialists"
   ]
 }
