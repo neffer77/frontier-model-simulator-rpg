@@ -24,6 +24,7 @@ function fixture(overrides={}){
   vm.runInContext(fs.readFileSync('frontier-learning-library-3.js','utf8'),context,{filename:'frontier-learning-library-3.js'});
   vm.runInContext(fs.readFileSync('frontier-learning-library-4.js','utf8'),context,{filename:'frontier-learning-library-4.js'});
   vm.runInContext(fs.readFileSync('frontier-learning-library-5.js','utf8'),context,{filename:'frontier-learning-library-5.js'});
+  vm.runInContext(fs.readFileSync('frontier-learning-library-6.js','utf8'),context,{filename:'frontier-learning-library-6.js'});
   vm.runInContext(fs.readFileSync('frontier-learning-library.js','utf8'),context,{filename:'frontier-learning-library.js'});
   vm.runInContext(fs.readFileSync('frontier-learning.js','utf8'),context,{filename:'frontier-learning.js'});
   return {context,storage,events,navigations};
