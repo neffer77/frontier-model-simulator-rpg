@@ -213,4 +213,14 @@ const fundingTierCheck=checkLabTier;
 checkLabTier=function(){const before=Number(state.tierSeen)||0,had=Number.isFinite(Number(state.tierSeen)),paid=fundingTierCheck();if(paid&&had&&state.tierSeen>before&&state.tierSeen>=2)state.fundingOffer=fundingOffer(state.tierSeen);return paid};
 const fundingRender=render;
 render=function(){fundingRender();if(!state.started||!state.fundingOffer)return;const goals=document.querySelector('.game-shell .week-goals');if(goals&&!document.querySelector('.game-shell .funding-offer'))goals.insertAdjacentHTML('afterend',fundingHtml())};
+// Compute market: the price of 1,000 H100h moves each week. Buy up to two lots a week, so a cheap week is worth catching.
+const COMPUTE_PRICES=[.08,.12,.1,.07,.13,.09,.11,.06];
+const COMPUTE_LOTS_PER_WEEK=2;
+function computePrice(day){return COMPUTE_PRICES[(weekNumber(day)-1)%COMPUTE_PRICES.length]}
+function computeMood(p){return p<=.07?'cheap':p>=.12?'pricey':'usual'}
+function lotsLeft(){const w=weekNumber(state.day);return state.marketWeek===w?Math.max(0,COMPUTE_LOTS_PER_WEEK-(Number(state.marketLots)||0)):COMPUTE_LOTS_PER_WEEK}
+function computeMarketHtml(){const p=computePrice(state.day),mood=computeMood(p),left=lotsLeft(),cash=Number(state.cashM)||0,can=left>0&&cash>=p;const next=computePrice((Number(state.day)||1)+7);return `<div class="compute-market" data-market="${mood}"><div class="cm-head"><b>Compute market</b><span>Week ${weekNumber(state.day)}: 1,000 H100h costs ${money(p)}, ${mood==='usual'?'about the usual price':mood==='cheap'?'cheaper than usual':'more than usual'}. Next week ${money(next)}.</span></div><button data-testid="buy-compute" onclick="buyCompute()"${can?'':' disabled'}><b>Buy 1,000 H100h</b><small>${money(p)} · ${left} of ${COMPUTE_LOTS_PER_WEEK} lots left this week</small></button></div>`}
+function buyCompute(){const p=computePrice(state.day),w=weekNumber(state.day);if(lotsLeft()<1||(Number(state.cashM)||0)<p)return;if(state.marketWeek!==w){state.marketWeek=w;state.marketLots=0}state.marketLots=(Number(state.marketLots)||0)+1;state.cashM=Math.round(((Number(state.cashM)||0)-p)*100)/100;state.compute=(Number(state.compute)||0)+1000;log(`🛒 Bought 1,000 H100h for ${money(p)} in week ${w}.`);save();render()}
+const marketRender=render;
+render=function(){marketRender();if(!state.started)return;const ex=document.querySelector('.game-shell .insight-trades');if(ex&&!document.querySelector('.game-shell .compute-market'))ex.insertAdjacentHTML('afterend',computeMarketHtml())};
 ensureMomentum();save();render();
