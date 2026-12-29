@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "dfc2f3ca6cede36b8ec051607dc427dd6549beac",
+  "main_sha": "7742935f357e26b0e550d8e6502beba9bcb17116",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "dfc2f3ca6cede36b8ec051607dc427dd6549beac",
+  "latest_deployed_sha": "7742935f357e26b0e550d8e6502beba9bcb17116",
   "items": [
     {
       "id": "P5.0",
@@ -2169,6 +2169,17 @@
         "PR #361: comeback weeks pay +1 reputation, maxed Code Lab edge weeks are counted, a Sharp edge honor, the edge in the weekly recap, and Code Lab bugs 854 to 860 with seven realism cards",
         "Claude reviewed 75 changed captures",
         "Live on Pages at dfc2f3c (deploy finished 20:32 UTC, 12:32 PM Pacific)"
+      ]
+    },
+    {
+      "id": "MIX.finales-bugs-861-874",
+      "status": "verified",
+      "verified_sha": "7742935f357e26b0e550d8e6502beba9bcb17116",
+      "blockers": [],
+      "evidence": [
+        "PR #362: season finale weeks pay double league prizes, a finale rally lifts the Code Lab edge cap to +5, a finale preview line, a Finisher honor and a finales-won record, and Code Lab bugs 861 to 874 with fourteen realism cards",
+        "Claude reviewed 75 changed captures",
+        "Live on Pages at 7742935 (deploy finished 21:10 UTC, 1:10 PM Pacific)"
       ]
     }
   ]
