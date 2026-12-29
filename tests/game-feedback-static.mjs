@@ -665,6 +665,16 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   api.offerContract();assert.equal(state.contract.week,9);api.answerContract('pass');assert.equal(state.contract,null);state.day=59;assert.equal(api.offerContract(),false,'a passed week does not offer again');
   state.day=78;api.offerContract();state.day=85;api.offerContract();assert.equal(state.contract,null,'an unanswered offer expires after its week');
   assert(mom.includes("DECISION_SELECTORS.push('.contract-offer');"),'an open offer counts as a waiting decision');assert(/\.contract \.le-opts button\{min-height:52px/.test(mcss))}
+{const mom=read('momentum.js'),mcss=read('momentum.css');const line=k=>{const i=mom.indexOf(k);return mom.slice(i,mom.indexOf('\n',i))};
+  const src=[line('const LAB_TIERS='),grab(mom,'labTier'),line('const LAB_UPGRADES='),grab(mom,'hasUpgrade'),line('const SPECIALISTS='),grab(mom,'hasSpecialist'),grab(mom,'isPromoted'),line('const PARTNERS='),grab(mom,'labHqParts'),grab(mom,'labHqSvg'),grab(mom,'labHqHtml')].join('\n');
+  const make=st=>new Function('state',`${src};return {labHqParts,labHqHtml}`)(st);
+  let html=make({reputation:0}).labHqHtml();assert.match(html,/<div class="lab-hq" data-hq-tier="0" role="img" aria-label="Your lab: Garage startup · 0 of 3 upgrades · 0 specialists">/);assert.doesNotMatch(html,/hq-win|data-hq="/,'a garage has no windows, wings or people');assert.match(html,/<p class="hq-cap">Garage startup · 0 of 3 upgrades · 0 specialists<\/p><\/div>$/);
+  html=make({reputation:15,upgrades:{evals:1},specialists:{scientist:1}}).labHqHtml();assert.match(html,/data-hq-tier="2"/);assert.match(html,/data-hq="evals"/);assert.doesNotMatch(html,/data-hq="cluster"|data-hq="comms"/);assert.equal((html.match(/class="hq-person"/g)||[]).length,1);assert.match(html,/Rising lab · 1 of 3 upgrades · 1 specialist</);
+  const big={reputation:130,upgrades:{cluster:1,evals:1,comms:1},specialists:{scientist:1,infra:1,pr:1},promoted:{infra:1},partner:'cloud'};const hq=make(big);html=hq.labHqHtml();
+  for(const k of ['cluster','evals','comms','partner'])assert.match(html,new RegExp(`data-hq="${k}"`));assert.equal((html.match(/hq-person senior/g)||[]).length,1,'a promoted specialist stands out');assert.equal((html.match(/class="hq-win"/g)||[]).length,20,'a Field leader has four rows of five windows');
+  const nums=[...html.matchAll(/(?:x|cx|y|cy)="(-?[\d.]+)"/g)].map(m=>Number(m[1]));assert(nums.every(v=>v>=0&&v<=320),'every shape stays inside the drawing');assert(/Field leader · 3 of 3 upgrades · 3 specialists · /.test(html));
+  const main=html.match(/class="hq-main" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/).slice(1).map(Number);assert.deepEqual(main,[88,18,144,66],'the main building grows with the standing');
+  assert(mom.includes("title.insertAdjacentHTML('afterend',labHqHtml())"),'the lab sits under the models panel title');assert(/\.lab-hq svg\{display:block;width:100%;height:auto;max-height:110px\}/.test(mcss))}
 console.log('run call streak checks passed');
 
 
