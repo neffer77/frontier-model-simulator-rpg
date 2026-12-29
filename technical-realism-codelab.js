@@ -1,6 +1,14 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      galore24:{title:'Zhao et al. (2024): GaLore, Memory-Efficient LLM Training by Gradient Low-Rank Projection',url:'https://arxiv.org/abs/2403.03507'},
+      ye24diff:{title:'Ye et al. (2024): Differential Transformer',url:'https://arxiv.org/abs/2410.05258'},
+      gulcehre23:{title:'Gulcehre et al. (2023): Reinforced Self-Training (ReST) for Language Modeling',url:'https://arxiv.org/abs/2308.08998'},
+      singh24rest:{title:'Singh et al. (2024): Beyond Human Data, Scaling Self-Training for Problem-Solving with Language Models',url:'https://arxiv.org/abs/2312.06585'},
+      qi24zb:{title:'Qi et al. (2024): Zero Bubble Pipeline Parallelism',url:'https://arxiv.org/abs/2401.10241'},
+      jimenez24:{title:'Jimenez et al. (2024): SWE-bench, Can Language Models Resolve Real-World GitHub Issues?',url:'https://arxiv.org/abs/2310.06770'},
+      li24eagle:{title:'Li et al. (2024): EAGLE, Speculative Sampling Requires Rethinking Feature Uncertainty',url:'https://arxiv.org/abs/2401.15077'},
+      xie23dsir:{title:'Xie et al. (2023): Data Selection for Language Models via Importance Resampling',url:'https://arxiv.org/abs/2302.03169'},
       dettmers22:{title:'Dettmers et al. (2022): 8-bit Optimizers via Block-wise Quantization',url:'https://arxiv.org/abs/2110.02861'},
       rame24warm:{title:'Ramé et al. (2024): WARM, On the Benefits of Weight Averaged Reward Models',url:'https://arxiv.org/abs/2401.12187'},
       zhou23ifeval:{title:'Zhou et al. (2023): Instruction-Following Evaluation for Large Language Models',url:'https://arxiv.org/abs/2311.07911'},
@@ -1227,6 +1235,13 @@
       {domain:'IFEval loose',status:'grounded',claim:'IFEval’s loose accuracy passes a response if any transformed variant passes the check.',note:'The scorer in the Code Lab bug is illustrative.',sources:['zhou23ifeval','instructgpt']},
       {domain:'Medusa heads',status:'grounded',claim:'Medusa’s k-th extra head predicts the token at position t + k + 1.',note:'The trainer in the Code Lab bug is illustrative.',sources:['cai24medusa','chen23spec']},
       {domain:'C4 policy lines',status:'grounded',claim:'C4 removed lines containing boilerplate policy phrases such as “terms of use” and “uses cookies”.',note:'The filter in the Code Lab bug is illustrative.',sources:['raffel20','dodge21']},
+      {domain:'GaLore basis',status:'grounded',claim:'GaLore projects gradients onto the top r singular vectors of the gradient and keeps optimizer state in that subspace.',note:'The run in the Code Lab bug is illustrative.',sources:['galore24','lora']},
+      {domain:'Diff attention',status:'grounded',claim:'Differential attention subtracts a second softmax attention map, scaled by a learned λ, from the first.',note:'The run in the Code Lab bug is illustrative.',sources:['ye24diff','vaswani']},
+      {domain:'ReST filter',status:'grounded',claim:'ReST fine-tunes on policy samples whose reward is at or above a rising threshold.',note:'The run in the Code Lab bug is illustrative.',sources:['gulcehre23','singh24rest']},
+      {domain:'Zero Bubble H1',status:'grounded',claim:'Zero Bubble splits backward into input and weight gradients, and ZB-H1 cuts the bubble to (p − 1)(F + B − W).',note:'The planner in the Code Lab bug is illustrative.',sources:['qi24zb','narayanan21']},
+      {domain:'SWE-bench resolve',status:'grounded',claim:'SWE-bench counts a task as resolved only when both its FAIL_TO_PASS and PASS_TO_PASS tests pass.',note:'The harness in the Code Lab bug is illustrative.',sources:['jimenez24','codex']},
+      {domain:'EAGLE input',status:'grounded',claim:'EAGLE drafts features from the target’s feature at step t and the token sampled at step t + 1.',note:'The run in the Code Lab bug is illustrative.',sources:['li24eagle','specdec']},
+      {domain:'DSIR weights',status:'grounded',claim:'DSIR weights raw documents by p_target(x) / p_raw(x) from hashed n-gram models and resamples by those weights.',note:'The selection in the Code Lab bug is illustrative.',sources:['xie23dsir','dclm24']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
