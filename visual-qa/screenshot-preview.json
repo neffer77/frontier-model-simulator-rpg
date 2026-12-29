@@ -1,23 +1,4 @@
 {
-  "keys": [
-    "*"
-  ],
-  "focus": [
-    ".realism-grid>.realism-card:nth-child(710)",
-    ".realism-grid>.realism-card:nth-child(711)",
-    ".realism-grid>.realism-card:nth-child(712)",
-    ".realism-grid>.realism-card:nth-child(713)",
-    ".realism-grid>.realism-card:nth-child(714)",
-    ".realism-grid>.realism-card:nth-child(715)",
-    ".realism-grid>.realism-card:nth-child(716)",
-    ".realism-grid>.realism-card:nth-child(717)",
-    ".realism-grid>.realism-card:nth-child(718)",
-    ".realism-grid>.realism-card:nth-child(719)",
-    ".realism-grid>.realism-card:nth-child(720)",
-    ".realism-grid>.realism-card:nth-child(721)",
-    ".realism-grid>.realism-card:nth-child(722)",
-    ".realism-grid>.realism-card:nth-child(723)",
-    ".tech.panel",
-    ".season-goal"
-  ]
+  "keys": ["phone-portrait/route-code-lab", "phone-portrait/company-early", "phone-portrait/route-training"],
+  "focus": [".race-line", ".tier-ship"]
 }
