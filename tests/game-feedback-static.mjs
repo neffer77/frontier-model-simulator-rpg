@@ -713,6 +713,10 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   assert.equal(api.fullTeam(),false);assert.equal(api.payTeamBonus(),false,'two specialists pay no team bonus');
   state.specialists.pr=1;assert.equal(api.payTeamBonus(),false,'the week the team completes only starts the count');assert.equal(state.teamBonusWeek,1);
   state.day=22;assert.equal(api.payTeamBonus(),true);assert.equal(state.research,3,'three weeks later pays three');assert.match(state.feed[0],/^🧑‍💼 Your full specialist team added \+3 research insight for week 4\.$/);assert.equal(api.payTeamBonus(),false,'once a week')}
+{const mom=read('momentum.js');const f=new Function(`${grab(mom,'visitDotsHtml')};return visitDotsHtml`)();
+  let h=f(3);assert.equal((h.match(/class="on/g)||[]).length,3);assert.match(h,/aria-label="Return day 3 of 7 toward the \+3 day"/);assert.equal((h.match(/ big"/g)||[]).length,1,'the seventh dot is the big one');
+  assert.equal((f(7).match(/class="on/g)||[]).length,7);assert.equal((f(8).match(/class="on/g)||[]).length,1,'day 8 starts a new week of dots');
+  assert(mom.includes("return h.replace(/<\\/div>$/,visitDotsHtml(state.returnVisit.n)+'</div>')"))}
 console.log('run call streak checks passed');
 
 

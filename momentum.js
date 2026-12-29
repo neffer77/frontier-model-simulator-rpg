@@ -381,4 +381,8 @@ function fullTeam(){return SPECIALISTS.every(s=>hasSpecialist(s[0]))}
 function payTeamBonus(){const w=weekNumber(state.day);if(!fullTeam()){return false}const last=Number(state.teamBonusWeek);if(!Number.isFinite(last)){state.teamBonusWeek=w;return false}if(w<=last)return false;const weeks=w-last;state.teamBonusWeek=w;state.research=(Number(state.research)||0)+weeks;log(`🧑‍💼 Your full specialist team added +${weeks} research insight for week ${w}.`);return true}
 const teamRender=render;
 render=function(){if(state.started&&payTeamBonus())save();teamRender();if(!state.started||!fullTeam())return;const head=document.querySelector('.game-shell .specialists .sp-head span');if(head&&!head.dataset.team){head.dataset.team='1';head.textContent='Full team: +1 research insight every week, on top of what each adds per ship.'}};
+// The welcome-back card shows the week of return days as seven dots, the seventh marked as the +3 day.
+function visitDotsHtml(n){const pos=((Number(n)||1)-1)%7+1;let d='';for(let i=1;i<=7;i++)d+=`<i class="${i<=pos?'on':''}${i===7?' big':''}"></i>`;return `<div class="rv-dots" role="img" aria-label="Return day ${pos} of 7 toward the +3 day">${d}</div>`}
+const dotsVisitHtml=returnVisitHtml;
+returnVisitHtml=function(){const h=dotsVisitHtml();if(!h||!state.returnVisit)return h;return h.replace(/<\/div>$/,visitDotsHtml(state.returnVisit.n)+'</div>')};
 ensureMomentum();save();render();
