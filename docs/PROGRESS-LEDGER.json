@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "af0fc42fee30833b6362fea2de40cbfaa5c58b9d",
+  "main_sha": "3e3a76d37080bdb64760d524b721c621fdebb18c",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "af0fc42fee30833b6362fea2de40cbfaa5c58b9d",
+  "latest_deployed_sha": "3e3a76d37080bdb64760d524b721c621fdebb18c",
   "items": [
     {
       "id": "P5.0",
@@ -2191,6 +2191,17 @@
         "PR #363: the Premier division with a 50% bonus on weekly league prizes, a Top flight honor, finale results kept in the lab story and season recap, and Code Lab bugs 875 to 881 with seven realism cards",
         "Claude reviewed 75 changed captures",
         "Live on Pages at af0fc42 (deploy finished 21:34 UTC, 1:34 PM Pacific)"
+      ]
+    },
+    {
+      "id": "MIX.field-milestones-bugs-882-888",
+      "status": "verified",
+      "verified_sha": "3e3a76d37080bdb64760d524b721c621fdebb18c",
+      "blockers": [],
+      "evidence": [
+        "PR #364: field milestones pay +1 insight every 25 Code Lab fixes in a field, a Polymath honor, milestones in records and the lab story, and Code Lab bugs 882 to 888 with seven realism cards",
+        "Claude reviewed 75 changed captures",
+        "Live on Pages at 3e3a76d (deploy finished 21:57 UTC, 1:57 PM Pacific)"
       ]
     }
   ]
