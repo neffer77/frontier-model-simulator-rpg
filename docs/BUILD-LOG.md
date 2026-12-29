@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 29 December 2026 | 144 | 240 | #347 live at `1692671` (12:30 AM), #348 live at `641fc48` (1:05 AM), #349 and #350 live together at `225bfcf` (3:20 AM), #351 live at `80cdadb` (4:31 AM), #352 live at `b005841` (5:39 AM), #353 live at `aef4df0` (6:45 AM), #354 live at `f7ee480` (7:28 AM), #355 live at `269c080` (8:15 AM), #356 live at `e366f21` (8:52 AM), #357 live at `0e6b3be` (9:33 AM) |
+| 29 December 2026 | 169 | 281 | #347 live at `1692671` (12:30 AM), #348 live at `641fc48` (1:05 AM), #349 and #350 live together at `225bfcf` (3:20 AM), #351 live at `80cdadb` (4:31 AM), #352 live at `b005841` (5:39 AM), #353 live at `aef4df0` (6:45 AM), #354 live at `f7ee480` (7:28 AM), #355 live at `269c080` (8:15 AM), #356 live at `e366f21` (8:52 AM), #357 live at `0e6b3be` (9:33 AM), #358 and #359 live together at `51f988e` (11:18 AM) |
 | 28 December 2026 | 246 | 430 | #329 live at `449af29` (3:11 AM), #330 live at `3506ee0` (4:35 AM), #331 live at `407b518` (4:59 AM), #332 live at `e837c7b` (5:35 AM), #333 live at `fa90949` (6:00 AM), #334 live at `8bfe787` (6:25 AM), #335 live at `d040eb9` (7:02 AM), #336 live at `6daa332` (8:21 AM), #337 live at `cb07074` (8:35 AM), #338 live at `e9269d2` (9:34 AM), #339 live at `89b5b92` (10:16 AM), #340 live at `af28eae` (12:49 PM), #341 live at `e4dc875` (3:03 PM), #342 live at `fcbfe1b` (4:46 PM), #343 live at `79aa3ba` (6:29 PM), #344 live at `5a6d02e` (7:10 PM), #345 live at `20254b7` (8:55 PM), #346 live at `8111232` (11:32 PM) |
 | 27 December 2026 | 0 | 0 | No builds; the build paused on the weekly usage limit from 26 December 10:36 AM to 28 December 3 AM |
 | 26 December 2026 | 130 | 221 | #316 live at `d6f75eb` (12:21 AM), #317 live at `964fde2` (12:45 AM), #318 live at `97fb220` (1:15 AM), #319 and #320 live at `b20bbe6` (2:21 AM), #321 live at `e0d0f39` (3:09 AM), #322 live at `4e3b848` (3:27 AM), #323 live at `06b57f9` (5:47 AM), #324 live at `7cf5adc` (6:17 AM), #325 live at `2d6ac05` (7:11 AM), #326 live at `6d63209` (7:51 AM), #327 live at `fe71bd0` (8:09 AM), #328 live at `691af26` (8:38 AM) |
@@ -202,6 +202,34 @@ PR #357 (squash-merged as `0e6b3be`, Pages `build-info.json` showed `gitSha` 0e6
 142. **Code Lab bug 831: a Jamba plan that gives every layer a KV cache** · M · 2 · learning · PR #357
 143. **Code Lab bug 832: a Magpie prompt that closes the user turn** · M · 2 · learning · PR #357
 144. **Realism audit: seven grounded cards for bugs 826 to 832** · S · 1 · learning · PR #357
+
+PR #358 (squash-merged as `3390e58`) and PR #359 (squash-merged as `51f988e`) went live together: #358's own deploy stopped at the release check when a save-migration test found the rebuilt state layers missing 120 ms after load, though the same test passed on its PR. #359 makes that test wait up to 5 seconds for the layers and name any that stay missing; the assertion is unchanged. Pages `build-info.json` showed `gitSha` 51f988e1c6ba8db5461c590fabfdfe2f646b958c, deploy finished 11:18 AM Pacific. Claude's screenshot review caught the Rival tag pushing a score onto its own line on phones and the rival line leaving a word alone; both were fixed before merge.
+
+145. **Season rivals: each season names a league lab to beat, and finishing ahead of it pays +2 insight** · M · 2 · game · PR #358
+146. **The league card tags your rival and says what beating it pays** · S · 1 · game · PR #358
+147. **The league card counts weeks at the top in a row** · S · 1 · game · PR #358
+148. **Rivalry honor for three seasons ahead of your rival, 27 honors in all** · S · 1 · game · PR #358
+149. **Lab records count season rivals beaten** · S · 1 · game · PR #358
+150. **Code Lab bug 833: SPAM comparing g² with v alone** · M · 2 · learning · PR #358
+151. **Code Lab bug 834: Native Sparse Attention adding its branches ungated** · M · 2 · learning · PR #358
+152. **Code Lab bug 835: a Coconut latent step that decodes a token** · M · 2 · learning · PR #358
+153. **Code Lab bug 836: Streaming DiLoCo syncing every fragment at once** · M · 2 · learning · PR #358
+154. **Code Lab bug 837: a SimpleQA F-score that takes the arithmetic mean** · M · 2 · learning · PR #358
+155. **Code Lab bug 838: a Quest page bound that ignores the min keys** · M · 2 · learning · PR #358
+156. **Code Lab bug 839: RegMix picking the highest predicted loss** · M · 2 · learning · PR #358
+157. **Realism audit: seven grounded cards for bugs 833 to 839** · S · 1 · learning · PR #358
+158. **Passing your season rival during a week pays +1 insight** · M · 2 · game · PR #359
+159. **The rival line on the league card shows the gap to your rival** · S · 1 · game · PR #359
+160. **The season recap shows how the rivalry ended** · S · 1 · game · PR #359
+161. **Lab records keep your longest lead streak** · S · 1 · game · PR #359
+162. **Code Lab bug 840: PiSSA keeping W as the frozen base** · M · 2 · learning · PR #359
+163. **Code Lab bug 841: RetNet heads that forget almost everything** · M · 2 · learning · PR #359
+164. **Code Lab bug 842: PRIME rewards that ignore the reference** · M · 2 · learning · PR #359
+165. **Code Lab bug 843: PipeDream backpropagating with the latest weights** · M · 2 · learning · PR #359
+166. **Code Lab bug 844: a LongBench harness that keeps only the start** · M · 2 · learning · PR #359
+167. **Code Lab bug 845: DuoAttention giving every head the short cache** · M · 2 · learning · PR #359
+168. **Code Lab bug 846: SoftDedup sampling common text most** · M · 2 · learning · PR #359
+169. **Realism audit: seven grounded cards for bugs 840 to 846** · S · 1 · learning · PR #359
 
 ## 28 December 2026
 

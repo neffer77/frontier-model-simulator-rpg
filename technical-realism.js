@@ -84,13 +84,15 @@
     {domain:'Dedicated AI safety / security',status:'gap',claim:'The current live main runtime does not load dedicated AI-safety or security gameplay modules.',note:'This audit does not claim coverage for systems that are absent from the live runtime. Those modules require a separate fact-check when they are integrated.',sources:[]}
   ];
   g.REALISM_SOURCES=SOURCES10;g.REALISM_AUDIT=AUDIT;
-  // One card per Code Lab bug lives in technical-realism-codelab.js. index.html lists it as a non-running
-  // <script type="text/plain" data-frontier-lazy> tag, so the build versions it and the service worker precaches it;
-  // it downloads the first time the audit opens, which keeps it out of the first page load.
-  const CODE_LAB_PART='technical-realism-codelab.js';let codeLabMerged=false,codeLabLoad=null,codeLabFailed=false;
-  function codeLabMerge(){const p=g.FRONTIER_REALISM_CODELAB;if(p){Object.assign(SOURCES10,p.sources);AUDIT.push(...p.audit);delete g.FRONTIER_REALISM_CODELAB;codeLabMerged=true}return codeLabMerged}
-  function codeLabSrc(){const tag=[...document.querySelectorAll('script[data-frontier-lazy]')].find(t=>(t.getAttribute('src')||'').split(/[?#]/)[0].replace(/^\.\//,'')===CODE_LAB_PART);return tag?tag.getAttribute('src'):CODE_LAB_PART}
-  function codeLabEnsure(){if(codeLabMerge())return Promise.resolve(true);if(!codeLabLoad){codeLabFailed=false;codeLabLoad=new Promise(ok=>{const el=document.createElement('script');el.src=codeLabSrc();el.async=false;el.dataset.frontierLoaded=CODE_LAB_PART;el.onload=()=>ok(codeLabMerge());el.onerror=()=>{el.remove();ok(false)};document.head.appendChild(el)}).then(ok=>{codeLabFailed=!ok;if(state?.view==='realism')document.getElementById('app').innerHTML=realismPage();codeLabLoad=null;return ok})}return codeLabLoad}
+  // One card per Code Lab bug lives in technical-realism-codelab.js and technical-realism-codelab-2.js (split so each
+  // file stays under the 300 KB asset budget). index.html lists both as non-running <script type="text/plain"
+  // data-frontier-lazy> tags, so the build versions them and the service worker precaches them; they download the
+  // first time the audit opens, which keeps them out of the first page load. Cards merge in file order.
+  const CODE_LAB_PARTS=[['technical-realism-codelab.js','FRONTIER_REALISM_CODELAB'],['technical-realism-codelab-2.js','FRONTIER_REALISM_CODELAB_MORE']];let codeLabMerged=false,codeLabLoad=null,codeLabFailed=false,codeLabParts=0;
+  function codeLabMerge(){while(codeLabParts<CODE_LAB_PARTS.length){const k=CODE_LAB_PARTS[codeLabParts][1],p=g[k];if(!p)break;Object.assign(SOURCES10,p.sources);AUDIT.push(...p.audit);delete g[k];codeLabParts++}codeLabMerged=codeLabParts===CODE_LAB_PARTS.length;return codeLabMerged}
+  function codeLabSrc(file){const tag=[...document.querySelectorAll('script[data-frontier-lazy]')].find(t=>(t.getAttribute('src')||'').split(/[?#]/)[0].replace(/^\.\//,'')===file);return tag?tag.getAttribute('src'):file}
+  function codeLabFetch(file){return new Promise(ok=>{const el=document.createElement('script');el.src=codeLabSrc(file);el.async=false;el.dataset.frontierLoaded=file;el.onload=()=>ok(true);el.onerror=()=>{el.remove();ok(false)};document.head.appendChild(el)})}
+  function codeLabEnsure(){if(codeLabMerge())return Promise.resolve(true);if(!codeLabLoad){codeLabFailed=false;codeLabLoad=Promise.all(CODE_LAB_PARTS.slice(codeLabParts).map(([f])=>codeLabFetch(f))).then(()=>codeLabMerge()).then(ok=>{codeLabFailed=!ok;if(state?.view==='realism')document.getElementById('app').innerHTML=realismPage();codeLabLoad=null;return ok})}return codeLabLoad}
   g.frontierRealismReady=codeLabEnsure;g.frontierRealismPending=()=>codeLabLoad;
   codeLabMerge();
 

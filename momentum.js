@@ -65,7 +65,7 @@ const LAB_HONORS=[
   {id:'league',name:'League leader',goal:'Lead the lab league',need:1,stat:'league',insight:2,rep:3},
   {id:'challenger',name:'Challenger',goal:'Win 2 Helix challenges',need:2,stat:'challenges',insight:3,rep:3},
   {id:'reign',name:'Long reign',goal:'Lead the lab league for 4 weeks',need:4,stat:'weeksTop',insight:3,rep:4},
-  {id:'dawn',name:'Dawn breaker',goal:'Lead a week with Aurora Research in the league',need:1,stat:'auroraBeat',insight:3,rep:4},{id:'champion',name:'Champion',goal:'Win 2 league titles',need:2,stat:'titles',insight:3,rep:4},{id:'rivalry',name:'Rivalry',goal:'Finish 3 seasons ahead of your season rival',need:3,stat:'rivals',insight:3,rep:4}
+  {id:'dawn',name:'Dawn breaker',goal:'Lead a week with Aurora Research in the league',need:1,stat:'auroraBeat',insight:3,rep:4},{id:'champion',name:'Champion',goal:'Win 2 league titles',need:2,stat:'titles',insight:3,rep:4},{id:'rivalry',name:'Rivalry',goal:'Finish 3 seasons ahead of your season rival',need:3,stat:'rivals',insight:3,rep:4},{id:'scholar',name:'Scholar',goal:'Fix 50 Code Lab bugs',need:50,stat:'bugs',insight:3,rep:4}
 ];
 function ensureHonors(){state.honors ||= {claimed:{}};state.honors.claimed ||= {};return state.honors}
 function honorStat(k){if(k==='rivals')return Number(state.rivalsBeaten)||0;if(k==='titles')return Number(state.leagueTitles)||0;if(k==='auroraBeat')return Number(state.auroraBeat)||0;if(k==='weeksTop')return Number(state.weeksTop)||0;if(k==='league')return state.leagueTop?1:0;if(k==='challenges')return Number(state.challengesWon)||0;if(k==='models')return (state.models||[]).length;if(k==='bugs')return Object.keys(state.codeLab?.rewarded||{}).length;if(k==='tech')return (state.tech||[]).length;if(k==='infra')return Number(state.infra)||0;if(k==='team')return Math.max(Number(state.employees)||0,(state.npcEmployees||[]).length);if(k==='weeks')return Math.max(Number(state.weekGoals?.best)||0,Number(state.weekGoals?.streak)||0);if(k==='open'||k==='api')return Number(state.launchPlans?.[k])||0;if(k==='decisions')return Number(state.dilemmasAnswered)||0;if(k==='papers')return Number(state.papers?.accepted)||0;if(k==='events')return Number(state.eventsAnswered)||0;if(k==='seasons')return Number(state.seasonsWon)||0;if(k==='cheapWeeks')return (state.cheapWeeks||[]).length;if(k==='upgrades')return Object.keys(state.upgrades||{}).length;if(k==='contracts')return Number(state.contractsDone)||0;if(k==='beatHelix')return (state.models||[]).some(m=>Number.isFinite(Number(m.rival))&&Number(m.score)>Number(m.rival))?1:0;return 0}
@@ -603,4 +603,12 @@ const rivalRecapHtml=seasonRecapHtml;
 seasonRecapHtml=function(){const h=rivalRecapHtml(),r=state.seasonRecap;return h&&r&&r.rival?h.replace('</dl>',`<div><dt>Season rival</dt><dd>${r.rival.won?`Beat ${r.rival.name}`:`${r.rival.name} ahead`}</dd></div></dl>`):h};
 const streakRecords=labRecords;
 labRecords=function(){const rows=streakRecords();rows.push(['Longest lead streak',`${Number(state.topRunBest)||0} weeks`]);return rows};
+// Code Lab edge: each Code Lab bug fixed in the current week adds a point to your lab league score, up to +3.
+const EDGE_MAX=3;
+function codeLabEdge(){const w=weekNumber(state.day),r=(state.codeLab&&state.codeLab.rewarded)||{};let n=0;for(const k in r){if(weekNumber(Number(r[k])||1)===w)n++}return Math.min(EDGE_MAX,n)}
+const edgeLeagueRows=leagueRows;
+leagueRows=function(){const rows=edgeLeagueRows(),e=codeLabEdge();if(!e||!rows.length)return rows;return rows.map(r=>r[2]?[r[0],r[1]+e,r[2]]:r).sort((a,b)=>b[1]-a[1]||(b[2]?1:0)-(a[2]?1:0))};
+function edgeLine(e){return e>=EDGE_MAX?`Code Lab edge: +${e} this week, the most a week can add`:e>0?`Code Lab edge: +${e} this week · fix ${EDGE_MAX-e} more for +${EDGE_MAX}`:`Code Lab edge: fix a bug for +1 this week, up to +${EDGE_MAX}`}
+const edgeLeagueHtml=leagueHtml;
+leagueHtml=function(){const h=edgeLeagueHtml();return h?h.replace('<ol>',`<p class="lg-edge">${edgeLine(codeLabEdge())}</p><ol>`):h};
 ensureMomentum();save();render();
