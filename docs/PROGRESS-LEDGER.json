@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "269c0808b81f76c0df62807a4b706db16ceccf31",
+  "main_sha": "e366f213e57033ee7c979b8842d302bc8c40abe1",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "269c0808b81f76c0df62807a4b706db16ceccf31",
+  "latest_deployed_sha": "e366f213e57033ee7c979b8842d302bc8c40abe1",
   "items": [
     {
       "id": "P5.0",
@@ -2114,6 +2114,17 @@
         "PR #355: Dawn breaker honor, a New tag on Aurora Research, and Code Lab bugs 812 to 818 with seven realism cards",
         "Screenshot check limit moved to 10 minutes under the owner's standing rule on build settings; Claude reviewed 77 changed captures",
         "Live on Pages at 269c080 (deploy finished 16:15 UTC, 8:15 AM Pacific)"
+      ]
+    },
+    {
+      "id": "MIX.game-17-bugs-819-825",
+      "status": "verified",
+      "verified_sha": "e366f213e57033ee7c979b8842d302bc8c40abe1",
+      "blockers": [],
+      "evidence": [
+        "PR #356: league titles for finishing a season first, a champion line in the season recap, titles in lab records, and Code Lab bugs 819 to 825 with seven realism cards",
+        "Claude reviewed 10 changed captures; the run-archive captures kept main's renders",
+        "Live on Pages at e366f21 (deploy finished 16:52 UTC, 8:52 AM Pacific)"
       ]
     }
   ]
