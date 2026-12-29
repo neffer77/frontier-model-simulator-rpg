@@ -237,3 +237,6 @@
 .lab-records dd{margin:0;font-size:13px;color:#e8f3ff;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lab-hq .hq-sign{font-size:8px;font-weight:600;fill:#cfe3f3;letter-spacing:.04em}
 .lab-hq .hq-star{fill:#cfe3f3;opacity:.6}
+.lab-upgrades .sp-hired .sp-promote{margin-top:6px;min-height:44px;padding:6px 12px;font-size:13px;justify-self:stretch;text-align:center}
+.lab-upgrades .sp-hired .sp-promote[disabled]{opacity:.5}
+.lab-upgrades .sp-hired.promoted{border-color:rgba(229,190,93,.6);color:#f2e2b8}
