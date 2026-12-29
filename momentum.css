@@ -162,6 +162,9 @@
 .specialists .sp-opts small,.specialists .sp-hired small{font-size:12px;font-weight:400;opacity:.85}
 .specialists .sp-opts button[disabled]{opacity:.5}
 .specialists .sp-hired{border:1px solid rgba(120,231,187,.4);border-radius:10px;color:#cfeee0}
+.specialists .sp-hired.promoted{border-color:rgba(229,190,93,.6);color:#f2e2b8}
+.specialists .sp-hired .sp-promote{margin-top:6px;min-height:44px;padding:6px 12px;font-size:13px;justify-self:stretch;text-align:center}
+.specialists .sp-hired .sp-promote[disabled]{opacity:.5}
 .week-recap .wr-season{margin:8px 0 0;font-size:13px;color:#8fc4ef}
 .return-visit{margin:12px 0;padding:12px 14px;border:1px solid rgba(229,168,93,.45);border-radius:14px;background:rgba(56,40,18,.5)}
 .return-visit .rv-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
