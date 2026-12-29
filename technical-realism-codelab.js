@@ -1,6 +1,14 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      adabelief20:{title:'Zhuang et al. (2020): AdaBelief Optimizer, Adapting Stepsizes by the Belief in Observed Gradients',url:'https://arxiv.org/abs/2010.07468'},
+      rho124:{title:'Lin et al. (2024): Rho-1, Not All Tokens Are What You Need',url:'https://arxiv.org/abs/2404.07965'},
+      lee23rlaif:{title:'Lee et al. (2023): RLAIF, Scaling Reinforcement Learning from Human Feedback with AI Feedback',url:'https://arxiv.org/abs/2309.00267'},
+      white24live:{title:'White et al. (2024): LiveBench, A Challenging, Contamination-Free LLM Benchmark',url:'https://arxiv.org/abs/2406.19314'},
+      jain24lcb:{title:'Jain et al. (2024): LiveCodeBench, Holistic and Contamination Free Evaluation of Large Language Models for Code',url:'https://arxiv.org/abs/2403.07974'},
+      snapkv24:{title:'Li et al. (2024): SnapKV, LLM Knows What You are Looking for Before Generation',url:'https://arxiv.org/abs/2404.14469'},
+      mindermann22:{title:'Mindermann et al. (2022): Prioritized Training on Points that are Learnable, Worth Learning, and Not Yet Learnt',url:'https://arxiv.org/abs/2206.07137'},
+      tirumala23:{title:'Tirumala et al. (2023): D4, Improving LLM Pretraining via Document De-Duplication and Diversification',url:'https://arxiv.org/abs/2308.12284'},
       adammini24:{title:'Zhang et al. (2024): Adam-mini, Use Fewer Learning Rates To Gain More',url:'https://arxiv.org/abs/2406.16793'},
       ngpt24:{title:'Loshchilov et al. (2024): nGPT, Normalized Transformer with Representation Learning on the Hypersphere',url:'https://arxiv.org/abs/2410.01131'},
       yuan24selfrew:{title:'Yuan et al. (2024): Self-Rewarding Language Models',url:'https://arxiv.org/abs/2401.10020'},
@@ -1255,6 +1263,13 @@
       {domain:'HELM win rate',status:'grounded',claim:'HELM’s mean win rate is the share of other models a model beats, averaged over scenarios.',note:'The scorer in the Code Lab bug is illustrative.',sources:['helm','chatbotarena']},
       {domain:'Flash-Decoding',status:'grounded',claim:'Flash-Decoding splits the KV cache into chunks and rescales their partial outputs by each chunk’s log-sum-exp.',note:'The run in the Code Lab bug is illustrative.',sources:['flashdecode23','flash2']},
       {domain:'SemDeDup',status:'grounded',claim:'SemDeDup removes items within an embedding cluster whose cosine similarity exceeds 1 − ε.',note:'The run in the Code Lab bug is illustrative.',sources:['abbas23','lee22dedup']},
+      {domain:'AdaBelief',status:'grounded',claim:'AdaBelief’s second moment is an EMA of (g − m)², the gradient’s deviation from its momentum.',note:'The run in the Code Lab bug is illustrative.',sources:['adabelief20','adam']},
+      {domain:'Rho-1 tokens',status:'grounded',claim:'Rho-1 trains only on tokens with high excess loss relative to a reference model.',note:'The run in the Code Lab bug is illustrative.',sources:['rho124','mindermann22']},
+      {domain:'RLAIF order',status:'grounded',claim:'RLAIF reduces an AI labeler’s position bias by scoring both answer orders and averaging.',note:'The labeler in the Code Lab bug is illustrative.',sources:['lee23rlaif','cai22']},
+      {domain:'FSDP prefetch',status:'grounded',claim:'FSDP’s backward prefetch all-gathers the next unit to run in backward, the preceding layer.',note:'The run in the Code Lab bug is illustrative.',sources:['fsdp23','zero20']},
+      {domain:'LiveBench cutoff',status:'grounded',claim:'LiveBench and LiveCodeBench date their questions so models can be scored on items released after their training cutoff.',note:'The filter in the Code Lab bug is illustrative.',sources:['white24live','jain24lcb']},
+      {domain:'SnapKV window',status:'grounded',claim:'SnapKV keeps the prompt positions that an observation window at the end of the prompt attends to most.',note:'The run in the Code Lab bug is illustrative.',sources:['snapkv24','h2o23']},
+      {domain:'D4 prototypes',status:'grounded',claim:'D4 deduplicates semantically, then prunes the points closest to their cluster centroids.',note:'The run in the Code Lab bug is illustrative.',sources:['tirumala23','abbas23']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
