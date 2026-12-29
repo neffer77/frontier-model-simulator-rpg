@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 29 December 2026 | 22 | 34 | #347 live at `1692671` (12:30 AM), #348 live at `641fc48` (1:05 AM) |
+| 29 December 2026 | 65 | 104 | #347 live at `1692671` (12:30 AM), #348 live at `641fc48` (1:05 AM), #349 and #350 live together at `225bfcf` (3:20 AM) |
 | 28 December 2026 | 246 | 430 | #329 live at `449af29` (3:11 AM), #330 live at `3506ee0` (4:35 AM), #331 live at `407b518` (4:59 AM), #332 live at `e837c7b` (5:35 AM), #333 live at `fa90949` (6:00 AM), #334 live at `8bfe787` (6:25 AM), #335 live at `d040eb9` (7:02 AM), #336 live at `6daa332` (8:21 AM), #337 live at `cb07074` (8:35 AM), #338 live at `e9269d2` (9:34 AM), #339 live at `89b5b92` (10:16 AM), #340 live at `af28eae` (12:49 PM), #341 live at `e4dc875` (3:03 PM), #342 live at `fcbfe1b` (4:46 PM), #343 live at `79aa3ba` (6:29 PM), #344 live at `5a6d02e` (7:10 PM), #345 live at `20254b7` (8:55 PM), #346 live at `8111232` (11:32 PM) |
 | 27 December 2026 | 0 | 0 | No builds; the build paused on the weekly usage limit from 26 December 10:36 AM to 28 December 3 AM |
 | 26 December 2026 | 130 | 221 | #316 live at `d6f75eb` (12:21 AM), #317 live at `964fde2` (12:45 AM), #318 live at `97fb220` (1:15 AM), #319 and #320 live at `b20bbe6` (2:21 AM), #321 live at `e0d0f39` (3:09 AM), #322 live at `4e3b848` (3:27 AM), #323 live at `06b57f9` (5:47 AM), #324 live at `7cf5adc` (6:17 AM), #325 live at `2d6ac05` (7:11 AM), #326 live at `6d63209` (7:51 AM), #327 live at `fe71bd0` (8:09 AM), #328 live at `691af26` (8:38 AM) |
@@ -56,6 +56,52 @@ PR #348 (squash-merged as `641fc48`, Pages `build-info.json` showed `gitSha` 641
 20. **Safety lead: from Established lab, a fourth specialist covers the cost of passing a lab event** · M · 2 · game · PR #348
 21. **A promoted safety lead also earns +1 reputation on each pass** · S · 1 · game · PR #348
 22. **A larger lab drawing at every standing** · S · 1 · game · PR #348
+
+PR #349 (squash-merged as `ebb3696`; its own deploy stopped on a save-migration check, so it went live with #350) and PR #350 (squash-merged as `225bfcf`, Pages `build-info.json` showed `gitSha` 225bfcf, deploy finished 3:20 AM Pacific).
+
+23. **Next standing: the lab tier names what the next standing pays and opens** · S · 1 · game · PR #349
+24. **Team morale: an all-nighter costs 2 of 5 morale, which comes back 1 a week** · M · 2 · game · PR #349
+25. **Lab league: your best model against Helix, Northwind AI and Quill Labs, +2 reputation the first time you lead** · M · 2 · game · PR #349
+26. **Lab focus: pick research, revenue or reputation, and each new week pays it** · M · 2 · game · PR #349
+27. **Trophy shelf: each claimed honor puts a cup on the lab's roof** · S · 1 · game · PR #349
+28. **Helix challenge: each season Helix posts a score to beat for +2 reputation** · M · 2 · game · PR #349
+29. **Code Lab bug 763: a Huber loss that jumps at delta** · M · 2 · learning · PR #349
+30. **Code Lab bug 764: a router z-loss that squares inside the exponent** · M · 2 · learning · PR #349
+31. **Code Lab bug 765: reward clipping that caps only the top** · M · 2 · learning · PR #349
+32. **Code Lab bug 766: a GPipe memory plan that charges one micro-batch** · M · 2 · learning · PR #349
+33. **Code Lab bug 767: log loss taken on a raw probability of 0** · M · 2 · learning · PR #349
+34. **Code Lab bug 768: a scheduler that counts requests against a token budget** · M · 2 · learning · PR #349
+35. **Code Lab bug 769: substring dedup that removes short repeats** · M · 2 · learning · PR #349
+36. **Realism audit: seven grounded cards for bugs 763 to 769** · S · 1 · learning · PR #349
+37. **Code Lab bug 770: a SAM probe that divides by the squared norm** · M · 2 · learning · PR #349
+38. **Code Lab bug 771: a token planner that divides by 20** · M · 2 · learning · PR #349
+39. **Code Lab bug 772: a DoRA merge that skips the direction norm** · M · 2 · learning · PR #349
+40. **Code Lab bug 773: a reduce-scatter buffer world times too big** · M · 2 · learning · PR #349
+41. **Code Lab bug 774: Min-K% that averages the most likely tokens** · M · 2 · learning · PR #349
+42. **Code Lab bug 775: MBR decoding that returns the least-agreeing candidate** · M · 2 · learning · PR #349
+43. **Code Lab bug 776: a quality cutoff that keeps the bottom 90%** · M · 2 · learning · PR #349
+44. **Realism audit: seven grounded cards for bugs 770 to 776** · S · 1 · learning · PR #349
+45. **Season recap: a card sums up each finished season** · M · 2 · game · PR #349
+46. **The weekly recap shows your lab league place** · S · 1 · game · PR #349
+47. **Lab records keep your best league place** · S · 1 · game · PR #349
+48. **An unchosen lab focus joins the decision tray** · S · 1 · game · PR #349
+49. **Team dinner: a tired team can spend $0.20M to bring morale back to 5** · S · 1 · game · PR #350
+50. **Talent focus: a fourth lab focus that restores 1 team morale a week** · S · 1 · game · PR #350
+51. **League moves: the log notes when you move up or slip in the lab league** · S · 1 · game · PR #350
+52. **League pennant: a lab that leads the league flies a gold pennant on its roof** · S · 1 · game · PR #350
+53. **The season recap names the season's best model** · S · 1 · game · PR #350
+54. **Two honors, 23 in all: League leader and Challenger** · S · 1 · game · PR #350
+55. **Code Lab bug 777: an 8-bit Adam quantizer with one scale for the whole tensor** · M · 2 · learning · PR #350
+56. **Code Lab bug 778: a pre-norm block that normalizes after the add** · M · 2 · learning · PR #350
+57. **Code Lab bug 779: a WARM merge that sums reward model weights** · M · 2 · learning · PR #350
+58. **Code Lab bug 780: an expert capacity that leaves out top-k** · M · 2 · learning · PR #350
+59. **Code Lab bug 781: IFEval loose accuracy that needs every variant to pass** · M · 2 · learning · PR #350
+60. **Code Lab bug 782: Medusa heads labeled one position early** · M · 2 · learning · PR #350
+61. **Code Lab bug 783: a C4 policy filter that keeps only the cookie banners** · M · 2 · learning · PR #350
+62. **Realism audit: seven grounded cards for bugs 777 to 783** · S · 1 · learning · PR #350
+63. **League week: a rival lab makes the news each week, and first and second place pay prize money** · M · 2 · game · PR #350
+64. **The lab focus card says what focus has paid so far** · S · 1 · game · PR #350
+65. **Your lab league row shows its move since the week began** · S · 1 · game · PR #350
 
 ## 28 December 2026
 
