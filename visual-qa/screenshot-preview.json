@@ -1,4 +1,4 @@
 {
-  "keys": ["*"],
-  "focus": [".lab-league", ".lab-focus", ".lab-hq", ".honors"]
+  "keys": ["wide/company-priority", "wide/milestone", "wide/realism-audit", "wide/run-archive"],
+  "focus": [".lab-league", ".lab-focus"]
 }
