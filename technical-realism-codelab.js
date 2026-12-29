@@ -1,6 +1,12 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      adammini24:{title:'Zhang et al. (2024): Adam-mini, Use Fewer Learning Rates To Gain More',url:'https://arxiv.org/abs/2406.16793'},
+      ngpt24:{title:'Loshchilov et al. (2024): nGPT, Normalized Transformer with Representation Learning on the Hypersphere',url:'https://arxiv.org/abs/2410.01131'},
+      yuan24selfrew:{title:'Yuan et al. (2024): Self-Rewarding Language Models',url:'https://arxiv.org/abs/2401.10020'},
+      wang23zeropp:{title:'Wang et al. (2023): ZeRO++, Extremely Efficient Collective Communication for Giant Model Training',url:'https://arxiv.org/abs/2306.10209'},
+      flashdecode23:{title:'Dao et al. (2023): Flash-Decoding for long-context inference',url:'https://crfm.stanford.edu/2023/10/12/flashdecoding.html'},
+      abbas23:{title:'Abbas et al. (2023): SemDeDup, Data-efficient learning at web-scale through semantic deduplication',url:'https://arxiv.org/abs/2303.09540'},
       galore24:{title:'Zhao et al. (2024): GaLore, Memory-Efficient LLM Training by Gradient Low-Rank Projection',url:'https://arxiv.org/abs/2403.03507'},
       ye24diff:{title:'Ye et al. (2024): Differential Transformer',url:'https://arxiv.org/abs/2410.05258'},
       gulcehre23:{title:'Gulcehre et al. (2023): Reinforced Self-Training (ReST) for Language Modeling',url:'https://arxiv.org/abs/2308.08998'},
@@ -1242,6 +1248,13 @@
       {domain:'SWE-bench resolve',status:'grounded',claim:'SWE-bench counts a task as resolved only when both its FAIL_TO_PASS and PASS_TO_PASS tests pass.',note:'The harness in the Code Lab bug is illustrative.',sources:['jimenez24','codex']},
       {domain:'EAGLE input',status:'grounded',claim:'EAGLE drafts features from the target’s feature at step t and the token sampled at step t + 1.',note:'The run in the Code Lab bug is illustrative.',sources:['li24eagle','specdec']},
       {domain:'DSIR weights',status:'grounded',claim:'DSIR weights raw documents by p_target(x) / p_raw(x) from hashed n-gram models and resamples by those weights.',note:'The selection in the Code Lab bug is illustrative.',sources:['xie23dsir','dclm24']},
+      {domain:'Adam-mini blocks',status:'grounded',claim:'Adam-mini keeps one second-moment value per parameter block, from the mean squared gradient in the block.',note:'The run in the Code Lab bug is illustrative.',sources:['adammini24','adam']},
+      {domain:'nGPT update',status:'grounded',claim:'nGPT keeps hidden states at unit norm, updating h ← Norm(h + α(h_A − h)).',note:'The run in the Code Lab bug is illustrative.',sources:['ngpt24','xiong20']},
+      {domain:'Self-reward pairs',status:'grounded',claim:'Self-Rewarding Language Models train with DPO on their own highest- versus lowest-scored answers.',note:'The run in the Code Lab bug is illustrative.',sources:['yuan24selfrew','dpo']},
+      {domain:'ZeRO++ hpZ',status:'grounded',claim:'ZeRO++ hpZ keeps a secondary weight shard within each node so backward all-gathers stay intra-node.',note:'The plan in the Code Lab bug is illustrative.',sources:['wang23zeropp','zero20']},
+      {domain:'HELM win rate',status:'grounded',claim:'HELM’s mean win rate is the share of other models a model beats, averaged over scenarios.',note:'The scorer in the Code Lab bug is illustrative.',sources:['helm','chatbotarena']},
+      {domain:'Flash-Decoding',status:'grounded',claim:'Flash-Decoding splits the KV cache into chunks and rescales their partial outputs by each chunk’s log-sum-exp.',note:'The run in the Code Lab bug is illustrative.',sources:['flashdecode23','flash2']},
+      {domain:'SemDeDup',status:'grounded',claim:'SemDeDup removes items within an embedding cluster whose cosine similarity exceeds 1 − ε.',note:'The run in the Code Lab bug is illustrative.',sources:['abbas23','lee22dedup']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
