@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "aef4df0e1d250f302007996ae008837020b57e27",
+  "main_sha": "f7ee480d6fd2832ef64050265e4ee652120b8075",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "aef4df0e1d250f302007996ae008837020b57e27",
+  "latest_deployed_sha": "f7ee480d6fd2832ef64050265e4ee652120b8075",
   "items": [
     {
       "id": "P5.0",
@@ -2092,6 +2092,17 @@
         "PR #353: a season history table, the league gap in the weekly recap, license boost endings and Code Lab bugs 798 to 804 with seven realism cards",
         "CI caught a rank-bar test whose expected 3% became 2% once Debugger needed 161 fixes; Claude fixed the test value and reviewed 12 changed captures",
         "Live on Pages at aef4df0 (deploy finished 14:45 UTC, 6:45 AM Pacific)"
+      ]
+    },
+    {
+      "id": "MIX.game-15-bugs-805-811",
+      "status": "verified",
+      "verified_sha": "f7ee480d6fd2832ef64050265e4ee652120b8075",
+      "blockers": [],
+      "evidence": [
+        "PR #354: Aurora Research joins the league after four weeks on top, license offers state your lead, the best season is highlighted, and Code Lab bugs 805 to 811 with seven realism cards",
+        "First-load JavaScript reached 3,505,220 bytes, so the release budget moved to 4 MB under the owner's standing rule on build settings; Claude reviewed 14 changed captures",
+        "Live on Pages at f7ee480 (deploy finished 15:28 UTC, 7:28 AM Pacific)"
       ]
     }
   ]
