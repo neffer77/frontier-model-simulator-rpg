@@ -553,7 +553,7 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   assert(mom.includes("if(html)hud.insertAdjacentHTML('afterend',html)"),'the tray sits right under the header');
   assert(/\.decision-tray\{display:flex[^}]*min-height:48px/.test(mcss),'the tray is a full-width tap target')}
 {const mom=read('momentum.js'),mcss=read('momentum.css');const line=n=>{const i=mom.indexOf(n);assert(i>=0,n);return mom.slice(i,mom.indexOf('\n',i))};
-  const src=[line('const LAB_TIERS='),grab(mom,'labTier'),line('const SPECIALISTS='),...['specialistsOpen','hasSpecialist','isPromoted','promotionsOpen','specialistHiredHtml','promoteSpecialist','specialistsHtml','hireSpecialist','specialistShipBonus'].map(n=>grab(mom,n)),line('const specialistCompleteRun='),line('completeRun=function(){const before=(state.models||[]).length;const out=specialistCompleteRun')].join('\n');
+  const src=[line('const LAB_TIERS='),grab(mom,'labTier'),line('const SPECIALISTS='),...['specialistsOpen','hasSpecialist','roleName','aRole','isPromoted','promotionsOpen','specialistHiredHtml','promoteSpecialist','specialistsHtml','hireSpecialist','specialistShipBonus'].map(n=>grab(mom,n)),line('const specialistCompleteRun='),line('completeRun=function(){const before=(state.models||[]).length;const out=specialistCompleteRun')].join('\n');
   const state={day:3,reputation:4,cashM:1,research:0,compute:0,employees:10,models:[],feed:[]};let ships=0;const base=()=>{ships++;state.models.push({})};
   const api=new Function('state','log','save','render','money','fmt','completeRun',`${src};return {specialistsOpen,specialistsHtml,hireSpecialist,promoteSpecialist,ship:()=>completeRun()}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},v=>'$'+Number(v).toFixed(2)+'M',v=>Number(v).toLocaleString('en-US'),base);
   assert.equal(api.specialistsOpen(),false,'a Garage startup cannot hire specialists yet');assert.equal(api.specialistsHtml(),'');api.hireSpecialist('pr');assert.equal(state.specialists,undefined);
@@ -632,6 +632,13 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   state.models.push({name:'Nova-4',score:1,rival:5},{name:'Nova-5',score:80,rival:60});assert.equal(api.shipStory(),1);assert.equal(state.story[0].text,'Shipped model number 5');
   state.models=[{name:'Solo',score:9,rival:1}];state.story=[];state.models.length=1;for(let i=0;i<4;i++)state.models.push({name:'x',score:1,rival:2});state.models[4]={name:'Five',score:9,rival:2};state.models[0].score=0;assert.equal(api.shipStory(),2,'a first win on the fifth ship tells both');
   assert(mom.includes("if((state.models||[]).length>before&&shipStory())save();return out};"),'ship moments are kept when a run completes')}
+{const mom=read('momentum.js');const line=k=>{const i=mom.indexOf(k);return mom.slice(i,mom.indexOf('\n',i))};
+  const src=[grab(mom,'addStory'),line('const SPECIALISTS='),grab(mom,'hasSpecialist'),grab(mom,'roleName'),grab(mom,'aRole'),grab(mom,'isPromoted'),line('const storyHire='),line('hireSpecialist=function(id){const had'),line('const storyPromote='),line('promoteSpecialist=function(id){const had')].join('\n');
+  const state={day:15};let saves=0;const ref={hireSpecialist:id=>{if(id!=='nope'){state.specialists ||= {};state.specialists[id]=1}},promoteSpecialist:id=>{if(state.specialists?.[id]){state.promoted ||= {};state.promoted[id]=1}}};
+  const api=new Function('state','save','weekNumber','ref',`let hireSpecialist=ref.hireSpecialist,promoteSpecialist=ref.promoteSpecialist;${src};return {hireSpecialist,promoteSpecialist}`)(state,()=>{saves++},d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1,ref);
+  api.promoteSpecialist('pr');assert.equal(state.story,undefined,'no promotion before a hire');
+  api.hireSpecialist('pr');api.hireSpecialist('pr');assert.deepEqual(state.story,[{w:3,text:'Hired a PR lead'}],'a hire is told once');
+  api.promoteSpecialist('pr');api.promoteSpecialist('pr');assert.equal(state.story[0].text,'Promoted the PR lead');assert.equal(state.story.length,2,'a promotion is told once');assert.equal(saves,2);api.hireSpecialist('infra');assert.equal(state.story[0].text,'Hired an infra lead','an before a vowel')}
 console.log('run call streak checks passed');
 
 
