@@ -868,6 +868,11 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   assert.equal(api.auroraIsNew(),true,'week 5 is new');st.day=36;assert.equal(api.auroraIsNew(),true,'week 6 is new');st.day=43;assert.equal(api.auroraIsNew(),false,'week 7 is not');
   assert.match(mom,/\{id:'dawn',name:'Dawn breaker',goal:'Lead a week with Aurora Research in the league',need:1,stat:'auroraBeat',insight:3,rep:4\}/);assert.ok(mom.includes("state.leagueWeekRank===1)state.auroraBeat=(Number(state.auroraBeat)||0)+1"));
   assert.ok(mom.includes(`h.replace('<b>Aurora Research</b>','<b>Aurora Research</b><em class="lg-new">New</em>')`));assert.ok(read('momentum.css').includes('.lab-league .lg-new{'))}
+{const mom=read('momentum.js');const line=k=>{const i=mom.indexOf(k);assert.ok(i>=0,k);return mom.slice(i,mom.indexOf('\n',i))};
+  const st={reputation:10,feed:[]};const api=new Function('state','log',`${line('const TITLE_REP=')};${grab(mom,'awardTitle')};return {awardTitle}`)(st,m=>st.feed.unshift(m));
+  assert.equal(api.awardTitle({n:1,rank:2}),false,'second place wins nothing');assert.equal(api.awardTitle({n:2,rank:1}),true);assert.equal(st.reputation,13);assert.equal(st.leagueTitles,1);assert.equal(st.feed[0],'🏆 Season 2 league champion: +3 reputation. 1 title so far.');
+  assert.equal(api.awardTitle({n:2,rank:1}),false,'one title per season');assert.equal(api.awardTitle({n:3,rank:1}),true);assert.equal(st.feed[0],'🏆 Season 3 league champion: +3 reputation. 2 titles so far.');
+  assert.ok(mom.includes(`h.replace('<dl>','<p class="sr-title">League champion · +3 reputation</p><dl>')`));assert.ok(mom.includes("rows.push(['League titles',Number(state.leagueTitles)||0])"));assert.ok(read('momentum.css').includes('.season-recap .sr-title{'))}
 console.log('run call streak checks passed');
 
 
