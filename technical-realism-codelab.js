@@ -1,6 +1,11 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      huber64:{title:'Huber (1964): Robust Estimation of a Location Parameter',url:'https://doi.org/10.1214/aoms/1177703732'},
+      girshick15:{title:'Girshick (2015): Fast R-CNN',url:'https://arxiv.org/abs/1504.08083'},
+      zoph22:{title:'Zoph et al. (2022): ST-MoE, Designing Stable and Transferable Sparse Expert Models',url:'https://arxiv.org/abs/2202.08906'},
+      mnih15:{title:'Mnih et al. (2015): Human-level control through deep reinforcement learning',url:'https://doi.org/10.1038/nature14236'},
+      lee22dedup:{title:'Lee et al. (2022): Deduplicating Training Data Makes Language Models Better',url:'https://arxiv.org/abs/2107.06499'},
       smith19onecycle:{title:'Smith and Topin (2019): Super-Convergence, Very Fast Training of Neural Networks Using Large Learning Rates',url:'https://arxiv.org/abs/1708.07120'},
       deepseekmoe24:{title:'Dai et al. (2024): DeepSeekMoE, Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models',url:'https://arxiv.org/abs/2401.06066'},
       cpo24:{title:'Xu et al. (2024): Contrastive Preference Optimization, Pushing the Boundaries of LLM Performance in Machine Translation',url:'https://arxiv.org/abs/2401.08417'},
@@ -1190,6 +1195,13 @@
       {domain:'chrF beta',status:'grounded',claim:'chrF is a character n-gram F-score with β = 2.',note:'The scorer in the Code Lab bug is illustrative.',sources:['popovic15','sacrebleu']},
       {domain:'Min new tokens',status:'grounded',claim:'min_new_tokens masks the end-of-sequence token until that many tokens are generated.',note:'The sampler in the Code Lab bug is illustrative.',sources:['hfgenutils','hfgenconfig']},
       {domain:'C4 JavaScript rule',status:'grounded',claim:'C4 removes lines that contain the word javascript.',note:'The filter in the Code Lab bug is illustrative.',sources:['raffel20','dodge21']},
+      {domain:'Huber loss',status:'grounded',claim:'The Huber loss is quadratic below δ and δ(|x| − δ/2) above it.',note:'The run in the Code Lab bug is illustrative.',sources:['huber64','girshick15']},
+      {domain:'Router z-loss',status:'grounded',claim:'ST-MoE penalizes the squared log-sum-exp of router logits to stabilize training.',note:'The run in the Code Lab bug is illustrative.',sources:['zoph22','fedus22']},
+      {domain:'Reward clipping',status:'grounded',claim:'DQN clipped rewards to [−1, 1]; reward clipping is a common RL implementation detail.',note:'The run in the Code Lab bug is illustrative.',sources:['mnih15','ppo37']},
+      {domain:'GPipe activations',status:'grounded',claim:'GPipe holds activations for all micro-batches until backward, unless it rematerializes them.',note:'The plan in the Code Lab bug is illustrative.',sources:['gpipe','narayanan21']},
+      {domain:'Log-loss clip',status:'grounded',claim:'The logarithmic score is unbounded when the true class gets probability 0.',note:'The eval in the Code Lab bug is illustrative.',sources:['gneiting07','nixon19']},
+      {domain:'Token budget',status:'grounded',claim:'Iteration-level schedulers admit requests up to a per-step token budget.',note:'The server in the Code Lab bug is illustrative.',sources:['orca22','vllm23']},
+      {domain:'Substring dedup',status:'grounded',claim:'ExactSubstr removes repeated spans of at least 50 tokens using a suffix array.',note:'The filter in the Code Lab bug is illustrative.',sources:['lee22dedup','raffel20']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
