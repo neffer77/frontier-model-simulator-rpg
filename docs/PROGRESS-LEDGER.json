@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "225bfcf13d88c353d4f924885284863fddb87501",
+  "main_sha": "80cdadb81b38b90cb356ee6d6328d10f9ce6ecd6",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "225bfcf13d88c353d4f924885284863fddb87501",
+  "latest_deployed_sha": "80cdadb81b38b90cb356ee6d6328d10f9ce6ecd6",
   "items": [
     {
       "id": "P5.0",
@@ -2059,6 +2059,17 @@
         "PR #350: a team dinner, a talent focus, league news and prizes, a league trend and pennant, focus totals, two honors and Code Lab bugs 777 to 783 with seven realism cards",
         "The replay layer now rebuilds when its script loads, which fixed the save-migration check that stopped #349's deploy",
         "Live on Pages at 225bfcf (deploy finished 11:20 UTC, 3:20 AM Pacific)"
+      ]
+    },
+    {
+      "id": "MIX.game-12-bugs-784-790",
+      "status": "verified",
+      "verified_sha": "80cdadb81b38b90cb356ee6d6328d10f9ce6ecd6",
+      "blockers": [],
+      "evidence": [
+        "PR #351: license offers that trade cash for a rival's league points, a Long reign honor, a morale caption on the lab drawing, a weeks-leading record and Code Lab bugs 784 to 790 with seven realism cards",
+        "Claude reviewed 79 changed captures across three screenshot runs; the run archive's tablet and wide captures alternate between two known renders",
+        "Live on Pages at 80cdadb (deploy finished 12:31 UTC, 4:31 AM Pacific)"
       ]
     }
   ]
