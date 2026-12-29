@@ -670,13 +670,13 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   assert(mom.includes("DECISION_SELECTORS.push('.contract-offer');"),'an open offer counts as a waiting decision');assert(/\.contract \.le-opts button\{min-height:52px/.test(mcss))}
 {const mom=read('momentum.js'),mcss=read('momentum.css');const line=k=>{const i=mom.indexOf(k);return mom.slice(i,mom.indexOf('\n',i))};
   const src=[line('const LAB_TIERS='),grab(mom,'labTier'),line('const LAB_UPGRADES='),grab(mom,'hasUpgrade'),line('const SPECIALISTS='),grab(mom,'hasSpecialist'),grab(mom,'isPromoted'),line('const PARTNERS='),grab(mom,'labHqParts'),grab(mom,'labHqSvg'),grab(mom,'labHqHtml')].join('\n');
-  const make=st=>new Function('state',`${src};return {labHqParts,labHqHtml}`)(st);
+  const make=st=>new Function('state','esc',`${src};return {labHqParts,labHqHtml}`)(st,s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])));
   let html=make({reputation:0}).labHqHtml();assert.match(html,/<div class="lab-hq" data-hq-tier="0" role="img" aria-label="Your lab: Garage startup · 0 of 3 upgrades · 0 specialists">/);assert.doesNotMatch(html,/hq-win|data-hq="/,'a garage has no windows, wings or people');assert.match(html,/<p class="hq-cap">Garage startup · 0 of 3 upgrades · 0 specialists<\/p><\/div>$/);
   html=make({reputation:15,upgrades:{evals:1},specialists:{scientist:1}}).labHqHtml();assert.match(html,/data-hq-tier="2"/);assert.match(html,/data-hq="evals"/);assert.doesNotMatch(html,/data-hq="cluster"|data-hq="comms"/);assert.equal((html.match(/class="hq-person"/g)||[]).length,1);assert.match(html,/Rising lab · 1 of 3 upgrades · 1 specialist</);
   const big={reputation:130,upgrades:{cluster:1,evals:1,comms:1},specialists:{scientist:1,infra:1,pr:1},promoted:{infra:1},partner:'cloud'};const hq=make(big);html=hq.labHqHtml();
   for(const k of ['cluster','evals','comms','partner'])assert.match(html,new RegExp(`data-hq="${k}"`));assert.equal((html.match(/hq-person senior/g)||[]).length,1,'a promoted specialist stands out');assert.equal((html.match(/class="hq-win"/g)||[]).length,20,'a Field leader has four rows of five windows');
   const nums=[...html.matchAll(/(?:x|cx|y|cy)="(-?[\d.]+)"/g)].map(m=>Number(m[1]));assert(nums.every(v=>v>=0&&v<=320),'every shape stays inside the drawing');assert(/Field leader · 3 of 3 upgrades · 3 specialists · /.test(html));
-  const main=html.match(/class="hq-main" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/).slice(1).map(Number);assert.deepEqual(main,[88,18,144,66],'the main building grows with the standing');
+  const main=html.match(/class="hq-main" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/).slice(1).map(Number);assert.deepEqual(main,[88,18,144,66],'the main building grows with the standing');assert.doesNotMatch(html,/hq-sign/,'no sign without a company name');assert.match(make({reputation:5,company:'Nova <Frontier> Labs Incorporated'}).labHqHtml(),/<text class="hq-sign" x="160" y="[\d.]+" text-anchor="middle">Nova &lt;Frontier&gt; La<\/text>/,'the sign shows the first 18 characters of the name, escaped');
   assert(mom.includes("title.insertAdjacentHTML('afterend',labHqHtml())"),'the lab sits under the models panel title');assert(/\.lab-hq svg\{display:block;width:100%;height:auto;max-height:110px\}/.test(mcss))}
 {const mom=read('momentum.js'),mcss=read('momentum.css');const line=k=>{const i=mom.indexOf(k);return mom.slice(i,mom.indexOf('\n',i))};
   const state={started:true,day:1,models:[]};let saves=0;
@@ -702,6 +702,12 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   assert.deepEqual(api.labRecords(),[['Models shipped',5],['Best model score',72],['Longest win run over Helix',2],['Seasons won',2],['Contracts delivered',1],['Honors claimed',3],['Code Lab bugs fixed',1]]);
   const html=api.labRecordsHtml();assert.match(html,/^<details class="lab-records"><summary><b>Lab records<\/b><span>Best score 72 · 5 models shipped<\/span><\/summary><dl>/);assert.match(html,/<dt>Longest win run over Helix<\/dt><dd>2<\/dd>/);
   assert(mom.includes("honors.insertAdjacentHTML('beforebegin',html)}};\nensureMomentum()")||mom.includes("const recordsRender=render;"));assert(/\.lab-records summary\{display:grid;gap:2px;min-height:44px/.test(mcss))}
+{const mom=read('momentum.js');const line=k=>{const i=mom.indexOf(k);return mom.slice(i,mom.indexOf('\n',i))};
+  const state={day:3,research:0,specialists:{scientist:1,infra:1},feed:[]};const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;
+  const api=new Function('state','log','weekNumber',`${line('const SPECIALISTS=')};${grab(mom,'hasSpecialist')};${grab(mom,'fullTeam')};${grab(mom,'payTeamBonus')};return {fullTeam,payTeamBonus}`)(state,m=>state.feed.unshift(m),weekNumber);
+  assert.equal(api.fullTeam(),false);assert.equal(api.payTeamBonus(),false,'two specialists pay no team bonus');
+  state.specialists.pr=1;assert.equal(api.payTeamBonus(),false,'the week the team completes only starts the count');assert.equal(state.teamBonusWeek,1);
+  state.day=22;assert.equal(api.payTeamBonus(),true);assert.equal(state.research,3,'three weeks later pays three');assert.match(state.feed[0],/^🧑‍💼 Your full specialist team added \+3 research insight for week 4\.$/);assert.equal(api.payTeamBonus(),false,'once a week')}
 console.log('run call streak checks passed');
 
 
