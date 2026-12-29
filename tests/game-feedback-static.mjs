@@ -301,14 +301,14 @@ assert(read('debt-consequences.js').includes('Withdrew the accepted technical-de
   const src=['ensureHonors','honorStat','honorStatus','claimHonor','honorRow','honorsPanel','honorOverlay'].map(n=>grab(mom,n)).join('\n');
   const make=()=>{const state={day:4,research:0,reputation:0,models:[],tech:[],infra:1,employees:5,codeLab:{rewarded:{}},weekGoals:{best:0,streak:0},feed:[],momentum:{milestones:[]}};let renders=0;
     const api=new Function('state','log','esc','save','render','ensureMomentum','addMilestone',`${list}\n${src};return {LAB_HONORS,honorStatus,claimHonor,honorsPanel,honorOverlay}`)(state,m=>state.feed.unshift(m),esc,()=>{},()=>{renders++},()=>{},(t,x)=>state.momentum.milestones.unshift({t,x}));return {state,api,renders:()=>renders}};
-  const t=make();assert.equal(t.api.LAB_HONORS.length,24,'twenty-four honors');assert.equal(new Set(t.api.LAB_HONORS.map(h=>h.id)).size,24,'honor ids are unique');assert.equal(t.api.LAB_HONORS.find(h=>h.id==='program').need,(lab.match(/TECH_TREE=\[(.*?)\];/)[1].match(/\{id:/g)||[]).length,'the research honor asks for the whole tree, no more');
-  let html=t.api.honorsPanel();assert.match(html,/data-honors="0" data-honors-ready="0"/);assert.match(html,/<h3>Next honors<\/h3>/);assert.match(html,/0\/24/);assert.doesNotMatch(html,/data-testid="claim-honor"/,'nothing to claim on a new run');assert.match(html.split('<ul class="honor-list">')[1].split('</li>')[0],/First light/,'a new lab sees shipping its first model as the first honor');
+  const t=make();assert.equal(t.api.LAB_HONORS.length,25,'twenty-five honors');assert.equal(new Set(t.api.LAB_HONORS.map(h=>h.id)).size,25,'honor ids are unique');assert.equal(t.api.LAB_HONORS.find(h=>h.id==='program').need,(lab.match(/TECH_TREE=\[(.*?)\];/)[1].match(/\{id:/g)||[]).length,'the research honor asks for the whole tree, no more');
+  let html=t.api.honorsPanel();assert.match(html,/data-honors="0" data-honors-ready="0"/);assert.match(html,/<h3>Next honors<\/h3>/);assert.match(html,/0\/25/);assert.doesNotMatch(html,/data-testid="claim-honor"/,'nothing to claim on a new run');assert.match(html.split('<ul class="honor-list">')[1].split('</li>')[0],/First light/,'a new lab sees shipping its first model as the first honor');
   t.api.claimHonor('first-model');assert.equal(t.state.research,0,'an unearned honor cannot be claimed');assert.equal(t.state.feed.length,0);
   t.state.models.push({score:50});html=t.api.honorsPanel();assert.match(html,/data-honors-ready="1"/);assert.match(html,/<h3>1 honor to claim<\/h3>/);assert.match(html,/onclick="claimHonor\('first-model'\)">Claim \+2<\/button>/);
-  t.api.claimHonor('first-model');assert.equal(t.state.research,2);assert.equal(t.state.reputation,2);assert.match(t.state.feed[0],/^🏅 Honor claimed: First light\. \+2 research insight, \+2 reputation\. 1 of 24 honors\.$/);
-  assert.deepEqual(t.state.momentum.overlay,{kind:'honor',name:'First light',goal:'Ship your first model',insight:2,rep:2,done:1,total:24});assert.match(t.api.honorOverlay(t.state.momentum.overlay),/LAB HONOR · 1 OF 24/);
+  t.api.claimHonor('first-model');assert.equal(t.state.research,2);assert.equal(t.state.reputation,2);assert.match(t.state.feed[0],/^🏅 Honor claimed: First light\. \+2 research insight, \+2 reputation\. 1 of 25 honors\.$/);
+  assert.deepEqual(t.state.momentum.overlay,{kind:'honor',name:'First light',goal:'Ship your first model',insight:2,rep:2,done:1,total:25});assert.match(t.api.honorOverlay(t.state.momentum.overlay),/LAB HONOR · 1 OF 25/);
   t.api.claimHonor('first-model');assert.equal(t.state.research,2,'an honor pays once');assert.equal(t.state.feed.length,1);
-  html=t.api.honorsPanel();assert.match(html,/data-honors="1" data-honors-ready="0"/);assert.match(html,/1\/24/);assert.match(html,/Ship your first model · claimed/);
+  html=t.api.honorsPanel();assert.match(html,/data-honors="1" data-honors-ready="0"/);assert.match(html,/1\/25/);assert.match(html,/Ship your first model · claimed/);
   for(let i=0;i<10;i++)t.state.codeLab.rewarded['b'+i]=1;t.state.tech.push('a','b','c');html=t.api.honorsPanel();assert.match(html,/<h3>2 honors to claim<\/h3>/,'bugs and research honors are ready together');
   t.state.models.push({score:40,rival:52},{score:61,rival:55});assert.equal(t.api.honorStatus(t.api.LAB_HONORS.find(h=>h.id==='overtake')).ready,true,'beating Helix with a shipped model earns Overtake Helix');
   const u=make();u.state.models.push({score:40,rival:52});assert.equal(u.api.honorStatus(u.api.LAB_HONORS.find(h=>h.id==='overtake')).ready,false,'a model behind Helix does not');
@@ -863,6 +863,11 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   const st={day:22,feed:[],weeksTop:3};const api=new Function('state','log',`${line('const AURORA=')};${grab(mom,'checkAurora')};return {checkAurora}`)(st,m=>st.feed.unshift(m));
   assert.equal(api.checkAurora(),false,'three weeks is not enough');st.weeksTop=4;assert.equal(api.checkAurora(),true);assert.equal(st.feed[0],'🌅 Aurora Research joins the lab league after your four weeks on top. They start strong.');assert.equal(api.checkAurora(),false,'joins once');
   assert.ok(mom.includes("rows.push([AURORA[0],Math.round(base*AURORA[1])+(w%AURORA[2]),false])"));assert.ok(mom.includes('.license-offer .lo-lead{')||read('momentum.css').includes('.license-offer .lo-lead{'))}
+{const mom=read('momentum.js');const weekNumber=x=>Math.floor(Math.max(0,(Number(x)||1)-1)/7)+1;
+  const st={day:29,auroraJoined:true,auroraWeek:5};const api=new Function('state','weekNumber',`${grab(mom,'auroraIsNew')};return {auroraIsNew}`)(st,weekNumber);
+  assert.equal(api.auroraIsNew(),true,'week 5 is new');st.day=36;assert.equal(api.auroraIsNew(),true,'week 6 is new');st.day=43;assert.equal(api.auroraIsNew(),false,'week 7 is not');
+  assert.match(mom,/\{id:'dawn',name:'Dawn breaker',goal:'Lead a week with Aurora Research in the league',need:1,stat:'auroraBeat',insight:3,rep:4\}/);assert.ok(mom.includes("state.leagueWeekRank===1)state.auroraBeat=(Number(state.auroraBeat)||0)+1"));
+  assert.ok(mom.includes(`h.replace('<b>Aurora Research</b>','<b>Aurora Research</b><em class="lg-new">New</em>')`));assert.ok(read('momentum.css').includes('.lab-league .lg-new{'))}
 console.log('run call streak checks passed');
 
 
