@@ -126,3 +126,11 @@
 .compute-market button{min-height:52px;display:grid;gap:2px;text-align:left;padding:8px 12px}
 .compute-market button small{font-size:12px;font-weight:400;opacity:.85}
 .compute-market button[disabled]{opacity:.5}
+.season-goal{margin:12px 0;padding:14px;border:1px solid rgba(140,200,255,.3);border-radius:14px;background:rgba(18,34,52,.6);display:grid;gap:8px}
+.season-goal .sg-head{display:grid;gap:2px}
+.season-goal .sg-head span{font-size:12px;letter-spacing:.06em;color:#8fc4ef}
+.season-goal .sg-head b{font-size:15px;color:#eef6ff}
+.season-goal .sg-bar{height:6px;border-radius:3px;background:rgba(160,190,215,.18);overflow:hidden}
+.season-goal .sg-bar i{display:block;height:100%;background:#6fb8f0}
+.season-goal p{margin:0;font-size:13px;color:#b5c7d6}
+.season-goal button{min-height:48px;justify-self:start;padding:8px 16px}

@@ -385,6 +385,8 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
 {const eng=read('engagement.js');const i=eng.indexOf('function nextFocusThread(){'),j=eng.indexOf('\n}\n',i)+2;const src=eng.slice(i,j);
   const run=(st,honors=[])=>new Function('state','INCIDENTS','LAB_HONORS','honorStatus','TECH_TREE','MODEL_TIERS','hasTech','tierAvailable','masteryTarget',`${src};return nextFocusThread()`)(st,[],honors,h=>({ready:!!h.ready}),[],[],()=>false,()=>false,()=>'GRAD');
   assert.equal(run({models:[{}],launchChoice:{model:'NOVA-2'},activeRun:null,prefix:'NOVA',research:0,tech:[]}),'Choose how NOVA-2 launches');assert.equal(run({models:[{}],paperChoice:{model:'NOVA-2'},activeRun:null,prefix:'NOVA',research:0,tech:[]}),'Decide where the NOVA-2 paper goes');assert.equal(run({models:[{}],labEvent:{id:'vendor',week:3},activeRun:null,prefix:'NOVA',research:0,tech:[]}),'Answer the week 3 lab event');
+  {const sf=st=>new Function('state','INCIDENTS','LAB_HONORS','honorStatus','TECH_TREE','MODEL_TIERS','hasTech','tierAvailable','masteryTarget','seasonProgress','seasonGoal',`${src};return nextFocusThread()`)(st,[],[],()=>({}),[],[],()=>false,()=>false,()=>'GRAD',()=>st.have,()=>['models',2,'Ship 2 models']);
+    assert.equal(sf({models:[{}],season:{n:2,claimed:false},have:2,activeRun:null,prefix:'NOVA',research:0,tech:[]}),'Claim the season 2 reward');assert.notEqual(sf({models:[{}],season:{n:2,claimed:false},have:1,activeRun:null,prefix:'NOVA',research:0,tech:[]}),'Claim the season 2 reward');assert.notEqual(sf({models:[{}],season:{n:2,claimed:true},have:2,activeRun:null,prefix:'NOVA',research:0,tech:[]}),'Claim the season 2 reward')}
   assert.equal(run({models:[{}],activeRun:null,prefix:'NOVA',research:0,tech:[]},[{name:'First light',insight:2,ready:true}]),'Claim the First light honor for +2 research insight');
   assert.match(run({models:[{}],launchChoice:{model:'NOVA-2'},activeRun:{name:'NOVA-3',progress:40},prefix:'NOVA',research:0,tech:[]},[{name:'First light',insight:2,ready:true}]),/^Advance NOVA-3 · 40% complete$/,'a running model comes before an honor')}
 // Each Helix ship opens one answer: poach, a press push or heads-down work.
@@ -504,6 +506,22 @@ assert(read('public-communications.js').includes('Prepared testimony for'), 'pre
   state.cashM=1;api.buyCompute();assert.deepEqual([state.marketWeek,state.marketLots,state.compute],[4,1,3000]);
   assert(mom.includes("const ex=document.querySelector('.game-shell .insight-trades');if(ex&&!document.querySelector('.game-shell .compute-market'))ex.insertAdjacentHTML('afterend',computeMarketHtml())"),'the market sits under the insight exchange');
   assert(/\.compute-market button\{min-height:52px/.test(mcss),'the buy button is a large tap target')}
+{const mom=read('momentum.js'),mcss=read('momentum.css');const line=n=>{const i=mom.indexOf(n);assert(i>=0,n);return mom.slice(i,mom.indexOf('\n',i))};
+  const src=[line('const SEASON_GOALS='),line('const SEASON_REWARD='),...['seasonOf','checkSeason','seasonGoal','seasonProgress','seasonHtml','claimSeason'].map(n=>grab(mom,n))].join('\n');
+  const state={day:1,models:[],reputation:4,research:0,cashM:1,feed:[]};const weekNumber=d=>Math.floor(Math.max(0,(Number(d)||1)-1)/7)+1;
+  const api=new Function('state','log','save','render','money','weekNumber',`${src};return {seasonOf,checkSeason,seasonProgress,seasonHtml,claimSeason}`)(state,m=>state.feed.unshift(m),()=>{},()=>{},v=>'$'+Number(v).toFixed(2)+'M',weekNumber);
+  assert.deepEqual([1,28,29,57].map(api.seasonOf),[1,1,2,3]);
+  assert.equal(api.checkSeason(),true);assert.equal(api.checkSeason(),false,'the same season is not restarted');
+  assert.match(api.seasonHtml(),/SEASON 1 · 28 days left<\/span><b>Ship 2 models<\/b>[\s\S]*aria-valuenow="0"[\s\S]*0 of 2 · reward 3 insight and \$0\.30M/);assert(!api.seasonHtml().includes('claim-season'));
+  state.models.push({},{},{});state.day=27;assert.match(api.seasonHtml(),/2 days left[\s\S]*width:100%[\s\S]*2 of 2[\s\S]*Claim the season reward/,'progress is capped at the goal');
+  api.claimSeason();assert.deepEqual([state.research,state.cashM,state.seasonsWon,state.season.claimed],[3,1.3,1,true]);assert.match(state.feed[0],/^🏁 Season 1 goal met: \+3 insight and \+\$0\.30M\.$/);
+  api.claimSeason();assert.equal(state.research,3,'a season pays once');assert.match(api.seasonHtml(),/Claimed\. A new goal comes with the next season\./);
+  state.day=28;assert.match(api.seasonHtml(),/1 day left/);
+  state.day=29;assert.equal(api.checkSeason(),true);assert.deepEqual([state.season.n,state.season.models,state.season.reputation,state.season.claimed],[2,3,4,false]);
+  assert.match(api.seasonHtml(),/<b>Gain 6 reputation<\/b>/);state.reputation=8;assert.equal(api.seasonProgress(),4);api.claimSeason();assert.equal(state.season.claimed,false,'an unmet goal cannot be claimed');
+  state.reputation=11;api.claimSeason();assert.deepEqual([state.seasonsWon,state.research],[2,6]);
+  assert(mom.includes("if(goals&&!document.querySelector('.game-shell .season-goal'))goals.insertAdjacentHTML('beforebegin',seasonHtml())"),'the season card sits above the week goals');
+  assert(/\.season-goal button\{min-height:48px/.test(mcss),'the claim button is a large tap target')}
 console.log('run call streak checks passed');
 
 
