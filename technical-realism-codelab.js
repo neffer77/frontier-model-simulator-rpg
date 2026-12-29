@@ -1,6 +1,13 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      pissa24:{title:'Meng et al. (2024): PiSSA, Principal Singular Values and Singular Vectors Adaptation of Large Language Models',url:'https://arxiv.org/abs/2404.02948'},
+      retnet23:{title:'Sun et al. (2023): Retentive Network, A Successor to Transformer for Large Language Models',url:'https://arxiv.org/abs/2307.08621'},
+      prime25:{title:'Cui et al. (2025): Process Reinforcement through Implicit Rewards',url:'https://arxiv.org/abs/2502.01456'},
+      pipedream19:{title:'Narayanan et al. (2019): PipeDream, Generalized Pipeline Parallelism for DNN Training',url:'https://arxiv.org/abs/1806.03377'},
+      longbench24:{title:'Bai et al. (2024): LongBench, A Bilingual, Multitask Benchmark for Long Context Understanding',url:'https://arxiv.org/abs/2308.14508'},
+      duoattn24:{title:'Xiao et al. (2024): DuoAttention, Efficient Long-Context LLM Inference with Retrieval and Streaming Heads',url:'https://arxiv.org/abs/2410.10819'},
+      softdedup24:{title:'He et al. (2024): SoftDedup, an Efficient Data Reweighting Method for Speeding Up Language Model Pre-training',url:'https://arxiv.org/abs/2407.06654'},
       spam25:{title:'Huang et al. (2025): SPAM, Spike-Aware Adam with Momentum Reset for Stable LLM Training',url:'https://arxiv.org/abs/2501.06842'},
       nsa25:{title:'Yuan et al. (2025): Native Sparse Attention, Hardware-Aligned and Natively Trainable Sparse Attention',url:'https://arxiv.org/abs/2502.11089'},
       coconut24:{title:'Hao et al. (2024): Training Large Language Models to Reason in a Continuous Latent Space',url:'https://arxiv.org/abs/2412.06769'},
@@ -1345,6 +1352,13 @@
       {domain:'SimpleQA F-score',status:'grounded',claim:'SimpleQA reports the harmonic mean of overall correct and correct given attempted.',note:'The report in the Code Lab bug is illustrative.',sources:['simpleqa24','truthfulqa22']},
       {domain:'Quest page bound',status:'grounded',claim:'Quest bounds each page’s attention score with its elementwise min and max keys.',note:'The retrieval figure in the Code Lab bug is illustrative.',sources:['quest24','vllm23']},
       {domain:'RegMix pick',status:'grounded',claim:'RegMix fits a regressor from data mixture to loss and trains on the mixture with the lowest predicted loss.',note:'The picker in the Code Lab bug is illustrative.',sources:['regmix24','doremi23']},
+      {domain:'PiSSA residual',status:'grounded',claim:'PiSSA initializes LoRA from the top singular components and freezes the residual W − A·B.',note:'The run in the Code Lab bug is illustrative.',sources:['pissa24','lora']},
+      {domain:'RetNet decay',status:'grounded',claim:'RetNet gives retention head h the decay 1 − 2^(−5−h).',note:'The run in the Code Lab bug is illustrative.',sources:['retnet23','vaswani']},
+      {domain:'PRIME reward',status:'grounded',claim:'PRIME’s implicit process reward is β times the log ratio of the reward model to the reference.',note:'The run in the Code Lab bug is illustrative.',sources:['prime25','dpo']},
+      {domain:'PipeDream stash',status:'grounded',claim:'PipeDream stashes the weight version used in each micro-batch’s forward pass for its backward pass.',note:'The run in the Code Lab bug is illustrative.',sources:['pipedream19','gpipe']},
+      {domain:'Middle truncation',status:'grounded',claim:'LongBench truncates over-long inputs in the middle, keeping the start and the end.',note:'The scores in the Code Lab bug are illustrative.',sources:['longbench24','lost']},
+      {domain:'DuoAttention cache',status:'grounded',claim:'DuoAttention keeps a full KV cache only for retrieval heads and a sink-plus-recent cache for streaming heads.',note:'The accuracy in the Code Lab bug is illustrative.',sources:['duoattn24','streamingllm']},
+      {domain:'SoftDedup weight',status:'grounded',claim:'SoftDedup lowers each sample’s sampling weight according to its commonness instead of deleting duplicates.',note:'The run in the Code Lab bug is illustrative.',sources:['softdedup24','lee22dedup']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},

@@ -579,17 +579,28 @@ labHqHtml=function(){const h=champHqHtml(),t=titleTag();return t?h.replace(/(ari
 const RIVAL_INSIGHT=2;
 function pickRival(rows,n){const i=rows.findIndex(r=>r[2]);if(i<0)return null;const o=i===0?rows[1]:rows[i-1];return o?{n,name:o[0]}:null}
 function ensureRival(){const n=state.season?Number(state.season.n):0;if(!n||(state.rival&&state.rival.n===n))return state.rival||null;const rv=pickRival(leagueRows(),n);if(rv)state.rival=rv;return rv}
-function settleRival(rows,n){const rv=state.rival;if(!rv||rv.n!==n)return null;const me=rows.findIndex(r=>r[2]),them=rows.findIndex(r=>r[0]===rv.name);if(me<0||them<0)return null;const won=me<them;if(won){state.rivalsBeaten=(Number(state.rivalsBeaten)||0)+1;state.research=(Number(state.research)||0)+RIVAL_INSIGHT;log(`⚔️ Season ${n} rivalry: you finished ahead of ${rv.name}. +${RIVAL_INSIGHT} research insight.`)}else log(`Season ${n} rivalry: ${rv.name} finished ahead of you.`);return won}
+function settleRival(rows,n){const rv=state.rival;if(!rv||rv.n!==n)return null;const me=rows.findIndex(r=>r[2]),them=rows.findIndex(r=>r[0]===rv.name);if(me<0||them<0)return null;const won=me<them;if(state.seasonRecap&&state.seasonRecap.n===n)state.seasonRecap.rival={name:rv.name,won};if(won){state.rivalsBeaten=(Number(state.rivalsBeaten)||0)+1;state.research=(Number(state.research)||0)+RIVAL_INSIGHT;log(`⚔️ Season ${n} rivalry: you finished ahead of ${rv.name}. +${RIVAL_INSIGHT} research insight.`)}else log(`Season ${n} rivalry: ${rv.name} finished ahead of you.`);return won}
 const rivalCheckSeason=checkSeason;
 checkSeason=function(){const n0=state.season?Number(state.season.n):0;const out=rivalCheckSeason.apply(this,arguments);if(out&&n0&&state.season&&state.season.n>n0)settleRival(leagueRows(),n0);return out};
 const rivalLeagueHtml=leagueHtml;
-leagueHtml=function(){const h=rivalLeagueHtml(),rv=h?ensureRival():null;if(!rv)return h;return h.replace(`<b>${rv.name}`,`<b>${rv.name}<em class="lg-rival">Rival</em>`).replace('<ol>',`<p class="lg-rival-line">Season rival: ${rv.name} · finish ahead for +${RIVAL_INSIGHT} insight</p><ol>`)};
+leagueHtml=function(){const h=rivalLeagueHtml(),rv=h?ensureRival():null;if(!rv)return h;return h.replace(`<b>${rv.name}`,`<b>${rv.name}<em class="lg-rival">Rival</em>`).replace('<ol>',`<p class="lg-rival-line"><span>Season rival: ${rv.name}</span> · <span>${rivalGapText(rivalGap())}</span> · <span>finish ahead for +${RIVAL_INSIGHT} insight</span></p><ol>`)};
+function rivalGap(){const rv=state.rival;if(!rv)return null;const rows=leagueRows(),me=rows.find(r=>r[2]),them=rows.find(r=>r[0]===rv.name);return me&&them?me[1]-them[1]:null}
+function rivalGapText(g){if(g===null||g===undefined)return 'no score yet';if(g===0)return 'level with you';return g>0?`${g} behind you`:`${-g} ahead of you`}
 // Lead streak: the league card counts consecutive weeks at the top.
 const runPayLeague=payLeague;
-payLeague=function(){const w0=Number(state.leagueWeek);const out=runPayLeague.apply(this,arguments);if(out!==false&&Number(state.leagueWeek)>w0)state.topRun=state.leagueWeekRank===1?(Number(state.topRun)||0)+1:0;return out};
+payLeague=function(){const w0=Number(state.leagueWeek);const out=runPayLeague.apply(this,arguments);if(out!==false&&Number(state.leagueWeek)>w0){state.topRun=state.leagueWeekRank===1?(Number(state.topRun)||0)+1:0;state.topRunBest=Math.max(Number(state.topRunBest)||0,state.topRun)}return out};
 function leadRunText(){const n=Number(state.topRun)||0;return n>=2?`You lead the league · ${n} weeks running`:'You lead the league'}
 const runLeagueHtml=leagueHtml;
 leagueHtml=function(){const h=runLeagueHtml();return h&&leagueRank()===1?h.replace('>You lead the league',`>${leadRunText()}`):h};
 const rivalRecords=labRecords;
 labRecords=function(){const rows=rivalRecords();rows.push(['Season rivals beaten',Number(state.rivalsBeaten)||0]);return rows};
+// Passing your season rival during a league week pays +1 insight; the season recap and lab records keep the rivalry.
+const PASS_INSIGHT=1;
+function checkRivalPass(){const rv=state.rival,g=rivalGap();if(!rv||g===null)return false;const last=state.rivalLast&&state.rivalLast.name===rv.name?state.rivalLast.gap:null;state.rivalLast={name:rv.name,gap:g};if(last!==null&&last<0&&g>0){state.research=(Number(state.research)||0)+PASS_INSIGHT;log(`⚔️ You passed your rival ${rv.name} this week: +${PASS_INSIGHT} research insight.`);return true}return false}
+const passPayLeague=payLeague;
+payLeague=function(){const w0=Number(state.leagueWeek);const out=passPayLeague.apply(this,arguments);if(out!==false&&Number(state.leagueWeek)>w0)checkRivalPass();return out};
+const rivalRecapHtml=seasonRecapHtml;
+seasonRecapHtml=function(){const h=rivalRecapHtml(),r=state.seasonRecap;return h&&r&&r.rival?h.replace('</dl>',`<div><dt>Season rival</dt><dd>${r.rival.won?`Beat ${r.rival.name}`:`${r.rival.name} ahead`}</dd></div></dl>`):h};
+const streakRecords=labRecords;
+labRecords=function(){const rows=streakRecords();rows.push(['Longest lead streak',`${Number(state.topRunBest)||0} weeks`]);return rows};
 ensureMomentum();save();render();

@@ -81,6 +81,9 @@ await page.evaluate(()=>{
   save();
 });
 await page.reload({waitUntil:'networkidle',timeout:B.maxInitialLoadMs});
+// The layers are rebuilt by scripts that finish after networkidle on a busy runner (29 Dec 2026: #358's deploy saw
+// them missing 120 ms after load while its PR run passed). Wait up to 5 s for the rebuild; the assertion below is unchanged.
+await page.waitForFunction(()=>!!(typeof state!=='undefined'&&state&&state.campaign&&state.balancePacing&&state.realismAudit&&state.replay),null,{timeout:5000}).catch(()=>{});
 await page.waitForTimeout(120);
 const migrated=await page.evaluate(()=>({
   company:state.company,day:state.day,research:state.research,
@@ -90,7 +93,7 @@ const migrated=await page.evaluate(()=>({
 assert.equal(migrated.company,'RC Migration Sentinel','save migration changed company identity');
 assert.equal(migrated.day,17,'save migration reset simulated day');
 assert.equal(migrated.research,4,'save migration reset technical progress');
-assert(migrated.campaign&&migrated.balance&&migrated.realism&&migrated.replay,'modern state layers were not reconstructed');
+assert(migrated.campaign&&migrated.balance&&migrated.realism&&migrated.replay,`modern state layers were not reconstructed: ${JSON.stringify({campaign:migrated.campaign,balance:migrated.balance,realism:migrated.realism,replay:!!migrated.replay})}`);
 assert.equal(migrated.replay.difficulty,'standard','legacy save should migrate to Standard');
 assert.equal(migrated.replay.archetype,'legacy','legacy save should not receive a fresh-run archetype modifier');
 assert.equal(migrated.replay.challenge,'legacy','legacy save should receive the untimed compatibility challenge');

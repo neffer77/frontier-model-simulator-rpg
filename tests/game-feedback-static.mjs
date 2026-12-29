@@ -889,6 +889,14 @@ assert.equal(api.computePrice(57),.08,'prices cycle every eight weeks');
   assert.equal(api.leadRunText(),'You lead the league');st.topRun=1;assert.equal(api.leadRunText(),'You lead the league');st.topRun=3;assert.equal(api.leadRunText(),'You lead the league · 3 weeks running');
   assert.match(mom,/\{id:'rivalry',name:'Rivalry',goal:'Finish 3 seasons ahead of your season rival',need:3,stat:'rivals',insight:3,rep:4\}/);assert.ok(mom.includes("rows.push(['Season rivals beaten',Number(state.rivalsBeaten)||0])"));
   assert.ok(mom.includes("state.topRun=state.leagueWeekRank===1?(Number(state.topRun)||0)+1:0"));const css=read('momentum.css');assert.ok(css.includes('.lab-league .lg-rival{'));assert.ok(mom.includes('`<b>${rv.name}<em class="lg-rival">Rival</em>`'),'the tag sits inside the name so the score keeps its column');assert.ok(css.includes('.lab-league .lg-rival-line{'))}
+{const mom=read('momentum.js');const line=k=>{const i=mom.indexOf(k);assert.ok(i>=0,k);return mom.slice(i,mom.indexOf('\n',i))};
+  let rows=[['Nova',50,true],['Helix',55,false]];const st={research:0,feed:[],rival:{n:1,name:'Helix'}};
+  const api=new Function('state','log','leagueRows',`${line('const PASS_INSIGHT=')};${grab(mom,'rivalGap')};${grab(mom,'rivalGapText')};${grab(mom,'checkRivalPass')};return {rivalGap,rivalGapText,checkRivalPass}`)(st,m=>st.feed.unshift(m),()=>rows);
+  assert.equal(api.rivalGap(),-5);assert.equal(api.rivalGapText(-5),'5 ahead of you');assert.equal(api.rivalGapText(3),'3 behind you');assert.equal(api.rivalGapText(0),'level with you');assert.equal(api.rivalGapText(null),'no score yet');
+  assert.equal(api.checkRivalPass(),false,'first look only records the gap');rows=[['Nova',60,true],['Helix',55,false]];assert.equal(api.checkRivalPass(),true);assert.equal(st.research,1);assert.equal(st.feed[0],'⚔️ You passed your rival Helix this week: +1 research insight.');
+  assert.equal(api.checkRivalPass(),false,'staying ahead pays nothing more');st.rival={n:2,name:'Quill Labs'};rows=[['Quill Labs',70,false],['Nova',60,true]];assert.equal(api.checkRivalPass(),false);rows=[['Nova',80,true],['Quill Labs',70,false]];assert.equal(api.checkRivalPass(),true,'a new rival is tracked from its first week');
+  assert.ok(mom.includes("state.seasonRecap.rival={name:rv.name,won}"));assert.ok(mom.includes("`<div><dt>Season rival</dt><dd>${r.rival.won?`Beat ${r.rival.name}`:`${r.rival.name} ahead`}</dd></div></dl>`"));
+  assert.ok(mom.includes("rows.push(['Longest lead streak',`${Number(state.topRunBest)||0} weeks`])"));assert.ok(mom.includes('${rivalGapText(rivalGap())}'))}
 console.log('run call streak checks passed');
 
 
