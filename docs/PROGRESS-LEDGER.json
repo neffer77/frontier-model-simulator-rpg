@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "e4dc875d9e78d8c63b1d55f52f4ac677cb000bcd",
+  "main_sha": "fcbfe1be23c43321bf6d7f226cd2a95e2278c0c5",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "e4dc875d9e78d8c63b1d55f52f4ac677cb000bcd",
+  "latest_deployed_sha": "fcbfe1be23c43321bf6d7f226cd2a95e2278c0c5",
   "items": [
     {
       "id": "P5.0",
@@ -1960,6 +1960,17 @@
         "PR #341: Code Lab bugs 679 to 685 (Shampoo, BPE merges, Self-Instruct, hierarchical all-reduce, eval sample size, LoRA size, alphanumeric share) with seven realism cards and two log lines; eight mid-run decisions, a failing-node crash, launch badges, three new honors, whitespace-tolerant grading and a top fold button",
         "Claude reviewed the new realism cards in phone-size crops, the picker at 685 bugs and the honors block at 15 honors, and accepted the changed captures",
         "Live on Pages at e4dc875 (deploy finished 23:03 UTC, 3:03 PM Pacific)"
+      ]
+    },
+    {
+      "id": "MIX.bugs-686-699-game-3",
+      "status": "verified",
+      "verified_sha": "fcbfe1be23c43321bf6d7f226cd2a95e2278c0c5",
+      "blockers": [],
+      "evidence": [
+        "PR #342: Code Lab bugs 686 to 699 with fourteen realism cards; three research nodes, Helix moves, an insight exchange, research papers after each launch, a next-step line for waiting choices, First light as a new lab's first honor and weekly lab events",
+        "Claude reviewed the new realism cards, the models panel and the research tree in phone-size crops, and accepted the changed captures",
+        "Live on Pages at fcbfe1b (deploy finished 00:46 UTC, 4:46 PM Pacific)"
       ]
     }
   ]
