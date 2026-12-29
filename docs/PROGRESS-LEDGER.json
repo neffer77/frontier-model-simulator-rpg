@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "7742935f357e26b0e550d8e6502beba9bcb17116",
+  "main_sha": "af0fc42fee30833b6362fea2de40cbfaa5c58b9d",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "7742935f357e26b0e550d8e6502beba9bcb17116",
+  "latest_deployed_sha": "af0fc42fee30833b6362fea2de40cbfaa5c58b9d",
   "items": [
     {
       "id": "P5.0",
@@ -2180,6 +2180,17 @@
         "PR #362: season finale weeks pay double league prizes, a finale rally lifts the Code Lab edge cap to +5, a finale preview line, a Finisher honor and a finales-won record, and Code Lab bugs 861 to 874 with fourteen realism cards",
         "Claude reviewed 75 changed captures",
         "Live on Pages at 7742935 (deploy finished 21:10 UTC, 1:10 PM Pacific)"
+      ]
+    },
+    {
+      "id": "MIX.premier-bugs-875-881",
+      "status": "verified",
+      "verified_sha": "af0fc42fee30833b6362fea2de40cbfaa5c58b9d",
+      "blockers": [],
+      "evidence": [
+        "PR #363: the Premier division with a 50% bonus on weekly league prizes, a Top flight honor, finale results kept in the lab story and season recap, and Code Lab bugs 875 to 881 with seven realism cards",
+        "Claude reviewed 75 changed captures",
+        "Live on Pages at af0fc42 (deploy finished 21:34 UTC, 1:34 PM Pacific)"
       ]
     }
   ]

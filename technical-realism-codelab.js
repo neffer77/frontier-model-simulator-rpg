@@ -1,6 +1,16 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      loftq23:{title:'Li et al. (2023): LoftQ, LoRA-Fine-Tuning-Aware Quantization for Large Language Models',url:'https://arxiv.org/abs/2310.08659'},
+      griffin24:{title:'De et al. (2024): Griffin, Mixing Gated Linear Recurrences with Local Attention for Efficient Language Models',url:'https://arxiv.org/abs/2402.19427'},
+      lru23:{title:'Orvieto et al. (2023): Resurrecting Recurrent Neural Networks for Long Sequences',url:'https://arxiv.org/abs/2303.06349'},
+      steerlm23:{title:'Dong et al. (2023): SteerLM, Attribute Conditioned SFT as an (User-Steerable) Alternative to RLHF',url:'https://arxiv.org/abs/2310.05344'},
+      signum19:{title:'Bernstein et al. (2019): signSGD with Majority Vote is Communication Efficient And Fault Tolerant',url:'https://arxiv.org/abs/1810.05291'},
+      signsgd18:{title:'Bernstein et al. (2018): signSGD, Compressed Optimisation for Non-Convex Problems',url:'https://arxiv.org/abs/1802.04434'},
+      alpacalc24:{title:'Dubois et al. (2024): Length-Controlled AlpacaEval, A Simple Way to Debias Automatic Evaluators',url:'https://arxiv.org/abs/2404.04475'},
+      alpacafarm23:{title:'Dubois et al. (2023): AlpacaFarm, A Simulation Framework for Methods that Learn from Human Feedback',url:'https://arxiv.org/abs/2305.14387'},
+      splitwise24:{title:'Patel et al. (2024): Splitwise, Efficient generative LLM inference using phase splitting',url:'https://arxiv.org/abs/2311.18677'},
+      instag23:{title:'Lu et al. (2023): #InsTag, Instruction Tagging for Analyzing Supervised Fine-tuning of Large Language Models',url:'https://arxiv.org/abs/2308.07074'},
       mixout20:{title:'Lee et al. (2020): Mixout, Effective Regularization to Finetune Large-scale Pretrained Language Models',url:'https://arxiv.org/abs/1909.11299'},
       deltanet24:{title:'Yang et al. (2024): Parallelizing Linear Transformers with the Delta Rule over Sequence Length',url:'https://arxiv.org/abs/2406.06484'},
       fastweights21:{title:'Schlag et al. (2021): Linear Transformers Are Secretly Fast Weight Programmers',url:'https://arxiv.org/abs/2102.11174'},
