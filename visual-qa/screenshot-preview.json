@@ -1,4 +1,4 @@
 {
-  "keys": ["*"],
+  "keys": ["wide/company-priority", "wide/milestone", "wide/realism-audit", "wide/run-archive", "wide/technical-explainer", "wide/training-incident"],
   "focus": [".lab-hq", ".lab-league"]
 }
