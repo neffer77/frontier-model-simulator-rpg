@@ -8,6 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
+| 29 December 2026 | 16 | 26 | #347 live at `1692671` (12:30 AM) |
 | 28 December 2026 | 246 | 430 | #329 live at `449af29` (3:11 AM), #330 live at `3506ee0` (4:35 AM), #331 live at `407b518` (4:59 AM), #332 live at `e837c7b` (5:35 AM), #333 live at `fa90949` (6:00 AM), #334 live at `8bfe787` (6:25 AM), #335 live at `d040eb9` (7:02 AM), #336 live at `6daa332` (8:21 AM), #337 live at `cb07074` (8:35 AM), #338 live at `e9269d2` (9:34 AM), #339 live at `89b5b92` (10:16 AM), #340 live at `af28eae` (12:49 PM), #341 live at `e4dc875` (3:03 PM), #342 live at `fcbfe1b` (4:46 PM), #343 live at `79aa3ba` (6:29 PM), #344 live at `5a6d02e` (7:10 PM), #345 live at `20254b7` (8:55 PM), #346 live at `8111232` (11:32 PM) |
 | 27 December 2026 | 0 | 0 | No builds; the build paused on the weekly usage limit from 26 December 10:36 AM to 28 December 3 AM |
 | 26 December 2026 | 130 | 221 | #316 live at `d6f75eb` (12:21 AM), #317 live at `964fde2` (12:45 AM), #318 live at `97fb220` (1:15 AM), #319 and #320 live at `b20bbe6` (2:21 AM), #321 live at `e0d0f39` (3:09 AM), #322 live at `4e3b848` (3:27 AM), #323 live at `06b57f9` (5:47 AM), #324 live at `7cf5adc` (6:17 AM), #325 live at `2d6ac05` (7:11 AM), #326 live at `6d63209` (7:51 AM), #327 live at `fe71bd0` (8:09 AM), #328 live at `691af26` (8:38 AM) |
@@ -25,6 +26,27 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 7 December 2026 | 14 | 17 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM), #169 and #170 (upkeep) at `d6a1625` (9:19 AM), #171 at `2077122` (9:45 AM), #172 at `9630152` (10:09 AM), #173 at `873386e` (10:21 AM), #174 at `ccbcaed` (10:47 AM), #176 at `ef487cc` (11:09 AM), #178 and #179 (upkeep) at `1bf10a6` (2:38 PM), #181 and #183 with #185 (upkeep) at `32ff9a3` (4:57 PM), #187 at `0985a64` (5:48 PM), #189 at `205c338` (6:43 PM), #191 at `bb00a9b` (11:53 PM) |
 | 1 December 2026 | 17 | 25 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM), #150 and #151 at `39678cb` (2:14 AM), #152 at `f8c454c` (2:32 AM), #153 and #154 at `a5b7817` (3:09 AM), #155 at `ba36573` (3:25 AM), #156 and #157 at `76a490a` (8:22 AM), #158 at `a91674a` (9:00 AM), #161 at `d9bdc91` (9:59 AM), #159 at `bd6fa69` (10:12 AM), #162 at `747191a` (10:23 AM), #163 at `ecbcaa2` (10:38 AM), #160 and #164 at `480845f` (11:10 AM) |
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
+
+## 29 December 2026
+
+PR #347 (squash-merged as `1692671`, Pages `build-info.json` showed `gitSha` 1692671, deploy finished 12:30 AM Pacific).
+
+1. **Lab HQ: a drawing of your lab that grows with its standing, upgrades, specialists and partner** · M · 2 · game · PR #347
+2. **Lab HQ shows your lab's name** · S · 1 · game · PR #347
+3. **Cheap compute weeks join the decision tray and the market title says so** · S · 1 · game · PR #347
+4. **What's new: a one-time card lists what an update added** · S · 1 · game · PR #347
+5. **Seasons 5 to 7: goals for new Code Lab fixes and a four-model goal** · M · 2 · game · PR #347
+6. **Contracts alternate with an order for two new models** · M · 2 · game · PR #347
+7. **Lab records: personal bests under the lab story** · S · 1 · game · PR #347
+8. **A full specialist team pays a research insight every week** · S · 1 · game · PR #347
+9. **Code Lab bug 756: a one-cycle schedule that peaks at 70%** · M · 2 · learning · PR #347
+10. **Code Lab bug 757: an MoE layer that drops its shared experts** · M · 2 · learning · PR #347
+11. **Code Lab bug 758: CPO with its NLL term on the rejected answer** · M · 2 · learning · PR #347
+12. **Code Lab bug 759: a DDP bucket count that rounds down** · M · 2 · learning · PR #347
+13. **Code Lab bug 760: chrF computed as F1** · M · 2 · learning · PR #347
+14. **Code Lab bug 761: a min-length rule that blocks EOS after the minimum** · M · 2 · learning · PR #347
+15. **Code Lab bug 762: a C4 JavaScript filter that is case-sensitive** · M · 2 · learning · PR #347
+16. **Realism audit: seven grounded cards for bugs 756 to 762** · S · 1 · learning · PR #347
 
 ## 28 December 2026
 

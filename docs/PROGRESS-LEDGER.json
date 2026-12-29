@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "811123267fca98ec5407b8715c5c79c866864a2f",
+  "main_sha": "1692671df0ccd5ae87e4ed35c325bee46f541e46",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "811123267fca98ec5407b8715c5c79c866864a2f",
+  "latest_deployed_sha": "1692671df0ccd5ae87e4ed35c325bee46f541e46",
   "items": [
     {
       "id": "P5.0",
@@ -2015,6 +2015,17 @@
         "PR #346: return visits, a score chart against Helix, a lab story, two lab events, contracts, lab upgrades, specialist promotions, two honors and Code Lab bugs 742 to 755 with fourteen realism cards",
         "Claude reviewed the realism cards and the honors panel at phone, tablet, desktop and wide sizes and accepted the changed captures; CI caught a bug label that wrapped to three lines on phones and a concept file over its size limit, both fixed before merge",
         "Live on Pages at 8111232 (deploy finished 07:32 UTC, 11:32 PM Pacific)"
+      ]
+    },
+    {
+      "id": "MIX.game-8-bugs-756-762",
+      "status": "verified",
+      "verified_sha": "1692671df0ccd5ae87e4ed35c325bee46f541e46",
+      "blockers": [],
+      "evidence": [
+        "PR #347: a lab HQ drawing, cheap compute weeks in the decision tray, a what's-new card, Code Lab season goals, two-model contracts, lab records, a full-team bonus and Code Lab bugs 756 to 762 with seven realism cards",
+        "Claude reviewed the lab drawing, the new cards and the realism cards at phone, tablet, desktop and wide sizes, fixed a small drawing and a squeezed Got it button, and accepted the changed captures",
+        "Live on Pages at 1692671 (deploy finished 08:30 UTC, 12:30 AM Pacific)"
       ]
     }
   ]
