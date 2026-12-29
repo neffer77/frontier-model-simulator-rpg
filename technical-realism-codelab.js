@@ -1,6 +1,10 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      komatsuzaki23:{title:'Komatsuzaki et al. (2023): Sparse Upcycling, Training Mixture-of-Experts from Dense Checkpoints',url:'https://arxiv.org/abs/2212.05055'},
+      fedus22:{title:'Fedus, Zoph and Shazeer (2022): Switch Transformers, Scaling to Trillion Parameter Models with Simple and Efficient Sparsity',url:'https://arxiv.org/abs/2101.03961'},
+      spinup18:{title:'Achiam (2018): Spinning Up in Deep Reinforcement Learning, PPO',url:'https://spinningup.openai.com/en/latest/algorithms/ppo.html'},
+      nixon19:{title:'Nixon et al. (2019): Measuring Calibration in Deep Learning',url:'https://arxiv.org/abs/1904.01685'},
       kendall18:{title:'Kendall, Gal and Cipolla (2018): Multi-Task Learning Using Uncertainty to Weigh Losses for Scene Geometry and Semantics',url:'https://arxiv.org/abs/1705.07115'},
       liebel18:{title:'Liebel and Körner (2018): Auxiliary Tasks in Multi-task Learning',url:'https://arxiv.org/abs/1805.06334'},
       smith18:{title:'Smith et al. (2018): Don’t Decay the Learning Rate, Increase the Batch Size',url:'https://arxiv.org/abs/1711.00489'},
@@ -1132,6 +1136,13 @@
       {domain:'Brier skill score',status:'grounded',claim:'A skill score compares a forecast’s Brier score with a reference: 1 − BS / BS_ref.',note:'The leaderboard in the Code Lab bug is illustrative.',sources:['brier50','gneiting07']},
       {domain:'Weight memory',status:'grounded',claim:'Weights take parameters × bits / 8 bytes, about 140 GB for 70B parameters at 16 bits.',note:'The planner in the Code Lab bug is illustrative.',sources:['llmint8','pope23']},
       {domain:'Top-share cutoff',status:'grounded',claim:'DCLM-Baseline keeps the top 10% of documents by a fastText quality score.',note:'The pool in the Code Lab bug is illustrative.',sources:['dclm24','fineweb24']},
+      {domain:'Inverse-sqrt schedule',status:'grounded',claim:'The Transformer learning rate rises for the warmup steps and then decays as one over the square root of the step.',note:'The run in the Code Lab bug is illustrative.',sources:['vaswani','raffel20']},
+      {domain:'Sparse upcycling',status:'grounded',claim:'Sparse upcycling initializes every expert as a copy of the dense feed-forward block.',note:'The model in the Code Lab bug is illustrative.',sources:['komatsuzaki23','fedus22']},
+      {domain:'KL early stop',status:'grounded',claim:'Spinning Up’s PPO stops its update epochs once approximate KL exceeds 1.5 × target_kl.',note:'The run in the Code Lab bug is illustrative.',sources:['spinup18','ppo37']},
+      {domain:'KV heads per rank',status:'grounded',claim:'When tensor-parallel ranks outnumber KV heads, vLLM replicates the KV heads across ranks.',note:'The cluster in the Code Lab bug is illustrative.',sources:['vllm23','gqa']},
+      {domain:'Top-bin edge',status:'grounded',claim:'ECE assigns predictions to equal-width confidence bins, and the top bin includes confidence 1.0.',note:'The report in the Code Lab bug is illustrative.',sources:['calibration','nixon19']},
+      {domain:'Cost per million tokens',status:'grounded',claim:'Serving cost per token falls as throughput per GPU rises.',note:'The prices in the Code Lab bug are illustrative.',sources:['vllm23','pope23']},
+      {domain:'Classifier labels',status:'grounded',claim:'GPT-3 and LLaMA trained quality classifiers with curated text as positives and raw crawl as negatives.',note:'The pipeline in the Code Lab bug is illustrative.',sources:['gpt3','llama1']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
