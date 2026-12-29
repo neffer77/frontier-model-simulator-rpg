@@ -147,3 +147,7 @@
 .decision-tray{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;margin:10px 0 0;padding:10px 14px;border:1px solid rgba(255,196,110,.45);border-radius:12px;background:rgba(60,42,16,.55);color:#ffe7bf;text-align:left}
 .decision-tray b{font-size:14px}
 .decision-tray span{font-size:12px;color:#f5cf8e;white-space:nowrap}
+.compute-market .cm-trend{display:flex;align-items:flex-end;gap:4px;height:28px;margin-top:6px}
+.compute-market .cm-trend i{flex:1;max-width:22px;border-radius:3px 3px 0 0;background:rgba(160,190,215,.35)}
+.compute-market .cm-trend i.cheap{background:rgba(120,231,187,.6)}
+.compute-market .cm-trend i.now{outline:1px solid #e8f3ff;outline-offset:1px}
