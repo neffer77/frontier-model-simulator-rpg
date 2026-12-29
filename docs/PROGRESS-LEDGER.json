@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "f7ee480d6fd2832ef64050265e4ee652120b8075",
+  "main_sha": "269c0808b81f76c0df62807a4b706db16ceccf31",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "f7ee480d6fd2832ef64050265e4ee652120b8075",
+  "latest_deployed_sha": "269c0808b81f76c0df62807a4b706db16ceccf31",
   "items": [
     {
       "id": "P5.0",
@@ -2103,6 +2103,17 @@
         "PR #354: Aurora Research joins the league after four weeks on top, license offers state your lead, the best season is highlighted, and Code Lab bugs 805 to 811 with seven realism cards",
         "First-load JavaScript reached 3,505,220 bytes, so the release budget moved to 4 MB under the owner's standing rule on build settings; Claude reviewed 14 changed captures",
         "Live on Pages at f7ee480 (deploy finished 15:28 UTC, 7:28 AM Pacific)"
+      ]
+    },
+    {
+      "id": "MIX.game-16-bugs-812-818",
+      "status": "verified",
+      "verified_sha": "269c0808b81f76c0df62807a4b706db16ceccf31",
+      "blockers": [],
+      "evidence": [
+        "PR #355: Dawn breaker honor, a New tag on Aurora Research, and Code Lab bugs 812 to 818 with seven realism cards",
+        "Screenshot check limit moved to 10 minutes under the owner's standing rule on build settings; Claude reviewed 77 changed captures",
+        "Live on Pages at 269c080 (deploy finished 16:15 UTC, 8:15 AM Pacific)"
       ]
     }
   ]
