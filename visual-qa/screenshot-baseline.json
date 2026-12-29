@@ -7,14 +7,14 @@
   "responsiveMatrixVersion": 1,
   "playwrightVersion": "1.54.2",
   "expectedCaptureCount": 255,
-  "generatedAt": "2026-12-29T10:25:46Z",
-  "promotedAt": "2026-12-29T10:25:46.000Z",
+  "generatedAt": "2026-12-29T10:38:24Z",
+  "promotedAt": "2026-12-29T10:38:24.000Z",
   "promotion": {
     "item": "13.17",
     "reviewed": true,
     "reviewedBy": "Claude (AI reviewer)",
     "candidateSha256": "bc70e1cb42764caaffcce946621c1c1cdb60d8ab5bc4c00f65149b617a14dd8f",
-    "candidateFile": "CI run for 256ee9a (screenshot regression)"
+    "candidateFile": "CI run for 8701a9b (screenshot regression)"
   },
   "capturePolicy": {
     "routes": "Every visual-qa/inventory.json screen in graduated empty state",
@@ -3292,10 +3292,10 @@
       "screenId": null
     },
     "wide/run-archive": {
-      "sha256": "8ab59d031e350bed5e40a8b9342b64500c9f384dbf839eb50ed2fcdd93a4dc62",
+      "sha256": "08f24331f298d1578a8fd40f6926ca45ed697f96944963b32219541487e70f34",
       "width": 1920,
       "height": 1080,
-      "bytes": 311657,
+      "bytes": 311652,
       "label": "Run Archive / New Game+",
       "stateClasses": [
         "empty",
