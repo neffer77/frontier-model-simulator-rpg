@@ -1,6 +1,14 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      zhang18mixup:{title:'Zhang et al. (2018): mixup, Beyond Empirical Risk Minimization',url:'https://arxiv.org/abs/1710.09412'},
+      yun19cutmix:{title:'Yun et al. (2019): CutMix, Regularization Strategy to Train Strong Classifiers with Localizable Features',url:'https://arxiv.org/abs/1905.04899'},
+      lingle24:{title:'Lingle (2024): A Large-Scale Exploration of μ-Transfer',url:'https://arxiv.org/abs/2404.05728'},
+      dsmoe22:{title:'Rajbhandari et al. (2022): DeepSpeed-MoE, Advancing Mixture-of-Experts Inference and Training to Power Next-Generation AI Scale',url:'https://arxiv.org/abs/2201.05596'},
+      yujian07:{title:'Yujian and Bo (2007): A Normalized Levenshtein Distance Metric',url:'https://doi.org/10.1109/TPAMI.2007.1078'},
+      navarro01:{title:'Navarro (2001): A Guided Tour to Approximate String Matching',url:'https://doi.org/10.1145/375360.375365'},
+      sarathi24:{title:'Agrawal et al. (2024): Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve',url:'https://arxiv.org/abs/2403.02310'},
+      joulin17:{title:'Joulin et al. (2017): Bag of Tricks for Efficient Text Classification',url:'https://arxiv.org/abs/1607.01759'},
       komatsuzaki23:{title:'Komatsuzaki et al. (2023): Sparse Upcycling, Training Mixture-of-Experts from Dense Checkpoints',url:'https://arxiv.org/abs/2212.05055'},
       fedus22:{title:'Fedus, Zoph and Shazeer (2022): Switch Transformers, Scaling to Trillion Parameter Models with Simple and Efficient Sparsity',url:'https://arxiv.org/abs/2101.03961'},
       spinup18:{title:'Achiam (2018): Spinning Up in Deep Reinforcement Learning, PPO',url:'https://spinningup.openai.com/en/latest/algorithms/ppo.html'},
@@ -1143,6 +1151,13 @@
       {domain:'Top-bin edge',status:'grounded',claim:'ECE assigns predictions to equal-width confidence bins, and the top bin includes confidence 1.0.',note:'The report in the Code Lab bug is illustrative.',sources:['calibration','nixon19']},
       {domain:'Cost per M tokens',status:'grounded',claim:'Serving cost per token falls as throughput per GPU rises.',note:'The prices in the Code Lab bug are illustrative.',sources:['vllm23','pope23']},
       {domain:'Classifier labels',status:'grounded',claim:'GPT-3 and LLaMA trained quality classifiers with curated text as positives and raw crawl as negatives.',note:'The pipeline in the Code Lab bug is illustrative.',sources:['gpt3','llama1']},
+      {domain:'Mixup labels',status:'grounded',claim:'Mixup trains on blends of two examples and blends their labels with the same weight.',note:'The pipeline in the Code Lab bug is illustrative.',sources:['zhang18mixup','yun19cutmix']},
+      {domain:'muP attention scale',status:'grounded',claim:'μP scales attention logits by 1/d_head instead of 1/√d_head.',note:'The model in the Code Lab bug is illustrative.',sources:['mup','lingle24']},
+      {domain:'Sequence KL',status:'grounded',claim:'RLHF penalizes the policy–reference log-ratio summed over the generated tokens.',note:'The trainer in the Code Lab bug is illustrative.',sources:['ziegler','instructgpt']},
+      {domain:'Experts per rank',status:'grounded',claim:'Expert parallelism splits experts across an EP group that is replicated for data parallelism.',note:'The cluster in the Code Lab bug is illustrative.',sources:['gshard','dsmoe22']},
+      {domain:'Edit similarity',status:'grounded',claim:'Normalized edit similarity divides the Levenshtein distance by the longer string’s length.',note:'The leaderboard in the Code Lab bug is illustrative.',sources:['yujian07','navarro01']},
+      {domain:'Prefill chunks',status:'grounded',claim:'Chunked prefill splits long prompts into fixed-size chunks interleaved with decodes.',note:'The scheduler in the Code Lab bug is illustrative.',sources:['sarathi24','vllm23']},
+      {domain:'fastText labels',status:'grounded',claim:'fastText reads supervised labels from a __label__ prefix, the format DCLM used for its quality classifier.',note:'The data in the Code Lab bug is illustrative.',sources:['joulin17','dclm24']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},

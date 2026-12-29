@@ -904,6 +904,13 @@
     LIB.c.BINEDGE,
     LIB.c.TOKCOST,
     LIB.c.QCLABELS,
+    LIB.c.MIXUP,
+    LIB.c.MUPATTN,
+    LIB.c.SEQKL,
+    LIB.c.EPEXPERTS,
+    LIB.c.EDITSIM,
+    LIB.c.PREFILLCHUNKS,
+    LIB.c.FTLABEL,
     LIB.c.DDP,
   ].filter(Boolean).map(Object.freeze));
   const BY_ID=new Map(CONCEPTS.map(c=>[c.id,c])),BY_TERM=new Map(CONCEPTS.map(c=>[c.term,c]));
@@ -1700,6 +1707,13 @@
     BINEDGE:LIB.r.BINEDGE,
     TOKCOST:LIB.r.TOKCOST,
     QCLABELS:LIB.r.QCLABELS,
+    MIXUP:LIB.r.MIXUP,
+    MUPATTN:LIB.r.MUPATTN,
+    SEQKL:LIB.r.SEQKL,
+    EPEXPERTS:LIB.r.EPEXPERTS,
+    EDITSIM:LIB.r.EDITSIM,
+    PREFILLCHUNKS:LIB.r.PREFILLCHUNKS,
+    FTLABEL:LIB.r.FTLABEL,
     DEDUP:[
       {id:'dedup-shard',prompt:'Dedup runs separately on each of 512 shards. Which duplicates can it never remove?',
         options:[['cross','Copies that sit in different shards'],['exact','Exact copies in the same shard'],['near','Near copies in the same shard']],answer:'cross',
