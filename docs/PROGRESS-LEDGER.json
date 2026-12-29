@@ -13,10 +13,10 @@
     "verified",
     "blocked"
   ],
-  "main_sha": "58deb8fcae54cad933c3eb5d848d74f014857e8b",
+  "main_sha": "1a93537f2db60530803ec6cd266b27471558a006",
   "active_pr": null,
   "active_pr_head": null,
-  "latest_deployed_sha": "58deb8fcae54cad933c3eb5d848d74f014857e8b",
+  "latest_deployed_sha": "1a93537f2db60530803ec6cd266b27471558a006",
   "items": [
     {
       "id": "P5.0",
@@ -2213,6 +2213,17 @@
         "PR #365: field of the week pays +1 insight for the first fix in that field each week, shown on the league card and counted in records, and Code Lab bugs 889 to 895 with seven realism cards",
         "Claude reviewed 35 changed captures",
         "Live on Pages at 58deb8f (deploy finished 22:19 UTC, 2:19 PM Pacific)"
+      ]
+    },
+    {
+      "id": "MIX.team-study-bugs-896-902",
+      "status": "verified",
+      "verified_sha": "1a93537f2db60530803ec6cd266b27471558a006",
+      "blockers": [],
+      "evidence": [
+        "PR #366: team study sessions lift a tired team's morale on the first Code Lab fix of a day, counted in records, and Code Lab bugs 896 to 902 with seven realism cards; scenarios split into a fourth file",
+        "Claude reviewed 10 changed captures",
+        "Live on Pages at 1a93537 (deploy finished 22:42 UTC, 2:42 PM Pacific)"
       ]
     }
   ]
