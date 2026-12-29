@@ -318,3 +318,5 @@
 .season-history caption{text-align:left;font-size:12px;letter-spacing:.04em;color:#9fb4c4;padding-bottom:4px}
 .season-history th,.season-history td{padding:6px 4px;text-align:left;border-top:1px solid rgba(160,190,215,.14);font-variant-numeric:tabular-nums}
 .season-history th{font-size:12px;font-weight:600;color:#9fb4c4}
+.license-offer .lo-lead{margin:0;font-size:13px;color:#fff3d6}
+.season-history tr.best td{color:#f5c451;font-weight:600}

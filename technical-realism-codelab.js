@@ -1,6 +1,14 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      sanyal23:{title:'Sanyal et al. (2023): Early Weight Averaging meets High Learning Rates for LLM Pre-training',url:'https://arxiv.org/abs/2306.03241'},
+      kaddour22:{title:'Kaddour (2022): Stop Wasting My Time! Saving Days of ImageNet and BERT Training with Latest Weight Averaging',url:'https://arxiv.org/abs/2209.14981'},
+      raposo24:{title:'Raposo et al. (2024): Mixture-of-Depths, Dynamically allocating compute in transformer-based language models',url:'https://arxiv.org/abs/2404.02258'},
+      zhou24wpo:{title:'Zhou et al. (2024): WPO, Enhancing RLHF with Weighted Preference Optimization',url:'https://arxiv.org/abs/2406.11827'},
+      torchtitan24:{title:'Liang et al. (2024): TorchTitan, One-stop PyTorch native solution for production ready LLM pre-training',url:'https://arxiv.org/abs/2410.06511'},
+      wang24mmlupro:{title:'Wang et al. (2024): MMLU-Pro, A More Robust and Challenging Multi-Task Language Understanding Benchmark',url:'https://arxiv.org/abs/2406.01574'},
+      oren24tova:{title:'Oren et al. (2024): Transformers are Multi-State RNNs',url:'https://arxiv.org/abs/2401.06104'},
+      wettig24:{title:'Wettig et al. (2024): QuRating, Selecting High-Quality Data for Training Language Models',url:'https://arxiv.org/abs/2402.09739'},
       adabelief20:{title:'Zhuang et al. (2020): AdaBelief Optimizer, Adapting Stepsizes by the Belief in Observed Gradients',url:'https://arxiv.org/abs/2010.07468'},
       rho124:{title:'Lin et al. (2024): Rho-1, Not All Tokens Are What You Need',url:'https://arxiv.org/abs/2404.07965'},
       lee23rlaif:{title:'Lee et al. (2023): RLAIF, Scaling Reinforcement Learning from Human Feedback with AI Feedback',url:'https://arxiv.org/abs/2309.00267'},
@@ -1270,6 +1278,13 @@
       {domain:'LiveBench cutoff',status:'grounded',claim:'LiveBench and LiveCodeBench date their questions so models can be scored on items released after their training cutoff.',note:'The filter in the Code Lab bug is illustrative.',sources:['white24live','jain24lcb']},
       {domain:'SnapKV window',status:'grounded',claim:'SnapKV keeps the prompt positions that an observation window at the end of the prompt attends to most.',note:'The run in the Code Lab bug is illustrative.',sources:['snapkv24','h2o23']},
       {domain:'D4 prototypes',status:'grounded',claim:'D4 deduplicates semantically, then prunes the points closest to their cluster centroids.',note:'The run in the Code Lab bug is illustrative.',sources:['tirumala23','abbas23']},
+      {domain:'LAWA average',status:'grounded',claim:'Latest weight averaging evaluates the mean of a sliding window of recent checkpoints.',note:'The run in the Code Lab bug is illustrative.',sources:['sanyal23','kaddour22']},
+      {domain:'Mixture-of-Depths',status:'grounded',claim:'Mixture-of-Depths routes the top-k tokens by router weight through each block and lets the rest skip it.',note:'The run in the Code Lab bug is illustrative.',sources:['raposo24','fedus22']},
+      {domain:'WPO weight',status:'grounded',claim:'WPO weights each preference pair by the exponential of the policy’s length-normalized log-probability.',note:'The run in the Code Lab bug is illustrative.',sources:['zhou24wpo','dpo']},
+      {domain:'FP8 all-gather',status:'grounded',claim:'FSDP2 float8 training casts weights to FP8 before the all-gather, sending 1 byte per parameter.',note:'The planner in the Code Lab bug is illustrative.',sources:['torchtitan24','fp8formats22']},
+      {domain:'MMLU-Pro chance',status:'grounded',claim:'MMLU-Pro uses ten answer options, so random guessing scores 10%.',note:'The report in the Code Lab bug is illustrative.',sources:['wang24mmlupro','hendrycks21']},
+      {domain:'TOVA eviction',status:'grounded',claim:'TOVA evicts the KV entry with the lowest attention from the current query when the cache is full.',note:'The run in the Code Lab bug is illustrative.',sources:['oren24tova','h2o23']},
+      {domain:'QuRating sample',status:'grounded',claim:'QuRating samples documents with probability proportional to exp(rating / τ).',note:'The sampler in the Code Lab bug is illustrative.',sources:['wettig24','dclm24']},
       {domain:'Expected calibration error',status:'grounded',claim:'Expected calibration error averages the gap between accuracy and confidence over confidence bins, weighting each bin by its share of samples; Guo et al. found modern deep networks overconfident.',note:'The confidence and accuracy in the Code Lab bug are illustrative.',sources:['calibration']},
       {domain:'BLEU brevity penalty',status:'grounded',claim:'BLEU multiplies n-gram precision by a brevity penalty of exp(1 - r / c) when the candidate length c is at most the reference length r, and 1 otherwise.',note:'The BLEU scores in the Code Lab bug are illustrative.',sources:['bleu']},
       {domain:'MoE load-balancing loss',status:'grounded',claim:'Switch Transformers add an auxiliary loss alpha * N * sum_i f_i * P_i over N experts, with alpha = 0.01, to encourage uniform routing.',note:'The expert shares in the Code Lab bug are illustrative.',sources:['switch']},
