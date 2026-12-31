@@ -8,6 +8,8 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
+| 31 December 2026 | 11 | 19 | #368 live at `0838202` (9:06 AM) |
+| 30 December 2026 | 0 | 0 | No builds; #368 waited on approval for its changed screenshots |
 | 29 December 2026 | 275 | 459 | #347 live at `1692671` (12:30 AM), #348 live at `641fc48` (1:05 AM), #349 and #350 live together at `225bfcf` (3:20 AM), #351 live at `80cdadb` (4:31 AM), #352 live at `b005841` (5:39 AM), #353 live at `aef4df0` (6:45 AM), #354 live at `f7ee480` (7:28 AM), #355 live at `269c080` (8:15 AM), #356 live at `e366f21` (8:52 AM), #357 live at `0e6b3be` (9:33 AM), #358 and #359 live together at `51f988e` (11:18 AM), #360 live at `fd2f2a5` (11:46 AM), #361 live at `dfc2f3c` (12:32 PM), #362 live at `7742935` (1:10 PM), #363 live at `af0fc42` (1:34 PM), #364 live at `3e3a76d` (1:57 PM), #365 live at `58deb8f` (2:19 PM), #366 live at `1a93537` (2:42 PM), #367 live at `606c66f` (3:39 PM) |
 | 28 December 2026 | 246 | 430 | #329 live at `449af29` (3:11 AM), #330 live at `3506ee0` (4:35 AM), #331 live at `407b518` (4:59 AM), #332 live at `e837c7b` (5:35 AM), #333 live at `fa90949` (6:00 AM), #334 live at `8bfe787` (6:25 AM), #335 live at `d040eb9` (7:02 AM), #336 live at `6daa332` (8:21 AM), #337 live at `cb07074` (8:35 AM), #338 live at `e9269d2` (9:34 AM), #339 live at `89b5b92` (10:16 AM), #340 live at `af28eae` (12:49 PM), #341 live at `e4dc875` (3:03 PM), #342 live at `fcbfe1b` (4:46 PM), #343 live at `79aa3ba` (6:29 PM), #344 live at `5a6d02e` (7:10 PM), #345 live at `20254b7` (8:55 PM), #346 live at `8111232` (11:32 PM) |
 | 27 December 2026 | 0 | 0 | No builds; the build paused on the weekly usage limit from 26 December 10:36 AM to 28 December 3 AM |
@@ -26,6 +28,26 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 | 7 December 2026 | 14 | 17 | #167 (upkeep) live at `9db6a4a` (7:18 AM), #168 at `1c29a72` (7:48 AM), #166 at `395a98c` (8:01 AM), #169 and #170 (upkeep) at `d6a1625` (9:19 AM), #171 at `2077122` (9:45 AM), #172 at `9630152` (10:09 AM), #173 at `873386e` (10:21 AM), #174 at `ccbcaed` (10:47 AM), #176 at `ef487cc` (11:09 AM), #178 and #179 (upkeep) at `1bf10a6` (2:38 PM), #181 and #183 with #185 (upkeep) at `32ff9a3` (4:57 PM), #187 at `0985a64` (5:48 PM), #189 at `205c338` (6:43 PM), #191 at `bb00a9b` (11:53 PM) |
 | 1 December 2026 | 17 | 25 | #146 live at `2bd20b4` (12:22 AM), #147 and #148 at `a69ee55` (1:19 AM), #149 at `aabd9d9` (1:35 AM), #150 and #151 at `39678cb` (2:14 AM), #152 at `f8c454c` (2:32 AM), #153 and #154 at `a5b7817` (3:09 AM), #155 at `ba36573` (3:25 AM), #156 and #157 at `76a490a` (8:22 AM), #158 at `a91674a` (9:00 AM), #161 at `d9bdc91` (9:59 AM), #159 at `bd6fa69` (10:12 AM), #162 at `747191a` (10:23 AM), #163 at `ecbcaa2` (10:38 AM), #160 and #164 at `480845f` (11:10 AM) |
 | 30 November 2026 | 15 | 27 | #131 live at `8be541e` (7:45 PM), #132 at `d035553` (7:59 PM), #133 at `0b0fb2c` (8:21 PM), #134 and #135 at `7e1dde0` (9:25 PM), #136 and #137 at `e667668` (10:08 PM), #139 at `b76df27` (10:41 PM), #140 and #141 at `5e1f4aa` (11:18 PM), #142 and #143 at `e34c7ad` (11:42 PM), #144 at `790823c` (11:56 PM) |
+
+## 31 December 2026
+
+PR #368 (squash-merged as `0838202`, Pages `build-info.json` showed `gitSha` 0838202b854cfbe41f301a6901ec032ca497ea68, deploy finished 9:06 AM Pacific).
+
+1. **Recharged: the first model shipped after a tired team gets back to full morale adds +1 reputation** · M · 2 · game · PR #368
+2. **Recharged honor for three such ships, 34 honors in all** · S · 1 · game · PR #368
+3. **Records count Recharged ships** · S · 1 · game · PR #368
+4. **Code Lab bug 910: a soft prompt appended after the input** · M · 2 · learning · PR #368
+5. **Code Lab bug 911: LongLoRA shifting heads by a whole group** · M · 2 · learning · PR #368
+6. **Code Lab bug 912: UltraFeedback pairs choosing the worst answer** · M · 2 · learning · PR #368
+7. **Code Lab bug 913: MegaBlocks padding that rounds down** · M · 2 · learning · PR #368
+8. **Code Lab bug 914: LAMBADA checking the first word** · M · 2 · learning · PR #368
+9. **Code Lab bug 915: ColBERT summing whole rows** · M · 2 · learning · PR #368
+10. **Code Lab bug 916: MiniPile keeping only the excluded clusters** · M · 2 · learning · PR #368
+11. **Realism audit: seven grounded cards for bugs 910 to 916** · S · 1 · learning · PR #368
+
+## 30 December 2026
+
+No builds.
 
 ## 29 December 2026
 
