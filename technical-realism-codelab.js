@@ -1,6 +1,14 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      lester21:{title:'Lester, Al-Rfou and Constant (2021): The Power of Scale for Parameter-Efficient Prompt Tuning',url:'https://arxiv.org/abs/2104.08691'},
+      longlora23:{title:'Chen et al. (2023): LongLoRA, Efficient Fine-tuning of Long-Context Large Language Models',url:'https://arxiv.org/abs/2309.12307'},
+      ultrafeedback23:{title:'Cui et al. (2023): UltraFeedback, Boosting Language Models with Scaled AI Feedback',url:'https://arxiv.org/abs/2310.01377'},
+      zephyr23:{title:'Tunstall et al. (2023): Zephyr, Direct Distillation of LM Alignment',url:'https://arxiv.org/abs/2310.16944'},
+      megablocks22:{title:'Gale et al. (2022): MegaBlocks, Efficient Sparse Training with Mixture-of-Experts',url:'https://arxiv.org/abs/2211.15841'},
+      lambada16:{title:'Paperno et al. (2016): The LAMBADA dataset, Word prediction requiring a broad discourse context',url:'https://arxiv.org/abs/1606.06031'},
+      colbert20:{title:'Khattab and Zaharia (2020): ColBERT, Efficient and Effective Passage Search via Contextualized Late Interaction over BERT',url:'https://arxiv.org/abs/2004.12832'},
+      minipile23:{title:'Kaddour (2023): The MiniPile Challenge for Data-Efficient Language Models',url:'https://arxiv.org/abs/2304.08442'},
       ia3_22:{title:'Liu et al. (2022): Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning',url:'https://arxiv.org/abs/2205.05638'},
       mrl22:{title:'Kusupati et al. (2022): Matryoshka Representation Learning',url:'https://arxiv.org/abs/2205.13147'},
       rrhf23:{title:'Yuan et al. (2023): RRHF, Rank Responses to Align Language Models with Human Feedback without tears',url:'https://arxiv.org/abs/2304.05302'},

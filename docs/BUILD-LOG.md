@@ -8,7 +8,7 @@ Every change shipped to Frontier Model Simulator, counted by the Pacific day it 
 
 | Day (Pacific) | Features | Weighted | Note |
 |---|---:|---:|---|
-| 29 December 2026 | 261 | 437 | #347 live at `1692671` (12:30 AM), #348 live at `641fc48` (1:05 AM), #349 and #350 live together at `225bfcf` (3:20 AM), #351 live at `80cdadb` (4:31 AM), #352 live at `b005841` (5:39 AM), #353 live at `aef4df0` (6:45 AM), #354 live at `f7ee480` (7:28 AM), #355 live at `269c080` (8:15 AM), #356 live at `e366f21` (8:52 AM), #357 live at `0e6b3be` (9:33 AM), #358 and #359 live together at `51f988e` (11:18 AM), #360 live at `fd2f2a5` (11:46 AM), #361 live at `dfc2f3c` (12:32 PM), #362 live at `7742935` (1:10 PM), #363 live at `af0fc42` (1:34 PM), #364 live at `3e3a76d` (1:57 PM), #365 live at `58deb8f` (2:19 PM), #366 live at `1a93537` (2:42 PM) |
+| 29 December 2026 | 275 | 459 | #347 live at `1692671` (12:30 AM), #348 live at `641fc48` (1:05 AM), #349 and #350 live together at `225bfcf` (3:20 AM), #351 live at `80cdadb` (4:31 AM), #352 live at `b005841` (5:39 AM), #353 live at `aef4df0` (6:45 AM), #354 live at `f7ee480` (7:28 AM), #355 live at `269c080` (8:15 AM), #356 live at `e366f21` (8:52 AM), #357 live at `0e6b3be` (9:33 AM), #358 and #359 live together at `51f988e` (11:18 AM), #360 live at `fd2f2a5` (11:46 AM), #361 live at `dfc2f3c` (12:32 PM), #362 live at `7742935` (1:10 PM), #363 live at `af0fc42` (1:34 PM), #364 live at `3e3a76d` (1:57 PM), #365 live at `58deb8f` (2:19 PM), #366 live at `1a93537` (2:42 PM), #367 live at `606c66f` (3:39 PM) |
 | 28 December 2026 | 246 | 430 | #329 live at `449af29` (3:11 AM), #330 live at `3506ee0` (4:35 AM), #331 live at `407b518` (4:59 AM), #332 live at `e837c7b` (5:35 AM), #333 live at `fa90949` (6:00 AM), #334 live at `8bfe787` (6:25 AM), #335 live at `d040eb9` (7:02 AM), #336 live at `6daa332` (8:21 AM), #337 live at `cb07074` (8:35 AM), #338 live at `e9269d2` (9:34 AM), #339 live at `89b5b92` (10:16 AM), #340 live at `af28eae` (12:49 PM), #341 live at `e4dc875` (3:03 PM), #342 live at `fcbfe1b` (4:46 PM), #343 live at `79aa3ba` (6:29 PM), #344 live at `5a6d02e` (7:10 PM), #345 live at `20254b7` (8:55 PM), #346 live at `8111232` (11:32 PM) |
 | 27 December 2026 | 0 | 0 | No builds; the build paused on the weekly usage limit from 26 December 10:36 AM to 28 December 3 AM |
 | 26 December 2026 | 130 | 221 | #316 live at `d6f75eb` (12:21 AM), #317 live at `964fde2` (12:45 AM), #318 live at `97fb220` (1:15 AM), #319 and #320 live at `b20bbe6` (2:21 AM), #321 live at `e0d0f39` (3:09 AM), #322 live at `4e3b848` (3:27 AM), #323 live at `06b57f9` (5:47 AM), #324 live at `7cf5adc` (6:17 AM), #325 live at `2d6ac05` (7:11 AM), #326 live at `6d63209` (7:51 AM), #327 live at `fe71bd0` (8:09 AM), #328 live at `691af26` (8:38 AM) |
@@ -343,6 +343,23 @@ PR #366 (squash-merged as `1a93537`, Pages `build-info.json` showed `gitSha` 1a9
 259. **Code Lab bug 901: LLMLingua keeping predictable tokens** · M · 2 · learning · PR #366
 260. **Code Lab bug 902: Skill-it starving the hard skills** · M · 2 · learning · PR #366
 261. **Realism audit: seven grounded cards for bugs 896 to 902** · S · 1 · learning · PR #366
+
+PR #367 (squash-merged as `606c66f`, Pages `build-info.json` showed `gitSha` 606c66f40665f5c1716aa752f49f991710ec308a, deploy finished 3:39 PM Pacific).
+
+262. **Stretch goals: after claiming a season goal, doubling it before the season ends pays +2 research insight** · M · 2 · game · PR #367
+263. **A claimable stretch reward joins the decision tray** · S · 1 · game · PR #367
+264. **The season recap shows whether the stretch goal was met** · S · 1 · game · PR #367
+265. **A met stretch goal joins the lab story** · S · 1 · game · PR #367
+266. **Records count stretch goals met** · S · 1 · game · PR #367
+267. **Overachiever honor for three stretch goals, 33 honors in all** · S · 1 · game · PR #367
+268. **Code Lab bug 903: (IA)³ adding its vector to activations** · M · 2 · learning · PR #367
+269. **Code Lab bug 904: a Matryoshka cut that keeps the last dimensions** · M · 2 · learning · PR #367
+270. **Code Lab bug 905: RRHF pushing the worse response up** · M · 2 · learning · PR #367
+271. **Code Lab bug 906: QSGD rounding up with probability 1 − p** · M · 2 · learning · PR #367
+272. **Code Lab bug 907: G-Eval reading only the top score** · M · 2 · learning · PR #367
+273. **Code Lab bug 908: Skeleton-of-Thought latency that sums the expansions** · M · 2 · learning · PR #367
+274. **Code Lab bug 909: a TinyStories check that passes on one simple word** · M · 2 · learning · PR #367
+275. **Realism audit: seven grounded cards for bugs 903 to 909** · S · 1 · learning · PR #367
 
 ## 28 December 2026
 
