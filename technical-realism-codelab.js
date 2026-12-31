@@ -1,6 +1,11 @@
 (function(){
   'use strict';
   window.FRONTIER_REALISM_CODELAB={sources:{
+      vera23:{title:'Kopiczko, Blankevoort and Asano (2023): VeRA, Vector-based Random Matrix Adaptation',url:'https://arxiv.org/abs/2310.11454'},
+      dpop24:{title:'Pal et al. (2024): Smaug, Fixing Failure Modes of Preference Optimisation with DPO-Positive',url:'https://arxiv.org/abs/2402.13228'},
+      lian17:{title:'Lian et al. (2017): Can Decentralized Algorithms Outperform Centralized Algorithms? A Case Study for Decentralized Parallel Stochastic Gradient Descent',url:'https://arxiv.org/abs/1705.09056'},
+      arc18:{title:'Clark et al. (2018): Think you have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge',url:'https://arxiv.org/abs/1803.05457'},
+      dbs16:{title:'Vijayakumar et al. (2016): Diverse Beam Search, Decoding Diverse Solutions from Neural Sequence Models',url:'https://arxiv.org/abs/1610.02424'},
       lester21:{title:'Lester, Al-Rfou and Constant (2021): The Power of Scale for Parameter-Efficient Prompt Tuning',url:'https://arxiv.org/abs/2104.08691'},
       longlora23:{title:'Chen et al. (2023): LongLoRA, Efficient Fine-tuning of Long-Context Large Language Models',url:'https://arxiv.org/abs/2309.12307'},
       ultrafeedback23:{title:'Cui et al. (2023): UltraFeedback, Boosting Language Models with Scaled AI Feedback',url:'https://arxiv.org/abs/2310.01377'},

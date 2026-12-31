@@ -1020,5 +1020,7 @@ const more5=window.FRONTIER_CONCEPT_LIBRARY_MORE5;
 if(more5){Object.assign(c,more5.c);Object.assign(r,more5.r);delete window.FRONTIER_CONCEPT_LIBRARY_MORE5}
 const more6=window.FRONTIER_CONCEPT_LIBRARY_MORE6;
 if(more6){Object.assign(c,more6.c);Object.assign(r,more6.r);delete window.FRONTIER_CONCEPT_LIBRARY_MORE6}
+const more7=window.FRONTIER_CONCEPT_LIBRARY_MORE7;
+if(more7){Object.assign(c,more7.c);Object.assign(r,more7.r);delete window.FRONTIER_CONCEPT_LIBRARY_MORE7}
 window.FRONTIER_CONCEPT_LIBRARY=Object.freeze({c:Object.freeze(c),r:Object.freeze(r)});
 })();
